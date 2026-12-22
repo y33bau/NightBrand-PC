@@ -106,8 +106,9 @@ elif cmd=='itch':
         print('paczka: %d plikow sklejonych'%paczkuj(R))
     if kontrola_itch():sys.exit(1)
     if os.path.exists(out):os.remove(out)
-    r=subprocess.run(['zip','-qr','-9','-D',out,'.','-x','edytor-map/*'],cwd=R)
-    if r.returncode:die('zip nie powiodl sie')
+    GOTOWE=('webp','png','jpg','avif','mp3','ogg','woff2','bin')   # juz skompresowane: bez ponownego pakowania
+    with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for f in sorted(pliki_itch()):z.write(os.path.join(R,f),f.replace(os.sep,'/'),zipfile.ZIP_STORED if f.rsplit('.',1)[-1] in GOTOWE else zipfile.ZIP_DEFLATED)
     z=zipfile.ZipFile(out);n=len(z.namelist());kat=sum(1 for x in z.namelist() if x.endswith('/'))
     print('zip: %s, wpisow %d (katalogow %d), %.1f MB'%(out,n,kat,os.path.getsize(out)/1e6))
     if n>ITCH_MAX or any(x.startswith('edytor-map') for x in z.namelist()):os.remove(out);die('zip niezgodny z regulami (limit lub edytor-map), usuniety')

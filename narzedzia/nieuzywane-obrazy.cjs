@@ -1,16 +1,14 @@
-// Klucze obrazow (SPRITE_DATA), ktorych nazwa nie pada nigdzie w zywym kodzie. Uwaga: kt_, mob_, npc_, npcp_, zy_, intro i arkusze bohaterow sa skladane z nazwy, wiec sa na liscie, choc gra ich uzywa.
-const fs=require('fs'),path=require('path'),vm=require('vm');const G='gra/assets';
-const base=fs.readFileSync(G+'/'+fs.readdirSync(G).find(f=>f.startsWith('24cd57ef')),'utf8');
-const dir='zrodlo/main';const src=fs.readdirSync(dir).filter(f=>f.endsWith('.js')).sort().map(f=>[f,fs.readFileSync(dir+'/'+f,'utf8')]);
-const zero=src.find(x=>x[0].startsWith('00'))[1];
-const ctx={addEventListener(){},location:{protocol:'https:',hostname:'x',search:''},document:{},window:{},navigator:{}};vm.createContext(ctx);
-let code=base+';\n'+zero;try{vm.runInContext(code+';this.D=SPRITE_DATA;this.GR=SPRITE_GROUPS;this.RS=SPRITE_RES;',ctx)}catch(e){console.log('ERR',e.message)}
-const D=ctx.D,GR=ctx.GR;const live=src.filter(x=>!x[0].startsWith('00')).map(x=>x[1]).join('\n');
-const keys=Object.keys(D);const byp={};let un=[];
-for(const k of keys){const kk=k.replace(/_fallback$/,'');const re=new RegExp('(?<![\\w$])'+kk+'(?![\\w$])');const hit=re.test(live);if(!hit)un.push(k)}
-console.log('kluczy',keys.length,'bez literalu',un.length);
-const g={};for(const k of un){const p=k.split('_')[0];(g[p]=g[p]||[]).push(k)}
-for(const p in g)console.log(p+' ('+g[p].length+'): '+g[p].slice(0,400).join(' '));
-const gg=Object.keys(GR).filter(k=>!D[k]);console.log('w GROUPS bez DATA:',gg.length,gg.join(' '));
-const rr=Object.keys(ctx.RS).filter(k=>!D[k]);console.log('w RES bez DATA:',rr.length,rr.join(' '));
-fs.writeFileSync(process.argv[2]||require('os').tmpdir()+'/klucze.json',JSON.stringify({D,GR,un}));
+// Obrazy z tabeli OBRAZY (00_grupy_sprite.js), ktorych gra nie uzywa, i pliki w gra/assets, do ktorych nic nie prowadzi. Tylko raport.
+// Uzycie: node narzedzia/nieuzywane-obrazy.cjs. Usuwanie: wpis z tabeli, zbuduj.py, potem wydaj.py usun gra HASH...
+const fs=require('fs'),path=require('path');const dir='zrodlo/main/',A='gra/assets/';
+const tab=[...fs.readFileSync(dir+'00_grupy_sprite.js','utf8').matchAll(/\n (\w+):\['(assets\/[^']+)','([^']*)'/g)];
+const zyw=fs.readdirSync(dir).filter(f=>f.endsWith('.js')&&!f.startsWith('00')).map(f=>fs.readFileSync(dir+f,'utf8')).join('\n');
+const slowo=k=>new RegExp("(?:IMGS|imgs|I)\\."+k+"(?![\\w$])|['\"`]"+k+"['\"`]|[{,\\s]"+k+":\\[").test(zyw);
+// nazwy skladane w locie: bohaterowie (HERO_PRE), mob_, npc_, npcp_, port_ (zaloga portu), zy_ (azyl), kt_szyld_, intro
+const skladane=k=>{let m;if(/^(knight|kat|zab|dzw|mil|rec|mob|npc|npcp)_|^intro\d|^kt_szyld_/.test(k))return true;
+ if(m=/^(port|zy|kt)_(\w+)$/.exec(k))return new RegExp("['\"`]"+m[2]+"['\"`]|[{,\\s]"+m[2]+":").test(zyw);return false};
+const bez=tab.map(x=>x[1]).filter(k=>!slowo(k)&&!skladane(k));console.log('obrazow w tabeli',tab.length,'| bez uzycia',bez.length,bez.join(' '));
+const pl=[];(function w(d){for(const f of fs.readdirSync(d,{withFileTypes:true}))f.isDirectory()?w(d+f.name+'/'):pl.push(d+f.name)})(A);
+const m=JSON.parse(fs.readFileSync(A+'manifest.json')),kod=[...m.styles,...m.scripts],razem=fs.readFileSync('gra/index.html','utf8')+kod.map(u=>fs.readFileSync('gra/'+u,'utf8')).join('');
+const mar=pl.filter(p=>/^[0-9a-f]{64}\./.test(path.basename(p))&&!p.endsWith('.txt')&&!razem.includes(path.basename(p).slice(0,64))&&!kod.includes(p.slice(4)));
+console.log('plikow w assets',pl.length,'| bez odwolania',mar.length);for(const p of mar)console.log(' '+p);
