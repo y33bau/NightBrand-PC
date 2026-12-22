@@ -248,7 +248,7 @@ function bannerTick(dt){const m=$('msg');if(!S||S.phase!=='play'){S&&(S.banner=n
   const hold=!!(S.paused||S.choosing||S.shop||S.dialog||S.intro||S.witChoice||pl.dead);
   if(S.banner){if(hold){m.classList.remove('on');m.classList.add('tickhold');return}m.classList.remove('tickhold');S.banner.t-=dt;if(S.banner.t>0){m.classList.add('on');return}m.classList.remove('on');if(S.banner.t<=-MSG.gap)S.banner=null;return}
   if(hold)return;const next=(S.noticeQueue||[]).shift();if(!next)return;
-  const tick=(next.kind==='story'||next.kind==='boss')&&isPort()&&!matchMedia('(prefers-reduced-motion:reduce)').matches,dur=tick?tickDuration(next.text):messageDuration(next.text);
+  const tick=(next.kind==='story'||next.kind==='boss')&&isPort()&&!matchMedia('(prefers-reduced-motion:reduce)').matches,dur=tick?tickDuration(next.text):next.czas||messageDuration(next.text);
   S.banner={text:next.text,kind:next.kind,t:dur};m.classList.remove('tickhold');m.classList.toggle('tick',tick);m.classList.toggle('boss',next.kind==='boss');
   if(tick){m.textContent='';const sp=document.createElement('span');sp.textContent=next.text;m.appendChild(sp);m.style.setProperty('--tickT',dur+'s')}else m.textContent=next.text;
   m.classList.add('on')}

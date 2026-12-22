@@ -1,4 +1,4 @@
-Stan na 2026-12-22, cache 926 (gałąź `remake-925`, NIEopublikowane), rola gamedev / grafik
+Stan na 2026-12-22, cache 927 (gałąź `remake-925`, NIEopublikowane), rola gamedev / grafik
 
 # NightBrand: bieżący stan i lista spraw
 Aktualizuj po każdej publikacji (w tym samym commicie co log w `docs/logi/`). Stan potwierdź komendami: `git log -3`, cache w `gra/sw.js`. Decyzje i listy sprzed remake'u: `docs/historia/STAN_DO_924.md` (większość dotyczy map, których już nie ma).
@@ -7,11 +7,11 @@ Aktualizuj po każdej publikacji (w tym samym commicie co log w `docs/logi/`). S
 | Co | Wartość |
 |---|---|
 | main | cache 924, opublikowane 27.11.2026 |
-| Gałąź czekająca na „publikuj” | `remake-925`, cache 926 |
-| Zip itch.io | `NightBrand_itch_926.zip` na pulpicie autora w `NIGHTBRAND` (wgrywa autor) |
-| Zip testowy | `NightBrand_test_926.zip` na pulpicie autora w `NIGHTBRAND` (uruchamia `TEST_z_zipa.bat`) |
+| Gałąź czekająca na „publikuj” | `remake-925`, cache 927 |
+| Zip itch.io | `NightBrand_itch_927.zip` na pulpicie autora w `NIGHTBRAND` (wgrywa autor) |
+| Zip testowy | `NightBrand_test_927.zip` na pulpicie autora w `NIGHTBRAND` (uruchamia `TEST_z_zipa.bat`) |
 | Rozmiar gra/ | 181 MB (w 924 było 294), 905 plików w repo (było 1371); zip itch.io 529 / 1000 |
-| Numery 926–930 | użyte też w listopadzie przez pierwsze próby Wypraw (osobne repo `expedition-nightbrand`); tutaj 926 z 22.12 to inna wersja (data jest w nazwie cache) |
+| Numery 926–930 | użyte też w listopadzie przez pierwsze próby Wypraw (osobne repo `expedition-nightbrand`); tutaj 926 i 927 z 22.12 to inne wersje (data jest w nazwie cache) |
 
 ## Czym jest gra od 925 (decyzje autora z 22.12.2026)
 - **Kampania i wyprawy w jednej grze, łączy je azyl.** Zbiera się doświadczenie, nie ma przedmiotów ani plecaka.
@@ -33,7 +33,7 @@ Aktualizuj po każdej publikacji (w tym samym commicie co log w `docs/logi/`). S
 - 22.12: stary edytor map (`gra/edytor-map/`) usunięty na prośbę autora; zostaje w historii gita.
 
 ## Czeka na decyzję autora
-- Publikacja 926.
+- Publikacja 927.
 - Stare arkusze pięciu bohaterów leżą w `zrodlo/stare_bohaterowie/` (poza grą). Usunąć, gdy nowi się przyjmą.
 - Teksty EN dopisane przy azylu, kaganku i Rectulusie są agenta: niezatwierdzone.
 - Gałęzie ze starych rund: `docs/GALEZIE_DO_USUNIECIA.md`.

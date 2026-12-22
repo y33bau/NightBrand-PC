@@ -1642,7 +1642,7 @@ ${J} .premium-map .m2-ch:not(:disabled):is(:hover,:focus-visible,.pf) .pc-chapte
    [journeyTitle,'play',1,T('Mapa podróży','Journey map')]
   ])glyph(el,a,n,text,'heading');
   glyph($('sFab'),'heads',6,T('Kampania','Campaign'),'mode');glyph($('sArc'),'heads',7,T('Wyprawy','Expeditions'),'mode');
-  glyph(home,'flow',0,T('Menu główne','Main menu'),'action');
+  glyph(home,'flow',0,home.dataset.azyl?T('Azyl','The Haven'):T('Menu główne','Main menu'),'action');/* azylWrocNapis (32) */
   glyph(modeInfo.querySelector('small'),'flow',1,T('Tryb gry','Game mode'),'action');
   glyph(modeInfo.querySelector('strong'),'heads',STORYMODE?6:7,STORYMODE?T('Kampania','Campaign'):T('Wyprawy','Expeditions'),'action');
   for(const [el,n,text] of [[prepare,4,T('Przygotuj się','Prepare')],[$('prepGo'),5,T('Wyrusz w noc','Set out')]]){

@@ -2489,7 +2489,7 @@ function bannerTick(dt){const m=$('msg');if(!S||S.phase!=='play'){S&&(S.banner=n
   const hold=!!(S.paused||S.choosing||S.shop||S.dialog||S.intro||S.witChoice||pl.dead);
   if(S.banner){if(hold){m.classList.remove('on');m.classList.add('tickhold');return}m.classList.remove('tickhold');S.banner.t-=dt;if(S.banner.t>0){m.classList.add('on');return}m.classList.remove('on');if(S.banner.t<=-MSG.gap)S.banner=null;return}
   if(hold)return;const next=(S.noticeQueue||[]).shift();if(!next)return;
-  const tick=(next.kind==='story'||next.kind==='boss')&&isPort()&&!matchMedia('(prefers-reduced-motion:reduce)').matches,dur=tick?tickDuration(next.text):messageDuration(next.text);
+  const tick=(next.kind==='story'||next.kind==='boss')&&isPort()&&!matchMedia('(prefers-reduced-motion:reduce)').matches,dur=tick?tickDuration(next.text):next.czas||messageDuration(next.text);
   S.banner={text:next.text,kind:next.kind,t:dur};m.classList.remove('tickhold');m.classList.toggle('tick',tick);m.classList.toggle('boss',next.kind==='boss');
   if(tick){m.textContent='';const sp=document.createElement('span');sp.textContent=next.text;m.appendChild(sp);m.style.setProperty('--tickT',dur+'s')}else m.textContent=next.text;
   m.classList.add('on')}
@@ -5829,7 +5829,7 @@ function fillPauseKeys(){const t=$('pauseKeys');if(!t)return;const g=id=>($(id)?
 function pauseSub(k){const t=$('pauseKeys');for(const x of t.querySelectorAll('[data-ps]'))x.classList.toggle('on',x.dataset.ps===k);for(const x of t.querySelectorAll('[data-pp]'))x.hidden=x.dataset.pp!==k}
 $('pauseKeys').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(b)pauseSub(b.classList.contains('on')?'':b.dataset.ps)});
 $('rerollBtn').addEventListener('click',rerollLevelCards);
-const SAVE_KEYS=['pn_save','pn_prog','pn_mode','pn_story','pn_bri','pn_sfx','pn_master','pn_bgmute','pn_fts','pn_dmg','pn_mus','pn_diff','pn_access','pn_tut_s','pn_tut_a','pn_tut_h','pn_hints'];
+const SAVE_KEYS=['pn_save','pn_prog','pn_mode','pn_story','pn_bri','pn_sfx','pn_master','pn_bgmute','pn_fts','pn_dmg','pn_mus','pn_diff','pn_access','pn_tut_s','pn_tut_a','pn_tut_h','pn_hints','pn_azyl_droga'];
 function saveMsg(s){$('saveMsg').textContent=s}
 $('expSave').addEventListener('click',()=>{try{const d={};for(const k of SAVE_KEYS){try{const v=localStorage.getItem(k);if(v!==null)d[k]=v}catch(e){}}
   d.pn_prog=JSON.stringify(PROG);d.pn_save=JSON.stringify(SETT.save);const blob=new Blob([JSON.stringify({game:'nightbrand',v:1,saved:new Date().toISOString(),data:d},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nightbrand-zapis.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);saveMsg((EN?'Saved the file nightbrand-zapis.json. Keep it somewhere safe.':'Zapisano plik nightbrand-zapis.json. Trzymaj go w bezpiecznym miejscu.'))}catch(e){saveMsg((EN?'Could not save the file in this browser.':'Nie udało się zapisać pliku w tej przeglądarce.'))}});
@@ -8272,7 +8272,7 @@ ${J} .premium-map .m2-ch:not(:disabled):is(:hover,:focus-visible,.pf) .pc-chapte
    [journeyTitle,'play',1,T('Mapa podróży','Journey map')]
   ])glyph(el,a,n,text,'heading');
   glyph($('sFab'),'heads',6,T('Kampania','Campaign'),'mode');glyph($('sArc'),'heads',7,T('Wyprawy','Expeditions'),'mode');
-  glyph(home,'flow',0,T('Menu główne','Main menu'),'action');
+  glyph(home,'flow',0,home.dataset.azyl?T('Azyl','The Haven'):T('Menu główne','Main menu'),'action');/* azylWrocNapis (32) */
   glyph(modeInfo.querySelector('small'),'flow',1,T('Tryb gry','Game mode'),'action');
   glyph(modeInfo.querySelector('strong'),'heads',STORYMODE?6:7,STORYMODE?T('Kampania','Campaign'):T('Wyprawy','Expeditions'),'action');
   for(const [el,n,text] of [[prepare,4,T('Przygotuj się','Prepare')],[$('prepGo'),5,T('Wyrusz w noc','Set out')]]){
@@ -11346,7 +11346,10 @@ function azylNowy(x,y){const q=prog(),bank=q.bank;Object.assign(PREP,{perks:[],c
 function azylPokaz(){for(const id of ['title','end','lvl','dialog','prep','pause','hud','boss','prompt','kap','shop','chal'])if($(id))$(id).hidden=true;$('msg').classList.remove('on');$('activeSkillHud').hidden=true;MUS.base='title';musStart('title')}
 function azylSwiat(){for(const k of Object.keys(WORLDS))if(+k!==AZYL&&+k!==1&&!(AZ.z&&AZ.z.ch===+k))releaseWorld(+k);ensureWorld(AZYL);useWorld(AZYL)}
 const azylNapis=()=>[azT('Azyl','The Haven'),azT('Miejsce, którego noc nie znalazła','The place the night never found')];
-function azylStart(){if(AZ.z)azylPorzuc();azylWrocNapis(0);AZ.cwicz=0;const b=$('trainBox');if(b)b.remove();return azylPrzejscie(async()=>{const o=$('azylMrok').children[1],p=o.textContent;if(!groupReady(AZYL))await loadGroup(AZYL,t=>{o.textContent=t});o.textContent=p;ftClear();hbClear();initAudio();if(AC&&AC.state==='suspended')acResume();azylSwiat();azylNowy();azylPokaz()},...azylNapis())}
+function azylStart(){if(AZ.z)azylPorzuc();azylWrocNapis(0);AZ.cwicz=0;const b=$('trainBox');if(b)b.remove();return azylPrzejscie(async()=>{const o=$('azylMrok').children[1],p=o.textContent;if(!groupReady(AZYL))await loadGroup(AZYL,t=>{o.textContent=t});o.textContent=p;ftClear();hbClear();initAudio();if(AC&&AC.state==='suspended')acResume();azylSwiat();azylNowy();azylPokaz()},...azylNapis()).then(azylDroga)}
+// podpowiedz dla nowego gracza: przy kazdym wejsciu, dopoki pierwszy raz nie wyruszy brama albo lodzia; wylacza ja opcja Podpowiedzi
+function azylDroga(){if(!S||!S.azyl||AZ.z||!HINTS_ENABLED)return;try{if(localStorage.getItem('pn_azyl_droga')==='1')return}catch(e){return}
+ S.noticeQueue.push({text:azT('Idź ścieżką na południe, do bramy. Za nią zaczyna się trakt.','Follow the path south to the gate. The trail begins beyond it.'),kind:'event',czas:7})}
 // ---- zawieszenie i wznowienie nocy
 function azylObiekty(s){return [...s.enemies.map(e=>e.mesh),...s.picks.flatMap(p=>[p.mesh,p.glow]),...s.vfx.map(f=>f.mesh),...s.corpses.map(c=>c.mesh),...s.golems.map(g=>g.mesh),...s.zones.map(z=>z.mesh),...(s.eproj||[]).map(f=>f.mesh),...(s.deathPurses||[]).map(p=>p.mesh),...(s.echoes||[]).map(e=>e.mesh)].filter(m=>m&&m.parent===scene)}
 function azylZawies(){const kopia=(c,w,h)=>{const k=canvas(w,h);k.getContext('2d').drawImage(c,0,0);return k};if(pl2)asP2(clearSwordTransient);clearSwordTransient();clearNoteMesh();S.noteInit=0;S.kag=null;S.swordTrails=[];
@@ -11374,8 +11377,8 @@ function azylPowrot(){if(!AZ.z||AZ.ruch)return;return azylPrzejscie(()=>{ftClear
 function azylKoniecNocy(){if(!AZ.z)return;return azylPrzejscie(()=>{azylPrzywroc();endGame(false);$('endKicker').textContent=azT('Kaganek zgaszony','The lamp is out');$('endTitle').classList.remove('lost');$('endTitle').textContent=azT('Powrót','Return');$('endTitle').setAttribute('aria-label',azT('Powrót','Return'));
   $('endText').textContent=azT('Marga stawia kropkę i zamyka księgę. Trakt poczeka na następny raz.','Marga puts down a full stop and closes the book. The trail will wait for the next time.')},azT('Powrót','Return'),azT('Marga dopisuje ostatni wiersz','Marga writes the last line'))}
 // ---- mapa podrozy: brama = kampania, lodz Chojraka = wyprawy
-function azylMapa(kampania){return azylPrzejscie(()=>{toMenu();$(kampania?'sFab':'sArc').click();$('title').classList.remove('pc-home');azylWrocNapis(1)},kampania?azT('Trakt','The Trail'):azT('Wyprawa','Expedition'),kampania?azT('Droga do Cytadeli','The road to the Citadel'):azT('Łódź odbija od pomostu','The boat casts off'))}
-function azylWrocNapis(on){AZ.mapa=on;const b=$('pcMainMenuBack');if(!b)return;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),a=azT('Menu główne','Main menu'),c=azT('Azyl','The Haven');let n;while(n=w.nextNode())n.data=on?n.data.replace(a,c):n.data.replace(c,a)}
+function azylMapa(kampania){try{localStorage.setItem('pn_azyl_droga','1')}catch(e){}return azylPrzejscie(()=>{toMenu();$(kampania?'sFab':'sArc').click();$('title').classList.remove('pc-home');azylWrocNapis(1)},kampania?azT('Trakt','The Trail'):azT('Wyprawa','Expedition'),kampania?azT('Droga do Cytadeli','The road to the Citadel'):azT('Łódź odbija od pomostu','The boat casts off'))}
+function azylWrocNapis(on){AZ.mapa=on;const b=$('pcMainMenuBack');if(!b)return;b.dataset.azyl=on?'1':'';const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),a=azT('Menu główne','Main menu'),c=azT('Azyl','The Haven');let n;while(n=w.nextNode())n.data=on?n.data.replace(a,c):n.data.replace(c,a)}
 addEventListener('click',e=>{if(!AZ.mapa||!(e.target.closest&&e.target.closest('#pcMainMenuBack')))return;e.preventDefault();e.stopImmediatePropagation();azylWrocNapis(0);azylStart()},true);
 // ---- rozmowy: imie, jedna kwestia i wybory (te same przyciski co wybory w rozdzialach)
 function azylKwestia(n){const zostan={t:azT('Zostań','Stay'),f:()=>{}};
