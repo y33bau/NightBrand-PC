@@ -468,8 +468,12 @@ function weaponFloorLift(f,fr){
   }
   return f.weaponFloor=Math.max(f.h,(.035-bottom)/Math.cos(PITCH));
 }
+// 925 (z Wypraw): efekty przy broni i przy ziemi, nie na wysokosci glowy. Luk mocnego ciosu lezy na ziemi, srodek w stopach bohatera, 0,85 zasiegu
+// (pomiar klatek 'slash': okrag r=135 px, srodek (15,-35) px od srodka kadru 320, wybrzuszenie 122 st.). Strefy trafienia bez zmian.
+function fxGroundArc(k,dur,owner,c,s,R,tint){const fr=skFrames(k,tint);if(!fr)return null;const sc=fr._sc||1,arcR=R/16*.85,size=arcR*160/135,phi=-Math.atan2(s,c)-122*Math.PI/180,cs=Math.cos(phi),sn=Math.sin(phi),ox=15*cs+35*sn,oy=15*sn-35*cs,u=size/160*16;
+  addVfx(fr,dur,owner.x-ox*u,owner.y+oy*u,.06,size/sc,'ground',phi);return S.vfx[S.vfx.length-1]}
 function emitWeaponSlash(a,c,s,R,owner=pl,trail=COMBAT_TRAIL[encLevel()[0]]||embTrail()){
-  const heavy=a.kind==='h',size=Math.min(heavy?1.25:1.05,R/16*(heavy?.48:.44)),x=owner.x+c*R*.50,y=owner.y+s*R*.50,h=heavy?1.7:1.55,rot=-screenAng(c,s);
+  const heavy=a.kind==='h',size=Math.min(heavy?1.25:1.05,R/16*(heavy?.48:.44)),x=owner.x+c*R*.50,y=owner.y+s*R*.50,h=heavy?1.1:.95,rot=-screenAng(c,s);
   let f;
   if(S.zab&&skFrames('z_lekki')){// Tancerka: własne cięcia HD; 22.11.2026: z zaklęciem ostrza te same cięcia w kolorze żywiołu (wcześniej mocny atak tracił swój wir)
     if(heavy)f=skAdd('z_ciezki',.34,owner.x,owner.y,.72,R/16*.94,'ground',0,trail||undefined);
@@ -479,7 +483,8 @@ function emitWeaponSlash(a,c,s,R,owner=pl,trail=COMBAT_TRAIL[encLevel()[0]]||emb
     else f=skAdd(a.combo%2?'ham_d':'ham_h',.26,x,y,h,size*1.05,'bill',rot)
   }else if(S.mil){
     f=skAdd('sp_h',heavy?.3:.24,x+c*R*.1,y+s*R*.1,h,size*(heavy?1.6:1.3),'bill',rot);if(heavy)skAdd('sp_s',.26,owner.x+c*R*.9,owner.y+s*R*.9,.9,size*.9,'bill',0)
-  }else f=(heavy&&!trail&&skAdd('slash_h',.26,x,y,h,size,'bill',rot))||skAdd('slash',.26,x,y,h,size,'bill',rot,trail);
+  }else if(heavy&&(f=fxGroundArc('slash',.3,owner,c,s,R,trail||undefined))){}
+  else f=(heavy&&!trail&&skAdd('slash_h',.26,x,y,h,size,'bill',rot))||skAdd('slash',.26,x,y,h,size,'bill',rot,trail);
   if(!f){addVfx(A.fx.slash,.26,x,y,h,size,'bill',rot);f=S.vfx[S.vfx.length-1]}
   return bindWeaponFx(f,owner);
 }

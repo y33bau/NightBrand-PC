@@ -5262,8 +5262,12 @@ function weaponFloorLift(f,fr){
   }
   return f.weaponFloor=Math.max(f.h,(.035-bottom)/Math.cos(PITCH));
 }
+// 925 (z Wypraw): efekty przy broni i przy ziemi, nie na wysokosci glowy. Luk mocnego ciosu lezy na ziemi, srodek w stopach bohatera, 0,85 zasiegu
+// (pomiar klatek 'slash': okrag r=135 px, srodek (15,-35) px od srodka kadru 320, wybrzuszenie 122 st.). Strefy trafienia bez zmian.
+function fxGroundArc(k,dur,owner,c,s,R,tint){const fr=skFrames(k,tint);if(!fr)return null;const sc=fr._sc||1,arcR=R/16*.85,size=arcR*160/135,phi=-Math.atan2(s,c)-122*Math.PI/180,cs=Math.cos(phi),sn=Math.sin(phi),ox=15*cs+35*sn,oy=15*sn-35*cs,u=size/160*16;
+  addVfx(fr,dur,owner.x-ox*u,owner.y+oy*u,.06,size/sc,'ground',phi);return S.vfx[S.vfx.length-1]}
 function emitWeaponSlash(a,c,s,R,owner=pl,trail=COMBAT_TRAIL[encLevel()[0]]||embTrail()){
-  const heavy=a.kind==='h',size=Math.min(heavy?1.25:1.05,R/16*(heavy?.48:.44)),x=owner.x+c*R*.50,y=owner.y+s*R*.50,h=heavy?1.7:1.55,rot=-screenAng(c,s);
+  const heavy=a.kind==='h',size=Math.min(heavy?1.25:1.05,R/16*(heavy?.48:.44)),x=owner.x+c*R*.50,y=owner.y+s*R*.50,h=heavy?1.1:.95,rot=-screenAng(c,s);
   let f;
   if(S.zab&&skFrames('z_lekki')){// Tancerka: własne cięcia HD; 22.11.2026: z zaklęciem ostrza te same cięcia w kolorze żywiołu (wcześniej mocny atak tracił swój wir)
     if(heavy)f=skAdd('z_ciezki',.34,owner.x,owner.y,.72,R/16*.94,'ground',0,trail||undefined);
@@ -5273,7 +5277,8 @@ function emitWeaponSlash(a,c,s,R,owner=pl,trail=COMBAT_TRAIL[encLevel()[0]]||emb
     else f=skAdd(a.combo%2?'ham_d':'ham_h',.26,x,y,h,size*1.05,'bill',rot)
   }else if(S.mil){
     f=skAdd('sp_h',heavy?.3:.24,x+c*R*.1,y+s*R*.1,h,size*(heavy?1.6:1.3),'bill',rot);if(heavy)skAdd('sp_s',.26,owner.x+c*R*.9,owner.y+s*R*.9,.9,size*.9,'bill',0)
-  }else f=(heavy&&!trail&&skAdd('slash_h',.26,x,y,h,size,'bill',rot))||skAdd('slash',.26,x,y,h,size,'bill',rot,trail);
+  }else if(heavy&&(f=fxGroundArc('slash',.3,owner,c,s,R,trail||undefined))){}
+  else f=(heavy&&!trail&&skAdd('slash_h',.26,x,y,h,size,'bill',rot))||skAdd('slash',.26,x,y,h,size,'bill',rot,trail);
   if(!f){addVfx(A.fx.slash,.26,x,y,h,size,'bill',rot);f=S.vfx[S.vfx.length-1]}
   return bindWeaponFx(f,owner);
 }
@@ -5966,7 +5971,10 @@ function damageEnemy(e,dmg,nx,ny,kb=1,src){if(e.dead||e.trans>0||e.inv>0)return 
   if(S.zab&&e.mini&&e.fhT==null)e.fhT=S.t;if(dmg>=.5&&Math.hypot(e.x-pl.x,e.y-pl.y)<190)ftx(dmg,e.x,e.y,ftEntH(e),ftCrit?'c':'d',e);// Kat: Guillotine perk finishes regular enemies; hit counter for 'One Verdict'
   if(S.pk.kExec&&ftHeavy&&ftMelee&&!e.mini&&!BIG.has(e.type)&&e.type!=='collector'&&e.hp-dmg>0&&e.hp-dmg<e.max*.35)dmg=e.hp;
   e.hN=(e.hN||0)+1;S.dealt=(S.dealt||0)+dmg;if(src!=='trn'){const sk=typeof src==='string'&&src.slice(0,3)==='sk:'?src.slice(3):'',D=S.dsrc||(S.dsrc={}),k=src==='parry'?'p':src==='dot'?'d':sk?'s':DSRC||'s';D[k]=(D[k]||0)+dmg;if(sk){const Q=S.dsk||(S.dsk={});Q[sk]=(Q[sk]||0)+dmg}}if(dmg>(S.bigHit||0))S.bigHit=dmg;e.hp-=dmg;if(!e.ph2&&e.hp>0&&e.hp<=e.max*.5&&!e.mini&&(BIG.has(e.type)||e.type==='collector'||e.type==='boginka'))bossPhase2(e);e.flash=ftCrit?.17:ftHeavy?.12:.08;if(ftMelee&&dmg>=.5)hitSpark(e,nx,ny);else if(COMBAT_POLISH_ON&&dmg>=.5&&src!=='dot'&&src!=='trn'){const len=Math.hypot(nx,ny)||1;e.visualHit={t:.17,life:.17,dx:nx/len,dy:ny/len,amplitude:BIG.has(e.type)?.3:1.2,heavy:false}}if(e.type==='collector'&&!(e.hurtCd>0)&&dmg>=20){e.hurtA=.3;e.hurtCd=2.5}const k=(BIG.has(e.type)?.05:e.type==='collector'?.15:(e.type==='warden'||e.type==='knight'||e.type==='rotknight'||e.type==='wight'||e.type==='bies'||e.type==='boginka'||e.type==='marauder'||e.type==='cursed'||e.type==='arbiter')?.35:1)*110*kb;if(e.frozen<=0){e.vx+=nx*k;e.vy+=ny*k}
-  if(Math.random()<.6)blood(e.x,e.y,2,nx||rnd(-1,1),ny||rnd(-1,1));play(ftCrit?'hitC':ftHeavy?'hitH':ftMelee&&steelEnemy(e)?'hitSteel':'hit',.05);if(e.hp<=0){if(e.type==='strzyga'&&!e.phase){e.phase=1;e.hp=e.max*.6;e.trans=1.8;e.mode=null;e.lh=0;shake(.6,.8);S.flash=.7;blood(e.x,e.y,80,0,1,3);play('bossGrowl',0);for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2;S.parts.push({k:'d',x:e.x,y:e.y,z:rnd(10,40),vx:Math.cos(a)*rnd(40,120),vy:Math.sin(a)*rnd(20,60),vz:rnd(10,40),c:Math.random()<.6?'#141014':P.blood,life:rnd(.8,1.6)})}say(e.dgBoss?DG_PHASE.strzyga1:(EN?'The first heart has burst. The second still beats.':'Pierwsze serce pękło. Drugie wciąż bije.'))}else killEnemy(e,nx,ny)}return true}
+  if(Math.random()<.6)blood(e.x,e.y,2,nx||rnd(-1,1),ny||rnd(-1,1));play(ftCrit?'hitC':ftHeavy?'hitH':ftMelee&&steelEnemy(e)?'hitSteel':'hit',.05);if(e.hp<=0){if(e.type==='strzyga'&&!e.phase){e.phase=1;e.hp=e.max*.6;e.trans=1.8;e.mode=null;e.lh=0;shake(.6,.8);S.flash=.7;blood(e.x,e.y,80,0,1,3);play('bossGrowl',0);for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2;S.parts.push({k:'d',x:e.x,y:e.y,z:rnd(10,40),vx:Math.cos(a)*rnd(40,120),vy:Math.sin(a)*rnd(20,60),vz:rnd(10,40),c:Math.random()<.6?'#141014':P.blood,life:rnd(.8,1.6)})}say(e.dgBoss?DG_PHASE.strzyga1:(EN?'The first heart has burst. The second still beats.':'Pierwsze serce pękło. Drugie wciąż bije.'))}else killEnemy(e,nx,ny)}if(ftMelee&&dmg>=.5&&src!=='dot'&&src!=='trn')hitWeight(e.dead);return true}
+// 925 (z Wypraw 0.81): waga trafienia. Krotkie przytrzymanie obrazu i lekki wstrzas; obrazenia, odrzut i ruch wrogow bez zmian.
+// W kampanii wrogow sa setki, dlatego zwykly cios zatrzymuje najwyzej co 0,3 s, a mocny co 0,12 s.
+let HIT_HOLD=0;function hitWeight(kill){const q=clock-HIT_HOLD;if(q<(ftHeavy?.12:.3)&&q>=0)return;HIT_HOLD=clock;slowMo(ftHeavy?.08:kill?.055:.04,.08);if(ftHeavy)shake(.16,.09);else if(kill)shake(.08,.05)}
 // serduszko: wypada z 15% szansą z zabitego wroga, leczy 10% maks. życia (piksel-art rysowany w kodzie)
 const HEART_MAT=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.scale(2,2);
   const rows=['................','..XXXX....XXXX..','.XXXXXX..XXXXXX.','XXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXX','XXXXXXXXXXXXXXXX','.XXXXXXXXXXXXXX.','..XXXXXXXXXXXX..','...XXXXXXXXXX...','....XXXXXXXX....','.....XXXXXX.....','......XXXX......','.......XX.......','................','................','................'];
