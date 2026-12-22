@@ -9,7 +9,7 @@ Aktualizuj po każdej publikacji (w tym samym commicie co log w `docs/logi/`). S
 | main | cache 924, opublikowane 27.11.2026 |
 | Gałąź czekająca na „publikuj” | `remake-925`, cache 925 |
 | Zip testowy | `NightBrand_test_925.zip` na pulpicie autora w `NIGHTBRAND` (uruchamia `TEST_z_zipa.bat`) |
-| Rozmiar gra/ | 188 MB zasobów (było 294), 907 plików w repo (było 1371); zip itch.io 531 / 1000 |
+| Rozmiar gra/ | 181 MB (w 924 było 294), 907 plików w repo (było 1371); zip itch.io 531 / 1000 |
 | Numery 926–930 | użyte w listopadzie przez pierwsze próby Wypraw (osobne repo `expedition-nightbrand`), w tej grze ich nie ma |
 
 ## Czym jest gra od 925 (decyzje autora z 22.12.2026)
