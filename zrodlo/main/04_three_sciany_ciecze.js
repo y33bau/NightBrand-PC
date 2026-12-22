@@ -9,8 +9,6 @@ const CUT_OKNO='void main() {\nif(cutDom(vCut)>cutSzum(gl_FragCoord.xy))discard;
 function cutaway(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uScr=CUTS;sh.uniforms.uDom=CUTD;sh.uniforms.uDomA=CUTA;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;\n#endif\nvCut=(modelMatrix*cwp).xyz;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;uniform vec3 uScr;'+CUT_SZUM+CUT_DOM).replace('void main() {',CUT_OKNO)};return mat}
-// 23.11.2026 (runda 868): duze modele domow; od 0.275 to samo okno co sciany
-function cutawayHouse(mat){cutaway(mat);mat.customProgramCacheKey=()=>'cutHouse';return mat}
 // drzewa i inne wysokie obrazki: przygasa cala korona (pien zostaje), a nie dziura w srodku; w, h = wymiary obrazka w polach
 function cutDrzewo(mat,w,h){const R={value:new THREE.Vector2(w*.5,h)};mat.userData.nbCut='drz';mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uDrz=R;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vDrz;uniform vec3 uCut;uniform vec2 uDrz;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0),cbo=vec4(0.,0.,0.,1.);float csx=1.,csy=1.;\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;cbo=instanceMatrix*cbo;csx=length(instanceMatrix[0].xyz);csy=length(instanceMatrix[1].xyz);\n#endif\ncbo=modelMatrix*cbo;float cdz=cbo.z-uCut.z,crx=uDrz.x*csx*.8,crz=uDrz.y*csy*'+(Math.cos(PITCH)/Math.sin(PITCH)).toFixed(3)+';\nvDrz=vec2(smoothstep(.1,.5,cdz)*(1.-smoothstep(crz,crz+.9,cdz))*(1.-smoothstep(crx,crx+1.,abs(cbo.x-uCut.x))),(modelMatrix*cwp).y);');
@@ -47,68 +45,6 @@ const nbWeather=wk=>wk?`{float wk=${wk.toFixed(1)};bool wall=abs(nW0.y)<.5;float
 // 3 rozeta (czworolist, zloty srodek). Detale gasna, gdy okno jest male na ekranie (lod). ?okna=0 = stare plaskie szyby.
 // Ziarno okna: atrybut nbSeed (siatki scalone) albo polozenie siatki (modelMatrix). Czas: NB_WIN_T (17_render).
 const NB_WIN=nbParam('okna')!=='0',NB_WIN_T={value:0};
-const NB_WIN_GLSL=`
-float wh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1.,0.)),f.x),mix(wh(i+vec2(0.,1.)),wh(i+vec2(1.,1.)),f.x),f.y);}
-float wf(vec2 p){return wn(p)*.5+wn(p*2.03)*.25+wn(p*4.1)*.25;}
-vec3 wvor(vec2 p){vec2 g=floor(p);float d1=9.,d2=9.,id=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 c=g+vec2(float(i),float(j));vec2 q=c+.15+.7*vec2(wh(c),wh(c+7.3));float d=length(p-q);if(d<d1){d2=d1;d1=d;id=wh(c+3.1);}else if(d<d2)d2=d;}return vec3(d1,d2-d1,id);}
-vec3 wglass(vec2 p,float sc,vec3 col,float lod){vec3 v=wvor(p*sc);vec3 c=col*(.72+.4*wf(vec2(p.x*6.+v.z*10.,p.y*2.)))*(1.08-.35*min(v.x,1.));float lw=mix(.16,.06,lod);c*=smoothstep(lw*.6,lw,v.y);c=mix(c,c*.62,(1.-smoothstep(lw,lw*1.7,v.y))*lod);return c;}
-vec3 wpal(float h,vec3 tint){return h<.6?tint:h<.75?vec3(.42,.2,.52):h<.88?vec3(.18,.46,.24):vec3(.64,.12,.1);}
-vec4 nbWin(vec2 uv,float sd,float mode,float R,float t){
- float lod=1.-smoothstep(.012,.045,max(fwidth(uv.x),fwidth(uv.y)));
- float u=uv.x,v=1.-uv.y;
- if(mode<1.5){
-  vec2 pg=vec2(u*2.,v*R),pi=floor(pg),pl=fract(pg);
-  float e=min(min(u,1.-u),min(v,1.-v)),mw=mix(.05,.028,lod),mu=step(abs(u-.5),mw),mv=step(.5-mw*R*.55,abs(fract(v*R+.5)-.5))*step(.06,e);
-  float pe=min(min(pl.x,1.-pl.x),min(pl.y,1.-pl.y));
-  if(mode<.5){
-   if(e<.03)return vec4(.03,.025,.02,1.);if(mu+mv>0.)return vec4(.07,.06,.05,1.);
-   float wu=u+lod*(.012*sin(v*38.+sd*20.)+.007*sin(v*97.+pi.x*2.)),wv=v+lod*.01*sin(u*33.+pi.y*1.7);
-   vec3 c=mix(vec3(.36,.43,.56),vec3(.08,.09,.12),smoothstep(-.15,1.1,wv));float off=(wh(pi+sd*13.)-.5)*.3;
-   c=mix(c,vec3(.5,.55,.66),(1.-smoothstep(0.,.055,abs(wu*.7+wv-.5-off)))*.38);
-   c=mix(c,vec3(.36,.4,.48),(1.-smoothstep(0.,.016,abs(wu*.7+wv-.68-off)))*.28*lod);
-   if(wh(pi+sd*7.+1.)>.72){float d=length(pl-vec2(.62,.38));c+=vec3(1.,.62,.3)*exp(-d*d*90.)*.35;}
-   float cu=wh(vec2(sd,3.))>.5?1.-u:u;if(cu<.34){float fo=.6+.4*cos(cu*70.+sin(v*5.)*1.5);c=mix(c,vec3(.16,.12,.1)*fo,.4*smoothstep(.34,.22,cu));}
-   c*=.6+.4*smoothstep(0.,.2,pe);c*=1.+(wf(vec2(u,v)*7.+sd*10.)-.5)*.3*lod;
-   if(fract(sd*7.)<.3&&pi==vec2(1.,1.)&&abs(pl.x-.25-.45*pl.y)<.01*lod)c+=vec3(.25,.27,.3);
-   return vec4(c*1.1,.15);}
-  float fl=.88+.08*sin(t*6.3+sd*40.)+.04*sin(t*15.1+sd*70.);
-  if(e<.03)return vec4(vec3(.03,.015,.008)*fl,1.);if(mu+mv>0.)return vec4(vec3(.1,.055,.028)*fl,1.);
-  float lx=.3+.35*wh(vec2(sd,1.)),gl=exp(-((u-lx)*(u-lx)*4.+(v-.82)*(v-.82)*2.4))*fl;
-  vec3 c=mix(vec3(.17,.08,.035),vec3(.93,.64,.33),gl*.92);c*=.5+.5*smoothstep(0.,.55,v);
-  if(wh(vec2(sd,2.))>.35&&u>.6&&u<.9&&v>.32)c*=mix(1.,.5,lod);if(v>.88)c*=.72;
-  float side=wh(vec2(sd,5.))>.5?1.-u:u,ed=.26+.035*sin(v*11.+sd*9.),cm=smoothstep(ed+.03,ed-.02,side);
-  vec3 fab=vec3(.82,.36,.15)*(.6+.3*cos(side*80.+sin(v*6.)*2.)*lod)*fl*.85;c=mix(c,fab,.85*cm);
-  c*=(.9+.12*wf(vec2(u*8.,v*15.+sd*9.))*lod)*(.92+.12*wh(pi+sd*3.));c*=.78+.22*smoothstep(0.,.15,pe);
-  c*=mix(vec3(1.),vec3(1.05,.9,.72),wh(vec2(sd,8.)));float m=max(c.r,max(c.g,c.b));if(m>.85)c*=.85/m;
-  return vec4(c*.82,.1);}
- float pu=(.9+.06*sin(t*1.3+sd*20.)+.04*sin(t*3.7))*1.35;
- if(mode<2.5){
-  vec2 P=vec2((u-.5)*2.,(1.-v)*R);float de=min(1.-abs(P.x),min(P.y,R-P.y));
-  float gl=(.62+.38*exp(-(P.x*P.x*.9+pow(P.y/R-.55,2.)*2.5)))*pu;
-  if(de<.07)return vec4(.02,.018,.016,1.);
-  if(de<.3){float k=mod(floor(P.y*3.)+(P.x>0.?1.:0.),2.);return vec4(wglass(P,4.,k>.5?vec3(.64,.12,.1):vec3(.12,.24,.62),lod)*gl*1.05,.1);}
-  float my=R*.5,md=length(P-vec2(0.,my));
-  if(abs(md-.6)<mix(.08,.045,lod))return vec4(.02,.018,.016,1.);
-  if(md<.6){if(md<.24)return vec4(wglass(P,6.,vec3(.78,.58,.14),lod)*gl*1.2,.1);float a=atan(P.y-my,P.x);return vec4(wglass(P,3.5,mod(floor((a+3.2)*1.6),2.)>.5?vec3(.64,.12,.1):vec3(.18,.46,.24),lod)*gl,.1);}
-  if(abs(P.y-R*.22)<.035*lod||abs(P.y-R*.8)<.035*lod)return vec4(.02,.018,.016,1.);
-  vec3 vv=wvor(P*1.6);return vec4(wglass(P,1.6,wpal(fract(vv.z*1.618),uWTint),lod)*gl,.1);}
- vec2 P=(uv-.5)*2.;float r=length(P);float gl=(.75+.25*(1.-r))*pu;
- if(r>.9)return vec4(.02,.018,.016,1.);
- if(abs(r-.24)<.05)return vec4(.02,.018,.016,1.);if(r<.24)return vec4(wglass(P,5.,vec3(.78,.58,.14),lod)*gl*1.2,.1);
- float best=9.;vec2 F[4];F[0]=vec2(0.,.45);F[1]=vec2(0.,-.45);F[2]=vec2(.45,0.);F[3]=vec2(-.45,0.);float fi=0.;
- for(int i=0;i<4;i++){float d=length(P-F[i]);if(d<best){best=d;fi=float(i);}}
- if(best<.47){if(best>.42)return vec4(.02,.018,.016,1.);return vec4(wglass(P,4.,mod(fi,2.)>.5?vec3(.64,.12,.1):uWTint,lod)*gl,.1);}
- float a=atan(P.y,P.x);return vec4(wglass(P,3.,mod(floor((a+3.2)*1.9),2.)>.5?vec3(.78,.58,.14):uWTint*.8,lod)*gl,.1);}
-`;
-// mode: 0 ciemne, 1 swiatlo, 2 witraz, 3 rozeta; R: liczba rzedow szybek (tryby 0-1) albo wysokosc/polszerokosc witraza (tryb 2)
-function winGlass(mat,mode,R,tint){if(!NB_WIN)return mat;const prev=mat.onBeforeCompile,th=tint===undefined?0x1e3c9e:tint,tk=tint===undefined?1:1.3,tc=[(th>>16&255)/255*tk,(th>>8&255)/255*tk,(th&255)/255*tk];R=R||3;mat.userData.nbWin=1;
-  mat.onBeforeCompile=sh=>{if(prev)prev.call(mat,sh);sh.uniforms.uWT=NB_WIN_T;sh.uniforms.uWTint={value:new THREE.Vector3(tc[0],tc[1],tc[2])};
-   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float nbSeed;varying vec2 vWUv;varying float vWS;')
-    .replace('#include <project_vertex>','#include <project_vertex>\nvWUv=uv;vWS=nbSeed>0.?nbSeed:fract(sin(dot(modelMatrix[3].xyz,vec3(12.99,78.23,37.71)))*43758.55);');
-   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vWUv;varying float vWS;uniform float uWT;uniform vec3 uWTint;'+NB_WIN_GLSL)
-    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{vec4 wc=nbWin(vWUv,vWS,'+mode.toFixed(1)+','+R.toFixed(2)+',uWT);vec3 lc=pow(max(wc.rgb,vec3(0.)),vec3(2.2));totalEmissiveRadiance=lc;diffuseColor.rgb*=wc.a;}')};
-  mat.customProgramCacheKey=()=>'nbwin'+mode+'r'+R+(prev?'c'+String(prev).length:'');return mat}
 // cieple swiatlo okna na murze (plaszczyzna z gradientem, addytywnie)
 let NB_SPILL=null;
 function winSpillMat(){if(NB_SPILL)return NB_SPILL;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,36,2,32,36,31);
@@ -142,18 +78,6 @@ function waterHD(li,cells,Y,RU,col,deep){if(!li||!cells||!cells.length)return nu
  const mat=liquidMat({map:lt,color:col,vertexColors:true,shininess:deep?36:26,specular:deep?0x1e2a38:0x161c1c},2),mesh=new THREE.Mesh(g,mat);
  {const ob=mat.onBeforeCompile;mat.onBeforeCompile=sh=>{ob(sh);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aw;varying float vAw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvAw=aw;');sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAw;').replace('#include <fog_fragment>','#include <fog_fragment>\ngl_FragColor.a*=vAw;')};mat.customProgramCacheKey=()=>'waterAw';mat.transparent=true;mat.depthWrite=false}mesh.castShadow=false;mesh.receiveShadow=true;ROOT.add(mesh);
  WATER_ALL=WATER_ALL.filter(o=>!(o.ch===CH&&o.deep===deep&&o.Y===Y));const o={ch:CH,tex:lt,deep,Y,mesh};WATER_ALL.push(o);return o}
-// Runda 254: fazowanie brzegów cieczy (woda, lawa, szkarłatna maź). Trzy elementy:
-// 1) zbocze niecki (pionowa ścianka od lustra cieczy do gruntu; tylko tam, gdzie ciecz leży poniżej gruntu),
-// 2) ciemny, mokry pas gruntu przy brzegu i ciemniejszy brzeg samej cieczy (warstwa mnożąca, bez tekstur),
-// 3) skorupa na brzegu lawy i mazi (mocniejsze przyciemnienie).
-// 10.11.2026: miękkie przyciemnienie ziemi wzdłuż murów i domów (statyczna siatka mnożąca, jak brzegi cieczy)
-function wallShade(){if(SETT.quality==='low'||!W||!W.map)return;const M=W.map,isW=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&WALLC.has(M[y*MW+x]),free=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&!SOLID.has(M[y*MW+x])&&!VOID.has(M[y*MW+x]);
- const pos=[],col=[],idx=[],N=3;
- for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!free(x,y))continue;const ws=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(isW(x+dx,y+dy))ws.push([x+dx,y+dy]);if(!ws.length)continue;
-  const b=pos.length/3;for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const vx=x+i/N,vy=y+j/N;let d=2;for(const [wx,wy] of ws)d=Math.min(d,Math.hypot(Math.max(wx-vx,0,vx-wx-1),Math.max(wy-vy,0,vy-wy-1)));const f=1-.36*Math.pow(Math.max(0,1-d/.85),2);pos.push(vx,.024,vy);col.push(f,f,f)}
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=b+j*(N+1)+i;idx.push(a,a+N+1,a+1,a+1,a+N+1,a+N+2)}}
- if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
- const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.MultiplyBlending,premultipliedAlpha:true,depthWrite:false,fog:false,toneMapped:false}));m.renderOrder=1;m.castShadow=m.receiveShadow=false;m.frustumCulled=false;ROOT.add(m)}
 function shoreFX(all,draw,Y,kind,land,step){if(!all||!all.length||!draw||!draw.length)return;
  const A=new Set(all.map(([x,y])=>x+','+y)),D=new Set(draw.map(([x,y])=>x+','+y));
  const P={water:{ld:.42,lw:.9,id:.08,iw:.3},lava:{ld:.55,lw:.8,id:.85,iw:.4},rot:{ld:.5,lw:.75,id:.8,iw:.38}}[kind]||{ld:.5,lw:.8,id:.5,iw:.3};
@@ -171,11 +95,6 @@ function shoreFX(all,draw,Y,kind,land,step){if(!all||!all.length||!draw||!draw.l
   if(wp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));g.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));g.setIndex(wi);
    const m=new THREE.Mesh(g,lv?new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false}):new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));m.castShadow=false;m.receiveShadow=true;ROOT.add(m)}}
 }
-// głębokie środki bagien w rozdz. IV: tylko tam, gdzie nie odetnie to żadnej części mapy
-function deepMarsh(w){const M=w.map,at=(x,y)=>(x<0||y<0||x>=MW||y>=MH)?21:M[y*MW+x],cand=[];
- for(let y=2;y<MH-2;y++)for(let x=2;x<MW-2;x++){if(at(x,y)!==65)continue;let ok=true;for(let dy=-2;dy<=2&&ok;dy++)for(let dx=-2;dx<=2;dx++)if(at(x+dx,y+dy)!==65){ok=false;break}if(ok)cand.push(y*MW+x)}
- if(!cand.length)return;const big=()=>{const seen=new Uint8Array(MW*MH);let best=0,tot=0;for(let i=0;i<MW*MH;i++){if(seen[i]||SOLID.has(M[i]))continue;let n=0;const q=[i];seen[i]=1;while(q.length){const c=q.pop();n++;const x=c%MW,y=(c/MW)|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=MW||ny>=MH)continue;const j=ny*MW+nx;if(!seen[j]&&!SOLID.has(M[j])){seen[j]=1;q.push(j)}}}tot+=n;best=Math.max(best,n)}return [best,tot]};
- const [b0]=big();for(const i of cand)M[i]=91;const [b1]=big();if(b1<b0-cand.length)for(const i of cand)M[i]=65}
 
 // Runda 213: wspólna lawa HD (ch II lawa, ch III kałuże): tekstura płynie, a druga kopia jako mapa świecenia płynie w inną stronę,
 // więc pęknięcia rozjaśniają się i gasną nierówno; wokół brzegów miękka łuna (warstwa addytywna, bez prawdziwych świateł).
@@ -204,6 +123,3 @@ const waterC=canvas(64,64),waterG=waterC.getContext('2d'),waterTex=texFrom(water
 const DEC={};
 const geoT=new THREE.PlaneGeometry(2,4).translate(0,1.875,0);
 const geo64w=new THREE.PlaneGeometry(4,2).translate(0,.875,0);const geoCrypt=new THREE.PlaneGeometry(6,4.5).translate(0,2.125,0);
-const tcut=(img,c,row)=>{const size=16*(img.nbDensity||1),cv=canvas(size,size);atlasDraw(cv.getContext('2d'),img,c*16,row*16,16,16,0,0,size,size);return cv};
-const stackTex=(img,rows)=>{const size=16*(img.nbDensity||1),c=canvas(size,size*rows.length),g=c.getContext('2d');rows.forEach(([col,row],i)=>atlasDraw(g,img,col*16,row*16,16,16,0,i*size,size,size));return surfaceTex(c,true)};
-const SINK_GEO=new Map();function mkProp(frames,x,y,rc){let geo=rc[2]===96?geoCrypt:rc[3]===64?geoT:rc[2]===64?geo64w:geo32;const pb=frames[0].padB||0,vs=frames[0].vis==null?1:frames[0].vis,ex=.05*Math.min(1,Math.max(0,(vs-.15)/.35));if(true){const key=geo.uuid+':'+pb.toFixed(3)+':'+ex.toFixed(3)+'s';let g2=SINK_GEO.get(key);if(!g2){g2=geo.clone().translate(0,-(pb+ex)*geo.parameters.height,0);g2.parameters=geo.parameters;SINK_GEO.set(key,g2)}geo=g2}const m=new THREE.Mesh(geo,frames[0].n);m.customDistanceMaterial=frames[0].d;m.userData.propAsset=true;m.castShadow=true;m.position.set(x+(rc[2]===96?1.2:0),0,y+(rc[2]===96?1:0));m.scale.set(1,SQ,1);ROOT.add(m);return m}

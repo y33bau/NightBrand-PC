@@ -90,3 +90,4 @@ function azylLodzie(I){const st=I.kt_statek,w=13,h=w*st.height/st.width,t=kitTex
  W.LSRC.push({col:0xffb866,base:1,dist:6,x:68.2+w*.44,y:h*SQ*.74,z:25.8,kind:'fire',ph:2.3},{col:0xffc888,base:.8,dist:6,x:68.2-w*.2,y:1.4,z:26.4,kind:'fire',ph:5.1});
  const l=I.kt_lodka,wl=3.6,d=wl*l.height/l.width/.564,tl=kitTex(l),gl=new THREE.PlaneGeometry(wl,d).rotateX(-Math.PI/2),ml=new THREE.Mesh(gl,phong({map:tl,alphaTest:.35,color:0xa8a29c,emissive:0xffffff,emissiveMap:tl,emissiveIntensity:.07}));ml.position.set(53.2,-.02,26.4);ml.renderOrder=3;ROOT.add(ml);
  const sh=new THREE.Mesh(gl,new THREE.MeshBasicMaterial({map:tl,color:0,transparent:true,opacity:.35,depthWrite:false}));sh.position.set(53.32,-.05,26.62);sh.renderOrder=2;ROOT.add(sh);W.lodka=ml}
+MAPY[AZYL]={gen:genAzyl,buduj:buildAzyl};

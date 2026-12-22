@@ -1,6 +1,5 @@
 /* ============ SKILLS ============ */
 function nearest(x,y,maxD){let b=null,bd=maxD;for(const e of S.enemies){if(e.dead||e.rise>0)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;b=e}}return b}
-function visible(){return S.enemies.filter(e=>!e.dead&&e.rise<=0&&Math.abs(e.x-pl.x)<190&&Math.abs(e.y-pl.y)<120)}
 function aoe(x,y,r,dmg,kb,fn,hit){let h=0;for(const e of S.enemies){if(e.dead||e.rise>0)continue;const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d<r+e.r&&!(hit&&hit.has(e))){if(damageEnemy(e,dmg,dx/(d||1),dy/(d||1),kb)){if(hit)hit.add(e);h++;if(fn&&!e.dead)fn(e)}}}return h}
 const screenAng=(dx,dy)=>Math.atan2(dy*Math.sin(PITCH),dx);
 function updZones(dt){

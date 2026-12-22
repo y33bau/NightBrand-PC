@@ -167,7 +167,6 @@ const MOB_GROUPS={'core':['possessed','ghoul','bat','dwarf','knight','warden','s
 const MOB_GUEST={core:['madman'],r2:['militia'],r4:['gravedigger'],r5:['rotknight','marauder']};
 function buildAnims(imgs,group="all"){
   const has=g=>group==="all"||group===g;
-  const bz=has("r3")&&!imgs.morhad?beastSheet():null,bs=(c,r)=>procFrame(bz,c*64,r*64,64,64);
   // sheets redrawn at 64x64 (same layout, cells twice as big) are detected by their width and drawn at the same size in the world
   const HI=new Set(['protagonist_a','protagonist_b','village_undead','order_deep_dead','ally_npcs','effects_pickups','collector','zl_en_a','zl_en_b','npc_new','cz_en_a','cz_en_b','cz_en_c','cz_npc','shield_dead','goat_beast','cy_en_a','cy_en_b','cy_en_c','cy_en_d','zl_en_c','cy_npc','hero_d','hero_db','hero_dc','hero_dd','hero_def','knight_d','knight_db','knight_dc','knight_dd','knight_def','knight_death','knight_whirl','knight_lunge','kat_death','kat_leap','kat_whirl','kat_hook','zab_d','zab_db','zab_dc','zab_dd','zab_def','zab_death','zab_rend','zab_fan','zab_whirl','zab_atk45','dzw_d','dzw_db','dzw_dc','dzw_dd','dzw_def','dzw_ex','dzw_sk','dzw_zas','mil_d','mil_db','mil_dc','mil_dd','mil_def','mil_ex','mil_sk','mil_fx','knight_roll','kat_roll','zab_roll','mil_roll','golem_a','golem_b']);
   const row=(sheet,r,from=0,to=4,kind,size=32)=>{const k=(HI.has(sheet)||sheet.startsWith('mob_')||sheet.startsWith('npc_'))&&imgs[sheet].width/(imgs[sheet].nbDensity||1)>=256?2:1,cs=size*k;const out=[];for(let c=from;c<to;c++)out.push(procFrame(imgs[sheet],c*cs,r*cs,cs,cs,kind,k>1?2:0));return out};
@@ -212,8 +211,8 @@ function buildAnims(imgs,group="all"){
       gravedigger:{walk:row('zl_en_c',4),attack:row('zl_en_c',5,0,2),death:row('zl_en_c',5,2,4),sheet:1}}:{
       militia:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},marauder:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},gravedigger:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)}}),
     // Morhad: Z6 (walk, wind-up/slam, death) and Z6b (charge, leap/dive, enraged roar), 64 px cells
-    beast:imgs.morhad?(()=>{const m=(c,r)=>procFrame(imgs.morhad,c*64,r*64,64,64),w=[m(0,0),m(1,0),m(2,0),m(3,0)];return{walk:w,attack:[m(0,1),m(1,1)],death:[m(2,1),m(3,1)],
-      charge:w,leap:[m(0,1),m(1,1)],rage:[m(0,1),m(0,1),m(0,1)],sheet:1}})():{walk:[bs(0,0),bs(1,0)],attack:[bs(0,1),bs(1,1)],death:[bs(0,2),bs(1,2)]},
+    beast:(()=>{const m=(c,r)=>procFrame(imgs.morhad,c*64,r*64,64,64),w=[m(0,0),m(1,0),m(2,0),m(3,0)];return{walk:w,attack:[m(0,1),m(1,1)],death:[m(2,1),m(3,1)],
+      charge:w,leap:[m(0,1),m(1,1)],rage:[m(0,1),m(0,1),m(0,1)],sheet:1}})(),
     }:{}),
     ...(has("r5")?{
     ...(imgs.cy_npc?{skryba:row('cy_npc',0,0,4,'npc'),straznik:row('cy_npc',1,0,4,'npc'),pieczetnik:row('cy_npc',2,0,4,'npc')}:{skryba:row(an,2,0,4,'npc'),straznik:row(ha,0,0,4,'npc'),pieczetnik:row(an,3,0,4,'npc')}),

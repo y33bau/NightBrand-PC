@@ -250,9 +250,6 @@ function draw(){const tD=SETT.fpsShow?performance.now():0;postMat.uniforms.uCA.v
 /* 9.11.2026: oprawa: klimat w powietrzu (drobinki dla każdego rozdziału, pasma mgły w Czarnoborze), kałuże z kręgami w deszczu (rozdz. I),
    kołysanie roślin na wietrze, fala uderzeniowa przy ciężkich ciosach */
 const SWAY={value:0};
-function swayMat(m){if(!m||m.userData.sway)return;m.userData.sway=1;const prev=m.onBeforeCompile,pk=m.customProgramCacheKey?m.customProgramCacheKey():'';
- m.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);sh.uniforms.uSway=SWAY;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uSway;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n{float ph=instanceMatrix[3].x*.73+instanceMatrix[3].z*.51;float hgt=clamp((position.y+.125)/4.,0.,1.);transformed.x+=(sin(uSway*1.7+ph)*.6+sin(uSway*.63+ph*1.9)*.4)*.11*hgt*hgt;}\n#endif')};
- m.customProgramCacheKey=()=>pk+'|sway';m.needsUpdate=true}
 const AMB={sys:[],ch:-1,fog:[],t:0};
 const AMB_K={ember:{c:[1,.55,.15],s:CH1_ART_ON?.19:.26,a:CH1_ART_ON?.65:.95,add:1,y:[0,1.6],v:[.5,1.1],life:[2.5,5.5],fl:1},ash:{c:[.6,.6,.63],s:.16,a:CH1_ART_ON?.4:.55,add:0,y:[2,7],v:[-.35,-.18],life:[6,10]},
  spark:{c:[1,.72,.28],s:ART_ON?.16:.18,a:ART_ON?.8:1,add:1,y:[0,1.2],v:[1.1,2.1],life:[1.2,2.6],fl:1},dustw:{c:[.7,.5,.38],s:ART_ON?.20:.22,a:ART_ON?.23:.28,add:1,y:[.2,3],v:[-.05,.05],life:[6,10]},
@@ -432,10 +429,6 @@ const NB3D_RING=(()=>{const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2)
 // --- reflektor Zakonu: snop z latarni kogi omiata nabrzeze (tylko port)
 const NB3D_BEAM=(()=>{const m=new THREE.Mesh(NB3D_CONE,nb3dShaftMat(.5));m.frustumCulled=false;m.renderOrder=6;m.visible=false;scene.add(m);
  const spot=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:glowC('#cfdcff'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.35,fog:false}));spot.visible=false;spot.renderOrder=3;scene.add(spot);return {m,spot,p:new THREE.Vector3(),on:false}})();
-// --- wiatr: kolysanie trzcin (i innych pojedynczych roslin), mocniej w czasie naporu
-function nb3dSwayMat(m){if(!m||m.userData.nbWind)return;m.userData.nbWind=1;const prev=m.onBeforeCompile,pk=m.customProgramCacheKey?m.customProgramCacheKey():'';
- m.onBeforeCompile=(sh,r)=>{if(prev)prev.call(m,sh,r);sh.uniforms.uSway=SWAY;sh.uniforms.uWind=NB3D2.windK;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uSway;uniform float uWind;').replace('#include <begin_vertex>','#include <begin_vertex>\n{float ph=modelMatrix[3].x*.73+modelMatrix[3].z*.51;float hg=clamp(position.y/1.3,0.,1.);transformed.x+=(sin(uSway*1.9+ph)*.65+sin(uSway*.71+ph*1.7)*.35)*uWind*hg*hg/max(abs(modelMatrix[0][0]),.2);}')};
- m.customProgramCacheKey=()=>pk+'|nbwind';m.needsUpdate=true}
 // --- cieply kontur od strony ognia na postaciach (rozszerza moonRim): wspolne uniformy dla wszystkich klatek
 const NB3D_FIRE={p:{value:[0,1,2,3].map(()=>new THREE.Vector4(0,0,0,0))},c:{value:[0,1,2,3].map(()=>new THREE.Color())},r:{value:[1,1,1,1]},k:{value:0}};
 // --- najazd kamery na bossa
@@ -511,13 +504,6 @@ const NB3D_RAIN=(()=>{const N=1100,g=new THREE.InstancedBufferGeometry();g.copy(
 function nb3dDisturb(x,z,r,k){if(!NB3D_ON)return;if(NB3D_DL.length>=4)NB3D_DL.shift();NB3D_DL.push({x,z,r,k,t:0})}
 const NB3D_FX={ca:0,lead:new THREE.Vector2(),deaths:0};
 function nb3dKill(e){if(!NB3D_ON||!e)return;const d=Math.hypot(e.x/16-camTarget.x,e.y/16-camTarget.z);if(d>15)return;let n=0;for(const b of NB3D.bursts)if(b.k<2)n++;if(n<3||e.mini||bossBar(e))nb3dBurst(e.x,e.y,0xff9a4a,bossBar(e)?3:e.mini?2:1.1,bossBar(e)?8:4.5,bossBar(e)?.7:.32);nb3dDisturb(e.x/16,e.y/16,bossBar(e)?5:e.mini?3:1.6,1);if(SETT.shake&&(e.mini||BIG.has(e.type)||bossBar(e)))NB3D_FX.ca=Math.max(NB3D_FX.ca,bossBar(e)?1:.7)}
-// piana fal przy nabrzezu (port): pasy na granicy wody, pulsuja jak fale
-function nb3dFoam(list){if(!NB3D_ON||!list||!list.length)return null;const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);
- const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{uT:{value:0}},
-  vertexShader:'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\nvec4 w=modelMatrix*p;vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader:'uniform float uT;varying vec2 vU;varying vec3 vW;'+NB3D_NZ+'void main(){float wave=.5+.5*sin(uT*1.7+vW.x*1.3+vW.z*1.1);float reach=.16+.3*wave;float y=vU.y;float band=(1.-smoothstep(reach-.22,reach,y))*smoothstep(0.,.05,y);float n=fbm(vec2(vW.x*3.+uT*.4,vW.z*3.-uT*.3));float a=band*smoothstep(.4,.75,n+wave*.2)*.3;gl_FragColor=vec4(vec3(.78,.84,.88),a);}'});
- const m=new THREE.InstancedMesh(g,mat,list.length),M=new THREE.Matrix4(),Q=new THREE.Quaternion();
- list.forEach(([x,z,ang],i)=>{Q.setFromAxisAngle(UP,ang);M.compose(new THREE.Vector3(x,-.165,z),Q,new THREE.Vector3(1.02,1,.75));m.setMatrixAt(i,M)});m.frustumCulled=false;m.renderOrder=9;return m}
 function nb3dTick4(dt){const fx=NB3D_ON&&GFX.fx>0;
  // deszcz 3D
  const rk=fx&&!(S&&S.dg)&&(CH===1||CH===PORT)?(CH===PORT?.55:.7)*SPOJ_FX.rain:0;NB3D_RAIN.visible=rk>0;if(rk>0){const u=NB3D_RAIN.material.uniforms;u.uT.value=clock%600;u.uCam.value.copy(camTarget);u.uA.value=rk}

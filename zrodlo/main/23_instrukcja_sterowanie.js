@@ -162,11 +162,6 @@ addEventListener('mouseup',e=>{if(e.button===0)mouseL=false;if(e.button===2)mous
 scrEl.addEventListener('contextmenu',e=>{if(S&&S.phase==='play')e.preventDefault()});
 scrEl.addEventListener('mousemove',e=>{const r=scrEl.getBoundingClientRect();mouseX=e.clientX-r.left;mouseY=e.clientY-r.top;mouseT=clock});
 
-// The game follows the device: landscape or portrait, never turned by code. It fills the whole window by widening
-// the view: at least the old 16:9 picture height is visible in landscape; in portrait the visible width equals that
-// height and the extra room goes up and down. Wider than 2.4:1 (ultrawide) gets thin side bars instead.
-// fit() can run before this line, so its numbers are literals: max aspect 2.4, base vertical FOV 24°
-function lp(x,y){return [x,y]}
 function lrect(el){return el.getBoundingClientRect()}
 function fit(){const st=$('stage'),r=st.getBoundingClientRect();let w=Math.max(1,Math.floor(r.width)),h=Math.max(1,Math.floor(r.height));if(w/h>2.4)w=Math.floor(h*2.4);const s=Math.min(w/320,h/180),port=h>w;
   const scr=$('screen');scr.style.width=w+'px';scr.style.height=h+'px';scr.classList.toggle('port',port);document.documentElement.classList.toggle('port',port);scr.style.fontSize=(Math.max(10,s*5.2)*SETT.fts/100)+'px';
