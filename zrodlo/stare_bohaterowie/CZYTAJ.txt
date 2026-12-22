@@ -1,0 +1,2 @@
+Arkusze bohaterow z wersji 924 (sprzed nowego stylu). Gra ich nie uzywa; nazwa pliku = klucz obrazu z wersji 924.
+Kopia na wypadek, gdyby autor chcial wrocic do starego wygladu. Mozna usunac po akceptacji nowych bohaterow.

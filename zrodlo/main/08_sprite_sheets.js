@@ -27,8 +27,7 @@ function lazyMat(o,k,mk){const v=mk();Object.defineProperty(o,k,{value:v,writabl
 // first-frame material for hero meshes before setFrame runs; nothing is drawn until the chosen hero is loaded
 function heroIdleMat(){const D=A.heroD,f=D&&D.idle_down&&D.idle_down[0];return f?f.n:new THREE.MeshBasicMaterial({visible:false})}
 function procFrame(img,x,y,size,h,kind,lift=0){
-  // New painted palettes: only known live flames/shrines emit light; gold and depleted shrines do not.
-  const key=img.nbKey,hd=img.nbDensity>1,warm=hd&&(/^p[134]_(debris_fire|cz_fire|pyre|order_bonfire)|^p5_candelabra/.test(key||'')||(key==='br_props'&&((y===64&&x>=64)||(y===96&&x<64)||(y===160&&x===0)))||(key==='dm_props'&&(y===0||y===128))||(key==='zl_props'&&y===96)||(key==='cz_props'&&y===0)||(key==='cy_big'&&y===256&&x>=64)||(key==='cy_props'&&y===0)),cool=hd&&(key==='p4_standing_stone_lit'||(key==='dm_props'&&((x===32&&y===64)||(x===32&&y===160)))||(key==='zl_props'&&x===64&&y===128)||(key==='cz_props'&&((x===64&&y===32)||(y===128&&x<64))));
+  const key=img.nbKey;
   const density=img.nbDensity||1,w=size*density;x*=density;y*=density;h=(h||size)*density;lift*=density;
   const c=canvas(w,h),g=c.getContext('2d');g.drawImage(img,x,y,w,h-lift,0,0,w,h-lift);
   // 15.11.2026: mocniejsze kolory wszystkich wrogow i NPC (nasycenie i kontrast w polcieniach), raz przy wczytaniu klatki.
@@ -51,7 +50,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
     ed.data[i+3]=255;
     if(d[i+3]>0){
       if(selfLit){ed.data[i]=d[i]*SELF_LIT;ed.data[i+1]=d[i+1]*SELF_LIT;ed.data[i+2]=d[i+2]*SELF_LIT}
-      if((warm&&d[i]>175&&d[i+1]>50&&d[i+2]<d[i+1]*.7)||(cool&&d[i+1]>100&&d[i+2]>150&&d[i]<d[i+2]*.7)||glow.some(q=>q[0]===d[i]&&q[1]===d[i+1]&&q[2]===d[i+2])){ed.data[i]=d[i];ed.data[i+1]=d[i+1];ed.data[i+2]=d[i+2]}}
+      if(glow.some(q=>q[0]===d[i]&&q[1]===d[i+1]&&q[2]===d[i+2])){ed.data[i]=d[i];ed.data[i+1]=d[i+1];ed.data[i+2]=d[i+2]}}
   }
   // outline: every empty pixel touching the figure gets a rim colour that also glows a little, so figures read against any floor
   // 'thin': ragged bosses full of loose pixels (crows, rags) get a single-pixel rim
