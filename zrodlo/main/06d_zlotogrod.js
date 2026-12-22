@@ -50,7 +50,7 @@ function genZlotogrod925(){const M=mapaNowa(21);
     w.wave={msg:(EN?'A procession of fire leaves the monastery. Monks lead a mob of madmen.':'Z klasztoru wychodzi procesja ognia. Mnisi prowadzą tłum szaleńców.'),list:[['monk',5],['madman',8]]}
  return M}
 ATM[3]={amb:0x9298a4,ai:1.3,hs:0xacb0bc,hg:0x3e3834,hi:.78,fog:0x20202a,fd:.0082,clear:0x100c0e,mi:.4,mc:0xd2cad0,cold:0xe4e6f2,warm:0xffeed8};
-DEPTH_CH[3]=[.95,.95,1.35,1.25,1,1.1,0x221c1a];GRADE[3]=[[.96,.98,1.05],[1.05,1.01,.94],1.02,1.07];ART_LIGHT[3]=[0xfff0dc,1.06,9.5];GRID[3]=[104,91];
+DEPTH_CH[3]=[.95,.95,1.35,1.25,1,1.1,0x221c1a];GRADE[3]=[[.96,.98,1.05],[1.05,1.01,.94],1.02,1.07];ART_LIGHT[3]=[0xfff0dc,1.06,9.5];
 function buildZlotogrod925(I){const cj=OSADA_TX.tp_ciosy_jasne[0],mm={m:kitMat('ciosy_jasne',0xbab6ac),c:kitMat('ciosy'),pil:7,blanki:1},kl={m:kitMat('ciosy_jasne',0x96928c),c:kitMat('ciosy',0x8e867c),pil:6},bl={img:I.kt_bloto,u:3.2,kol:0x7a2028,jas:1.5};
  mapaBuduj(I,{mur:0xc4bcae,filar:{m:kitMat('ciosy_jasne',0xa89a88),c:kitMat('ciosy')},sciany:{skala:{k:'kt_skala',u:4.6,kol:0x7e7672,gladka:1},styl:(x,z)=>x>=70&&z>=9&&z<44?kl:mm,wysoko:4.2},
   podloze:{domyslny:41,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,50:{img:cj,u:3.6,kol:0xa6a6a8},51:{img:I.kt_bruk,u:3.8,kol:0xf0e2c8,jas:1.12},41:{img:I.kt_bruk,u:3.8,kol:0xb8b0a4},42:{img:I.kt_ziemia,u:4.6,kol:0xa8988a},54:'pod',56:{img:I.kt_popiol,u:4.6,kol:0xb8a498,jas:1.1},57:{img:I.kt_trawa,u:4.4,kol:0x8a8468},dno:{img:I.kt_ziemia,u:4,kol:0x9c9a90}},

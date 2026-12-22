@@ -1,4 +1,4 @@
-// ===== Menu PC: usprawnienia 13.11.2026 (runda menu-usprawnienia). ?menu2=0 wylacza te warstwe.
+// ===== Menu PC: usprawnienia 13.11.2026 (runda menu-usprawnienia).
 // Zakres: przygotowanie (karta klasy, staly rzad klas, trudnosc na wierzchu, karty perkow/wyzwan/klatw),
 // wybor rozdzialu (medale, opis, przelacznik trybu), menu glowne (wyzwanie dnia), Opcje (start na Grafice,
 // pelny ekran, bez dotyku na PC, kasowanie zapisu oddzielone), pauza (Grafika), Kronika (siatka bestiariusza), Kaplica.
@@ -8,7 +8,7 @@
 .nbk-group{margin:.9em 0 .2em;font:600 1em Cinzel,Georgia,serif;letter-spacing:.08em;color:#d9b876;text-align:left}
 #pauseQuit p{margin:0}`;document.head.append(st)}
 (()=>{
- const root=$('orient');if(!root.classList.contains('pc-menu')||nbParam('menu2')==='0')return;
+ const root=$('orient');if((!root.classList.contains('pc-menu')))return;
  root.classList.add('nb2');root.classList.add('nb2-pc');
  const T=(p,e)=>EN?e:p,mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  const title=$('title'),prep=$('prep'),put=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text};
@@ -35,7 +35,7 @@
  // ---------- Wybor rozdzialu ----------
  const DESC=EN?['A village, a cemetery and the crypt beneath it. Boss: The Conjoined.','Dwarven mines and forges. Boss: Cumlin, the Possessed Dwarf King.','A rotting city of the rich. Boss: Morhad, Beast of a Thousand Slaughters.','The forest and Bleak Peak. Bosses: Leshy and Mother Striga.','Seat of the Holy Order. Bosses: the Arch-Judge Reckoner and the Creditor.','A river harbour, salt warehouses and the chained ferry to the capital. Boss: the Harbour Master.']
   :['Wioska, cmentarz i krypta pod nim. Boss: Zrost.','Krasnoludzkie kopalnie i kuźnie. Boss: Cumlin, Opętany Król Krasnoludów.','Zgniłe miasto bogaczy. Boss: Morhad, Bestia Tysiąca Rzezi.','Las i Łysa Góra. Bossowie: Leszy i Strzyga Matka.','Siedziba Zakonu. Bossowie: Arcysędzia Rachmistrz i Wierzyciel.','Rzeczny port, składy soli i przykuty prom do stolicy. Boss: Bosman.'];
- const banner=title.querySelector('.premium-banner'),caption=title.querySelector('.premium-caption'),facts=title.querySelector('.pc-destination-facts'),chDesc=mk('p','nb2-chdesc');
+ const caption=title.querySelector('.premium-caption'),facts=title.querySelector('.pc-destination-facts'),chDesc=mk('p','nb2-chdesc');
  if(caption)caption.after(chDesc);
  const medCell=facts&&facts.firstElementChild,medRow=mk('div','nb2-medrow');
  if(medCell){medCell.classList.add('nb2-medcell');put(medCell.querySelector('small'),T('Medale klas','Class medals'));
@@ -76,7 +76,7 @@
   if(pane&&copy&&clear){const zone=mk('section','nb2-danger');zone.append(mk('h3','',T('Usuwanie zapisu','Delete save')),mk('p','figcap',T('Usuwa rekordy, poziomy i odblokowane perki w obu trybach. Tego nie da się cofnąć.','Removes records, levels and unlocked perks in both modes. This cannot be undone.')),clear);pane.append(copy,zone)}}
 
  // ---------- Styl ----------
- const css=mk('style','');css.id='nb2Css';css.textContent=`/* NightBrand PC: usprawnienia menu 13.11.2026. ?menu2=0 wylacza. */
+ const css=mk('style','');css.id='nb2Css';css.textContent=`/* NightBrand PC: usprawnienia menu 13.11.2026. */
 /* --- Przygotowanie: naglowek --- */
 @N@ #prep #prepBack{width:auto!important;height:auto!important;min-height:0!important;padding:.95vh 1.9vh!important;border:1px solid var(--nbs-idle)!important;background:var(--nbs-cell)!important}
 @N@ #prep #prepBack:hover{border-color:var(--nbs-hover)!important}
@@ -450,7 +450,7 @@ html.padprio body.padnav ${S}>.nb-mode.pf{box-shadow:none!important;outline:1px 
  function save(){try{localStorage.setItem(LSK,JSON.stringify(L))}catch(e){}css();info()}
  function push(){hist.push(JSON.stringify(L));if(hist.length>80)hist.shift()}
  function setSel(el){sel=el;info();draw()}
- function curKey(){return sel?keyOf(sel):null}
+ 
  function put(k,a){push();const sc=screenOf(sel);L[k]=[r2(a[0]),r2(a[1]),Math.max(.2,Math.min(4,a[2])),sc].concat(a[4]?[a[4]]:[]);save()}
  /* ---- UI ---- */
  ui=$('div');ui.id='nbed';
@@ -548,7 +548,7 @@ html.padprio body.padnav ${S}>.nb-mode.pf{box-shadow:none!important;outline:1px 
   if(d.kind==='move'){
    let dx=e.clientX-d.x0,dy=e.clientY-d.y0;
    if(!e.altKey){if(!d.T)d.T=targets();
-    const sn=(vals,T)=>{let best=null;for(const v of vals)for(const t of T){const df=t-v;if(Math.abs(df)<8&&(best===null||Math.abs(df)<Math.abs(best.d))||false)best={d:df,t}}return best};
+    const sn=(vals,T)=>{let best=null;for(const v of vals)for(const t of T){const df=t-v;if((Math.abs(df)<8&&(best===null||Math.abs(df)<Math.abs(best.d))))best={d:df,t}}return best};
     const bx=sn([d.r.left+dx,d.r.left+d.r.width/2+dx,d.r.right+dx],d.T.x),by=sn([d.r.top+dy,d.r.top+d.r.height/2+dy,d.r.bottom+dy],d.T.y);
     if(bx){dx+=bx.d;gx.style.display='block';gx.style.left=bx.t+'px'}else gx.style.display='none';
     if(by){dy+=by.d;gy.style.display='block';gy.style.top=by.t+'px'}else gy.style.display='none'}
@@ -618,7 +618,7 @@ html.padprio body.padnav ${S}>.nb-mode.pf{box-shadow:none!important;outline:1px 
 // Zaznaczenie: pas mgly z zarem i rozzarzone pietno. Zlota ramka padu (.pf, styl pad-focus) zostaje bez zmian.
 (()=>{try{
  const Z='#orient'.repeat(100)+' #title.pc-home',A=u=>`url('${u}')`,
-  PAS=A('assets/ui/aa11153800fd0cba5e5c2f75624de5a0095be6f72b9c354d45d6e1407eddf649.webp'),PAS_ON=A('assets/ui/8db53ef35bb4029e41d8805f4883df423d733c54d619333967a58e5291bca9d5.webp'),GRAJ=A('assets/ui/94a14dac03245fb2b6bdbad243ff76c16d68d88ed8b3de2dca3e39c48653e067.webp'),SEP=A('assets/ui/dc953247d88ddda8bd2dbc13f0f1ec4f6427ab12419da7836ac468cad25ea55d.webp'),PIET=A('assets/ui/3e41296df198ad0a7931533ef11a0d92fa9a4f28adf151e60f6c33e5372e0d58.webp'),
+  PAS=A('assets/ui/aa11153800fd0cba5e5c2f75624de5a0095be6f72b9c354d45d6e1407eddf649.webp'),PAS_ON=A('assets/ui/8db53ef35bb4029e41d8805f4883df423d733c54d619333967a58e5291bca9d5.webp'),SEP=A('assets/ui/dc953247d88ddda8bd2dbc13f0f1ec4f6427ab12419da7836ac468cad25ea55d.webp'),
   IK={'premium-journey':A('assets/ui/de7572b3ab143465b2bffd81fd6516e066bbb9bbed4088b9b7c94c9fdfc3ee29.webp'),kapBtn:A('assets/ui/09c2709d88e884e8fb245450a7c371617c68d7b5fb1452a5956ead6c57cf33ee.webp'),kronBtn:A('assets/ui/65573edb49b7e9f6506f19263870f7d4e2f30c32233621a1b26b37675767b78c.webp'),manBtn:A('assets/ui/7c65e8bd51920f28d168cf22b7eab6cfdcb943622d1424c5d053388d742a6ac9.webp'),optsBtn:A('assets/ui/c18aafac5bf475178a58ebc01f17e3fc4dd47acb1461ce60ecc4e865f8355c06.webp')},
   ON=':is(:hover,:focus-visible,.pf)'/* 813: bez :focus, bo po kliknieciu mysza podswietlenie zostawalo */,NAV=Z+' .premium-nav>:is(.premium-journey,#kapBtn,#kronBtn,#manBtn,#optsBtn)',
   KURSOR="url('assets/ui/f2bdfe0d27c4a8f08d3ffa8134a8a68bff08b21b4d9738ab1163dc0abff798b6.png') 1 1",KURSOR_ON="url('assets/ui/bbb913eb13015dbe4642b534d69766dd39a04688ad6f98bd4b3611032eea7bf7.png') 1 1";
@@ -1075,8 +1075,7 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
  <i class="nw nbzi"></i></div>`;
  prep.append(P);
  const q$=s=>P.querySelector(s),TDN=[T('Liczba wrogów','Enemy count'),T('Życie wrogów','Enemy health'),T('Obrażenia wrogów','Enemy damage'),T('Popioły','Ashes')],
-  TDV={e:['−20%','−25%','−30%','×0'+(EN?'.':',')+'8'],n:['—','—','—','×1'],h:['+12%','+25%','+20%','×1'+(EN?'.':',')+'3']},TDM={e:.8,n:1,h:1.3},
-  liczba=x=>String(Math.round(x*100)/100).replace('.',EN?'.':',');
+  TDV={e:['−20%','−25%','−30%','×0'+(EN?'.':',')+'8'],n:['—','—','—','×1'],h:['+12%','+25%','+20%','×1'+(EN?'.':',')+'3']},TDM={e:.8,n:1,h:1.3};
  let podP=null,podO=null,plan=0,zabOtw=false;
  const aktywny=()=>!prep.hidden&&!PREP.daily&&!PREP.weekly;
  function perki(){const q=prog();let cls='r';try{cls=perkCls()}catch(e){quietErr('menu:perki',e)}return PERKS.filter(d=>(d.who||'r')===cls).map(d=>({d,za:d.lv>q.lv}))}
@@ -1112,7 +1111,7 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
   q$('.l3').innerHTML=`${PREP.curses.length} / 3 <small>· ${T('OPCJONALNE','OPTIONAL')}</small>`;q$('.l3').classList.toggle('ok',PREP.curses.length>0);
   const dk=(typeof DIFFK==='string'&&TDV[DIFFK])?DIFFK:'n';for(const b of P.querySelectorAll('.dd button'))b.classList.toggle('zn',b.dataset.d===dk);
   q$('.ntd').innerHTML=TDV[dk].map((v,j)=>`<div><b>${v}</b><span>${TDN[j]}</span></div>`).join('');
-  const pks=PREP.perks.map(id=>PERKS.find(d=>d.id===id)).filter(Boolean),pk=pks[0],ch=CL.find(x=>x.id===PREP.chal);
+  const ch=CL.find(x=>x.id===PREP.chal);
   q$('.n1').textContent=ch?ch.n:'—';q$('.n2').innerHTML=ch?`<i class="nbur"></i>+${ch.ash} ${T('Popiołów','Ashes')} &nbsp;<i class="nbmo"></i>+${ch.coins} ${T('monet','coins')}`:'—';q$('.nst2').hidden=!ch;/* 26.11 decyzja autora: wraca laczny mnoznik Popiolow (trudnosc x klatwy); tylko napis, balans bez zmian. EN niezatwierdzone */{const m=(TDM[dk]||1)*curseMul(PREP.curses);q$('.n4').innerHTML=`<i class="nbur"></i>×${m.toFixed(2).replace(/\.?0+$/,'').replace('.',EN?'.':',')}`}
    q$('.n3').innerHTML=OFIARY.map(o=>{const on=PREP.ofiara===o.id,ok=ofiaraOk(o);return `<button type="button" data-k="o:${o.id}" title="${esc(o.d)}"${on?' class="zn"':''}${ok||on?'':' disabled'}>${esc(o.n)} ${o.c}</button>`}).join('');
   {const hi=$('hintsTgl'),mp=$('mpTgl'),ml=$('mpTglL');q$('.o1').classList.toggle('zn',!!(hi&&hi.checked));q$('.o2').classList.toggle('zn',!!(mp&&mp.checked));q$('.o2').hidden=!mp||!!(ml&&ml.style.display==='none')}
@@ -1143,9 +1142,9 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
 }catch(e){quietErr('obozPrzygotowanie',e)}})();
 // ===== 16.11.2026: Mapa podrozy (runda mapa-podrozy). Wybor rozdzialu na mapie swiata zamiast listy kafli.
 // Tylko prezentacja i nawigacja: te same przyciski start*, chLocked, premiumPrepare i openPrep; zapis, odblokowania i balans bez zmian.
-// Klik w punkt zaznacza; drugi klik (albo Enter / A na zaznaczonym punkcie) otwiera przygotowanie. Lewo/prawo idzie po kolejnosci fabularnej. ?mapa=0 wylacza.
+// Klik w punkt zaznacza; drugi klik (albo Enter / A na zaznaczonym punkcie) otwiera przygotowanie. Lewo/prawo idzie po kolejnosci fabularnej.
 (()=>{try{
- if(nbParam('mapa')==='0')return;
+ 
  const title=$('title'),list=title&&title.querySelector('.premium-map>.m2-right'),go=$('premiumPrepare');if(!list||!go)return;
  const MAPA='assets/ui/be1d57f7257a9c66a961af02b208f067afa531278d69cf9775e29783cdfead04.webp';
  // polozenie znacznika miejsca na tle (% szerokosci, % wysokosci); plakietka z nazwa stoi pod znacznikiem
@@ -1166,11 +1165,11 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
  // lewo/prawo: kolejnosc fabularna (I..VI), z pominieciem zablokowanych; na koncu trasy fokus zostaje; gora/dol bez zmian (najblizszy przycisk)
  const navMove0=navMove;navMove=function(id,d,pad){const ae=document.activeElement;if(id==='title'&&(d==='l'||d==='r')&&punkt(ae)){const L=CAMPAIGN.map(i=>$('start'+i)).filter(b=>b&&!b.disabled&&b.offsetParent!==null),n=L[L.indexOf(ae)+(d==='r'?1:-1)];if(n)n.focus({preventScroll:true});return true}return navMove0(id,d,pad)};
  // fokus z klawiatury lub pada zaznacza miejsce (karta po prawej pokazuje jego opis); fokus po kliknieciu mysza zaznacza sam klik
- let ptrT=0,ptrSel=null;
- title.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.premium-map .m2-ch');ptrT=performance.now();ptrSel=b&&b.classList.contains('premium-selected')?b:null},true);
+ let ptrT=0;
+ title.addEventListener('pointerdown',e=>{ptrT=performance.now()},true);
  title.addEventListener('focusin',e=>{const b=e.target;if(!punkt(b)||b.disabled||b.classList.contains('premium-selected')||performance.now()-ptrT<600)return;b.dispatchEvent(new Event('pointerenter'))});
  // Enter / A na zaznaczonym punkcie albo drugi klik mysza w zaznaczony punkt = „Przygotuj sie" (ta sama akcja co przycisk na dole)
- window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.premium-map .m2-ch');if(!b||!punkt(b)||b.disabled)return;const kb=e.detail===0;if(kb&&b.classList.contains('premium-selected')){/* 16.11.2026: klik mysza tylko zaznacza miejsce */e.stopImmediatePropagation();e.preventDefault();ptrSel=null;if(!go.disabled)go.click()}},true);
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.premium-map .m2-ch');if(!b||!punkt(b)||b.disabled)return;const kb=e.detail===0;if(kb&&b.classList.contains('premium-selected')){/* 16.11.2026: klik mysza tylko zaznacza miejsce */e.stopImmediatePropagation();e.preventDefault();if(!go.disabled)go.click()}},true);
  const U=n=>`calc(${n} * var(--pc-u))`,TU=n=>`calc(${n} * var(--pc-u) * var(--nbts,1))`,M='#orient'.repeat(255)+'.pc-menu #title:not(.pc-home)',CH=M+' .premium-map>.m2-right>.m2-ch';
  const KLODKA=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M3.2 6.2V4.3a2.8 2.8 0 0 1 5.6 0v1.9' fill='none' stroke='%23b8a37e' stroke-width='1.5'/%3E%3Crect x='1.4' y='6' width='9.2' height='7.4' rx='1.3' fill='%23b8a37e'/%3E%3C/svg%3E")`;
  const st=document.createElement('style');st.id='nb-mapa-podrozy';st.textContent=`
@@ -1274,7 +1273,7 @@ ${O} :is(#opts,#pause) .nbq-f{display:flex!important;justify-content:center!impo
 ${O} :is(#opts,#pause) .nbq-f>span{display:flex!important;align-items:center!important;gap:calc(14*var(--u))!important}
 ${O} :is(#opts,#pause) .nbq-f kbd{font:700 calc(15*var(--u))/1 Cinzel,Georgia,serif!important;color:#e6d2ab!important;border:1px solid rgba(201,160,100,.6)!important;border-radius:calc(4*var(--u))!important;padding:calc(6*var(--u)) calc(9*var(--u))!important;background:rgba(0,0,0,.5)!important}
 `;document.head.append(st);
- {const r=getComputedStyle(document.documentElement);}
+
  const box=document.createElement('div');box.className='nbq';box.innerHTML='<div class="nbq-l" role="list"></div><div class="nbq-p"><div class="nbq-pi"></div><div class="nbq-pg"></div><div class="nbq-pt"><span class="nbq-pk"></span><span class="nbq-pn"></span><span class="nbq-pd"></span></div></div>';
  content.prepend(box);const L=box.querySelector('.nbq-l');
  box.style.setProperty('--nbq-rama',"url('assets/ui/39a90a0a3c0dbb394918eb030fde7ca5dd7ae13e8d2fbaa161b3b2020a22841b.webp')");

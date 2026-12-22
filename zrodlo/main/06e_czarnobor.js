@@ -63,7 +63,7 @@ function genCzarnobor925(){const M=mapaNowa(60);
  return M}
 // swiatlo: zmierzch w borze, zielonkawy ksiezyc, cieple ogniska obozu
 ATM[4]={amb:0x8c9c9a,ai:1.26,hs:0xa4bcb8,hg:0x3c4436,hi:.82,fog:0x1f2e2e,fd:.0066,clear:0x141f20,mi:.5,mc:0xc0dcdc,cold:0xdcf0ee,warm:0xffe6c4};
-DEPTH_CH[4]=[.95,.95,1.35,1.25,1,1.1,0x18211f];GRADE[4]=[[.94,1.01,1.0],[1.04,1.03,.95],1.05,1.08];ART_LIGHT[4]=[0xffe8c8,1.12,9.5];GRID[4]=[104,91];
+DEPTH_CH[4]=[.95,.95,1.35,1.25,1,1.1,0x18211f];GRADE[4]=[[.94,1.01,1.0],[1.04,1.03,.95],1.05,1.08];ART_LIGHT[4]=[0xffe8c8,1.12,9.5];
 function buildCzarnobor(I){const kaf=t=>{const L=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const i=z*MW+x;if((W.map[i]===31?W.under[i]:W.map[i])===t)L.push([x,z])}return L},
   las={img:I.kt_mech,u:4.6,kol:0xc8ccb4,jas:2.1},laka={img:I.kt_trawa,u:4.4,kol:0x929a78},glina={img:I.kt_ziemia,u:4.6,kol:0xa8a290},droga={img:I.kt_droga,u:4.4,kol:0xb4a898},torf={img:I.kt_grobla,u:4.2,kol:0xb8ac9c,jas:1.25};
  mapaBuduj(I,{palisada:'sosna',obrzeze:{img:I.kt_mech,u:4.6,kol:0xc8ccb4,jas:1.9},

@@ -15,8 +15,8 @@ function startBreak(){/* 15.11.2026: kociolki odnawiaja zapas na druga polowe no
 // Rozdzial III, Solne Nabrzeze: dwa kolowroty trzymaja lancuchy promu. Noc biegnie jak w innych rozdzialach (Poborca o polnocy, kram Margi),
 // o swicie wraca Bosman. Wygrana: Bosman pokonany, oba lancuchy zwolnione i bohater odbija promem od nabrzeza.
 const PORT_WINCH=[[18.5,18.4],[85.5,18.4]],PORT_FERRY=[44,2.4,62,11.2];/* 925: pola mapy z 06c_port.js */
-const portWinchAt=i=>({x:MP(PORT_WINCH[i][0])*TS,y:MP(PORT_WINCH[i][1])*TS});
-const portOnFerry=p=>!!p&&!p.dead&&p.x>MP(PORT_FERRY[0])*TS&&p.x<MP(PORT_FERRY[2])*TS&&p.y>MP(PORT_FERRY[1])*TS&&p.y<MP(PORT_FERRY[3])*TS;
+const portWinchAt=i=>({x:PORT_WINCH[i][0]*TS,y:PORT_WINCH[i][1]*TS});
+const portOnFerry=p=>!!p&&!p.dead&&p.x>PORT_FERRY[0]*TS&&p.x<PORT_FERRY[2]*TS&&p.y>PORT_FERRY[1]*TS&&p.y<PORT_FERRY[3]*TS;
 function portRelease(i){const st=S.solne;if(!st||st.open[i])return;st.open[i]=true;if(W.solneChains&&W.solneChains[i])W.solneChains[i].visible=false;
   const q=portWinchAt(i);play('doorOut',0);play('coin',0);shake(.12,.5);padRumble(.5,.3,260);
   for(let k=0;k<16;k++)S.parts.push({k:'d',x:q.x+rnd(-10,10),y:q.y-14+rnd(-4,4),z:rnd(4,16),vx:rnd(-16,16),vy:rnd(-8,8),vz:rnd(6,20),c:Math.random()<.5?'#8f8c82':'#5d6a74',life:rnd(.4,.9)});
@@ -62,9 +62,9 @@ function margaShopTick(dt){const sh=W.shelters&&W.shelters.find(s=>s.kind==='sho
   if(sh.closed)for(const p of [pl1||pl,pl2])if(inside(p)){p.x=(sh.door[0]+.5)*TS;p.y=(sh.door[1]+1.8)*TS;if(!S.shopOut){S.shopOut=1;say(S.stage==='p1'?(EN?'Marga pushes you over the threshold. Your minute is up.':'Marga wypycha cię za próg. Twoja minuta minęła.'):(EN?'Marga bars the door. She will trade again at the stall.':'Marga zamyka drzwi. Handluje dalej tylko przy kramie.'))}}
   if(!sh.closed)S.shopOut=0}
 /* 23.11.2026 (autor: „60 s jak u Margi”): dom Heriego i chata Chojraka chronia lacznie 60 s na noc (osobno kazdy dom), zegar nocy idzie dalej.
-   Po wyczerpaniu: bohater wypchniety za prog, drzwi zamkniete do konca nocy. Porownanie: ?schronlimit=0 (bez limitu). */
-const SHELTER_T=60,SHELTER_OFF=nbParam('schronlimit')==='0';
-function shelterTick(dt){S.shelLeft=-1;if(SHELTER_OFF||S.dg)return;const T=S.shelT||(S.shelT={});
+   Po wyczerpaniu: bohater wypchniety za prog, drzwi zamkniete do konca nocy. */
+const SHELTER_T=60;
+function shelterTick(dt){S.shelLeft=-1;if(S.dg)return;const T=S.shelT||(S.shelT={});
   for(const sh of W.shelters){if(sh.kind==='shop')continue;if(T[sh.kind]===undefined)T[sh.kind]=SHELTER_T;
     const inside=p=>p&&!p.dead&&shelterAt(p.x,p.y)===sh,inn=inside(pl1||pl)||inside(pl2);
     if(inn&&T[sh.kind]>0){T[sh.kind]=Math.max(0,T[sh.kind]-dt);S.shelLeft=T[sh.kind]}

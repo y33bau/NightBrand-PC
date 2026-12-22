@@ -8,7 +8,7 @@ const geo32=new THREE.PlaneGeometry(2,2).translate(0,.875,0);
 const geo64=new THREE.PlaneGeometry(4,4).translate(0,1.875,0);
 const geoC=new THREE.PlaneGeometry(2,2);
 // sprites face the camera but take light as if tilted toward the sky, so torches above still light them
-for(const g of [geo32,geo64,geoC,geoT,geo64w]){const n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,.8,.6);n.needsUpdate=true}
+for(const g of [geo32,geo64,geoC,geoT]){const n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,.8,.6);n.needsUpdate=true}
 const GLOW=[[255,42,42],[127,208,255],[127,255,208]],GLOW_PROP=GLOW.concat([[255,106,26],[255,179,71]]);
 // rim colours [texture r,g,b, glow r,g,b]: a faint cold rim for fighters, a warm golden halo for NPCs
 const SELF_LIT=.16;
@@ -24,12 +24,12 @@ function sheetNorm(img){if(img.nbNorm)return img.nbNorm;let r={gl:1,gs:1};try{co
 function flashMat(tex){const m=new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,color:0xfff0e0});m.customProgramCacheKey=()=>'flashwhite';
   m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=diffuse;')};return m}
 function lazyMat(o,k,mk){const v=mk();Object.defineProperty(o,k,{value:v,writable:true,configurable:true,enumerable:true});return v}
-// first-frame material for hero meshes before setFrame runs (does not touch the lazy legacy hero)
-function heroIdleMat(){const D=A.heroD,f=D&&D.idle_down&&D.idle_down[0];return (f||A.hero.idle_down[0]).n}
+// first-frame material for hero meshes before setFrame runs; nothing is drawn until the chosen hero is loaded
+function heroIdleMat(){const D=A.heroD,f=D&&D.idle_down&&D.idle_down[0];return f?f.n:new THREE.MeshBasicMaterial({visible:false})}
 function procFrame(img,x,y,size,h,kind,lift=0){
   // New painted palettes: only known live flames/shrines emit light; gold and depleted shrines do not.
   const key=img.nbKey,hd=img.nbDensity>1,warm=hd&&(/^p[134]_(debris_fire|cz_fire|pyre|order_bonfire)|^p5_candelabra/.test(key||'')||(key==='br_props'&&((y===64&&x>=64)||(y===96&&x<64)||(y===160&&x===0)))||(key==='dm_props'&&(y===0||y===128))||(key==='zl_props'&&y===96)||(key==='cz_props'&&y===0)||(key==='cy_big'&&y===256&&x>=64)||(key==='cy_props'&&y===0)),cool=hd&&(key==='p4_standing_stone_lit'||(key==='dm_props'&&((x===32&&y===64)||(x===32&&y===160)))||(key==='zl_props'&&x===64&&y===128)||(key==='cz_props'&&((x===64&&y===32)||(y===128&&x<64))));
-  const density=img.nbDensity||1,logicalW=size,w=size*density;x*=density;y*=density;h=(h||size)*density;lift*=density;
+  const density=img.nbDensity||1,w=size*density;x*=density;y*=density;h=(h||size)*density;lift*=density;
   const c=canvas(w,h),g=c.getContext('2d');g.drawImage(img,x,y,w,h-lift,0,0,w,h-lift);
   // 15.11.2026: mocniejsze kolory wszystkich wrogow i NPC (nasycenie i kontrast w polcieniach), raz przy wczytaniu klatki.
   // Takze Dzwonnik i Woskownica (stare arkusze). Bez Rycerza, Zabojczyni i Kata (nowe arkusze, juz nasycone) i bez zalogi portu.
@@ -94,31 +94,6 @@ function procFrame(img,x,y,size,h,kind,lift=0){
 let A=null,IMGS=null;
 function fixHeroD(D,I){I=I||(typeof IMGS!=='undefined'?IMGS:null);if(D&&D.v2&&!D.knFx&&I&&I.knight_db&&I.hero_db===I.knight_db){D.knFx=1}
   if(D&&D.v2)for(const d of ['side','down','up']){const ready=D['idle_'+d][0];for(const combo of D.light[d])combo[3]=ready;D.heavy[d][3]=ready;if(D.parryDir)D.parryDir[d][3]=D.guard[d==='side'?0:d==='down'?1:2]}}
-// ---- przemalowania rycerza z Krypty prestizu (runda 312): zbroja szaroczarna, peleryna i ostrze czarne z zarzacym konturem ----
-function recolorHero(img,o,gc=4,gr=6){const W=img.width,H=img.height,c=canvas(W,H),g=c.getContext('2d');g.drawImage(img,0,0);const id=g.getImageData(0,0,W,H),p=id.data,N=W*H,dens=img.nbDensity||1;
-  const cape=new Uint8Array(N),steel=new Uint8Array(N),blade=new Uint8Array(N);
-  for(let i=0;i<N;i++){const j=i*4;if(p[j+3]<128)continue;const r=p[j],gg=p[j+1],b=p[j+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),sat=mx?(mx-mn)/mx:0;
-    if(r>gg*1.6&&r>b*1.6&&r>60)cape[i]=1;else if(sat<.22&&mx>26&&Math.abs(r-b)<22)steel[i]=1}
-  if(o.blade){const cw=Math.round(W/gc),ch=Math.round(H/gr),lab=new Int32Array(N),q=new Int32Array(N);let id2=0;
-    for(let cy=0;cy<H;cy+=ch)for(let cx=0;cx<W;cx+=cw){const x1=Math.min(W,cx+cw),y1=Math.min(H,cy+ch);
-      for(let y=cy;y<y1;y++)for(let x=cx;x<x1;x++){const s0=y*W+x;if(!steel[s0]||lab[s0])continue;const mxv=Math.max(p[s0*4],p[s0*4+1],p[s0*4+2]);if(mxv<72)continue;
-        id2++;let qh=0,qt=0;q[qt++]=s0;lab[s0]=id2;let minx=x,maxx=x,miny=y,maxy=y;
-        while(qh<qt){const k=q[qh++],kx=k%W,ky=(k-kx)/W;if(kx<minx)minx=kx;if(kx>maxx)maxx=kx;if(ky<miny)miny=ky;if(ky>maxy)maxy=ky;
-          for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=kx+dx,ny=ky+dy;if(nx<cx||nx>=x1||ny<cy||ny>=y1)continue;const n=ny*W+nx;if(lab[n]||!steel[n])continue;const nm=Math.max(p[n*4],p[n*4+1],p[n*4+2]);if(nm<72)continue;lab[n]=id2;q[qt++]=n}}
-        const L=Math.hypot(maxx-minx,maxy-miny),sc=dens/4;if(qt>=200*sc*sc&&L>=48*sc&&qt<L*15*sc)for(let t=0;t<qt;t++)blade[q[t]]=1}}}
-  {const lab=new Uint8Array(N),q=new Int32Array(N),minA=60*(dens/4)*(dens/4);for(let s0=0;s0<N;s0++){if(!cape[s0]||lab[s0])continue;let qh=0,qt=0;q[qt++]=s0;lab[s0]=1;
-    while(qh<qt){const k=q[qh++],kx=k%W;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=kx+dx,n=k+dy*W+dx;if(nx<0||nx>=W||n<0||n>=N||lab[n]||!cape[n])continue;lab[n]=1;q[qt++]=n}}
-    if(qt<minA)for(let t=0;t<qt;t++)cape[q[t]]=0}}
-  if(o.cape){const cl=new Uint8Array(N);for(let i=0;i<N;i++){const j=i*4;if(p[j+3]<128||cape[i])continue;const r=p[j],gg=p[j+1],bb=p[j+2],mx=r,sat=mx?(r-bb)/mx:0;if(r>=gg&&gg>=bb&&r>120&&r-bb>14&&r-bb<110&&sat<.42)cl[i]=1}
-    const lab=new Uint8Array(N),q=new Int32Array(N),sc=(dens/4)*(dens/4);for(let s0=0;s0<N;s0++){if(!cl[s0]||lab[s0])continue;let qh=0,qt=0,x0=W,x1=0,y0=H,y1=0;q[qt++]=s0;lab[s0]=1;
-      while(qh<qt){const k=q[qh++],kx=k%W,ky=(k-kx)/W;if(kx<x0)x0=kx;if(kx>x1)x1=kx;if(ky<y0)y0=ky;if(ky>y1)y1=ky;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=kx+dx,n=k+dy*W+dx;if(nx<0||nx>=W||n<0||n>=N||lab[n]||!cl[n])continue;lab[n]=1;q[qt++]=n}}
-      const bw=x1-x0+1,bh=y1-y0+1;if(qt>=80*sc&&qt/(bw*bh)>=.35&&bh>=.9*bw)for(let t=0;t<qt;t++)cape[q[t]]=1}}
-  const d=Math.max(1,Math.round(dens*.5)),edge=(M,i)=>{const x=i%W,y=(i-x)/W;return x<d||y<d||x>=W-d||y>=H-d||!M[i-d]||!M[i+d]||!M[i-d*W]||!M[i+d*W]};
-  for(let i=0;i<N;i++){const j=i*4;if(p[j+3]<128)continue;const lum=.3*p[j]+.59*p[j+1]+.11*p[j+2];
-    if(o.cape&&cape[i]){if(edge(cape,i)){p[j]=236;p[j+1]=52;p[j+2]=20}else{const v=lum*.22+6;p[j]=v+4;p[j+1]=v;p[j+2]=v}}
-    else if(o.blade&&blade[i]){if(edge(blade,i)){p[j]=240;p[j+1]=60;p[j+2]=24}else{const v=lum*.28+6;p[j]=v+3;p[j+1]=v;p[j+2]=v}}
-    else if(o.armor&&steel[i]&&!blade[i]){const v=lum*.42+8;p[j]=v;p[j+1]=v;p[j+2]=Math.min(255,v*1.06)}}
-  g.putImageData(id,0,0);c.nbDensity=img.nbDensity;c.nbKey=img.nbKey;return c}
 // 8.11.2026: armour sets of the three classes (Shrine of Ashes). Recolours the SOURCE sheet before procFrame,
 // so outline, emission and moon rim are computed from the new colours. Armour = low-saturation metal pixels
 // (red cloth and skin kept); the weapon follows the armour (detecting it apart was unreliable between animations).
@@ -167,133 +142,52 @@ const MOB_GROUPS={'core':['possessed','ghoul','bat','dwarf','knight','warden','s
 const MOB_GUEST={core:['madman'],r2:['militia'],r4:['gravedigger'],r5:['rotknight','marauder']};
 function buildAnims(imgs,group="all"){
   const has=g=>group==="all"||group===g;
-  // sheets redrawn at 64x64 (same layout, cells twice as big) are detected by their width and drawn at the same size in the world
-  const HI=new Set(['protagonist_a','protagonist_b','village_undead','order_deep_dead','ally_npcs','effects_pickups','collector','zl_en_a','zl_en_b','npc_new','cz_en_a','cz_en_b','cz_en_c','cz_npc','shield_dead','goat_beast','cy_en_a','cy_en_b','cy_en_c','cy_en_d','zl_en_c','cy_npc','hero_d','hero_db','hero_dc','hero_dd','hero_def','knight_d','knight_db','knight_dc','knight_dd','knight_def','knight_death','knight_whirl','knight_lunge','kat_death','kat_leap','kat_whirl','kat_hook','zab_d','zab_db','zab_dc','zab_dd','zab_def','zab_death','zab_rend','zab_fan','zab_whirl','zab_atk45','dzw_d','dzw_db','dzw_dc','dzw_dd','dzw_def','dzw_ex','dzw_sk','dzw_zas','mil_d','mil_db','mil_dc','mil_dd','mil_def','mil_ex','mil_sk','mil_fx','knight_roll','kat_roll','zab_roll','mil_roll','golem_a','golem_b']);
-  const row=(sheet,r,from=0,to=4,kind,size=32)=>{const k=(HI.has(sheet)||sheet.startsWith('mob_')||sheet.startsWith('npc_'))&&imgs[sheet].width/(imgs[sheet].nbDensity||1)>=256?2:1,cs=size*k;const out=[];for(let c=from;c<to;c++)out.push(procFrame(imgs[sheet],c*cs,r*cs,cs,cs,kind,k>1?2:0));return out};
-  const ha='protagonist_a',hb='protagonist_b',vu='village_undead',od='order_deep_dead',an='ally_npcs',fx='effects_pickups';
-  const pick=has('core')?row(fx,5,0,4,'fx'):[];
+  // komorka 32 albo 64 punkty (arkusz szeroki na 256 punktow i wiecej); na ekranie obie maja ten sam rozmiar
+  const row=(sheet,r,from=0,to=4,kind,size=32)=>{const k=imgs[sheet].width/(imgs[sheet].nbDensity||1)>=256?2:1,cs=size*k;const out=[];for(let c=from;c<to;c++)out.push(procFrame(imgs[sheet],c*cs,r*cs,cs,cs,kind,k>1?2:0));return out};
+  const fx='effects_pickups',pick=has('core')?row(fx,5,0,4,'fx'):[];
   const mkHeroD=()=>({idle_down:row('hero_d',0),idle_side:row('hero_d',1),idle_up:row('hero_d',2),walk_down:row('hero_d',3),walk_side:row('hero_d',4),walk_up:row('hero_d',5),
-      ...(imgs.hero_db&&imgs.hero_dc&&imgs.hero_dd?{v2:true,light:{side:[0,1,2].map(i=>row('hero_db',i)),down:[3,4,5].map(i=>row('hero_db',i)),up:[0,1,2].map(i=>row('hero_dc',i))},heavy:{side:row('hero_dc',3),down:row('hero_dc',4),up:row('hero_dc',5)},
-        guard:((imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)&&imgs.hero_def)?[row('hero_def',3)[1],row('hero_def',4)[0],row('hero_def',5)[0],row('hero_def',3)[1]]:row('hero_dd',0),guard_walk:row('hero_dd',1),parry:row('hero_dd',2),...(imgs.hero_def?{parryDir:{side:row('hero_def',0),down:row('hero_def',1),up:row('hero_def',2)},guardWalkDir:{side:row('hero_def',3),down:row('hero_def',4),up:row('hero_def',5)}}:{}),broken:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?4:3),roll:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?3:4),hurt:row('hero_dd',5,0,2),charge:row('hero_dd',5,2,4),/* 925: przewrot w trzech kierunkach po 6 klatek */...(()=>{for(const p of ['knight','zab','kat','mil'])if(imgs[p+'_roll']&&nbSame(imgs.hero_dd,imgs[p+'_dd']))return{rollDir:{side:row(p+'_roll',0,0,6),down:row(p+'_roll',1,0,6),up:row(p+'_roll',2,0,6)}};return{}})()}:{}),...(imgs.kat_death&&imgs.kat_leap&&imgs.kat_whirl?{kat:{death:[...row('kat_death',0),...row('kat_death',1,0,2)],leap:{side:row('kat_leap',0),down:row('kat_leap',1),up:row('kat_leap',2)},whirlWind:row('kat_whirl',0),whirlLoop:[...row('kat_whirl',1),...row('kat_whirl',2)],whirlRec:row('kat_whirl',3),...(imgs.kat_hook?{hook:{side:[...row('kat_hook',0),...row('kat_hook',1)],down:[...row('kat_hook',2),...row('kat_hook',3)],up:[...row('kat_hook',4),...row('kat_hook',5)]}}:{})}}:{}),...(imgs.dzw_ex&&imgs.dzw_sk?{dzw:{death:[...row('dzw_ex',0),...row('dzw_ex',1)],leap:{side:row('dzw_ex',2),down:row('dzw_ex',3),up:row('dzw_ex',4)},ton:row('dzw_ex',5),whirlWind:row('dzw_sk',0),whirlLoop:row('dzw_sk',1),whirlRec:row('dzw_sk',2),echo:{side:row('dzw_sk',3),down:row('dzw_sk',4),up:row('dzw_sk',5)},...(imgs.dzw_zas?{cast:{side:row('dzw_zas',0),down:row('dzw_zas',1),up:row('dzw_zas',2)},emp:{side:row('dzw_zas',3),down:row('dzw_zas',4),up:row('dzw_zas',5)}}:{})}}:{}),...(imgs.mil_ex&&imgs.mil_sk?{mil:{death:[...row('mil_ex',0),...row('mil_ex',1)],eff:{side:row('mil_sk',1),down:row('mil_sk',0),up:row('mil_sk',2)},gut:{side:row('mil_sk',4),down:row('mil_sk',3),up:row('mil_sk',5)}}}:{}),...(imgs.knight_death&&imgs.knight_whirl?{kn:{death:[...row('knight_death',0),...row('knight_death',1,0,2)],...(imgs.knight_lunge?(()=>{const r=row('knight_lunge',3,0,3);return{lunge:{side:[...row('knight_lunge',0),r[0]],down:[...row('knight_lunge',1),r[1]],up:[...row('knight_lunge',2),r[2]]}}})():{}),whirlWind:row('knight_whirl',0),whirlLoop:[...row('knight_whirl',1),...row('knight_whirl',2)],whirlRec:row('knight_whirl',3)}}:{}),...(imgs.zab_death&&imgs.zab_rend&&imgs.zab_whirl&&imgs.zab_fan?{zab:{death:[...row('zab_death',0),...row('zab_death',1,0,2)],rend:{side:[...row('zab_rend',0),...row('zab_rend',1)],down:[...row('zab_rend',2),...row('zab_rend',3)],up:[...row('zab_rend',4),...row('zab_rend',5)]},fan:{side:[...row('zab_fan',0),...row('zab_fan',1)],down:[...row('zab_fan',2),...row('zab_fan',3)],up:[...row('zab_fan',4),...row('zab_fan',5)]},whirlWind:row('zab_whirl',0),whirlLoop:[...row('zab_whirl',1),...row('zab_whirl',2),...row('zab_whirl',3),...row('zab_whirl',4)],whirlRec:row('zab_whirl',5),...(imgs.zab_atk45?{hit:[{side:row('zab_atk45',0),down:row('zab_atk45',2),up:row('zab_atk45',4)},{side:row('zab_atk45',1),down:row('zab_atk45',3),up:row('zab_atk45',5)}]}:{})}}:{})});
+      v2:true,light:{side:[0,1,2].map(i=>row('hero_db',i)),down:[3,4,5].map(i=>row('hero_db',i)),up:[0,1,2].map(i=>row('hero_dc',i))},heavy:{side:row('hero_dc',3),down:row('hero_dc',4),up:row('hero_dc',5)},
+        guard:(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?[row('hero_def',3)[1],row('hero_def',4)[0],row('hero_def',5)[0],row('hero_def',3)[1]]:row('hero_dd',0),guard_walk:row('hero_dd',1),parry:row('hero_dd',2),parryDir:{side:row('hero_def',0),down:row('hero_def',1),up:row('hero_def',2)},guardWalkDir:{side:row('hero_def',3),down:row('hero_def',4),up:row('hero_def',5)},broken:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?4:3),roll:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?3:4),hurt:row('hero_dd',5,0,2),charge:row('hero_dd',5,2,4),/* 925: przewrot w trzech kierunkach po 6 klatek */...(()=>{for(const p of ['knight','zab','kat','mil'])if(imgs[p+'_roll']&&nbSame(imgs.hero_dd,imgs[p+'_dd']))return{rollDir:{side:row(p+'_roll',0,0,6),down:row(p+'_roll',1,0,6),up:row(p+'_roll',2,0,6)}};return{}})(),...(imgs.kat_death&&imgs.kat_leap&&imgs.kat_whirl?{kat:{death:[...row('kat_death',0),...row('kat_death',1,0,2)],leap:{side:row('kat_leap',0),down:row('kat_leap',1),up:row('kat_leap',2)},whirlWind:row('kat_whirl',0),whirlLoop:[...row('kat_whirl',1),...row('kat_whirl',2)],whirlRec:row('kat_whirl',3),...(imgs.kat_hook?{hook:{side:[...row('kat_hook',0),...row('kat_hook',1)],down:[...row('kat_hook',2),...row('kat_hook',3)],up:[...row('kat_hook',4),...row('kat_hook',5)]}}:{})}}:{}),...(imgs.dzw_ex&&imgs.dzw_sk?{dzw:{death:[...row('dzw_ex',0),...row('dzw_ex',1)],leap:{side:row('dzw_ex',2),down:row('dzw_ex',3),up:row('dzw_ex',4)},ton:row('dzw_ex',5),whirlWind:row('dzw_sk',0),whirlLoop:row('dzw_sk',1),whirlRec:row('dzw_sk',2),echo:{side:row('dzw_sk',3),down:row('dzw_sk',4),up:row('dzw_sk',5)},...(imgs.dzw_zas?{cast:{side:row('dzw_zas',0),down:row('dzw_zas',1),up:row('dzw_zas',2)},emp:{side:row('dzw_zas',3),down:row('dzw_zas',4),up:row('dzw_zas',5)}}:{})}}:{}),...(imgs.mil_ex&&imgs.mil_sk?{mil:{death:[...row('mil_ex',0),...row('mil_ex',1)],eff:{side:row('mil_sk',1),down:row('mil_sk',0),up:row('mil_sk',2)},gut:{side:row('mil_sk',4),down:row('mil_sk',3),up:row('mil_sk',5)}}}:{}),...(imgs.knight_death&&imgs.knight_whirl?{kn:{death:[...row('knight_death',0),...row('knight_death',1,0,2)],...(imgs.knight_lunge?(()=>{const r=row('knight_lunge',3,0,3);return{lunge:{side:[...row('knight_lunge',0),r[0]],down:[...row('knight_lunge',1),r[1]],up:[...row('knight_lunge',2),r[2]]}}})():{}),whirlWind:row('knight_whirl',0),whirlLoop:[...row('knight_whirl',1),...row('knight_whirl',2)],whirlRec:row('knight_whirl',3)}}:{}),...(imgs.zab_death&&imgs.zab_rend&&imgs.zab_whirl&&imgs.zab_fan?{zab:{death:[...row('zab_death',0),...row('zab_death',1,0,2)],rend:{side:[...row('zab_rend',0),...row('zab_rend',1)],down:[...row('zab_rend',2),...row('zab_rend',3)],up:[...row('zab_rend',4),...row('zab_rend',5)]},fan:{side:[...row('zab_fan',0),...row('zab_fan',1)],down:[...row('zab_fan',2),...row('zab_fan',3)],up:[...row('zab_fan',4),...row('zab_fan',5)]},whirlWind:row('zab_whirl',0),whirlLoop:[...row('zab_whirl',1),...row('zab_whirl',2),...row('zab_whirl',3),...row('zab_whirl',4)],whirlRec:row('zab_whirl',5),...(imgs.zab_atk45?{hit:[{side:row('zab_atk45',0),down:row('zab_atk45',2),up:row('zab_atk45',4)},{side:row('zab_atk45',1),down:row('zab_atk45',3),up:row('zab_atk45',5)}]}:{})}}:{})});
   if(group==='hero'){const an={heroD:imgs.hero_d?mkHeroD():null};fixHeroD(an.heroD,imgs);return an}
+  // Wrogowie i mieszkancy maja osobne arkusze mob_* i npc_* (petle nizej); tu tylko postacie o wlasnym ukladzie klatek
   const anims={
     ...(has("core")?{
-    // the hero keeps the greatsword drawn (S1: idle and walk in three directions)
-    ...(imgs.hero_d?{heroD:mkHeroD()}:{}),
-    dwarf:{walk:row(od,2),attack:row(od,3,0,2),death:row(od,3,2,4)},
-    possessed:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)},
-    knight:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},
     collector:{front:row('collector',0),walk:row('collector',1),attack:row('collector',2),drain:row('collector',3),hurt:row('collector',4,0,2),taunt:row('collector',4,2,4),death:row('collector',5)},
-    elder:row(an,2,0,4,'npc'),marga:imgs.npc_new&&imgs.npc_new.height/(imgs.npc_new.nbDensity||1)>=256?row('npc_new',3,0,4,'npc'):row(an,3,0,4,'npc'),wit:row(an,4,0,4,'npc'),
-    ...(imgs.npc_new?{chojrak:row('npc_new',0,0,4,'npc'),mila:row('npc_new',1,0,4,'npc'),heri:row('npc_new',2,0,4,'npc'),npcNew:1}:{chojrak:row(ha,0,0,4,'npc'),mila:row(ha,0,0,4,'npc'),heri:row(ha,0,0,4,'npc')}),
-    warden:{walk:row(od,4),attack:row(od,5,0,2),death:row(od,5,2,4)},
-    shieldman:imgs.shield_dead?{walk:row('shield_dead',0),attack:row('shield_dead',1,0,2),death:row('shield_dead',1,2,4),sheet:1}:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},
-    ghoul:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)},
-    bat:{walk:row(vu,4),attack:row(vu,4),death:row(vu,5,0,2)},
+    golem:{walk:[1,2,3,4].flatMap(r=>row('golem_a',r)),idle:row('golem_a',5),slam:row('golem_b',2,0,2),atk:[0,1,2,3,4].flatMap(r=>row('golem_b',r))},
+    fx:{slash:row(fx,0,0,4,'fx'),spin:row(fx,1,0,4,'fx'),nova:row(fx,2,0,4,'fx'),inferno:row(fx,3,0,4,'fx'),spikes:row(fx,4,0,4,'fx')},
+    pick:{1:pick[0],2:pick[1],5:pick[2],c:pick[3]}
+    }:{}),
+    ...(has("r2")?{
+    // Cumlin (rozdzial II): pola 64 punkty, 4 x 7 (chod, spokoj, cios z gory, zamach, zapowiedz, szal, smierc); cumlin_fx: 4 x 4 po 32
+    ...(()=>{const m=(c,r)=>procFrame(imgs.cumlin,c*64,r*64,64,64,'thin'),rw=r=>[0,1,2,3].map(c=>m(c,r)),dth=rw(6);return{cumlin:{walk:rw(0),idle:rw(1),slam:rw(2),sweep:rw(3),tell:rw(4),rage:rw(5),death:dth,hurt:[dth[1]],sheet:1}}})(),
+    ...(()=>{const m=(c,r)=>procFrame(imgs.cumlin_fx,c*32,r*32,32,32,'fx'),rw=r=>[0,1,2,3].map(c=>m(c,r));return{cumlinFx:{shards:rw(0),dust:rw(1),drips:rw(2),wave:rw(3)}}})(),
     }:{}),
     ...(has("r3")?{
-    ...(imgs.zl_en_a?{
-      madman:{walk:row('zl_en_a',0),attack:row('zl_en_a',1,0,2),death:row('zl_en_a',1,2,4),sheet:1},
-      hound:{walk:row('zl_en_a',2),attack:row('zl_en_a',3,0,2),death:row('zl_en_a',3,2,4),sheet:1},
-      rotknight:{walk:row('zl_en_a',4),attack:row('zl_en_a',5,0,2),death:row('zl_en_a',5,2,4),sheet:1},
-      monk:{walk:row('zl_en_b',0,0,4,'propc'),attack:row('zl_en_b',1,0,2,'propc'),death:row('zl_en_b',1,2,4,'propc'),sheet:1},
-      fireball:row('zl_en_b',2,0,4,'prop'),
-      izolda:row('zl_en_b',3,0,4,'npc'),ottokar:row('zl_en_b',4,0,4,'npc'),aurel:row('zl_en_b',5,0,4,'npc')}:{
-      madman:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)},
-      hound:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)},
-      rotknight:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},
-      monk:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)},
-      izolda:row(an,2,0,4,'npc'),ottokar:row(an,4,0,4,'npc'),aurel:row(an,2,0,4,'npc')}),
-    // chapter III: new mobs instead of the firing monk (Rotten Militiaman, Black Marauder, Gravedigger)
-    ...(imgs.zl_en_c?{
-      militia:{walk:row('zl_en_c',0),attack:row('zl_en_c',1,0,2),death:row('zl_en_c',1,2,4),sheet:1},
-      marauder:{walk:row('zl_en_c',2),attack:row('zl_en_c',3,0,2),death:row('zl_en_c',3,2,4),sheet:1},
-      gravedigger:{walk:row('zl_en_c',4),attack:row('zl_en_c',5,0,2),death:row('zl_en_c',5,2,4),sheet:1}}:{
-      militia:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},marauder:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},gravedigger:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)}}),
-    // Morhad: Z6 (walk, wind-up/slam, death) and Z6b (charge, leap/dive, enraged roar), 64 px cells
+    monk:{walk:row('zl_en_b',0,0,4,'propc'),attack:row('zl_en_b',1,0,2,'propc'),death:row('zl_en_b',1,2,4,'propc'),sheet:1},
+    fireball:row('zl_en_b',2,0,4,'prop'),
+    // Morhad: chod, zamach i cios, smierc
     beast:(()=>{const m=(c,r)=>procFrame(imgs.morhad,c*64,r*64,64,64),w=[m(0,0),m(1,0),m(2,0),m(3,0)];return{walk:w,attack:[m(0,1),m(1,1)],death:[m(2,1),m(3,1)],
       charge:w,leap:[m(0,1),m(1,1)],rage:[m(0,1),m(0,1),m(0,1)],sheet:1}})(),
     }:{}),
     ...(has("r5")?{
-    ...(imgs.cy_npc?{skryba:row('cy_npc',0,0,4,'npc'),straznik:row('cy_npc',1,0,4,'npc'),pieczetnik:row('cy_npc',2,0,4,'npc')}:{skryba:row(an,2,0,4,'npc'),straznik:row(ha,0,0,4,'npc'),pieczetnik:row(an,3,0,4,'npc')}),
-    // chapter V mid-boss Rachmistrz replaces the Collector in chapter V (swapped in useWorld)
-    ...(imgs.wierz1&&imgs.wierz2?(()=>{const m=(k,c,r)=>procFrame(imgs[k],c*64,r*64,64,64),w=(k)=>[0,1,2,3].map(c=>m(k,c,0));return{bossC5:{walk:w('wierz1'),attack:[m('wierz1',0,1),m('wierz1',1,1)],snap:[m('wierz1',2,1)],rise:[m('wierz1',3,1)],walk2:w('wierz2'),slam2:[m('wierz2',0,1)],cast2:[m('wierz2',1,1)],call2:[m('wierz2',2,1)],death:[m('wierz2',0,2),m('wierz2',1,2)],sheet:1}}})():{}),
-    ...(imgs.rachm?(()=>{const m=(c,r)=>procFrame(imgs.rachm,c*64,r*64,64,64),w=[m(0,0),m(1,0),m(2,0),m(3,0)];return{collectorC5:{front:[m(0,0)],walk:w,attack:[m(0,1),m(1,1)],drain:[m(0,1)],hurt:[m(0,0)],taunt:[m(0,1)],death:[m(2,1),m(3,1)],sheet:1}}})():{}),
-    // chapter V (K5, K6, K6b); without the sheets the old enemies stand in
-    ...(imgs.cy_en_a?{
-      guard:{walk:row('cy_en_a',0),attack:row('cy_en_a',1,0,2),death:row('cy_en_a',1,2,4),sheet:1},
-      scribe:{walk:row('cy_en_a',2),attack:row('cy_en_a',3,0,2),death:row('cy_en_a',3,2,4),sheet:1},
-      executioner:{walk:row('cy_en_a',4),attack:row('cy_en_a',5,0,2),death:row('cy_en_a',5,2,4),sheet:1}}:{
-      guard:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},scribe:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)},executioner:{walk:row(od,4),attack:row(od,5,0,2),death:row(od,5,2,4)}}),
-    ...(imgs.cy_en_b?{
-      debtor:{walk:row('cy_en_b',0),attack:row('cy_en_b',1,0,2),death:row('cy_en_b',1,2,4),sheet:1},
-      wraith:{walk:row('cy_en_b',2,0,4,'propc'),attack:row('cy_en_b',3,0,2,'propc'),death:row('cy_en_b',3,2,4,'propc'),sheet:1},
-      courtraven:{walk:row('cy_en_b',4),attack:row('cy_en_b',5,0,2),death:row('cy_en_b',5,2,4),sheet:1}}:{
-      debtor:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)},wraith:{walk:row(vu,4),attack:row(vu,4),death:row(vu,5,0,2)},courtraven:{walk:row(vu,4),attack:row(vu,4),death:row(vu,5,0,2)}}),
-    ...(imgs.cy_en_c?{
-      paperrat:{walk:row('cy_en_c',0),attack:row('cy_en_c',1,0,2),death:row('cy_en_c',1,2,4),sheet:1},
-      bookgolem:{walk:row('cy_en_c',2),attack:row('cy_en_c',3,0,2),death:row('cy_en_c',3,2,4),sheet:1},
-      condemned:{walk:row('cy_en_c',4),attack:row('cy_en_c',5,0,2),death:row('cy_en_c',5,2,4),sheet:1}}:{
-      paperrat:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)},bookgolem:{walk:row(od,4),attack:row(od,5,0,2),death:row(od,5,2,4)},condemned:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)}}),
-    // chapter V: new mobs (Judge, Seal Arbiter, Cursed Knight); without the sheet the old guards stand in
-    ...(imgs.cy_en_d?{
-      judge:{walk:row('cy_en_d',0),attack:row('cy_en_d',1,0,2),death:row('cy_en_d',1,2,4),sheet:1},
-      arbiter:{walk:row('cy_en_d',2),attack:row('cy_en_d',3,0,2),death:row('cy_en_d',3,2,4),sheet:1},
-      cursed:{walk:row('cy_en_d',4),attack:row('cy_en_d',5,0,2),death:row('cy_en_d',5,2,4),sheet:1}}:{
-      judge:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},arbiter:{walk:row(od,4),attack:row(od,5,0,2),death:row(od,5,2,4)},cursed:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)}}),
-    // chapter IV (K5, K6, KC, K7); without the sheets the old enemies stand in
+    // Wierzyciel (dwie postacie) i Arcysedzia Rachmistrz; w Cytadeli zastepuja bossa i Poborce (podmiana w useWorld)
+    ...(()=>{const m=(k,c,r)=>procFrame(imgs[k],c*64,r*64,64,64),w=(k)=>[0,1,2,3].map(c=>m(k,c,0));return{bossC5:{walk:w('wierz1'),attack:[m('wierz1',0,1),m('wierz1',1,1)],snap:[m('wierz1',2,1)],rise:[m('wierz1',3,1)],walk2:w('wierz2'),slam2:[m('wierz2',0,1)],cast2:[m('wierz2',1,1)],call2:[m('wierz2',2,1)],death:[m('wierz2',0,2),m('wierz2',1,2)],sheet:1}}})(),
+    ...(()=>{const m=(c,r)=>procFrame(imgs.rachm,c*64,r*64,64,64),w=[m(0,0),m(1,0),m(2,0),m(3,0)];return{collectorC5:{front:[m(0,0)],walk:w,attack:[m(0,1),m(1,1)],drain:[m(0,1)],hurt:[m(0,0)],taunt:[m(0,1)],death:[m(2,1),m(3,1)],sheet:1}}})(),
     }:{}),
     ...(has("r4")?{
-    goat:imgs.goat_beast?{walk:row('goat_beast',0),attack:row('goat_beast',1,0,2),death:row('goat_beast',1,2,4),sheet:1}:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)},
-    ...(imgs.cz_en_a?{
-      wolf:{walk:row('cz_en_a',0),attack:row('cz_en_a',1,0,2),death:row('cz_en_a',1,2,4),sheet:1},
-      bandit:{walk:row('cz_en_a',2),attack:row('cz_en_a',3,0,2),death:row('cz_en_a',3,2,4),sheet:1},
-      xbow:{walk:row('cz_en_a',4),attack:row('cz_en_a',5,0,2),death:row('cz_en_a',5,2,4),sheet:1}}:{
-      wolf:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)},bandit:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)},xbow:{walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)}}),
-    ...(imgs.cz_en_b?{
-      drowner:{rise:row('cz_en_b',0,0,2),walk:row('cz_en_b',0,2,4),attack:row('cz_en_b',1,0,2),death:row('cz_en_b',1,2,4),sheet:1},
-      strzygon:{walk:row('cz_en_b',2),attack:row('cz_en_b',3,0,2),death:row('cz_en_b',3,2,4),sheet:1},
-      zmora:{walk:row('cz_en_b',4,0,3),attack:row('cz_en_b',4,3,4),death:row('cz_en_b',5,0,2),sheet:1},
-      wisp:{walk:row('cz_en_b',5,2,3,'propc'),attack:row('cz_en_b',5,3,4,'propc'),death:row('cz_en_b',5,3,4,'propc'),sheet:1}}:{
-      drowner:{rise:row(vu,1,2,4),walk:row(vu,0),attack:row(vu,1,0,2),death:row(vu,1,2,4)},strzygon:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)},
-      zmora:{walk:row(vu,4),attack:row(vu,4),death:row(vu,5,0,2)},wisp:{walk:row(fx,5,0,1,'fx'),attack:row(fx,5,0,1,'fx'),death:row(fx,5,0,1,'fx')}}),
-    ...(imgs.cz_en_c?{
-      bies:{walk:row('cz_en_c',0),attack:row('cz_en_c',1,0,2),death:row('cz_en_c',1,2,4),sheet:1},
-      wight:{walk:row('cz_en_c',2),attack:row('cz_en_c',3,0,2),death:row('cz_en_c',3,2,4),sheet:1}}:{
-      bies:{walk:row(od,4),attack:row(od,5,0,2),death:row(od,5,2,4)},wight:{walk:row(od,0),attack:row(od,1,0,2),death:row(od,1,2,4)}}),
-    ...(imgs.cz_npc?{wierz:row('cz_npc',0,0,4,'npc'),bartosz:row('cz_npc',1,0,4,'npc'),wolch:row('cz_npc',2,0,4,'npc'),boginka_lure:row('cz_npc',3,0,2),
-      boginka:imgs.pani_lasu?(()=>{const m=(c,r)=>procFrame(imgs.pani_lasu,c*64,r*64,64,64);return{walk:[0,1,2,3].map(c=>m(c,0)),attack:[m(0,1),m(1,1)],death:[m(2,1),m(3,1)],sheet:1}})():{walk:row('cz_npc',3,2,4),attack:row('cz_npc',3,3,4),death:imgs.cz_en_b?row('cz_en_b',1,2,4):row(vu,1,2,4),sheet:1}}:{
-      wierz:row(an,3,0,4,'npc'),bartosz:row(ha,0,0,4,'npc'),wolch:row(an,2,0,4,'npc'),boginka_lure:row(an,3,0,2),boginka:{walk:row(vu,2),attack:row(vu,3,0,2),death:row(vu,3,2,4)}}),
-    // Cumlin (chapter II boss): 64 px cells, 4 columns x 7 rows (walk, idle, slam, sweep, tell, rage, death); cumlin_fx: 32 px cells, 4x4
-    ...(imgs.cumlin?(()=>{const m=(c,r)=>procFrame(imgs.cumlin,c*64,r*64,64,64,'thin'),rw=r=>[0,1,2,3].map(c=>m(c,r)),dth=rw(6);return{cumlin:{walk:rw(0),idle:rw(1),slam:rw(2),sweep:rw(3),tell:rw(4),rage:rw(5),death:dth,hurt:[dth[1]],sheet:1}}})():{}),
-    ...(imgs.cumlin_fx?(()=>{const m=(c,r)=>procFrame(imgs.cumlin_fx,c*32,r*32,32,32,'fx'),rw=r=>[0,1,2,3].map(c=>m(c,r));return{cumlinFx:{shards:rw(0),dust:rw(1),drips:rw(2),wave:rw(3)}}})():{}),
-    // Leszy (K8) and the Strzyga Mother (K9, second soul K9b): 64 px cells, 2x3 grid
-    ...(imgs.leszy?(()=>{const m=(img,c,r)=>procFrame(imgs[img],c*64,r*64,64,64,'thin');return{
-      leszy:{walk:[m('leszy',0,0),m('leszy',1,0),m('leszy',2,0),m('leszy',3,0)],summon:[m('leszy',0,1)],strike:[m('leszy',1,1)],merge:[m('leszy',2,1)],attack:[m('leszy',1,1),m('leszy',1,1)],death:[m('leszy',2,1),m('leszy',3,1)],sheet:1},
-      strzyga:{walk:[m('strzyga',0,0),m('strzyga',1,0)],scream:[m('strzyga',0,1)],slash:[m('strzyga',1,1)],burst:[m('strzyga',0,2)],attack:[m('strzyga',1,1),m('strzyga',1,1)],death:[m('strzyga',0,2),m('strzyga',1,2)],
-        ...(imgs.strzyga_b?{crawl:[m('strzyga_b',0,0),m('strzyga_b',1,0)],leap:[m('strzyga_b',0,1)],land:[m('strzyga_b',1,1)],raise:[m('strzyga_b',0,2)],roar:[m('strzyga_b',1,2)]}:{crawl:[m('strzyga',0,0),m('strzyga',1,0)],leap:[m('strzyga',1,1)],land:[m('strzyga',1,1)],raise:[m('strzyga',0,1)],roar:[m('strzyga',0,1)]}),sheet:1}}})():{}),
-    }:{}),
-    ...(has('core')?{
-    boss:{walk:row('boss_zrost',0,0,4,null,64),attack:[row('boss_zrost',1,1,2,null,64)[0],row('boss_zrost',1,0,1,null,64)[0]],death:row('boss_zrost',3,0,4,null,64)},
-    golem:imgs.golem_a&&imgs.golem_b?{walk:[1,2,3,4].flatMap(r=>row('golem_a',r)),idle:row('golem_a',5),slam:row('golem_b',2,0,2),atk:[0,1,2,3,4].flatMap(r=>row('golem_b',r))}:{walk:row(an,0),slam:row(an,1,0,2),idle:row(an,1,2,4)},
-    tharm:row(an,5,0,4,'ghost'),
-    fx:{slash:row(fx,0,0,4,'fx'),spin:row(fx,1,0,4,'fx'),nova:row(fx,2,0,4,'fx'),inferno:row(fx,3,0,4,'fx'),spikes:row(fx,4,0,4,'fx')},
-    pick:{1:pick[0],2:pick[1],5:pick[2],c:pick[3]}
+    boginka_lure:row('cz_npc',3,0,2),
+    boginka:(()=>{const m=(c,r)=>procFrame(imgs.pani_lasu,c*64,r*64,64,64);return{walk:[0,1,2,3].map(c=>m(c,0)),attack:[m(0,1),m(1,1)],death:[m(2,1),m(3,1)],sheet:1}})()
     }:{})
   };
   // New mob models (12.11.2026): one sheet per enemy, 4 columns x 2 rows of 256 px (row 0 walk, row 1: two attack frames + two death frames); on-screen size matches the old sheets
   for(const g in MOB_GROUPS)if(has(g))for(const k of MOB_GROUPS[g].concat(MOB_GUEST[g]||[])){const S_='mob_'+k;if(!imgs[S_])continue;if(mobyNowy(imgs[S_])){anims[k]=mobyArkusz(imgs[S_],k,k==='drowner'?imgs.mob_drowner_up:null);continue}const kd=k==='wraith'||k==='wisp'?'propc':undefined;
     if(k==='glz_fx')anims.glzFx={fly:row(S_,0,0,4,'fx'),splash:[...row(S_,2,0,4,'fx'),...row(S_,3,0,4,'fx')]};
     else if(k==='glizzard')anims.glizzard={walk:row(S_,0),idle:row(S_,1),tell:row(S_,2),attack:[row(S_,3,1,2)[0],row(S_,3,2,3)[0]],hurt:row(S_,4,0,2),death:row(S_,4,2,4),curl:row(S_,5,0,2),sheet:1};
-    else if(k==='drowner')anims.drowner={rise:row(S_,0,0,2),walk:row(S_,0,2,4),attack:row(S_,1,0,2),death:row(S_,1,2,4),sheet:1};
     else anims[k]={walk:row(S_,0,0,4,kd),attack:row(S_,1,0,2,kd),death:row(S_,1,2,4,kd),sheet:1}}
   {const B=mobyBossowie(imgs);if(has('core')&&B.boss)anims.boss=B.boss;if(has('r4'))for(const k of ['leszy','strzyga'])if(B[k])anims[k]=B[k]}
   // NPC models (12.11.2026): one sheet per character, 4 columns x 256 px (frames 0-2 idle, frame 3 = dead/gone), in the group of the act where they live
   const NPC_GROUPS={'core':['chojrak','marga','elder','wit','nawoj'],'r2':['mila','tharm','rudna'],'r3':['heri','izolda','ottokar','aurel','seweryna'],'r4':['wierz','bartosz','wolch','dobromir'],'r5':['skryba','straznik','pieczetnik','lucjan'],'r6':['ambrozy','wieslawa'],'r7':['wolch']};
-  for(const g in NPC_GROUPS)if(has(g))for(const k of NPC_GROUPS[g])if(imgs['npc_'+k])anims[k]=row('npc_'+k,0,0,4,k==='tharm'?'ghost':'npc');
-  // old one-piece hero (protagonist_a/b): only a fallback behind heroD, so its frames are built on first use, not at start (5.11.2026: ~35 MB of canvases)
-  if(has("core"))Object.defineProperty(anims,'hero',{configurable:true,enumerable:false,get(){const v={idle_down:row(ha,0),walk_down:row(ha,1),walk_up:row(ha,2),walk_side:row(ha,3),roll:row(ha,4),hurt:row(ha,5,0,2),
-      swing_side:row(hb,0),swing_down:row(hb,1),swing_up:row(hb,2),death:row(hb,3).concat(row(hb,4,0,2)),idle_up:row(hb,5,0,2),idle_side:row(hb,5,2,4)};Object.defineProperty(anims,'hero',{value:v,writable:true,configurable:true,enumerable:false});return v}});
+  for(const g in NPC_GROUPS)if(has(g))for(const k of NPC_GROUPS[g])if(imgs['npc_'+k]){anims[k]=row('npc_'+k,0,0,4,k==='tharm'?'ghost':'npc');/* zmarly juz nie swieci */if(['elder','wit','izolda','ottokar'].includes(k))anims[k][3].n.emissive.setHex(0)}
   // Return to the same grip and blade length after every attack/deflection.
   fixHeroD(anims.heroD,imgs);
   return anims;
@@ -303,20 +197,19 @@ function attackCue(e){if(e.dead||e.rise>0||e.stun>0||e.frozen>0||e.trans>0)retur
   return enemyWinding(e)?(e.sw>0&&e.red?(SETT.contrast?'y':'r'):'w'):null}
 function setFrame(mesh,fr,mode){if(!fr)return;
   if(mode==='p2'&&!fr.p2){const m=fr.n.clone();if(fr.n.map){m.map=recolorTex(fr.n.map);if(m.emissiveMap)m.emissiveMap=m.map}fr.p2=m}
-  const STT={sg:[0x8aff5a,.55],so:[0xff9a40,.6],sb:[0xe03048,.4],sc:[0x9adcff,.5],sh:[0x7a62d8,.45],se:[0xa8d8cf,.5]};if(STT[mode]&&!fr[mode]){const m=fr.n.clone(),s=STT[mode];m.color.setHex(s[0]);if(m.emissive){m.emissive.setHex(s[0]);if(!PLYN)m.emissiveMap=fr.n.map;m.emissiveIntensity=PLYN?s[1]*.35:s[1]}if(mode==='sh'||mode==='se'){m.transparent=true;m.opacity=mode==='se'?.72:.6;m.depthWrite=false}fr[mode]=m}
+  const STT={sg:[0x8aff5a,.55],so:[0xff9a40,.6],sb:[0xe03048,.4],sc:[0x9adcff,.5],sh:[0x7a62d8,.45],se:[0xa8d8cf,.5]};if(STT[mode]&&!fr[mode]){const m=fr.n.clone(),s=STT[mode];m.color.setHex(s[0]);if(m.emissive){m.emissive.setHex(s[0]);m.emissiveIntensity=(s[1]*.35)}if(mode==='sh'||mode==='se'){m.transparent=true;m.opacity=mode==='se'?.72:.6;m.depthWrite=false}fr[mode]=m}
   if((mode==='w'||mode==='r'||mode==='y')&&!fr[mode]){const m=fr.n.clone(),color=mode==='r'?0xff694b:mode==='y'?0xffdf62:0xffe1b0;
-    m.color.setHex(color);if(m.emissive){m.emissive.setHex(color);if(!PLYN)m.emissiveMap=fr.n.map;m.emissiveIntensity=PLYN?(mode==='w'?.24:.36):/* 26.11 autor: +20% */mode==='w'?.7:.85}if(!PLYN)m.fog=false;fr[mode]=m}/* 26.11 (autor: przyciecia przed atakami): z PLYN podswietlenie nie zmienia mgly ani map, wiec karta nie kompiluje nowego shadera w walce */
-  if(mode==='impact'&&!fr.impact){void fr.f;const m=combatVisualBuild(()=>fr.n.clone());m.color.setHex(PLYN?0xd8bca4:0xffd9be);if(m.emissive){m.emissive.setHex(0x7a3020);m.emissiveIntensity=PLYN?.12:.38;if(!PLYN)m.emissiveMap=fr.n.map}fr.impact=m}
+    m.color.setHex(color);if(m.emissive){m.emissive.setHex(color);m.emissiveIntensity=(mode==='w'?.24:.36)}fr[mode]=m}/* 26.11 (autor: przyciecia przed atakami): z PLYN podswietlenie nie zmienia mgly ani map, wiec karta nie kompiluje nowego shadera w walce */
+  if(mode==='impact'&&!fr.impact){void fr.f;const m=combatVisualBuild(()=>fr.n.clone());m.color.setHex(0xd8bca4);if(m.emissive){m.emissive.setHex(0x7a3020);m.emissiveIntensity=.12;}fr.impact=m}
   mesh.material=(mode&&fr[mode])||fr.n;if(mesh.userData.groundContact)settleProp(mesh);if(fr.d)mesh.customDistanceMaterial=fr.d}
 
 const at=(anim,t,fps,loop=true)=>anim[loop?Math.floor(t*fps)%anim.length:Math.min(anim.length-1,Math.floor(t*fps))];
 
 let heroMesh,margaMesh;
-// Znacznik pod stopami gracza: miekka ciepla plama swiatla bez krawedzi (16.11.2026: zamiast pierscienia z trzema widocznymi strefami), zeby bohater nie ginal w tlumie. ?heromark=0 wylacza.
-const HERO_MARK_ON=nbParam('heromark')!=='0';
+// Znacznik pod stopami gracza: miekka ciepla plama swiatla bez krawedzi (16.11.2026: zamiast pierscienia z trzema widocznymi strefami), zeby bohater nie ginal w tlumie.
 const heroMarks=(()=>{const c=canvas(128,128),g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);for(let i=0;i<=16;i++){const r=i/16;gr.addColorStop(r,'rgba(255,255,255,'+(.6*Math.exp(-r*r*4.2)*(1-r*r)).toFixed(3)+')')}g.fillStyle=gr;g.fillRect(0,0,128,128);const t=texFrom(c);t.magFilter=t.minFilter=THREE.LinearFilter;
  return [0xffbd72,0xf4b4d2].map(col=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:t,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.5,fog:false}));m.visible=false;m.renderOrder=-2;m.frustumCulled=false;scene.add(m);return m})})();
-function heroMark(i,p){const m=heroMarks[i];if(!HERO_MARK_ON||!p||p.dead||!S||S.phase!=='play'){m.visible=false;return}m.visible=true;m.position.set(p.x/16,.045,p.y/16);const s=2.35+(p.roll>0?.3:0);m.scale.set(s,1,s);m.material.opacity=(SETT.flash?.4:.3)*(p.inv>0&&p.roll<=0?.7:1)}
+function heroMark(i,p){const m=heroMarks[i];if((!p)||p.dead||!S||S.phase!=='play'){m.visible=false;return}m.visible=true;m.position.set(p.x/16,.045,p.y/16);const s=2.35+(p.roll>0?.3:0);m.scale.set(s,1,s);m.material.opacity=(SETT.flash?.4:.3)*(p.inv>0&&p.roll<=0?.7:1)}
 const MAXB=420;const blobs=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:contactTex,transparent:true,depthWrite:false}),MAXB);scene.add(blobs);
 const wispGlow={1:'#7fd0ff',2:'#9ef0a0',5:'#ff6b6b',c:'#e0b84a'};for(const k in wispGlow)wispGlow[k]=new THREE.MeshBasicMaterial({map:glowC(wispGlow[k]),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.55});
 const glowGeo=new THREE.PlaneGeometry(.7,.7);
@@ -341,7 +234,7 @@ const postMat=new THREE.ShaderMaterial({uniforms:{tD:{value:rt.texture},uSh:{val
     if(hq>.5&&useB<.5){vec3 bl=vec3(0.);for(int k=0;k<16;k++){float a=float(k)*.3927;float rr=(k<8?3.5:8.)*u;vec3 s=texture2D(tD,vUv+vec2(cos(a),sin(a))*rr/res).rgb;bl+=max(s-vec3(.5),vec3(0.))*(k<8?1.:.7);}c+=bl/13.6*.34;}
     c+=sk*.07;float l=dot(c,vec3(.2126,.7152,.0722));c*=mix(mix(vec3(1.),cold,.5),mix(vec3(1.),warm,.35),smoothstep(.08,.65,l));
     c=pow(max(c,vec3(0.)),vec3(.97));c=c*(1.05+.15*c)/(1.+.25*c);{float l2=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l2),c,gSat);c*=mix(gSh,gHi,smoothstep(.04,.5,l2));c=max((c-.18)*gCon+.18,vec3(0.));}
-    float vignette=1.-smoothstep(${KLIMAT_ON?'.3,.8':'.36,.82'},length((vUv-.5)*vec2(1.05,.95)));c*=mix(${KLIMAT_ON?'.56':'.72'},1.,vignette);if(grain>0.){float gn=fract(sin(dot(gl_FragCoord.xy+floor(gtm*24.)*vec2(17.13,9.71),vec2(12.9898,78.233)))*43758.5453)-.5;c+=gn*grain*(.4+.6*smoothstep(0.,.45,dot(c,vec3(.333))));}
+    float vignette=1.-smoothstep(${'.3,.8'},length((vUv-.5)*vec2(1.05,.95)));c*=mix(${'.56'},1.,vignette);if(grain>0.){float gn=fract(sin(dot(gl_FragCoord.xy+floor(gtm*24.)*vec2(17.13,9.71),vec2(12.9898,78.233)))*43758.5453)-.5;c+=gn*grain*(.4+.6*smoothstep(0.,.45,dot(c,vec3(.333))));}
     c=mix(c,vec3(c.r*1.2+.15,c.g*.5,c.b*.5),hurt);c=mix(c,c*2.4+vec3(.16,.19,.27),flash);
     if(hq>.5)c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c*bri,1.);}`});
 filmUniforms=postMat.uniforms;

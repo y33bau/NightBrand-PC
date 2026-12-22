@@ -5,7 +5,7 @@ let STORYMODE=true;try{STORYMODE=localStorage.getItem('pn_story')!=='0'}catch(e)
 const chWon=c=>!!((SETT.save['s'+c]&&SETT.save['s'+c].win)||(SETT.save['a'+c]&&SETT.save['a'+c].win));
 // kampania: 1,2,6(port),3,4,5. Rozdzial jest otwarty po wygraniu poprzedniego; kto gral Zlotogrod przed dodaniem portu, zachowuje do niego dostep.
 const chLocked=c=>{if(!STORYMODE||c===1)return false;if(chWon(chPrev(c))||chWon(c))return false;return !(c===3&&(SETT.save.s3||SETT.save.a3||chWon(2)&&[4,5].some(chWon)))};
-let heavyPress=false,signPress=false,mouseL=false,mouseR=false,mouseX=0,mouseY=0,mouseT=-99,tAtk=false,tBlock=false;
+let heavyPress=false,mouseL=false,mouseR=false,mouseX=0,mouseY=0,mouseT=-99,tAtk=false,tBlock=false;
 const SL={regen:35/* 24.11.2026 (autor): +10% regeneracji staminy, bylo 32 */,delay:.55,roll:20,blockRegen:.25,stepCost:8,
   mana:{max:60,regen:2.5,delay:.75,onHit:1,onParry:0,onKill:0,hitGap:.5},
   shot:{iceDmg:16,perL:2,targets:[3,4,6],iceR:8,fireDmg:[30,36,42],fireR:[34,38,42],fireHit:9,splash:.5},
@@ -68,17 +68,17 @@ function attackHit(a){const P=a.kind==='h'?SL.heavy:SL.light,R=P.range*(S.zab&&a
   ftCrit=false;ftHeavy=false;ftMelee=false;DSRC='';
   if(S.zab){S.zTag=null;if(a.kind==='h')S.zWhirlBest=Math.max(S.zWhirlBest||0,S.zWhirlN||0);if(hits>0){S.zHits++;S.zCombo=Math.min(S.pk.zCap,(S.zCombo||0)+.03);S.zT=S.pk.zDecay}}
   if(hits>0&&!(S.manaHitCd>0)&&SL.mana.onHit>0){gainMana(SL.mana.onHit);S.manaHitCd=SL.mana.hitGap}
-  const c=Math.cos(ang),s=Math.sin(ang),trail=COMBAT_TRAIL[encLevel()[0]]||embTrail(),visualSize=swordVisualSize(a.kind);
-  if(S.kat&&katSlashFx(a,c,s,R,visualSize)){}else if(WEAPON_FX_ON)emitWeaponSlash(a,c,s,R);else if(S.zab&&zabSlashFx(a,c,s,R,visualSize)){}else if(!skAdd('slash',.26,pl.x+c*R*.55,pl.y+s*R*.55,.6,visualSize*1.1,'bill',-screenAng(c,s),trail)){if(!trail||!emitCombatEffect(trail,pl.x+c*R*.12,pl.y+s*R*.12,visualSize,-screenAng(c,s)))addVfx(A.fx.slash,.26,pl.x+c*R*.55,pl.y+s*R*.55,.6,visualSize,'bill',-screenAng(c,s))}
+  const c=Math.cos(ang),s=Math.sin(ang),visualSize=swordVisualSize(a.kind);
+  if(S.kat&&katSlashFx(a,c,s,R,visualSize)){}else emitWeaponSlash(a,c,s,R);
   {const en=ENCH.filter(k=>S.sk[k]);if(en.length)for(let i=0;i<16;i++){const t=ang+rnd(-arc,arc),rr=rnd(10,R),k=en[i%en.length];S.parts.push({k:'e',x:pl.x+Math.cos(t)*rr,y:pl.y+Math.sin(t)*rr,z:rnd(8,18),vx:0,vy:0,vz:rnd(4,12),c:Math.random()<.6?ENC[k].col:ENC[k].col2,life:rnd(.2,.45)})}}
   if(crit){pl.riposte=0;const wdp=waveDmg*.8,wg=new Set();launchWave(a,ang,wdp,0,wg);const ec=sk('echo');if(ec>=1){launchWave(a,ang-.28,wdp*(ec>=3?1.2:1),1,wg);if(ec>=2)launchWave(a,ang+.28,wdp*(ec>=3?1.2:1),1,wg)}if(hits)ftInfo((EN?'Critical hit!':'Cios krytyczny!'))}
   else if(hits&&a.kind==='l'&&sk('zryw')){S.hitN=(S.hitN||0)+1;if(S.hitN>=ZRYW_N[sk('zryw')]){S.hitN=0;launchWave(a,ang,waveDmg)}}
-  if(hits){S.hitstop=PLYN?0:(a.kind==='h'?.09:crit?.12:.045);shake(a.kind==='h'?.25:.1,.1);if(crit)play('katana',0)}
+  if(hits){S.hitstop=0;shake(a.kind==='h'?.25:.1,.1);if(crit)play('katana',0)}
   if(a.wick>0)milStrip(a.wick,ang);
   if(a.echo)dzwEcho(a,twinBase,ang)}
 // fala cięcia: nagroda za parowanie, leci przed siebie i przebija wszystkich wrogów na swojej drodze (raz każdego)
 function launchWave(a,ang,base,quiet,grp){ /* 16.11.2026 (zgoda autora): fale -10% obrazen; grp = wspolny zbior trafionych dla fal z jednej riposty */const W0=a.kind==='h'?SL.wave.h:SL.wave.l,zs=sk('fala'),W=Object.assign({},W0,{life:W0.life*(1+.15*zs),r:W0.r*(1+.15*zs),size:W0.size*(1+.08*zs),dmg:W0.dmg*(1+FALA_B[sk('fala')])*(brOn('wav')?1.3:1)*(brHalf('wav')?1.12:1)}),c=Math.cos(ang),s=Math.sin(ang);{const wk=brOn('wav')?'rush':sk('fala')>=3?'wave2':'wave1',wf=skFrames(wk);if(wf)addVfx(wf,W.life,pl.x+c*14,pl.y+s*14,.6,W.size*1.05,'bill',-screenAng(c,s));else addVfx(A.fx.slash,W.life,pl.x+c*14,pl.y+s*14,.6,W.size,'bill',-screenAng(c,s))}
-  if(WEAPON_FX_ON){const f=S.vfx[S.vfx.length-1];f.h=1.55;f.size=Math.min(1.2,f.size*.72);f.weaponAspect=.74}
+  {const f=S.vfx[S.vfx.length-1];f.h=1.55;f.size=Math.min(1.2,f.size*.72);f.weaponAspect=.74}
   (S.waves=S.waves||[]).push({f:S.vfx[S.vfx.length-1],x:pl.x+c*14,y:pl.y+s*14,vx:c*W.speed,vy:s*W.speed,t:W.life,r:W.r,dmg:base*W.dmg,hit:new Set(),grp});play('katana',0);shake(.12,.1);padRumble(.4,.7,160);
   if(!quiet)ftInfo((EN?'Slash wave':'Fala cięcia'))}
 function waveTick(dt){if(!S.waves||!S.waves.length)return;for(let i=S.waves.length-1;i>=0;i--){const w=S.waves[i];w.t-=dt;w.x+=w.vx*dt;w.y+=w.vy*dt;if(w.f){w.f.x=w.x;w.f.y=w.y}
@@ -103,11 +103,11 @@ function slashUpdate(dt,p2){
   // attack button: a tap is a light blow (chains into a combo of three), holding it charges a heavy blow
   if(heavyPress){heavyPress=false;if(!pl.atk&&!pl.block&&!(pl.broken>0))startAttack('h')}
   const held=keys.j||mouseL||tAtk||PAD.atk,cc=true;
-  if(held&&!pl.atkHeld){pl.atkHeld=true;pl.charge=0;if(PLYN){pl.pressHit=0;if(pl.atk){if(pl.atk.kind==='l')pl.queue=true;pl.pressHit=1}else if(!pl.block&&!(pl.broken>0)){startAttack('l',pl.comboT>0?pl.nextCombo:0);pl.pressHit=1}}}
-  if(pl.atkHeld){if(held){const lt=PLYN&&pl.atk&&pl.atk.kind==='l';if((!pl.atk||lt)&&!pl.block)pl.charge+=dt;pl.charging=cc&&pl.charge>.18&&(!pl.atk||lt)&&!pl.block;
+  if(held&&!pl.atkHeld){pl.atkHeld=true;pl.charge=0;pl.pressHit=0;if(pl.atk){if(pl.atk.kind==='l')pl.queue=true;pl.pressHit=1}else if(!pl.block&&!(pl.broken>0)){startAttack('l',pl.comboT>0?pl.nextCombo:0);pl.pressHit=1}}
+  if(pl.atkHeld){if(held){const lt=pl.atk&&pl.atk.kind==='l';if((!pl.atk||lt)&&!pl.block)pl.charge+=dt;pl.charging=cc&&pl.charge>.18&&(!pl.atk||lt)&&!pl.block;
       if(pl.charging&&Math.random()<dt*30)S.parts.push({k:'e',x:pl.x+rnd(-8,8),y:pl.y+rnd(-3,3),z:rnd(6,20),vx:0,vy:0,vz:rnd(6,14),c:pl.charge>=hvCharge()?'#ffb347':'#d8cfb8',life:.3});
       if(cc&&pl.charge>=hvCharge()&&!pl.block&&(!pl.atk||(lt&&pl.atk.stage==='rec'))){pl.atkHeld=false;pl.charging=false;pl.queue=false;pl.pressHit=0;pl.atk=null;startAttack('h',0,true)}}
-    else{pl.atkHeld=false;pl.charging=false;if(PLYN&&pl.pressHit){pl.pressHit=0}else if(pl.atk){if(pl.atk.kind==='l'&&(PLYN||pl.atk.stage!=='wind'))pl.queue=true}else if(!pl.block)startAttack('l',pl.comboT>0?pl.nextCombo:0)}}
+    else{pl.atkHeld=false;pl.charging=false;if(pl.pressHit){pl.pressHit=0}else if(pl.atk){if((pl.atk.kind==='l'))pl.queue=true}else if(!pl.block)startAttack('l',pl.comboT>0?pl.nextCombo:0)}}
   if(SETT.oneHand&&!pl.atk&&!pl.block&&!pl.charging&&nearest(pl.x,pl.y,SL.light.range+8)&&pl.sta>=attackCost('l'))startAttack('l',pl.comboT>0?pl.nextCombo:0);
   if(pl.comboT>0)pl.comboT-=dt;
   const a=pl.atk;if(!a)return;const P=a.kind==='h'?SL.heavy:SL.light;a.t-=dt*atkRate(a);
@@ -270,10 +270,6 @@ const FXC={};
 function fxFrames(name,row,n=4){const key=name+row;if(FXC[key])return FXC[key];const im=typeof IMGS!=='undefined'&&IMGS&&IMGS[name];if(!im)return null;const cw=name==='fx_kat'?313:256,ch=256,s2=Math.max(cw,ch),out=[];
  for(let i=0;i<n;i++){const c=document.createElement('canvas');c.width=c.height=s2;c.getContext('2d').drawImage(im,i*cw,row*ch,cw,ch,(s2-cw)/2,(s2-ch)/2,cw,ch);const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;out.push({n:new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,depthWrite:false,depthTest:false,side:THREE.DoubleSide,fog:false})})}return FXC[key]=out}
 function zfx(name,row,dur,x,y,h,size,mode,rot){const fr=fxFrames(name,row);if(!fr)return null;addVfx(fr,dur,x,y,h,size,mode||'bill',rot||0);return S.vfx[S.vfx.length-1]}
-function zabSlashFx(a,c,s,R,vs,ox=pl.x,oy=pl.y){const tr=COMBAT_TRAIL[encLevel()[0]]||embTrail()||undefined;
- if(a.kind==='h')return !!(skAdd('z_ciezki',.34,ox,oy,.13,R/16*1.1,'ground',0,tr)||zfx('fx_zab',2,.34,ox,oy,.13,R/16*1.1,'ground',0));
- if(a.combo===4)return !!(skAdd('z_fin',.24,ox+c*R*.6,oy+s*R*.6,.6,vs*1.3,'bill',0,tr)||zfx('fx_zab',1,.24,ox+c*R*.6,oy+s*R*.6,.6,vs*1.3,'bill',0));
- return !!(skAdd('z_lekki',.22,ox+c*R*.55,oy+s*R*.55,.6,vs*1.15,'bill',-screenAng(c,s),tr)||zfx('fx_zab',0,.22,ox+c*R*.55,oy+s*R*.55,.6,vs*1.15,'bill',-screenAng(c,s)))}
 function skTickCommon(dt){pl.block=false;pl.parryT=0;pl.atkHeld=false;pl.charging=false;pl.queue=false;heavyPress=false;pl.staDelay=Math.max(0,pl.staDelay-dt);for(const k of ['parryHealCd','parryCd','riposte','dance'])if(pl[k]>0)pl[k]=Math.max(0,pl[k]-dt);waveTick(dt)}
 function skPrep(){pl.block=false;pl.blockT=0;pl.parryT=0;pl.atkHeld=false;pl.charging=false;pl.queue=false;pl.comboT=0}
 function endSk(kind){const a=pl?.atk;if(!a||a.kind!==kind)return;if(kind==='hook')hookClear(a);pl.atk=null;pl.swingT=0;pl.queue=false;pl.atkHeld=false;pl.charging=false}
@@ -287,7 +283,7 @@ function lungeHits(a){const dmg=skDmg(SL.light.dmg[0])*LUNGE.mul[a.L-1],tx=pl.x+
   if(along<-14||along>20||side>LUNGE.hitR+e.r)continue;a.hit.add(e);const big=BIG.has(e.type)||e.type==='collector',sx=ex*a.dy-ey*a.dx>=0?1:-1,kx=big?a.dx:a.dx*.55+a.dy*sx*.85,ky=big?a.dy:a.dy*.55-a.dx*sx*.85;
   if(!damageEnemy(e,dmg,kx,ky,big?.3:LUNGE.knock,'sk:wypad'))continue;n++;if(!a.st.has(e)){a.st.add(e);supportEnchant(e,a,false);applyEnchants(e,a,false)}
   if(!e.dead){if(big)breakPoise(e,8);else slashStagger(e,.45,true)}swordSparks(e.x,e.y,'#ffd2a0',10);blood(e.x,e.y,6,a.dx,a.dy)}}finally{ftMelee=oldM;ftHeavy=oldH;ftCrit=oldC}
- if(n){play('bladeHeavy',.05);shake(.1,.12);if(!a.hitStop){a.hitStop=1;S.hitstop=Math.max(S.hitstop||0,PLYN?0:.045)}}}
+ if(n){play('bladeHeavy',.05);shake(.1,.12);if(!a.hitStop){a.hitStop=1;S.hitstop=Math.max(S.hitstop||0,0)}}}
 function lungeTick(dt){const a=pl.atk;if(pl.dead||pl.broken>0){endSk('wypad');return}skTickCommon(dt);
  if(a.stage==='wind'){a.t-=dt;if(a.t<=0){a.stage='dash';a.at=0;play('swing',0);skAdd('r_wypad',.32,pl.x+a.dx*LUNGE.dist*.5,pl.y+a.dy*LUNGE.dist*.5,.7,LUNGE.dist/29.4,'bill',-screenAng(a.dx,a.dy));for(let i=0;i<10;i++)S.parts.push({k:'d',x:pl.x-a.dx*4+rnd(-4,4),y:pl.y-a.dy*4+rnd(-2,2),z:rnd(0,3),vx:-a.dx*rnd(20,60)+rnd(-12,12),vy:0,vz:rnd(4,14),c:'#8a7a66',life:rnd(.3,.6)})}return}
  if(a.stage==='dash'){a.at+=dt;moveBox(pl,a.dx*LUNGE.dist/LUNGE.dur*dt,a.dy*LUNGE.dist/LUNGE.dur*dt,4,3,true);lungeHits(a);
@@ -301,7 +297,7 @@ function rendCut(a){const cx=pl.x+a.dx*12,cy=pl.y+a.dy*12,dmg=skDmg(REND.dmg[a.L
  for(const e of S.enemies){if(e.dead||e.rise>0)continue;const d=Math.hypot(e.x-cx,e.y-cy);if(d<=REND.hitR+e.r)list.push([d,e])}
  list.sort((p,q)=>p[0]-q[0]);ftMelee=true;ftHeavy=false;ftCrit=false;
  try{for(const [d,e] of list.slice(0,REND.maxT)){const big=BIG.has(e.type)||e.type==='collector';if(!damageEnemy(e,dmg*finMul(e),a.dx,a.dy,.25,'sk:rend'))continue;if(!a.st.has(e)){a.st.add(e);supportEnchant(e,a,false);applyEnchants(e,a,false)}if(!e.dead){if(big)breakPoise(e,4);else slashStagger(e,.25)}}}finally{ftMelee=oldM;ftHeavy=oldH;ftCrit=oldC}
- {const vr=a.n%2?0:Math.random()*6.28;const zk=a.n%2?'z_fin':'z_lekki',zr=a.n%2?1:0;if(WEAPON_FX_ON)bindWeaponFx(skAdd(zk,.18,cx+a.dx*8,cy+a.dy*8,1.6,1.0,'bill',-screenAng(a.dx,a.dy))||zfx('fx_zab',zr,.18,cx+a.dx*8,cy+a.dy*8,1.6,1.0,'bill',-screenAng(a.dx,a.dy)));else skAdd(zk,.18,cx+a.dx*8,cy+a.dy*8,.6,1.5,'bill',vr)||zfx('fx_zab',zr,.18,cx+a.dx*8,cy+a.dy*8,.6,1.5,'bill',vr);}if(a.n%2===0)play('bladeLight',.03);shake(.05,.05)}
+ {const zk=a.n%2?'z_fin':'z_lekki',zr=a.n%2?1:0;bindWeaponFx(skAdd(zk,.18,cx+a.dx*8,cy+a.dy*8,1.6,1.0,'bill',-screenAng(a.dx,a.dy))||zfx('fx_zab',zr,.18,cx+a.dx*8,cy+a.dy*8,1.6,1.0,'bill',-screenAng(a.dx,a.dy)));}if(a.n%2===0)play('bladeLight',.03);shake(.05,.05)}
 function rendTick(dt){const a=pl.atk;if(pl.dead||pl.broken>0){endSk('rend');return}skTickCommon(dt);
  if(a.stage==='wind'){a.t-=dt;if(a.t<=0){a.stage='cut';a.at=0;a.n=0}return}
  if(a.stage==='cut'){a.at+=dt;moveBox(pl,a.dx*REND.dist/REND.dur*dt,a.dy*REND.dist/REND.dur*dt,4,3,true);const done=a.at>=REND.dur;
@@ -326,8 +322,8 @@ function hookVis(a,init){
  if(init){const hh=skFrames('k_hak'),ch=skFrames('k_lancuch'),hf=hh||fxFrames('fx_kat',0),cf=ch||fxFrames('fx_kat',1);
   if(hf){const ar=[hh?hf[0]:hf[1]];ar._sc=hf._sc;addVfx(ar,99,pl.x,pl.y,.6,.8,'bill',-screenAng(a.dx,a.dy));a.vh=S.vfx[S.vfx.length-1]}
   if(cf){addVfx([ch?cf[0]:cf[1]],99,pl.x,pl.y,.15,1,'ground',0);a.vc=S.vfx[S.vfx.length-1];if(ch){const tx=cf[0].n.map;if(tx.wrapS!==THREE.RepeatWrapping){tx.wrapS=THREE.RepeatWrapping;tx.needsUpdate=true}a.vc.chainTex=tx}}}
- if(a.vh){a.vh.x=a.hx;a.vh.y=a.hy;a.vh.t=0;if(WEAPON_FX_ON){a.vh.h=1.4;a.vh.weaponAspect=.74}}
- if(a.vc){if(WEAPON_FX_ON)a.vc.h=.7;const L=Math.hypot(a.hx-pl.x,a.hy-pl.y);a.vc.x=(pl.x+a.hx)/2;a.vc.y=(pl.y+a.hy)/2;a.vc.rot=-Math.atan2(a.hy-pl.y,a.hx-pl.x);a.vc.sx=Math.max(.05,L/32);a.vc.sy=a.vc.chainTex?.22:.3;if(a.vc.chainTex)a.vc.chainTex.repeat.x=Math.max(.25,L/46);a.vc.t=0}}
+ if(a.vh){a.vh.x=a.hx;a.vh.y=a.hy;a.vh.t=0;a.vh.h=1.4;a.vh.weaponAspect=.74;}
+ if(a.vc){a.vc.h=.7;const L=Math.hypot(a.hx-pl.x,a.hy-pl.y);a.vc.x=(pl.x+a.hx)/2;a.vc.y=(pl.y+a.hy)/2;a.vc.rot=-Math.atan2(a.hy-pl.y,a.hx-pl.x);a.vc.sx=Math.max(.05,L/32);a.vc.sy=a.vc.chainTex?.22:.3;if(a.vc.chainTex)a.vc.chainTex.repeat.x=Math.max(.25,L/46);a.vc.t=0}}
 function hookClear(a){for(const v of [a.vh,a.vc])if(v)v.t=v.dur;a.vh=a.vc=null}
 function beginHook(L){const level=Math.min(3,Math.max(1,L)),[dx,dy]=skDir();pl.fx=dx;pl.fy=dy;payActive('hook');S.hookCd=ACTIVE_CFG.hook.wait(level);S.actions.skill=(S.actions.skill||0)+1;skPrep();
  pl.atk={kind:'hook',stage:'wind',L:level,t:HOOK.wind,dx,dy,len:0,hx:pl.x,hy:pl.y,tgt:null};play('swing',0)}
@@ -363,8 +359,8 @@ function syncWhirlVisual(dt=0){const a=pl?.atk;for(let i=0;i<whirlVisualPool.len
  const ring=i===0;if(ring){if(a?.kind!=='whirl'||a.stage!=='act'){f.active=false;f.mesh.visible=false;if(skWhirlMesh)skWhirlMesh.visible=false;continue}f.elapsed=a.elapsed;f.x=pl.x;f.y=pl.y;f.kind=COMBAT_TRAIL[encLevel()[0]]||embTrail()||'steel'}else{f.elapsed+=dt;if(f.elapsed>=.22){f.active=false;f.mesh.visible=false;continue}}
  const low=SETT.quality==='low',raw=ring?Math.floor(f.elapsed/(WHIRL.duration/8))%4:Math.min(3,Math.floor(f.elapsed/.055)),frame=low?raw<2?0:2:raw;
  setWhirlVisualFrame(f,frame);let warning=false;for(const e of S.enemies)if(!e.dead&&attackCue(e)&&Math.hypot(e.x-f.x,e.y-f.y)<f.radius+e.r+12){warning=true;break}
- const m=f.mesh;m.visible=!warning;m.position.set(f.x/16,WEAPON_FX_ON?(ring?.72:.07):.13,f.y/16);m.rotation.set(-Math.PI/2,0,0);const size=f.radius*2/16*(low?.94:1);m.scale.set(size,size/Math.sin(PITCH),1);m.material.opacity=(ring?.66:.45)*(SETT.flash?1:.38)*(ring?1:1-f.elapsed/.22);
- if(ring){const wf=skFrames('whirl',f.kind==='steel'?null:f.kind),sm=skWhirl();if(wf){m.visible=false;sm.visible=!warning;sm.material=wf[frame%wf.length].n;sm.position.copy(m.position);sm.rotation.set(-Math.PI/2,0,0);const q=f.radius*2/16*(WEAPON_FX_ON?1:1.25)*(wf._sc||1);sm.scale.set(q,q/Math.sin(PITCH),1)}else sm.visible=false}
+ const m=f.mesh;m.visible=!warning;m.position.set(f.x/16,(ring?.72:.07),f.y/16);m.rotation.set(-Math.PI/2,0,0);const size=f.radius*2/16*(low?.94:1);m.scale.set(size,size/Math.sin(PITCH),1);m.material.opacity=(ring?.66:.45)*(SETT.flash?1:.38)*(ring?1:1-f.elapsed/.22);
+ if(ring){const wf=skFrames('whirl',f.kind==='steel'?null:f.kind),sm=skWhirl();if(wf){m.visible=false;sm.visible=!warning;sm.material=wf[frame%wf.length].n;sm.position.copy(m.position);sm.rotation.set(-Math.PI/2,0,0);const q=f.radius*2/16*(1)*(wf._sc||1);sm.scale.set(q,q/Math.sin(PITCH),1)}else sm.visible=false}
 }}
 
 function activeSlotsTick(dt){S.combatLock=Math.max(0,(S.combatLock||0)-dt);S.aardCd=Math.max(0,(S.aardCd||0)-dt);if(!S.activeWind)return;
@@ -462,11 +458,8 @@ function swordTick(dt,p2=false){if(!p2)navUpdate(dt);activeSlotsTick(dt);for(let
   if(gone&&p.fire&&p.ch===CH)fireballExplode(p,boom);
   if(!gone)swordSparks(p.x,p.y,p.ice?'#a2e9ff':'#ff9a43',p.ice?3:4);else S.swordShots.splice(i,1)}
 }
-let swordGlow=null;
-
-let bladeVisualKey='';
-function updateBladeTexture(k){const secondary=ENCH.find(x=>sk(x)&&x!==k)||'',key=k+':'+secondary;if(key===bladeVisualKey)return;bladeVisualKey=key;const c=canvas(64,192),g=c.getContext('2d'),col=x=>({venom:'#a6ff52',fireblade:'#ff7a1e',iceblade:'#7fd8ff',bloodblade:'#d8101c'})[x]||ENC[x].col,main=col(k);const grad=g.createLinearGradient(8,0,56,0);grad.addColorStop(0,'transparent');grad.addColorStop(.3,main+'50');grad.addColorStop(.5,main);grad.addColorStop(.7,main+'70');grad.addColorStop(1,'transparent');g.fillStyle=grad;g.beginPath();g.moveTo(32,5);g.lineTo(48,154);g.lineTo(32,184);g.lineTo(16,154);g.closePath();g.fill();g.fillStyle=main;g.strokeStyle=main;g.lineWidth=2;for(let i=0;i<7;i++){const y=30+i*20,side=i%2?1:-1,x=32+side*(4+i);g.beginPath();if(k==='iceblade'){g.moveTo(x,y);g.lineTo(x+side*10,y-10);g.lineTo(x+side*6,y+8);g.closePath();g.fill()}else if(k==='fireblade'){g.moveTo(x,y+9);g.quadraticCurveTo(x+side*17,y-3,x+side*7,y-14);g.quadraticCurveTo(x+side*3,y,x,y+9);g.fill()}else if(k==='bloodblade'){g.ellipse(x+side*3,y,2,5,-side*.4,0,Math.PI*2);g.fill()}else{g.arc(x+side*5,y,3+i%2,0,Math.PI*2);g.stroke()}}if(secondary){g.strokeStyle=col(secondary);g.lineWidth=3;g.beginPath();g.moveTo(30,28);g.lineTo(30,164);g.stroke()}const tex=new THREE.CanvasTexture(c);if(swordGlow.material.map)swordGlow.material.map.dispose();swordGlow.material.map=tex;swordGlow.material.needsUpdate=true}
-function syncSwordGlow(){if(!swordGlow){const c=canvas(32,128),g=c.getContext('2d'),a=g.createLinearGradient(0,0,32,0);a.addColorStop(0,'transparent');a.addColorStop(.42,'#ffffffaa');a.addColorStop(.5,'#fff');a.addColorStop(.58,'#ffffff55');a.addColorStop(1,'transparent');g.fillStyle=a;g.beginPath();g.moveTo(16,2);g.lineTo(28,100);g.lineTo(16,125);g.lineTo(4,100);g.closePath();g.fill();const t=new THREE.CanvasTexture(c);swordGlow=new THREE.Mesh(new THREE.PlaneGeometry(.3,1.05),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false}));swordGlow.renderOrder=5;scene.add(swordGlow)}const k=S?encLevel()[0]:null;const on=!!(k&&S.phase==='play'&&!pl.dead&&pl.roll<=0);swordGlow.visible=false;if(on&&!(S.paused||S.notice||S.choosing||S.dialog||S.shop)&&Math.random()<.14)swordSparks(pl.x+pl.fx*7,pl.y+pl.fy*5,ENC[k].col,1);return;const a=pl.atk,ang=a?.kind==='whirl'?a.angle:a&&a.kind!=='shot'?Math.atan2(pl.fy,pl.fx)+(a.stage==='wind'?-.65:a.stage==='act'?.5:.85):(Math.abs(pl.fx)>.5?(pl.fx>0?.7:Math.PI-.7):pl.fy>0?.9:-.9);swordGlow.position.set((pl.x+(a?Math.cos(ang)*9:pl.fx*6))/16,.65,(pl.y+(a?Math.sin(ang)*8:pl.fy*8+2))/16);swordGlow.quaternion.copy(cam.quaternion);swordGlow.rotateZ(-screenAng(Math.cos(ang),Math.sin(ang))-Math.PI/2);updateBladeTexture(k);swordGlow.material.color.setHex(0xffffff);swordGlow.material.opacity=(SETT.flash?.95:.5)*(.82+.18*Math.sin(clock*7));swordGlow.scale.set(a?1.7:.95,a?1.3:1,1);if(!(S.paused||S.notice||S.choosing||S.dialog||S.shop)&&Math.random()<.14)swordSparks(swordGlow.position.x*16,swordGlow.position.z*16,ENC[k].col,1)}
+// iskry z ostrza, gdy bohater ma zaklecie broni
+function syncSwordGlow(){const k=S?encLevel()[0]:null;if(k&&S.phase==='play'&&!pl.dead&&pl.roll<=0&&!(S.paused||S.notice||S.choosing||S.dialog||S.shop)&&Math.random()<.14)swordSparks(pl.x+pl.fx*7,pl.y+pl.fy*5,ENC[k].col,1)}
 
 /* 22.11.2026 (zgoda autora): reakcje zywiolow. Para zywiolow gracza (najwyzej 2, ogien z lodem sie wykluczaja) daje jeden efekt laczony. Teksty EN niezatwierdzone. */
 const RX={'fire+venom':{n:(EN?'Fumes':'Opary'),d:(EN?'a burning, poisoned enemy bursts into a cloud that poisons those nearby':'płonący i zatruty wróg wybucha chmurą, która truje sąsiadów'),c:'#c8d040'},
@@ -503,7 +496,7 @@ function applyEnchants0(e,a,crit){if(e.dead)return;const [k,L]=encLevel();if(!k)
   // the status itself
   if(!(e.pois>0||e.burn>0||e.chill>0||e.bleed>0))ftx(c.name,e.x,e.y,ftEntH(e)+.5,'i');
   if(k==='venom'){e.pois=4;e.poisD=2+L}else if(k==='fireblade'){e.burn=3;e.burnD=3+1.5*L}else if(k==='iceblade'){e.chill=2.5;e.chillMul=Math.max(.3,.6-.03*L)}else{e.bleed=3;e.bleedDmg=(3+1.5*L)*.4}
-  {const v=skAdd(k==='venom'?'poison':k==='fireblade'?'burn':k==='iceblade'?'freeze':'bleed',.5,e.x,e.y,.3,.85,'bill');if(COMBAT_POLISH_ON)bindWeaponFx(v,e)}
+  {const v=skAdd(k==='venom'?'poison':k==='fireblade'?'burn':k==='iceblade'?'freeze':'bleed',.5,e.x,e.y,.3,.85,'bill');bindWeaponFx(v,e)}
   for(let i=0;i<8;i++)S.parts.push({k:'e',x:e.x+rnd(-5,5),y:e.y+rnd(-3,3),z:rnd(6,18),vx:rnd(-14,14),vy:0,vz:rnd(8,22),c:Math.random()<.6?c.col:c.col2,life:rnd(.3,.6)});
   if(a.statusOnly)return; // Whirl applies the status only: no elemental execution, healing or boss stun.
   e.marks=(e.marks||0)+1;if(e.marks<encMarks(e))return;e.marks=0;

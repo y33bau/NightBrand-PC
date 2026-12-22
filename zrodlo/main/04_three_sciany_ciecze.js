@@ -42,9 +42,9 @@ const nbWeather=wk=>wk?`{float wk=${wk.toFixed(1)};bool wall=abs(nW0.y)<.5;float
  diffuseColor.rgb=c;}`:'';
 // 23.11.2026 (878, decyzja autora: okna i witraze): shader szyb. Tryby: 0 okno ciemne (odbicie nieba, refleksy, zaslona, brud),
 // 1 okno ze swiatlem (lampa we wnetrzu, podswietlona zaslona, szprosy pod swiatlo, migotanie), 2 witraz (bordiura, medalion, olow),
-// 3 rozeta (czworolist, zloty srodek). Detale gasna, gdy okno jest male na ekranie (lod). ?okna=0 = stare plaskie szyby.
+// 3 rozeta (czworolist, zloty srodek). Detale gasna, gdy okno jest male na ekranie (lod).
 // Ziarno okna: atrybut nbSeed (siatki scalone) albo polozenie siatki (modelMatrix). Czas: NB_WIN_T (17_render).
-const NB_WIN=nbParam('okna')!=='0',NB_WIN_T={value:0};
+const NB_WIN_T={value:0};
 // cieple swiatlo okna na murze (plaszczyzna z gradientem, addytywnie)
 let NB_SPILL=null;
 function winSpillMat(){if(NB_SPILL)return NB_SPILL;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,36,2,32,36,31);
@@ -61,7 +61,7 @@ function worldSurfN(mat,key,scale,str,wk){const e=OSADA_TX[key];wk=wk||0;mat.map
 const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SC=new THREE.Vector3(1,1,1),UP=new THREE.Vector3(0,1,0);
 let ROOT=scene;
 function instanced(geo,mat,list,fn,cast=true,recv=true){const im=new THREE.InstancedMesh(geo,mat,Math.max(1,list.length));list.forEach((p,i)=>{fn(p);im.setMatrixAt(i,M4)});im.count=list.length;im.castShadow=cast;im.receiveShadow=recv;ROOT.add(im);return im}
-let LAVA_HD=null,LAVA_ALL=[];
+let LAVA_ALL=[];
 // Runda 214: woda HD (tekstura + połysk + jaśniejsze brzegi). Płytka (chodzi się po niej) jaśniejsza i bardziej zielonkawa, głęboka (blokuje) ciemna, granatowa.
 let WATER_ALL=[];
 function waterHD(li,cells,Y,RU,col,deep){if(!li||!cells||!cells.length)return null;
@@ -90,7 +90,7 @@ function shoreFX(all,draw,Y,kind,land,step){if(!all||!all.length||!draw||!draw.l
  if(pos.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.MultiplyBlending,premultipliedAlpha:true,depthWrite:false,fog:false,toneMapped:false}));m.renderOrder=1;m.castShadow=m.receiveShadow=false;m.frustumCulled=false;ROOT.add(m)}
  if(Y<-.03){const wp=[],wc=[],wi=[],lv=kind==='lava',top=lv?[.085,.055,.05]:[.34,.27,.21],bot=lv?[.46,.13,.035]:[.07,.09,.11],mid=[.2,.075,.045],yb=Y-.012;
-  for(const k of D){const [x,y]=k.split(',').map(Number);for(const [dx,dy,ax,az,bx,bz] of [[-1,0,x,y,x,y+1],[1,0,x+1,y,x+1,y+1],[0,-1,x,y,x+1,y],[0,1,x,y+1,x+1,y+1]]){const nk=(x+dx)+','+(y+dy);let t;if(!A.has(nk))t=0;else if(!D.has(nk)&&step!==undefined)t=step;else continue;if(t<=yb+.01)continue;if(DOL921&&lv&&t-yb>2)continue;/* 26.11 (924): gleboka sciana przepasci lezala w tej samej plaszczyznie co skala urwiska (cliffs) - dwie powierzchnie walczyly o piksel i migaly; zostaje sama skala urwiska */
+  for(const k of D){const [x,y]=k.split(',').map(Number);for(const [dx,dy,ax,az,bx,bz] of [[-1,0,x,y,x,y+1],[1,0,x+1,y,x+1,y+1],[0,-1,x,y,x+1,y],[0,1,x,y+1,x+1,y+1]]){const nk=(x+dx)+','+(y+dy);let t;if(!A.has(nk))t=0;else if(!D.has(nk)&&step!==undefined)t=step;else continue;if(t<=yb+.01)continue;if(lv&&t-yb>2)continue;/* 26.11 (924): gleboka sciana przepasci lezala w tej samej plaszczyznie co skala urwiska (cliffs) - dwie powierzchnie walczyly o piksel i migaly; zostaje sama skala urwiska */
    const b=wp.length/3;if(lv){const ym=yb+Math.min(.22,(t-yb)*.4);wp.push(ax,yb,az,bx,yb,bz,ax,ym,az,bx,ym,bz,ax,t,az,bx,t,bz);const hv=(px,pz)=>{const q=Math.sin(px*12.9898+pz*78.233)*43758.5453;return .78+.4*(q-Math.floor(q))},ha=hv(ax,az),hb=hv(bx,bz),mu=(c,h)=>c.map(v=>v*h);/* 24.11.2026 (grafik): sciana misy lawy nie jest jednolita plama: kazdy wierzcholek ma inna jasnosc skaly */wc.push(...mu(bot,ha),...mu(bot,hb),...mu(mid,ha),...mu(mid,hb),...mu(top,ha),...mu(top,hb));wi.push(b,b+1,b+2,b+1,b+3,b+2,b+2,b+3,b+4,b+3,b+5,b+4)}else{wp.push(ax,yb,az,bx,yb,bz,ax,t,az,bx,t,bz);wc.push(...bot,...bot,...top,...top);wi.push(b,b+1,b+2,b+1,b+3,b+2)}}}
   if(wp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));g.setAttribute('color',new THREE.Float32BufferAttribute(wc,3));g.setIndex(wi);
    const m=new THREE.Mesh(g,lv?new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false}):new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));m.castShadow=false;m.receiveShadow=true;ROOT.add(m)}}
@@ -118,8 +118,6 @@ function lavaHD(li,cells,Y,RU,opt={}){if(!li||!cells.length)return null;if(!opt.
  let halo=null;if(hp.length&&!opt.soft){const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(hc,3));hg.setIndex(hi);
   halo=new THREE.Mesh(hg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));halo.renderOrder=2;halo.castShadow=halo.receiveShadow=false;ROOT.add(halo)}
  if(!opt.soft)shoreFX(cells,cells,Y+.012,CH===3?'rot':'lava',true);const o={ch:CH,tex:lt,etex:et,mat,halo,spd:opt.spd||1};LAVA_ALL.push(o);return o}// lawa HD (CC0, Stunt Rally / Nobiax): jedna płaszczyzna z teksturą w przestrzeni świata, bez siatki kafli
-const lavaC=canvas(64,64),lavaG=lavaC.getContext('2d'),lavaTex=texFrom(lavaC,true);let lavaFrames=[],lavaFrame=-1;
-const waterC=canvas(64,64),waterG=waterC.getContext('2d'),waterTex=texFrom(waterC,true);let waterFrames=[],waterFrame=-1;
 const DEC={};
 const geoT=new THREE.PlaneGeometry(2,4).translate(0,1.875,0);
-const geo64w=new THREE.PlaneGeometry(4,2).translate(0,.875,0);const geoCrypt=new THREE.PlaneGeometry(6,4.5).translate(0,2.125,0);
+

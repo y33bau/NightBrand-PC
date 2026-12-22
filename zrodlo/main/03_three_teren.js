@@ -10,18 +10,12 @@ const amb=new THREE.AmbientLight(0x5a4f78,.85);scene.add(amb);
 const hemi=new THREE.HemisphereLight(0x302848,0x1a0a06,.55);scene.add(hemi);
 const moon=new THREE.DirectionalLight(0xd0c0ff,0);moon.position.set(-6,14,-10);scene.add(moon);scene.add(moon.target);
 let filmUniforms=null;
-// Wspolny standard oprawy, indywidualna paleta kazdej mapy. ?art=0 = porownanie przed.
-// Dotychczasowy przelacznik ?art1=0 nadal pozwala porownac tylko rozdzial I.
-const ART_ON=nbParam('art')!=='0';
-const CH1_ART_ON=ART_ON&&nbParam('art1')!=='0';
-const chapterArt=(ch=CH)=>ch===1?CH1_ART_ON:ART_ON;
-// Swiatlo i glebia (runda swiatlo-pc-1): rozdzialy I-V, bez krypty. ?depth=0 = porownanie przed.
+// Swiatlo i glebia kazdego rozdzialu.
 // Wiersz: mnoznik swiatla otoczenia, nieba, ognisk, zasiegu ognisk, swiatla bohatera, jego zasiegu, kolor ziemi za mapa.
-const DEPTH_ON=nbParam('depth')!=='0';
 const DEPTH_CH={1:[.6,.72,1.75,1.35,1.22,1.15,0x262729],2:[.62,.72,1.8,1.35,1.2,1.15,0x15131a],3:[.74,.8,1.6,1.3,1.2,1.15,0x1d1a18],4:[.72,.8,1.7,1.35,1.2,1.15,0x121a16],5:[.72,.8,1.75,1.35,1.3,1.15,0x16151c]};
-const depthOn=(ch=CH)=>DEPTH_ON?DEPTH_CH[ch]||null:null;
+const depthOn=(ch=CH)=>DEPTH_CH[ch]||null;
 const ART_LIGHT={1:[0xffdfba,1.55,10.5],2:[0xffe1b9,1.4,9.5],3:[0xffe4c1,1.45,10],4:[0xcfe4db,1.5,10],5:[0xdde1f0,1.55,10.5],9:[0xd0dded,1.4,9.5]};
-const ATM={1:CH1_ART_ON?{amb:0x707784,ai:.98,hs:0x8999ae,hg:0x302622,hi:.46,fog:0x111722,fd:.0085,clear:0x080b11,mi:.22,mc:0xafbdd7,cold:0xe5ecf2,warm:0xf3dfc4}:{amb:0x65738c,ai:1,hs:0x8a9ebf,hg:0x2b1b17,hi:.42,fog:0x0b101b,fd:.010,clear:0x05070d,mi:.16,mc:0x9ebbea,cold:0xdceaff,warm:0xffeedc},
+const ATM={1:({amb:0x707784,ai:.98,hs:0x8999ae,hg:0x302622,hi:.46,fog:0x111722,fd:.0085,clear:0x080b11,mi:.22,mc:0xafbdd7,cold:0xe5ecf2,warm:0xf3dfc4}),
   2:{amb:0x5c5269,ai:.98,hs:0x5c6380,hg:0x25120c,hi:.5,fog:0x0c0910,fd:.013,clear:0x040307,mi:.18,mc:0xb6bbd5,cold:0xdce1ff,warm:0xffe5c9},
   3:{amb:0x6b6076,ai:.7,hs:0xb59a6a,hg:0x2b1921,hi:.32,fog:0x19121a,fd:.009,clear:0x0c080d,mi:.26,mc:0xc7cbe9,cold:0xe2defb,warm:0xffedcf},
   9:{amb:0x55546e,ai:.94,hs:0x566181,hg:0x1d1217,hi:.48,fog:0x090912,fd:.015,clear:0x030309,mi:.12,mc:0xaab9df,cold:0xd9e3ff,warm:0xffead7},
@@ -30,9 +24,8 @@ const ATM={1:CH1_ART_ON?{amb:0x707784,ai:.98,hs:0x8999ae,hg:0x302622,hi:.46,fog:
 // 10.11.2026: paleta rozdziału w obrazie końcowym: [barwa cieni], [barwa świateł], nasycenie, kontrast
 const GRADE={1:[[.90,.98,1.12],[1.14,1.02,.86],1.16,1.05],2:[[.98,.95,1.04],[1.15,.99,.82],1.10,1.06],3:[[.93,1.02,.93],[1.12,1.05,.84],1.06,1.05],4:[[.88,1.03,1.0],[.98,1.05,1.03],1.04,1.06],5:[[.93,.96,1.10],[1.07,1.02,.95],.94,1.09],9:[[.92,1.0,1.07],[1.05,1.02,.95],.96,1.05]};
 const DAWN=new THREE.Color(0xc0a898),TMPC=new THREE.Color(),WHITE_C=new THREE.Color(1,1,1);
-if(CH1_ART_ON)GRADE[1]=[[.94,.99,1.05],[1.07,1.01,.93],1.06,1.06];
-if(ART_ON){
- Object.assign(ATM,{
+GRADE[1]=[[.94,.99,1.05],[1.07,1.01,.93],1.06,1.06];
+Object.assign(ATM,{
   2:{amb:0x68646f,ai:.98,hs:0x737b8c,hg:0x2c211c,hi:.5,fog:0x101019,fd:.011,clear:0x06050a,mi:.21,mc:0xbcc8d7,cold:0xe3e7ef,warm:0xf5dfbd},
   3:{amb:0x777078,ai:.76,hs:0xb09d7d,hg:0x302527,hi:.36,fog:0x181519,fd:.0085,clear:0x0c0a0e,mi:.25,mc:0xd0cfdd,cold:0xe8e4ee,warm:0xf4e4c7},
   4:{amb:0x657673,ai:.94,hs:0x8ea8ad,hg:0x202a24,hi:.44,fog:0x101b1b,fd:.010,clear:0x070d0d,mi:.25,mc:0xc1d9d7,cold:0xe0efea,warm:0xe9e7d2},
@@ -46,7 +39,6 @@ if(ART_ON){
   5:[[.98,.99,1.05],[1.04,1.02,.98],.97,1.07],
   9:[[.96,1,1.04],[1.04,1.02,.98],.96,1.06]
  });
-}
 // Rozdzial III, Solne Nabrzeze (numer techniczny 6): mgla znad wody, stalowy ksiezyc, bursztynowe latarnie.
 {
   DEPTH_CH[6]=DEPTH_CH[1];
@@ -57,9 +49,8 @@ if(ART_ON){
   ART_LIGHT[6]=[0xd3e0e5,1.28,8.5];
 }
 /* 24.11.2026 (911, autor: "mapy jak w najlepszych grach typu Diablo, super klimat"): ciemniej poza plamami swiatla,
-   cieplejsze swiatlo bohatera o wiekszym zasiegu, glebsza mgla i mocniejszy kontrast obrazu. Porownanie lokalnie ?klimat=0 */
-const KLIMAT_ON=nbParam('klimat')!=='0';
-if(KLIMAT_ON){
+   cieplejsze swiatlo bohatera o wiekszym zasiegu, glebsza mgla i mocniejszy kontrast obrazu. */
+{
  // [mnoznik swiatla ogolnego, mnoznik nieba, mnoznik gestosci mgly, +kontrast, +nasycenie, mnoznik zasiegu swiatla bohatera]
  const K={1:[.7,.74,1.15,.07,.03,1.18],2:[.76,.78,1.1,.06,.03,1.15],3:[.8,.8,1.08,.05,.03,1.12],4:[.84,.84,1.05,.05,.02,1.1],5:[.76,.78,1.12,.07,.04,1.18],6:[.7,.72,.9,.07,.05,1.18],9:[.8,.82,1.1,.06,.03,1.14]};
  for(const c of Object.keys(K)){const a=ATM[c],k=K[c];if(!a)continue;a.ai*=k[0];a.hi*=k[1];a.fd*=k[2];
@@ -70,7 +61,7 @@ if(KLIMAT_ON){
  // Cytadela: kamien mniej sinoszary, swiece i ogniska Zakonu cieplej
  ATM[5].amb=0x6e6a74;ATM[5].warm=0xf6dcc0;
 }
-function applyAtmos(){const a=ATM[CH],dp=depthOn();amb.color.setHex(a.amb);amb.intensity=a.ai*(dp?dp[0]:1);hemi.color.setHex(a.hs);hemi.groundColor.setHex(a.hg);hemi.intensity=a.hi*(dp?dp[1]:1);scene.fog.color.setHex(a.fog);scene.fog.density=a.fd/KAMO;renderer.setClearColor(a.clear);moon.intensity=(a.mi||0)*SPOJ_SKY;/* 26.11 autor: ksiezyc -10% wzgledem 912 */if(a.mc)moon.color.setHex(a.mc);RIMU.k.value=RIM_K*(.5+(a.mi||0)*3);RIMU.col.value.setHex(a.mc||0x9ebbea);if(filmUniforms){filmUniforms.cold.value.setHex(a.cold);filmUniforms.warm.value.setHex(a.warm);const g=GRADE[CH]||GRADE[9],gk=nbParam('oprawa3d')!=='0'?1.8:1,sc=v=>1+(v-1)*gk;/* 19.11.2026: filmowe kolory rozdzialow mocniej (autor) */filmUniforms.gSh.value.set(...g[0].map(sc));filmUniforms.gHi.value.set(...g[1].map(sc));filmUniforms.gSat.value=sc(g[2]);filmUniforms.gCon.value=sc(g[3])}if(typeof setAmbience==='function')setAmbience()}
+function applyAtmos(){const a=ATM[CH],dp=depthOn();amb.color.setHex(a.amb);amb.intensity=a.ai*(dp?dp[0]:1);hemi.color.setHex(a.hs);hemi.groundColor.setHex(a.hg);hemi.intensity=a.hi*(dp?dp[1]:1);scene.fog.color.setHex(a.fog);scene.fog.density=a.fd/KAMO;renderer.setClearColor(a.clear);moon.intensity=(a.mi||0)*SPOJ_SKY;/* 26.11 autor: ksiezyc -10% wzgledem 912 */if(a.mc)moon.color.setHex(a.mc);RIMU.k.value=RIM_K*(.5+(a.mi||0)*3);RIMU.col.value.setHex(a.mc||0x9ebbea);if(filmUniforms){filmUniforms.cold.value.setHex(a.cold);filmUniforms.warm.value.setHex(a.warm);const g=GRADE[CH]||GRADE[9],gk=1.8,sc=v=>1+(v-1)*gk;/* 19.11.2026: filmowe kolory rozdzialow mocniej (autor) */filmUniforms.gSh.value.set(...g[0].map(sc));filmUniforms.gHi.value.set(...g[1].map(sc));filmUniforms.gSat.value=sc(g[2]);filmUniforms.gCon.value=sc(g[3])}if(typeof setAmbience==='function')setAmbience()}
 // moon rim light on sprites: figure pixels whose screen-left neighbour is empty get a cold edge glow (flips with the sprite mirroring)
 const RIM_K=.55;
 const RIMU={col:{value:new THREE.Color(0x9ebbea)},k:{value:0}};

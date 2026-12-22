@@ -626,10 +626,7 @@ function scale(){const W=innerWidth,H=innerHeight,s=Math.min(W/1280,H/720),v=Mat
  scr.style.setProperty('--hs',v.toFixed(3));lastScale=W+'x'+H}
 addEventListener('resize',()=>requestAnimationFrame(scale));
 // PC: pozioma os listwy bossa pokrywa sie z osia srodkow kol umiejetnosci
-let alignT=0;
-function alignBoss(){if(scr.classList.contains('pc-hud')||V.boss.hidden)return;const sk=ash.querySelector('.active-slot'),tr=V.boss.querySelector('.nbh-btr');if(!sk||ash.hidden)return;
- const a=tr.getBoundingClientRect(),b=sk.getBoundingClientRect();if(!a.height||!b.height)return;const cur=parseFloat(getComputedStyle(V.boss).bottom)||0,nb=cur+(a.top+a.height/2)-(b.top+b.height/2);
- if(Math.abs(nb-cur)>.5)V.boss.style.setProperty('--boss-bottom',nb.toFixed(1)+'px')}
+
 let last='',lastB='',mp=null,shown=false;
 function home(mpOn){const chal=$('chal');if(mpOn){chal.after($('buffs'));hudEl.append($('chips'))}else V.more.append($('buffs'),$('chips'))}
 function upd(){const show=!!S&&!hudEl.hidden;root.hidden=!show;if(!show){shown=false;return}
@@ -644,14 +641,13 @@ function upd(){const show=!!S&&!hudEl.hidden;root.hidden=!show;if(!show){shown=f
   V.chal.hidden=ch.hidden;if(!ch.hidden){const t=ch.textContent,i=t.indexOf(': ');V.chal.querySelector('span').textContent=i>0?t.slice(0,i):t;V.chal.querySelector('i').textContent=i>0?t.slice(i+2):'';V.chal.classList.toggle('done',ch.classList.contains('done'))}
   V.hint.innerHTML='';V.hint.hidden=true}
  V.st.classList.toggle('flash',$('stam').classList.contains('flash'));V.mn.classList.toggle('flash',$('mana').classList.contains('flash'));
- const bh=$('boss').hidden;if(V.boss.hidden!==bh){V.boss.hidden=bh;root.classList.toggle('bossfight',!bh);alignT=0}
+ const bh=$('boss').hidden;if(V.boss.hidden!==bh){V.boss.hidden=bh;root.classList.toggle('bossfight',!bh)}
  if(!bh){const w=parseFloat($('bossHp').style.width)||0,bk=$('bossName').textContent.trim()+'|'+w.toFixed(1)+'|'+$('bossPoise').style.width+'|'+$('bossPoiseB').classList.contains('brk');
-  if(bk!==lastB){lastB=bk;V.bn.textContent=$('bossName').textContent.trim();V.bp.textContent=Math.ceil(w)+'%';V.bf.style.width=w+'%';V.pf.style.width=$('bossPoise').style.width;V.boss.classList.toggle('brk',$('bossPoiseB').classList.contains('brk'))}
-  if((alignT-=1/60)<=0){alignT=.5;requestAnimationFrame(alignBoss)}}}
+  if(bk!==lastB){lastB=bk;V.bn.textContent=$('bossName').textContent.trim();V.bp.textContent=Math.ceil(w)+'%';V.bf.style.width=w+'%';V.pf.style.width=$('bossPoise').style.width;V.boss.classList.toggle('brk',$('bossPoiseB').classList.contains('brk'))}}}
 const hud0=hud;hud=function(){hud0();upd()};
 // ikony umiejetnosci z nowej oprawy takze na pasku w trakcie Nocy
 const OR='#orient'.repeat(12);let icoCss='';for(const [key,src] of Object.entries(PREMIUM_ICONS)){if(!key.startsWith('skille-'))continue;const k=key.slice(7);icoCss+=`:is(${OR} #activeSkillHud,${OR} #chips,${OR} .mpk,body .mpk) [data-premium-skill="${k}"]{background:url('${src}') center/contain no-repeat!important;mask:none!important;-webkit-mask:none!important}:is(${OR} #activeSkillHud,${OR} #chips,${OR} .mpk,body .mpk) [data-premium-skill="${k}"]:before,:is(${OR} #activeSkillHud,${OR} #chips,${OR} .mpk,body .mpk) [data-premium-skill="${k}"]:after{content:none!important}`}
-const A_=NBH_ASSETS,AS=OR+' #activeSkillHud',NB=OR+' #nbHud',SC='calc(var(--hs,1)*';
+const A_=NBH_ASSETS,AS=OR+' #activeSkillHud',NB=OR+' #nbHud';
 const style=mk('style','nbh-style');style.textContent=icoCss+`
 ${OR} #hud #xpbar,${OR} #hud #miniF,${OR} #hud .hud-row .right,${OR} #hud:not(.mp2) #lvlTag,${OR} #hud:not(.mp2) #hpbar,${OR} #hud:not(.mp2) #stam,${OR} #hud:not(.mp2) #mana,${OR} #hud #chal,${OR} #boss{display:none!important}
 ${NB}{position:absolute;inset:0;pointer-events:none;color:#ecdec5;font-family:Grenze,Georgia,serif;font-size:16px}
@@ -818,8 +814,7 @@ new MutationObserver(()=>{const t=$('trnBox');if(t&&t.parentElement!==panes.skil
 const pct=i=>Math.round((+i.value-(+i.min||0))/((+i.max||100)-(+i.min||0))*100);
 function outs(){for(const a of aud.querySelectorAll('.nbp-audio:not(.nbp-more)')){const i=a.querySelector('input[type=range]');a.querySelector('output').innerHTML=pct(i)+'<span>%</span>';i.setAttribute('aria-valuetext',pct(i)+'%')}}
 for(const i of [mus,sfx])i.addEventListener('input',outs);
-let tab='skills';
-function show(k){tab=k;for(const b of nav.querySelectorAll('.nbp-tab'))b.setAttribute('aria-pressed',String(b.dataset.nbp===k));for(const [n,d] of Object.entries(panes))d.hidden=n!==k;if(k==='audio')outs();if(k==='journal')journal();if(k==='map')drawPauseMap()}
+function show(k){for(const b of nav.querySelectorAll('.nbp-tab'))b.setAttribute('aria-pressed',String(b.dataset.nbp===k));for(const [n,d] of Object.entries(panes))d.hidden=n!==k;if(k==='audio')outs();if(k==='journal')journal();if(k==='map')drawPauseMap()}
 nav.addEventListener('click',e=>{const b=e.target.closest('.nbp-tab');if(b)show(b.dataset.nbp)});
 new MutationObserver(()=>{if(pz.hidden)return;
  const nm=$('start'+CH),t=nm&&CH<=6?[...nm.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'';sub.textContent=t;
@@ -999,23 +994,15 @@ function chapterReady(ch){return GROUP_STATE[groupFor(ch)]?.ready===true}
 // 925: rozdzial jest gotowy do gry, gdy wczytane sa jego grafiki i arkusze wybranego bohatera
 function groupReady(ch){return chapterReady(ch)&&GROUP_STATE['h_'+charId()].ready}
 function heroLoad(c){return loadGroup('h_'+c).catch(e=>quietErr('heroLoad',e))}
-function tintAnims(part){const A=part;
-  // a dead NPC no longer glows
-  for(const k of ['elder','wit','izolda','ottokar'])if(A[k]&&A[k][3])A[k][3].n.emissive.setHex(0x000000);
-  const TINT={madman:0xe0a890,hound:0xb89078,rotknight:0xa8b880,monk:0xffa060,izolda:0xc4b4ec,ottokar:0xf0d090,aurel:0xa8c8f0};
-  if(A.chojrak&&!A.npcNew)for(const [k,c] of [['chojrak',0xfff4d0],['mila',0xd8b890],['heri',0xb8c4dc]])for(const f of A[k])f.n.color.setHex(c);
-  for(const k in TINT){const a=A[k];if(!a)continue;if(a.sheet||(Array.isArray(a)&&imgs.zl_en_b))continue;for(const f of Array.isArray(a)?a:Object.values(a).flat())f.n.color.setHex(TINT[k])}
-
-}
 function groupProgress(g){const st=GROUP_STATE[g];return st.keys.length?st.keys.filter(k=>imgs[k]).length/st.keys.length:1}
 function refreshGroup(g){const st=GROUP_STATE[g];for(const w of st.watchers)w(st.error?(EN?'Error — click to retry':'Błąd — kliknij, aby ponowić'):'Wczytywanie… '+Math.floor(groupProgress(g)*100)+'%');if(g==='core')window.NB_BOOT?.progress?.(groupProgress(g))}
-function finishGroup(g){const st=GROUP_STATE[g];if(st.ready||st.error||!st.keys.every(k=>imgs[k]))return;if(g.startsWith('h_')){if(!A)return;if(g==='h_'+charId())applyHeroSkin()}else if(g!=='core'){const part=buildAnims(imgs,g);tintAnims(part);Object.assign(A,part)}st.ready=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.resolve();if(GROUP_ORDER.every(g=>GROUP_STATE[g].ready))window.NB_GROUPS_READY=true}
-function pumpImages(){while(imageWorkers<2){const g=GROUP_ORDER.find(g=>{const s=GROUP_STATE[g];return s.enabled&&!s.ready&&!s.error&&s.keys.some(k=>!imgs[k]&&!IMAGE_PENDING.has(k))});if(!g)break;const st=GROUP_STATE[g],k=st.keys.find(k=>!imgs[k]&&!IMAGE_PENDING.has(k));st.loading.add(k);IMAGE_PENDING.add(k);imageWorkers++;const im=new Image();const x1=(typeof BOH_X1!=='undefined'&&BOH_X1[k]&&nbParam('bohx2')==='0')?BOH_X1[k]:null;im.nbDensity=x1?x1[1]:(SPRITE_RES[k]||1);im.nbKey=k;im.onload=()=>{imgs[k]=im;imageWorkers--;st.loading.delete(k);IMAGE_PENDING.delete(k);for(const h of GROUP_ORDER){refreshGroup(h);if(GROUP_STATE[h].enabled)finishGroup(h)}pumpImages()};im.onerror=()=>{const backup=SPRITE_DATA[k+'_fallback'];if(backup&&!im.nbFallback){im.nbFallback=true;SPRITE_DATA[k]=backup;im.src=backup;return}imageWorkers--;st.loading.delete(k);IMAGE_PENDING.delete(k);st.error=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.reject(Error((EN?'Cannot load image: ':'Nie można wczytać obrazu: ')+k));pumpImages()};im.src=x1?x1[0]:SPRITE_DATA[k]}}
+function finishGroup(g){const st=GROUP_STATE[g];if(st.ready||st.error||!st.keys.every(k=>imgs[k]))return;if(g.startsWith('h_')){if(!A)return;if(g==='h_'+charId())applyHeroSkin()}else if(g!=='core'){const part=buildAnims(imgs,g);Object.assign(A,part)}st.ready=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.resolve();if(GROUP_ORDER.every(g=>GROUP_STATE[g].ready))window.NB_GROUPS_READY=true}
+function pumpImages(){while(imageWorkers<2){const g=GROUP_ORDER.find(g=>{const s=GROUP_STATE[g];return s.enabled&&!s.ready&&!s.error&&s.keys.some(k=>!imgs[k]&&!IMAGE_PENDING.has(k))});if(!g)break;const st=GROUP_STATE[g],k=st.keys.find(k=>!imgs[k]&&!IMAGE_PENDING.has(k));st.loading.add(k);IMAGE_PENDING.add(k);imageWorkers++;const im=new Image();const x1=null;im.nbDensity=x1?x1[1]:(SPRITE_RES[k]||1);im.nbKey=k;im.onload=()=>{imgs[k]=im;imageWorkers--;st.loading.delete(k);IMAGE_PENDING.delete(k);for(const h of GROUP_ORDER){refreshGroup(h);if(GROUP_STATE[h].enabled)finishGroup(h)}pumpImages()};im.onerror=()=>{const backup=SPRITE_DATA[k+'_fallback'];if(backup&&!im.nbFallback){im.nbFallback=true;SPRITE_DATA[k]=backup;im.src=backup;return}imageWorkers--;st.loading.delete(k);IMAGE_PENDING.delete(k);st.error=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.reject(Error((EN?'Cannot load image: ':'Nie można wczytać obrazu: ')+k));pumpImages()};im.src=x1?x1[0]:SPRITE_DATA[k]}}
 function loadGroup(ch,watch){if(typeof ch!=='string')return Promise.all([loadGroup(groupFor(ch),watch),loadGroup('h_'+charId(),watch)]);const g=typeof ch==='string'?ch:groupFor(ch),st=GROUP_STATE[g];if(st.ready)return Promise.resolve();st.error=false;st.enabled=true;if(watch)st.watchers.add(watch);const p=new Promise((resolve,reject)=>st.waiters.push({resolve,reject}));const i=GROUP_ORDER.indexOf(g);if(g!=='core'){GROUP_ORDER.splice(i,1);GROUP_ORDER.splice(1,0,g)}refreshGroup(g);finishGroup(g);pumpImages();return p.finally(()=>{if(watch)st.watchers.delete(watch)})}
 function waitChapter(ch,action,button){if(groupReady(ch))return action();const focused=document.activeElement,b=focused?.matches('#againBtn,#nextBtn,#prepGo')?focused:button||$('prepGo');if(b.nbWait)return b.nbWait;const label=b.innerHTML;b.nbWait=loadGroup(ch,t=>{b.textContent=t}).then(()=>{b.innerHTML=label;return action()},()=>{b.textContent=(EN?'Error — click to retry':'Błąd — kliknij, aby ponowić')}).finally(()=>{b.nbWait=null});return b.nbWait}
 for(const g of GROUP_ORDER)GROUP_STATE[g]={keys:Object.keys(SPRITE_DATA).filter(k=>!/_fallback$/.test(k)&&!/^intro[1-6]$/.test(k)&&SPRITE_GROUPS[k].includes(g)&& (g==='core'||!SPRITE_GROUPS[k].includes('core'))),loading:new Set(),watchers:new Set(),waiters:[],ready:false,error:false,enabled:false};
 Promise.all([loadGroup('core'),KIT_CZ_GOTOWE]).then(()=>{
-  A=buildAnims(imgs,'core');IMGS=imgs;tintAnims(A);try{trnFill()}catch(e){quietErr('trnFill',e)}initCombatEffects();initWhirlVisuals();decals(imgs);
+  A=buildAnims(imgs,'core');IMGS=imgs;try{trnFill()}catch(e){quietErr('trnFill',e)}initCombatEffects();initWhirlVisuals();decals(imgs);
   ensureWorld(1);
   ROOT=scene;useWorld(1);
   heroMesh=new THREE.Mesh(geo32,heroIdleMat());heroMesh.visible=false;scene.add(heroMesh);
@@ -1055,11 +1042,10 @@ ${Z} .nbo-row .rng .rf{background:linear-gradient(90deg,#6e1f24,#c0662a 70%,#e8a
 ${Z} .nbo-val{text-align:right;font:600 clamp(28px,4.4vh,46px)/1 Cinzel,Georgia,serif;color:#f0d39d;font-variant-numeric:tabular-nums}
 ${Z} .nbo-sep{height:1px;background:linear-gradient(90deg,#0000,#b08a4a55,#0000)}
 @media (max-width:820px){${Z} .nbo-row{grid-template-columns:1fr auto}${Z} .nbo-row .rng{grid-column:1/-1}}`;document.head.appendChild(st)}}}
-// PC concept 2, whole-menu presentation. Reversible switch: ?pcmenu=0 / ?pcmenu=1.
+// PC concept 2, whole-menu presentation.
 (()=>{
  const root=$('orient'),title=$('title'),prep=$('prep');
- const enabled=nbParam('pcmenu')!=='0';
- root.classList.toggle('pc-menu',enabled);if(!enabled)return;
+ root.classList.add('pc-menu');
  Object.assign(PREMIUM_ASSETS,{'portret-woskownica':'assets/ui/f02195e1fb9431e1610f3b80209762e46e53a9d3cd82b94e357519012df9b20d.webp','portret-rycerz':'assets/ui/5b34b85844e657eca2c40af65c5a8744f7175b81ebe8b37e9614215ef8cda24e.png','portret-kat':'assets/ui/5496889094dbd50b342769c840ab925bcac7c6da2bea4b64307a20dce787cffa.png','portret-zabojczyni':'assets/ui/3a7c4c89940259420bcc50b5647ff9d712a117a9d5f3ea4915a67034db1f5df3.png','portret-dzwonnik':'assets/ui/5857e9efd70536997aa98e905aec4855bc6b8912b04a498e662ff7370327f36f.webp'});
  // 15.11.2026: portrety = popiersia z postaci przy ognisku (aktualny wyglad), wszyscy zwroceni w prawo, Rycerz przodem
  Object.assign(PREMIUM_ASSETS,{'portret-legionista':'assets/ui/210e9fa7b06f46cc591cf4882bb9d2a87600bec589356aac666177b1f59f2db3.webp','portret-rycerz':'assets/ui/aef912e999626a580d80af49210747424f46e09876e3a1e8ebe84cf9d3b23f8d.webp','portret-kat':'assets/ui/dcb43d3f6bc585dc1cca2eff6fcf1ca9037d368c613e1d3fac4d9443a2b8c22f.webp','portret-zabojczyni':'assets/ui/68d6bfb82537eccbffdf56161470ae53e0d67a1583b43a90dde84f71b91c5364.webp','portret-dzwonnik':'assets/ui/959c01465155f738f9a4113b6c48c80d4683b7628770e49aa0613216c4028e86.webp','portret-woskownica':'assets/ui/311b91b842d0216ccff9593c00a93dd7fb8b8d4858571c4b3f1f1dd2f35f432b.webp'});
@@ -1122,7 +1108,7 @@ ${Z} .nbo-sep{height:1px;background:linear-gradient(90deg,#0000,#b08a4a55,#0000)
  const loadout=$('skillLoadout'),polishLoadout=()=>{const inv=loadout?.querySelector('.slot-inventory');if(inv?.querySelector('[data-equip]:not([data-equip=""])')&&!loadout.querySelector('.pc-loadout-reserve')){const focused=document.activeElement,restore=inv.contains(focused),reserve=make('section','pc-loadout-reserve');inv.before(reserve);reserve.append(make('h3','pc-reserve-title',T('Zdobyte umiejętności','Learned skills')),inv);if(restore)focused.focus({preventScroll:true})}};
  if(loadout){new MutationObserver(polishLoadout).observe(loadout,{childList:true});polishLoadout()}
  // PC Journey is a chapter hub. Reuse the real chapter buttons and their existing handlers.
- const map=title.querySelector('.premium-map'),banner=title.querySelector('.premium-banner'),chapterList=map.querySelector('.m2-right'),caption=map.querySelector('.premium-caption'),oldAshes=title.querySelector('.premium-ashes');
+ const map=title.querySelector('.premium-map'),banner=title.querySelector('.premium-banner'),chapterList=map.querySelector('.m2-right'),oldAshes=title.querySelector('.premium-ashes');
  const journeyHead=make('header','pc-journey-head'),journeyTitle=make('h2','pc-fantasy-title',T('Mapa podróży','Journey map'));
  journeyHead.append(home,journeyTitle);title.prepend(journeyHead);map.prepend(chapterList);
  const profile=make('aside','pc-profile'),ashIcon=make('img','pc-profile-ash'),ashBlock=make('div','pc-profile-stat'),ashValue=make('strong','',String(EMB.e)),levelBlock=make('div','pc-profile-stat'),levelValue=make('strong','',String(prog().lv));
@@ -1620,10 +1606,9 @@ ${J} .premium-map .m2-ch:not(:disabled):is(:hover,:focus-visible,.pf) .pc-chapte
  s.textContent=s.textContent.replace(/(font(?:-size)?\s*:[^;{}]*?)calc\((\d+) \* var\(--pc-u\)\)/g,'$1calc($2 * var(--pc-u) * var(--nbts,1))');
  document.head.append(s);
  // Approved graphical family. Original PNG atlases stay intact; CSS selects their alpha bounds.
- if(nbParam('pcgfx')==='0')return;
+ 
  root.classList.add('pc-gfx');
- const unifiedType=nbParam('pctype')!=='0';
- root.classList.toggle('pc-type',unifiedType);
+ root.classList.add('pc-type');
  const GF={play:'assets/ui/fcd1dc2f86b4932e3c706c70e446b7554315edfeaf6c00d3455c3da0c7b64d84.png',menu:'assets/ui/312d55c97b1cf9d5b855da5b159a1c08ba4a94da86e03eefe20e382c6302cea2.png',heads:'assets/ui/0feb5f7b6fa5faf685551209ad13e7e268c3a89afed074de179287851d767fff.png',panel:'assets/ui/2e6c2d60621704b366ab4a96a93626d10a2e0b040841f03d4833a890d54f3203.png',idle:'assets/ui/270f1ffe61905a5191c71634cd1a3b723502a1ace335d0607a6b07dc3f71a33a.png',selected:'assets/ui/bb4b3cd2510833299ef03f2c59686902263bbe6a4fa9a9906b974d3c3a167fd8.png',divider:'assets/ui/a1ab25049eefdca890c62690c24911780f5d4f5105719bca27640107f13fd44f.png'};
  const GM=[[[159,63,441,122],[224,238,319,120],[208,409,342,119],[201,575,360,109],[154,733,450,128],[249,901,263,139]],[[875,62,397,113],[892,240,367,125],[922,403,304,118],[865,574,418,117],[937,736,274,114],[884,899,377,144]]][EN?1:0];
  const GH=[[[51,61,564,86],[94,218,488,93],[241,368,199,85],[142,518,396,90],[140,664,401,92],[224,811,234,91],[184,951,316,97],[223,1102,235,90]],[[726,59,461,92],[723,217,467,86],[844,368,196,86],[736,518,436,90],[824,664,252,92],[849,809,198,93],[851,951,190,95],[831,1102,231,89]]][EN?1:0];
@@ -2015,10 +2000,8 @@ ${menus} :is(.tab,.stab,.nbp-tab,.pc-prep-tab):hover:not(.on):not([aria-pressed=
 
 // ===== PC HUD: osobna, odwracalna oprawa wedlug referencji autora =====
 // Wylacznie odczyt stanu i prezentacja; natywne przyciski slotow zachowuja zdarzenia.
-// ?pchud=0 przywraca poprzednia oprawe. Dotyk i drugi gracz zachowuja swoj HUD.
 (()=>{
  const scr=$('screen'),old=$('nbHud'),active=$('activeSkillHud'),T=(p,e)=>EN?e:p;
- const enabled=nbParam('pchud')!=='0';
  // 15.11.2026: oprawa drewno + kute zelazo (grafiki autora); rama kuli = kula wygaszona, wnetrze szkla = kula pelna przycieta do poziomu, luk staminy na obreczy kuli many
  const A={orb:'assets/ui/a430371a63da8407179be5e4db41567c2b0103ecfec5a37ca8f6464bed79cf0b.webp',hp:'assets/ui/72b72c558ce081be58d3970a6ed144afd5f15d3936d63ecee453b8c2af3506de.webp',mp:'assets/ui/02d43b9dd5c3c0271441e897527c8ad3afe9bb8bb5f01fcc97f22855b6553bd1.webp',arc:'assets/ui/15018f9b4105ed11c944d486647df99fcfcd7e34ff12941030797930fc2ead5a.webp',rail:'assets/ui/e2ab8b7dba2e3b5ab99f5ca81d2aa2ae658a254c348dcaacf1bbd7306b2cfa4e.webp',slot:'assets/ui/d0735ef08d1ba72dfc7e65606ef7ccb0bf992e1ff0eb3f3c9813183037150ddc.webp',clock:'assets/ui/85b7e06d8aa3a070c6ee897976b197e615c8ae6b3a209adf57e2a1e1dc86e6c9.webp',map:'assets/ui/91f72e8e543fbca09e28454533a862efa7d6edb6d8dc562ef726c870773166cc.webp'};
  // geometria doku (piksele obrazu 2172 x 724): srodki okienek, szerokosc listwy w jednostkach HUD
@@ -2033,7 +2016,7 @@ ${menus} :is(.tab,.stab,.nbp-tab,.pc-prep-tab):hover:not(.on):not([aria-pressed=
  stamina.innerHTML='<i class="pch-st-track" aria-hidden="true"></i><i class="pch-st-fill" aria-hidden="true"></i><small></small>';mana.append(stamina);
  const text=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v};
  const meter=(e,v,m)=>{v=Math.max(0,Math.min(m,v));const n=String(Math.ceil(v)),mx=String(m),fill=(100*v/(m||1)).toFixed(2)+'%';if(e.getAttribute('aria-valuenow')!==n)e.setAttribute('aria-valuenow',n);if(e.getAttribute('aria-valuemax')!==mx)e.setAttribute('aria-valuemax',mx);if(e.style.getPropertyValue('--fill')!==fill)e.style.setProperty('--fill',fill);return n+' / '+Math.round(m)};
- const gain=old.querySelector('.nbh-gain'),night=old.querySelector('.nbh-night'),wallet=q('.pch-wallet');
+ const gain=old.querySelector('.nbh-gain'),wallet=q('.pch-wallet');
  // Kooperacja: osobne zasoby postaci, wspolne dane Nocy. Bez zmian mechaniki.
  const co=make('div','pch pcmp');co.hidden=true;
  const coPanels=[0,1].map(i=>{const el=make('section','pcmp-player pcmp-p'+(i+1));el.setAttribute('aria-label',T('Gracz ','Player ')+(i+1));
@@ -2060,7 +2043,7 @@ ${menus} :is(.tab,.stab,.nbp-tab,.pc-prep-tab):hover:not(.on):not([aria-pressed=
   text(coRevive,mpTotTxt());
  }
  const oldHud=hud;let key='',buffKey='',scaleKey='';
- hud=function(){oldHud();const on=enabled,/* 883 (autor): nowy HUD przy kazdych proporcjach okna; stary (sprzed PC) tylko przez ?pchud=0 *//* 15.11.2026: gra tylko na PC, nowy HUD takze przy ekranie dotykowym (laptop, Steam Deck) */coop=!!(S&&pl2&&S.phase==='play');scr.classList.toggle('pc-hud',on);scr.classList.toggle('pc-coop',on&&coop);const gainHome=on?(coop?coWallet:wallet):night;if(gain&&gain.parentElement!==gainHome)gainHome.append(gain);const show=on&&!!S&&S.phase==='play'&&!S.paused&&!S.choosing&&!S.shop&&!S.dialog&&!S.intro&&!S.notice&&(coop||!pl.dead);root.hidden=!show||coop;co.hidden=!show||!coop;scr.classList.toggle('pc-hud-visible',show);if(!show)return;
+ hud=function(){oldHud();const coop=!!(S&&pl2&&S.phase==='play');scr.classList.add('pc-hud');scr.classList.toggle('pc-coop',coop);const gainHome=coop?coWallet:wallet;if(gain&&gain.parentElement!==gainHome)gainHome.append(gain);const show=!!S&&S.phase==='play'&&!S.paused&&!S.choosing&&!S.shop&&!S.dialog&&!S.intro&&!S.notice&&(coop||!pl.dead);root.hidden=!show||coop;co.hidden=!show||!coop;scr.classList.toggle('pc-hud-visible',show);if(!show)return;
   const sk=innerWidth+'x'+innerHeight;if(sk!==scaleKey){scaleKey=sk;const r=scr.getBoundingClientRect();scr.style.setProperty('--hu',(Math.min(r.width/1040,r.height/577)*.7/* 16.11.2026: HUD PC o 30% mniejszy; 0.6 = o 40% */).toFixed(4)+'px')}
   if(coop){coopHud();return}
   text(health.querySelector('strong'),meter(health,pl.hp,pl.max||1));text(mana.querySelector('strong'),meter(mana,pl.mana||0,pl.manaMax||SL.mana.max));
@@ -2215,10 +2198,9 @@ ${'#orient'.repeat(44)}.pc-menu #pause #skillLoadout .pcmp-loadout-tabs{grid-col
 
 // PC: spokojne komunikaty i dolny panel rozmowy. Tylko prezentacja i nawigacja UI.
 // Miniatura pochodzi z tej samej klatki atlasu co NPC w swiecie, bez nowych plikow.
-// ?pcdialogue=0 przywraca dotychczasowa oprawe.
 (()=>{
  const root=$('orient'),dlg=$('dialog');
- if(!root.classList.contains('pc-menu')||nbParam('pcdialogue')==='0')return;
+ if((!root.classList.contains('pc-menu')))return;
  root.classList.add('pc-conversations');
  const T=(p,e)=>EN?e:p,make=(tag,c)=>{const el=document.createElement(tag);el.className=c;return el};
  const picture=make('div','pc-talk-portrait'),portrait=make('canvas','');portrait.width=portrait.height=192;picture.append(portrait);picture.setAttribute('aria-hidden','true');
@@ -2282,7 +2264,7 @@ ${D} :is(.next,#dlgBtns,#witChoices)[hidden]{display:none!important}
 
 // Quiet PC tutorial card and secondary skip actions; existing timers and touch code remain in charge.
 (()=>{
- const root=$('orient');if(!root.classList.contains('pc-menu')||isPort()||nbParam('tutorialui')==='0')return;
+ const root=$('orient');if((!root.classList.contains('pc-menu')||isPort()))return;
  root.classList.add('pc-tutorial');const card=$('tut'),skip=$('tutSkip'),head=document.createElement('div'),label=document.createElement('span'),count=document.createElement('span'),foot=document.createElement('div');
  head.className='pc-tut-head';label.textContent=EN?'Hint':'Podpowiedź';count.id='pcTutCount';count.textContent='';count.setAttribute('aria-hidden','true');head.append(label,count);foot.className='pc-tut-foot';foot.append(skip);card.prepend(head);card.append(foot);card.setAttribute('role','status');card.setAttribute('aria-atomic','true');
  const P='#orient'.repeat(48)+'.pc-menu.pc-tutorial #screen:not(.port)',T=P+' #tut',B=P+' #tutSkip',I=P+' #intro #iskip',style=document.createElement('style');style.id='pc-quiet-tutorial';
@@ -2319,8 +2301,8 @@ ${B}{font-size:max(11px,calc(12 * var(--hint-u) * var(--nbts,1)))!important;min-
 })();
 
 // ===== HUD PC, szlif czytelnosci (runda hud-pc-1): pasek staminy pod bohaterem, grubszy luk staminy i pasek doswiadczenia,
-// wieksze liczniki monet, czerwona winieta przy niskim zyciu. Tylko odczyt stanu gry. ?hudfix=0 wylacza.
-(()=>{if(nbParam('hudfix')==='0')return;
+// wieksze liczniki monet, czerwona winieta przy niskim zyciu. Tylko odczyt stanu gry.
+(()=>{
  const scr=$('screen'),nb=$('nbHud');if(!scr||!nb)return;const V3=new THREE.Vector3();
  const bars=[0,1].map(i=>{const e=document.createElement('div');e.className='nbx-sta nbx-sta'+(i+1);e.setAttribute('aria-hidden','true');e.innerHTML='<i></i>';scr.insertBefore(e,nb);return{e,f:e.firstChild,t:0,w:''}});
  const prevHud=hud;let lastXp=-1,xpT=0,lastCoins=-1,coinT=0,xpEl=null,walEl=null;
@@ -2364,8 +2346,8 @@ ${O} #prompt{font-size:.54em!important;opacity:.78;padding:.16em .6em .18em .22e
 ${O} #prompt[hidden]{display:none!important}
 ${O} #prompt .pk{display:inline-block;padding:.04em .5em;border:1px solid rgba(214,174,100,.75);border-radius:999px;background:rgba(201,162,92,.18);color:#f6dfa8;font-weight:700;font-size:.92em;letter-spacing:.04em}`;document.head.appendChild(st)}
 {const st=document.createElement('style');st.textContent='html body #pause#pause .btnrow button.go{white-space:nowrap!important;width:auto!important;max-width:none!important;min-width:max-content!important;height:auto!important;flex:0 0 auto!important}';document.head.append(st)}
-// Zywe menu: iskry unoszace sie znad pogorzeliska i migotanie luny pozarow na ilustracji tytulowej. Tylko rozjasnia obraz (screen), nie lapie klikniec. ?menufx=0 wylacza.
-{const ti=$('title');if(ti&&nbParam('menufx')!=='0'){const cv=document.createElement('canvas');cv.id='titleFx';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:screen';ti.prepend(cv);
+// Zywe menu: iskry unoszace sie znad pogorzeliska i migotanie luny pozarow na ilustracji tytulowej. Tylko rozjasnia obraz (screen), nie lapie klikniec.
+{const ti=$('title');if(ti){const cv=document.createElement('canvas');cv.id='titleFx';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:screen';ti.prepend(cv);
  const g=cv.getContext('2d'),P=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0,CW=0,CH_=0;
  const spawn=first=>({x:Math.random(),y:first?Math.random():1+Math.random()*.08,vx:(Math.random()-.5)*.02,vy:-(.025+Math.random()*.055),r:.9+Math.random()*1.9,l:first?Math.random()*4:0,life:6+Math.random()*8,ph:Math.random()*6.283});
  const tick=t=>{requestAnimationFrame(tick);if(ti.hidden||document.hidden||t-last<33)return;const dt=Math.min(.1,(t-last)/1000);last=t;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w!==CW||h!==CH_){CW=cv.width=w;CH_=cv.height=h}
@@ -2374,8 +2356,8 @@ ${O} #prompt .pk{display:inline-block;padding:.04em .5em;border:1px solid rgba(2
   if(reduce)return;while(P.length<48)P.push(spawn(true));
   for(let i=0;i<P.length;i++){const p=P[i];p.l+=dt;p.x+=(p.vx+Math.sin(t*.0008+p.ph)*.012)*dt;p.y+=p.vy*dt;if(p.l>p.life||p.y<-.05){P[i]=spawn(false);continue}const a=Math.min(1,p.l/1.2)*Math.min(1,(p.life-p.l)/2)*(.5+.35*Math.sin(t*.006+p.ph));g.fillStyle='rgba(255,'+(150+((p.ph*20)|0)%70)+',70,'+Math.max(0,a).toFixed(3)+')';g.beginPath();g.arc(p.x*CW,p.y*CH_,p.r*CH_/900,0,6.283);g.fill()}};
  requestAnimationFrame(tick)}}
-// Porzadek menu (runda menu-porzadek-pc-1): jedna zasada zaznaczenia/najechania/fokusu, napisy w ramkach, Kaplica, Kronika, Kram. ?menufix=0 wylacza.
-if(nbParam('menufix')!=='0'){const st=document.createElement('style');st.id='nbMenuFix';st.textContent=`/* NightBrand PC: porzadek menu (jedna zasada zaznaczenia, napisy w ramkach). ?menufix=0 wylacza. */
+// Porzadek menu (runda menu-porzadek-pc-1): jedna zasada zaznaczenia/najechania/fokusu, napisy w ramkach, Kaplica, Kronika, Kram.
+{const st=document.createElement('style');st.id='nbMenuFix';st.textContent=`/* NightBrand PC: porzadek menu (jedna zasada zaznaczenia, napisy w ramkach). */
 :root{--nbs-on:linear-gradient(145deg,rgba(97,48,59,.92),rgba(53,28,37,.96));--nbs-line:rgba(196,110,130,.9);--nbs-idle:rgba(230,214,184,.17);--nbs-hover:rgba(230,214,184,.55);--nbs-focus:#ecc977;--nbs-cell:rgba(12,9,14,.46);--nbs-cellh:rgba(46,33,42,.62)}
 /* --- Kaplica i Kronika: pozycje listy --- */
 @P@ #kap .m2k-row{border:1px solid var(--nbs-idle)!important;background:var(--nbs-cell)!important;border-radius:2px!important;height:auto!important;min-height:min-content!important;flex:0 0 auto!important;opacity:1!important;transition:background .12s,border-color .12s,box-shadow .12s;cursor:pointer;outline:0}
@@ -2500,6 +2482,6 @@ html[lang=en] @Q@ #prep .nb-prep-class:not(.on)::after{content:'Select  ›'!imp
 }
 `.replace(/@P@/g,'#orient'.repeat(30)).replace(/@Q@/g,'#orient'.repeat(70));document.head.append(st)}
 // 12.11.2026: sygnal przewijania w panelach pauzy (gradient u dolu, gdy jest wiecej tresci)
-if(nbParam('menufix')!=='0'){const st=document.createElement('style');st.id='nbScrollHint';st.textContent=`#pause .nbp-panel.nb-more::after{content:'\\25BE';display:block;position:sticky;bottom:0;height:30px;margin-top:-30px;text-align:center;line-height:34px;font-size:17px;color:#e8c878;pointer-events:none;background:linear-gradient(to bottom,rgba(10,8,8,0),rgba(10,8,8,.92))}`;document.head.append(st);
+{const st=document.createElement('style');st.id='nbScrollHint';st.textContent=`#pause .nbp-panel.nb-more::after{content:'\\25BE';display:block;position:sticky;bottom:0;height:30px;margin-top:-30px;text-align:center;line-height:34px;font-size:17px;color:#e8c878;pointer-events:none;background:linear-gradient(to bottom,rgba(10,8,8,0),rgba(10,8,8,.92))}`;document.head.append(st);
 setInterval(()=>{const p=document.getElementById('pause');if(!p||p.hidden||p.offsetParent===null)return;p.querySelectorAll('.nbp-panel').forEach(e=>e.classList.toggle('nb-more',e.scrollHeight>e.clientHeight+12&&e.scrollTop+e.clientHeight<e.scrollHeight-8))},300)}
 

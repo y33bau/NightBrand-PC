@@ -47,7 +47,7 @@ function genPort925(){const M=mapaNowa(45),NPC=Object.fromEntries(PORT_LUDZIE.ma
  for(const [id,x,z] of [['przewoznik',58.6,25.8],['ambrozy',45.6,38.4],['wieslawa',42.8,58.6]]){const n=NPC[id];M.npc(id,n.name,x,z,n.lines,{art:n.art})}M.npc('chojrak',CHOJRAK_NM(),48.6,74.4);
  return M}
 ATM[6]={amb:0x8a9aaa,ai:1.25,hs:0xa8c0d2,hg:0x40423e,hi:.76,fog:0x24323c,fd:.0082,clear:0x141d24,mi:.46,mc:0xbfd2e0,cold:0xe2f0f6,warm:0xffe6c8};
-DEPTH_CH[6]=[.95,.95,1.35,1.25,1,1.1,0x1c2226];GRADE[6]=[[.94,1,1.06],[1.08,1.01,.91],1.03,1.08];ART_LIGHT[6]=[0xffe2c2,1.1,9.5];GRID[6]=[104,91];
+DEPTH_CH[6]=[.95,.95,1.35,1.25,1,1.1,0x1c2226];GRADE[6]=[[.94,1,1.06],[1.08,1.01,.91],1.03,1.08];ART_LIGHT[6]=[0xffe2c2,1.1,9.5];
 /* prom: ciemny kadlub dookola pokladu, burty z trzech stron, zejscie od poludnia; do pierscieni na burcie biegna oba lancuchy */
 function portProm925(){const g=kitKawal(53,7),dab=kitMat('dab_ciemny',0xb0a294),des=kitMat('deski',0xb8aca0),zel=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30}),put=(geo,m,x,y,z,ry)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);if(ry)e.rotation.y=ry;e.castShadow=e.receiveShadow=true;g.add(e)};
  put(new THREE.BoxGeometry(18.6,.7,.4),dab,53,-.2,3);put(new THREE.BoxGeometry(18.6,.7,.4),dab,53,-.2,11);for(const x of [44,62])put(new THREE.BoxGeometry(.4,.7,8.4),dab,x,-.2,7);

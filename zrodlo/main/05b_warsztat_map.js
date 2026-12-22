@@ -73,11 +73,10 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
  return M}
 const CHOJRAK_NM=()=>EN?'Chojrak, Lapsed Paladin':'Chojrak, paladyn bez Zakonu';
 // ---- 3. swiat z planu: listy kafli i swiatla
-function initMapa(ch){setGrid(ch);const w=MAPY[ch].gen();
- Object.assign(w,{ch,group:new THREE.Group(),propObjs:[],npcMeshes:{},walls:[],cliffs:[],pillars:[],lavas:[],braziers:[],waters:[],rots:[],shallow:[],LSRC:[]});scene.add(w.group);
+function initMapa(ch){const w=MAPY[ch].gen();
+ Object.assign(w,{ch,group:new THREE.Group(),propObjs:[],npcMeshes:{},lavas:[],waters:[],rots:[],shallow:[],LSRC:[]});scene.add(w.group);
  const ta=(x,y)=>x<0||y<0||x>=MW||y>=MH?21:w.map[y*MW+x];
- for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const t=ta(x,y);if(t===24)w.lavas.push([x,y]);else if(t===45)w.waters.push([x,y]);else if(t===54)w.rots.push([x,y]);else if(t===90)w.shallow.push([x,y]);
-  if(!VOID.has(t)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>VOID.has(ta(x+a,y+b))))w.cliffs.push([x,y])}
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const t=ta(x,y);if(t===24)w.lavas.push([x,y]);else if(t===45)w.waters.push([x,y]);else if(t===54)w.rots.push([x,y]);else if(t===90)w.shallow.push([x,y]);}
  const L=(col,base,dist,x,y,z,kind,extra)=>{const o=Object.assign({col,base,dist,x,y,z,kind,ph:(x*1.7+z)%9},extra||{});w.LSRC.push(o);return o};
  w.shrines.forEach((s,i)=>L(0xffa355,1.1,5,s.x/16,1.2,s.y/16+.4,'shrine',{si:i}));
  for(const n of w.npcs)if(!n.boh&&!n.lure)L(n.id==='chojrak'?0xfff0c0:0xffc070,.06,2.8,n.x/16,.29,n.y/16-.4,'npc',{npc:n.id});/* nisko: bez poswiaty nad glowa i na dachu */

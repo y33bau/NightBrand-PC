@@ -52,7 +52,7 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
  M.wave={msg:EN?'The mine shaft collapses. Dead miners pour out of the darkness.':'Sztolnia się zawala. Z ciemności wysypują się martwi górnicy.',list:[['dwarf',12],['warden',2]]};
  return M}
 ATM[2]={amb:0x8e8da4,ai:1.3,hs:0x8c92b0,hg:0x5a3220,hi:.72,fog:0x15121c,fd:.0095,clear:0x08070c,mi:.22,mc:0xb6bbd5,cold:0xdce1ff,warm:0xffe5c9};
-DEPTH_CH[2]=[.95,.95,1.3,1.2,1,1.1,0x1c1a22];GRADE[2]=[[.99,.97,1.03],[1.1,1,.88],1.07,1.08];ART_LIGHT[2]=[0xffdcb4,1.15,9.5];GRID[2]=[104,91];
+DEPTH_CH[2]=[.95,.95,1.3,1.2,1,1.1,0x1c1a22];GRADE[2]=[[.99,.97,1.03],[1.1,1,.88],1.07,1.08];ART_LIGHT[2]=[0xffdcb4,1.15,9.5];
 // Wielka Waga (kanon: Poborca wazy przy niej urobek): nad lawa, na polnoc od mostu
 function dolWaga(x,z){const g=kitKawal(x,z);kitCzesc(g,'waga',x,0,z,{mat:{braz:KIT_KOLCZ('braz',0x7a5c36,{specular:0x5a4020,shininess:24}),zelazo:KIT_KOLCZ('zel',0x3a3632,{specular:0x333333,shininess:30}),zar:KIT_KOLCZ('zar',0xb0501c,{emissive:0xff5a10,emissiveIntensity:.32})}});
  for(const s of [-1,1])W.LSRC.push({col:0xff8a3a,base:1,dist:6,x:x+s*2.9,y:1.3+s*.2,z:z+.8,kind:'lava',ph:s+1})}

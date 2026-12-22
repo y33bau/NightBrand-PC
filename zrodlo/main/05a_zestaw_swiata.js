@@ -215,7 +215,7 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
  // tafla malowana na scianie: srodek (x,y,z), obrot ry; zwraca nic, proporcje z KIT_SCIANA
  const tafla=(k,x,y,z,ry,w,h)=>{const a=KIT_SCIANA[k][1];w=Math.min(w,(h||w/a)*a);h=w/a;const q=surowo(new THREE.PlaneGeometry(w,h),kitObrazMat(k,s.spal&&/^(drzwi|wrota|klapa)/.test(k)?0x7c7068:0),x,y,z,0,ry||0,0);q.castShadow=false;return[w,h]};
  const okno=(x,y,z,ry,w,h)=>{const lit=!s.spal&&swieci(x,y+z),maly=Math.max(w,h||w)<=.66,k=!lit?'okno_ciemne':maly?'okienko':kitLos(x,z+y)<.5?'okno_1':'okno_2',[w1,h1]=tafla(k,x,y,z,ry,w,h);
-  if(lit&&NB_WIN){const n=[Math.sin(ry||0),Math.cos(ry||0)],q=surowo(new THREE.PlaneGeometry(w1*1.7,h1*1.6),winSpillMat(),x+n[0]*.012,y-h1*.2,z+n[1]*.012,0,ry||0,0);q.castShadow=q.receiveShadow=false}};
+  if(lit){const n=[Math.sin(ry||0),Math.cos(ry||0)],q=surowo(new THREE.PlaneGeometry(w1*1.7,h1*1.6),winSpillMat(),x+n[0]*.012,y-h1*.2,z+n[1]*.012,0,ry||0,0);q.castShadow=q.receiveShadow=false}};
  const drzwi=(k,x,y0,z,h)=>tafla(k,x,y0+h/2,z,0,h*KIT_SCIANA[k][1],h);
  /* szkielet jak w prawdziwym domu z muru pruskiego: slupy narozne, podwalina i oczep, rygle pod i nad oknem, w skrajnych polach zastrzaly; wo=[srodek okna, pol wysokosci] */
  const szkielet=(len,h0,h1,pos,ry,n,okna,wo)=>{const t=.14,sw=len/n,p0=pos(0);for(const y of [h0+.08,h1-.08])B(len+.08,.16,t+.02,dabC,p0[0],y-.08,p0[1],ry);
@@ -258,7 +258,7 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   wieniec(bw+.12,bd+.12,E-.1,cz);szczyt(bx,bx+bw,bz,front,E,rise,dach,sc,.35);tafla('wrota',cx,1.2,front+.03,0,2.4);tafla('klapa',cx,E+.45,front+.03,0,.9);
   for(const z of [bz+bd*.3,bz+bd*.7]){okno(bx-.02,1.6,z,-Math.PI/2,.66);okno(bx+bw+.02,1.6,z,Math.PI/2,.66)}
   if(o.szyld==='mlot'){const x=bx+bw*.76,z=bz+bd*.38;B(.82,4.85,.78,mur,x,0,z);for(const y of [3.8,4.5])B(.88,.09,.84,zelazo,x,y,z);B(1.02,.18,.98,ciosy,x,4.85,z);if(jasno>0)(W.kitDym||(W.kitDym=[])).push([x,5.25,z,1.5])}}
- else if(typ==='chata'){const LG=.26,NC=9,P0=.55,oh=.55,dX=cx-bw*.18,wX=cx+bw*.24,FD=o.bezGanku?.04:P0-.06,PH=2.2,sc=kitMat(s.spal?'bale_spalone':'dab');E=P0+NC*LG;rise=bw*.55*s.r;przod=o.bezGanku?1:2.2;
+ else if(typ==='chata'){const LG=.26,NC=9,P0=.55,oh=.55,dX=cx-bw*.18,wX=cx+bw*.24,FD=o.bezGanku?.04:P0-.06,PH=2.2;E=P0+NC*LG;rise=bw*.55*s.r;przod=o.bezGanku?1:2.2;
   B(bw+.14,P0,bd+.14,mur,cx,0,cz);B(bw-.3,E-P0,bd-.3,ciosy,cx,P0,cz);
   for(let i=0;i<NC;i++){const y=P0+i*LG;for(const z of [bz+.13,front-.13])B(bw+.32,LG-.012,LG,dabJ,cx,y,z);for(const x of [bx+.13,bx+bw-.13])B(LG,LG-.012,bd+.32,dabJ,x,y+LG/2,cz)}
   wieniec(bw+.36,bd+.36,E-.02,cz);szczyt(bx,bx+bw,bz,front,E+.1,rise,dach,s.spal?kitMat('deski',0x6a5e56):kitMat('podloga',0xd8cab8),oh);

@@ -48,7 +48,7 @@ function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array
  for(let a=-1;a<=1;a++)for(let b=-1;b<=0;b++)kol(Math.floor(ox)+a,Math.floor(oz)+b);
  const odc=L=>{for(const [x1,z1,x2,z2] of L){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)*2);for(let i=0;i<=n;i++)kol(Math.floor(x1+(x2-x1)*i/n),Math.floor(z1+(z2-z1)*i/n))}};odc(P.mur);odc(P.plot);
  // granica: dokola las, za brama trakt zamkniety
- const las=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const i=z*MW+x;if(map[i]===45||map[i]===43)continue;const poza=x<24||x>=83||z>=70||(z<41&&(x<27||x>=80));if(poza)kol(x,z)}
+ for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const i=z*MW+x;if(map[i]===45||map[i]===43)continue;const poza=x<24||x>=83||z>=70||(z<41&&(x<27||x>=80));if(poza)kol(x,z)}
  // drzewa: rzadsza siatka z przesunieciem; w glebi gesciej, przy scianach domow nigdy
  const R=rng(925007),drz=[];for(let gz=8;gz<MH-1;gz+=2.35)for(let gx=9;gx<MW-6;gx+=2.6){const x=gx+(R()-.5)*1.9,z=gz+(R()-.5)*1.7,r=R(),q=R();const b=azylBrzeg(x);if(z<b+1.1)continue;
   const bok=x<25.5||x>82.5,pol=z>72.6,gora=z<41.5&&(x<27.5||x>80.5);if(!(bok||pol||gora))continue;if(pol&&Math.abs(x-51.5)<3.4+(z-72)*.12)continue;if(!pol&&x>23.4&&x<84.6&&z>42&&r<.45)continue;

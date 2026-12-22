@@ -47,7 +47,7 @@ function genKryptaProba(seed,byleJaka){const M=mapaNowa(21),r=rng(seed),ri=(a,b)
  if(!byleJaka)for(const R of sale){const [x,z]=sr(R);let ok=false;for(let b=-2;b<=2&&!ok;b++)for(let a=-2;a<=2;a++)if(byl[(z+b)*MW+x+a]){ok=true;break}if(!ok)return null}
  M.rooms=sale;M.seed=seed;M.idle=[...sr(S0),10,6];M.region=()=>'hall';M.start0(sx+.5,S0.y+3.4);return M}
 ATM[9]={amb:0x8a8e9e,ai:1.22,hs:0x98a2b4,hg:0x342c2c,hi:.7,fog:0x12141b,fd:.0092,clear:0x08090d,mi:.26,mc:0xb8c4da,cold:0xdce4f2,warm:0xffe2c4};
-DEPTH_CH[9]=[.95,.95,1.35,1.25,1,1.1,0x14161c];GRADE[9]=[[.95,1,1.05],[1.08,1.01,.92],1.02,1.1];ART_LIGHT[9]=[0xffe6c8,1.15,9.5];GRID[9]=[104,91];
+DEPTH_CH[9]=[.95,.95,1.35,1.25,1,1.1,0x14161c];GRADE[9]=[[.95,1,1.05],[1.08,1.01,.92],1.02,1.1];ART_LIGHT[9]=[0xffe6c8,1.15,9.5];
 function buildKrypta925(I){const sc={m:kitMat('ciosy',0x8c8e90),c:kitMat('granit',0x7c7e84),pil:6};
  mapaBuduj(I,{mur:0x8c8e90,filar:{m:kitMat('granit',0x8c8e96),c:kitMat('ciosy',0xa09ea0)},sciany:{skala:{k:'kt_skala',u:4.8,kol:0x6c6e76},styl:()=>sc,wysoko:4.2},
   podloze:{domyslny:40,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,40:{img:I.cc0_c5_loch,u:4.6,kol:0xa6a8ac},41:{img:I.kt_bruk,u:3.8,kol:0x8c8e92},46:{img:I.kt_ziemia,u:4.6,kol:0x7c746c}},

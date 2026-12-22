@@ -52,7 +52,7 @@ function genCytadela925(){const M=mapaNowa(21);
  return M}
 // swiatlo: zimny kamien, cieple swiece, fiolet przy tronie
 ATM[5]={amb:0x9a99a8,ai:1.28,hs:0xa8aabe,hg:0x3c3236,hi:.76,fog:0x17161e,fd:.0078,clear:0x0b0a0f,mi:.34,mc:0xc6c8de,cold:0xe2e4f4,warm:0xffe4c8};
-DEPTH_CH[5]=[.95,.95,1.35,1.25,1,1.1,0x1b1a21];GRADE[5]=[[.97,.98,1.04],[1.07,1.01,.93],1.03,1.09];ART_LIGHT[5]=[0xffecd4,1.12,9.5];GRID[5]=[104,91];
+DEPTH_CH[5]=[.95,.95,1.35,1.25,1,1.1,0x1b1a21];GRADE[5]=[[.97,.98,1.04],[1.07,1.01,.93],1.03,1.09];ART_LIGHT[5]=[0xffecd4,1.12,9.5];
 function buildCytadela925(I){const bordo=KIT_KOL('bordo',0x5c1a22),wew={m:kitMatI('wl_c5_mur',3.4,0xb4b2ba),c:kitMat('ciosy',0x9c98a0),pas:bordo,pil:6},zew={m:kitMatI('wl_c5_mur',3.4,0xc4c2c8),c:kitMat('ciosy',0xb0acb2),pil:7,blanki:1},loch={m:kitMatI('cc0_c5_loch',3.2,0x9c9a9e),c:kitMat('ciosy',0x86828a)};
  mapaBuduj(I,{mur:0xb0acb2,filar:{m:kitMat('granit',0x9a98a2),c:kitMat('ciosy',0xb0acb4),pas:bordo},sciany:{skala:{k:'cc0_c5_loch',u:5.2,kol:0x8e8c94,gladka:1},styl:(x,z)=>z>=70?zew:x<34&&z<30||x>=70&&z<30?loch:wew,wysoko:4.6},
   podloze:{domyslny:70,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,70:{img:I.cc0_c5_dziedziniec,u:4.8,kol:0xb8b8c0},71:{img:I.cc0_c5_marmur,u:5,kol:0xd8d4dc,jas:1.5},72:{img:I.cc0_c5_archiwum,u:4,kol:0xb4b0b4},73:{img:I.cc0_c5_dywan,u:4,kol:0xf0d8d4,jas:1.35,twarda:1},74:{img:I.cc0_c5_skarbiec,u:4,kol:0xf0e0cc,jas:1.45,twarda:1},75:{img:I.cc0_c5_loch,u:4.6,kol:0xa8a6ac},76:{img:I.cc0_c5_pieczec,u:4,kol:0xf0e4e8,jas:1.6,twarda:1},77:{img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4}},

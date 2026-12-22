@@ -53,7 +53,7 @@ function fireFxTick(){
    if(!(p.fire||p.anim==='torch'||p.anim==='furnace'||/debris_fire|pyre|bonfire|cz_fire|furnace|torch|brazier/.test(k)))continue;
    const m=p.obj&&p.obj.mesh,x=m?m.position.x:p.x,z=m?m.position.z:p.y,tor=/torch/.test(k)||p.anim==='torch',fur=/furnace/.test(k);
    F.fire.push({x,z:z-(tor?.1:.3),h:tor?1.1:fur?.9:.45,r:p.big?.7:tor?.12:.35})}
-  for(const b of W.braziers||[])F.fire.push({x:b[0]+.5,z:b[1]+.62,h:.8,r:.25});
+
   for(const l of W.lavas||[])F.lava.push([l[0]+.5,l[1]+.5])}
  const dt=Math.min(.1,Math.max(0,clock-F.t));F.t=clock;
  const cx=camTarget.x,cz=camTarget.z,near=(x,z)=>{const dx=x-cx,dz=z-cz;return dx*dx+dz*dz<900};
@@ -129,7 +129,7 @@ function mpHudTick(){{const h=$('hud');if(h)h.classList.toggle('mp2',!!(S&&pl2&&
   for(const [p,el,ar] of [[pl1,mpEls.b1,mpEls.a1],[pl2,mpEls.b2,mpEls.a2]]){MPV.set(p.x/16,2.1,p.y/16).project(cam);const inView=MPV.z<1&&Math.abs(MPV.x)<1.05&&Math.abs(MPV.y)<1.05;
     el.style.display=inView?'block':'none';ar.style.display=inView?'none':'block';if(!inView){let vx=MPV.x,vy=-MPV.y;if(MPV.z>1){vx=-vx;vy=-vy}const px=vx*r.width/2,py=vy*r.height/2,t=Math.min((r.width/2-26)/Math.max(1e-3,Math.abs(px)),(r.height/2-26)/Math.max(1e-3,Math.abs(py)));ar.style.left=(r.left+r.width/2+px*t-9)+'px';ar.style.top=(r.top+r.height/2+py*t-11)+'px';ar.style.transform='rotate('+Math.atan2(py,px)+'rad)'}if(!inView)continue;el.style.left=(r.left+(MPV.x*.5+.5)*r.width)+'px';el.style.top=(r.top+(-MPV.y*.5+.5)*r.height)+'px';
     const f=p.dead?Math.min(1,(S.mpProg||0)/5):Math.max(0,p.hp)/p.max;el.firstChild.style.width=f*100+'%';el.firstChild.style.background=p.dead?'#e8c85a':(p===pl1?'#d84a4a':'#4f8fd8')}}
-function clearScene(){resetBloodHD();if(!S)return;for(const f of S.vfx)if(f.ownMat)for(const a of f.anim)a.n.dispose();if(pl2){asP2(clearSwordTransient);const a=pl2.actives;if(a){for(const f of a.whirlPool){scene.remove(f.mesh);f.mesh.geometry.dispose();f.mesh.material.dispose()}a.whirlPool[0]?.mesh.material.map?.dispose();if(a.whirlMesh){scene.remove(a.whirlMesh);a.whirlMesh.geometry.dispose()}a.whirlPool=[];a.whirlMesh=null}}clearSwordTransient();if(swordGlow)swordGlow.visible=false;const all=[...S.enemies.map(e=>e.mesh),...S.picks.flatMap(p=>[p.mesh,p.glow]),...S.vfx.map(f=>f.mesh),...S.corpses.map(c=>c.mesh),...S.golems.map(g=>g.mesh),...S.zones.map(z=>z.mesh),...(S.eproj||[]).map(f=>f.mesh),...(S.deathPurses||[]).map(p=>p.mesh)];for(const m of all)if(m)scene.remove(m);for(const c of S.corpses)if(c.own)c.mesh.material.dispose()}
+function clearScene(){resetBloodHD();if(!S)return;for(const f of S.vfx)if(f.ownMat)for(const a of f.anim)a.n.dispose();if(pl2){asP2(clearSwordTransient);const a=pl2.actives;if(a){for(const f of a.whirlPool){scene.remove(f.mesh);f.mesh.geometry.dispose();f.mesh.material.dispose()}a.whirlPool[0]?.mesh.material.map?.dispose();if(a.whirlMesh){scene.remove(a.whirlMesh);a.whirlMesh.geometry.dispose()}a.whirlPool=[];a.whirlMesh=null}}clearSwordTransient();const all=[...S.enemies.map(e=>e.mesh),...S.picks.flatMap(p=>[p.mesh,p.glow]),...S.vfx.map(f=>f.mesh),...S.corpses.map(c=>c.mesh),...S.golems.map(g=>g.mesh),...S.zones.map(z=>z.mesh),...(S.eproj||[]).map(f=>f.mesh),...(S.deathPurses||[]).map(p=>p.mesh)];for(const m of all)if(m)scene.remove(m);for(const c of S.corpses)if(c.own)c.mesh.material.dispose()}
 function newGame(){
   clearScene();dg.clearRect(0,0,WW,WH);decalDirty=true;resetFog();MINI.t=0;
   S={t:0,kills:0,coins:0,lvl:1,xp:0,need:xpNeed(1),pendLv:0,choosing:false,phase:'play',enemies:[],parts:[],picks:[],vfx:[],corpses:[],quakes:[],golems:[],zones:[],delayed:[],
@@ -191,7 +191,7 @@ const DEATH_ENEMIES={bat:(EN?'Bat':'Nietoperz'),wisp:(EN?'Will-o\'-wisp':'Błęd
 function deathCauseName(source){if(typeof source==='string')return DEATH_CAUSES[source]||(EN?'The Night':'Noc');if(!source?.type)return (EN?'The Night':'Noc');if(source.named&&source.nmN)return source.nmN;if(source.dgBoss&&typeof DG_TITLES!=='undefined'&&DG_TITLES[source.type])return DG_TITLES[source.type][EN?2:0];if(source.portKey&&PORT_NAMES[source.portKey])return PORT_NAMES[source.portKey];const ch=source.chapter??CH;if(source.type==='collector')return ch===5?(EN?'Arch-Judge Reckoner':'Arcysędzia Rachmistrz'):(EN?'Order Collector':'Poborca Zakonu');if(source.type==='boss'&&ch===5)return (EN?'The Creditor':'Wierzyciel');return ENAME[source.type]||DEATH_ENEMIES[source.type]||(EN?'The Night':'Noc')}
 
 // 9.11.2026: jedna rada na ekranie śmierci, dobrana do tego, co zabiło, i do przebiegu nocy
-function deathTip(src){const T=(pl,en)=>EN?en:pl,g=k=>[...k].includes(src);
+function deathTip(src){const T=(pl,en)=>EN?en:pl;
   if(BIG.has(src)||['collector','boginka','glizzard'].includes(src))return T('Boss zapowiada ciosy: obserwuj zamach, odskocz w ostatniej chwili i bij, gdy odpoczywa po ataku.','Bosses telegraph their blows: watch the wind-up, dodge at the last moment and strike while they recover.');
   if(src==='poison'||src==='bleed')return T('Statusy zabijają powoli: gdy pasek życia spada sam, odsuń się od walki i zbierz serce albo przeczekaj.','Status effects kill slowly: when your health keeps falling, step out of the fight and grab a heart or wait it out.');
   if(src==='fire'||src==='powder')return T('Ogień i proch ranią każdego w pobliżu: nie stój przy beczkach i płonącej ziemi.','Fire and powder hurt everyone nearby: stay away from barrels and burning ground.');
@@ -327,10 +327,9 @@ function questTick(dt){if(!S||S.phase!=='play')return;try{affixTick(dt)}catch(e)
 
 function shake(m,t){if(!SETT.shake)return;S.shakeM=Math.max(S.shakeM,m);S.shakeT=Math.max(S.shakeT,t)}
 // Blood HD: shared artwork, bounded reusable meshes, no gameplay randomness or shaders.
-const BLOOD_HD_ON=nbParam('blood')!=='0';
 const bloodHD={ready:false,stamps:[],textures:[],ground:[],sprays:[],drops:null,dropDummy:new THREE.Object3D(),serial:0,groundNext:0,sprayNext:0};
 function initBloodHD(){
-  if(!BLOOD_HD_ON)return;
+  
   const im=new Image();im.onload=()=>{
     for(let i=0;i<8;i++){
       const w=im.width/4,h=im.height/2,cv=canvas(w,h);
@@ -411,7 +410,7 @@ function syncBloodHD(dt){
   }
 }
 initBloodHD();
-function blood(x,y,n,nx,ny,spread=1){const hd=sprayBloodHD(x,y,n,nx,ny,spread);const art=chapterArt(),c0=art?'#74202a':P.blood,c1=art?'#39141c':P.blood2;const b=Math.atan2(ny,nx),m=n>=100?n:n<=3?n*3:n*2;for(let i=0;i<m;i++){const a=b+(Math.random()-.5)*2.2*spread,s=(25+Math.random()*100)*(art?.72:1);S.parts.push({k:'b',bloodHD:hd,bloodVisible:i%Math.max(1,Math.ceil(m/18))===0,x,y,z:8+Math.random()*8,vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:15+Math.random()*70,c:Math.random()<.65?c0:c1});if(i%2===0&&m<100){const a2=b+(Math.random()-.5)*1.6*spread,s2=10+Math.random()*45;S.parts.push({k:'d',bloodHD:hd,x,y,z:10+Math.random()*10,vx:Math.cos(a2)*s2,vy:Math.sin(a2)*s2,vz:6+Math.random()*26,c:Math.random()<.5?c1:art?'#5e1722':'#6e0f12',life:.25+Math.random()*.3})}}}
+function blood(x,y,n,nx,ny,spread=1){const hd=sprayBloodHD(x,y,n,nx,ny,spread);const c0='#74202a',c1='#39141c';const b=Math.atan2(ny,nx),m=n>=100?n:n<=3?n*3:n*2;for(let i=0;i<m;i++){const a=b+(Math.random()-.5)*2.2*spread,s=(25+Math.random()*100)*.72;S.parts.push({k:'b',bloodHD:hd,bloodVisible:i%Math.max(1,Math.ceil(m/18))===0,x,y,z:8+Math.random()*8,vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:15+Math.random()*70,c:Math.random()<.65?c0:c1});if(i%2===0&&m<100){const a2=b+(Math.random()-.5)*1.6*spread,s2=10+Math.random()*45;S.parts.push({k:'d',bloodHD:hd,x,y,z:10+Math.random()*10,vx:Math.cos(a2)*s2,vy:Math.sin(a2)*s2,vz:6+Math.random()*26,c:Math.random()<.5?c1:'#5e1722',life:.25+Math.random()*.3})}}}
 function decalAt(cv,x,y,a=1){if(bloodHD.ready&&DEC.spray?.includes(cv)){stampBloodHD(x,y,18,11);return}dg.globalAlpha=a;dg.drawImage(cv,Math.round(x-16),Math.round(y-16));dg.globalAlpha=1;decalDirty=true}
 function pool(x,y,w,h){if(stampBloodHD(x,y,w,h))return;if(DEC.pool){decalAt(DEC.pool[w<14?0:w<19?1:w<30?2:3],x,y);return}x=Math.round(x);y=Math.round(y);dg.fillStyle=P.blood2;dg.fillRect(x-w/2,y-h/2+1,w,h-2);dg.fillStyle=P.blood;dg.fillRect(x-w/4,y-1,w/2,2);decalDirty=true}
 function heal(n){if(pl.dead||pl.hp>=pl.max)return 0;const h=Math.min(n,pl.max-pl.hp);pl.hp+=h;return h}
@@ -419,12 +418,11 @@ const might=()=>(S.glass||1)*(1+.1*(S.whet||0))*(S.fury>0?1.2:1)*(S.pk?S.pk.dmg:
 function spriteMesh(geo){const m=new THREE.Mesh(geo,A.fx.slash[0].n);scene.add(m);return m}
 function addVfx(anim,dur,x,y,h,size,mode,rot=0,flip=1){const m=spriteMesh(geoC);m.renderOrder=6;setFrame(m,anim[0]);const f={mesh:m,anim,t:0,dur,x,y,h,size,mode,rot,flip};polishMagic(f,anim._magicKind);if(anim._sc)f.size*=anim._sc;S.vfx.push(f);return m}
 // Combat presentation only: never changes AI, hitboxes, rewards or gameplay RNG.
-const COMBAT_POLISH_ON=nbParam('combatfx')!=='0';
 let combatVisualSeed=0x63b09a17;
 function combatVisualBuild(fn){const original=Math.random;Math.random=()=>{combatVisualSeed=(Math.imul(combatVisualSeed,1664525)+1013904223)>>>0;return combatVisualSeed/4294967296};try{return fn()}finally{Math.random=original}}
 const MAGIC_KINDS=new Set(['knock_ring','frostf','firef','frosti','firei','freeze','burn','poison','bleed','knock','stone','bolt','boss','boltHit','earth']);
 function polishMagic(f,kind){
-  if(!COMBAT_POLISH_ON||!kind)return f;f.magicKind=kind;
+  if((!kind))return f;f.magicKind=kind;
   if(f.mode==='ground')return f;
   f.weaponAspect=.8;
   if(['frostf','firef','bolt','boss'].includes(kind)){
@@ -442,12 +440,12 @@ function magicMaterialMode(fr,soft=false){
 }
 function combatThreatNear(x,y,r=0){return !!(S&&S.enemies.some(e=>!e.dead&&attackCue(e)&&Math.hypot((e.mode==='up'||e.mode==='root'?e.tx:e.x)-x,(e.mode==='up'||e.mode==='root'?e.ty:e.y)-y)<r+e.r+38))}
 function enemyImpactShape(e){
-  const v=e.visualHit;if(!COMBAT_POLISH_ON||!SETT.shake||!v||v.t<=0)return null;if(attackCue(e))return {push:0,lean:0,stretch:0};
+  const v=e.visualHit;if((!SETT.shake)||!v||v.t<=0)return null;if(attackCue(e))return {push:0,lean:0,stretch:0};
   const t=1-v.t/v.life,p=Math.min(1,t/.22),q=t<.22?1-(1-p)*(1-p):Math.pow((1-t)/.78,2);
   return {push:v.amplitude*q,lean:(v.heavy?.065:.038)*q,stretch:(v.heavy?.045:.025)*q};
 }
 // Visual-only blade placement: owner-relative anchor and floor-safe billboard bounds.
-const WEAPON_FX_ON=nbParam('weaponfx')!=='0',WEAPON_BOX=new WeakMap();
+const WEAPON_BOX=new WeakMap();
 function bindWeaponFx(f,owner=pl){if(!f)return f;f.weaponOwner=owner;f.weaponX=owner.x;f.weaponY=owner.y;f.weaponAspect=.74;return f}
 function weaponFloorLift(f,fr){
   const key=f.size+':'+f.rot+':'+f.weaponAspect;if(f.weaponFloor!==undefined&&f.weaponFloorKey===key)return f.weaponFloor;f.weaponFloorKey=key;

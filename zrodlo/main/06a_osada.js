@@ -71,7 +71,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  return M}
 // swiatlo: noc po deszczu, chlodny ksiezyc, dogasajace pozary
 ATM[1]={amb:0x98a0b2,ai:1.3,hs:0xa8bacf,hg:0x5a463a,hi:.8,fog:0x26313d,fd:.008,clear:0x19212b,mi:.46,mc:0xb9c8e2,cold:0xdfe8f4,warm:0xffe2c0};
-DEPTH_CH[1]=[.95,.95,1.35,1.25,1,1.1,0x1c2026];GRADE[1]=[[.96,.99,1.05],[1.09,1.01,.9],1.05,1.1];ART_LIGHT[1]=[0xffe0bc,1.15,9.5];GRID[1]=[104,91];
+DEPTH_CH[1]=[.95,.95,1.35,1.25,1,1.1,0x1c2026];GRADE[1]=[[.96,.99,1.05],[1.09,1.01,.9],1.05,1.1];ART_LIGHT[1]=[0xffe0bc,1.15,9.5];
 function buildOsada(I){mapaBuduj(I,{spal:true,palisada:'zweglona',mur:0xb4aca2,obrzeze:{img:I.kt_popiol,u:4.4,kol:0x6a645e},woda:{kol:0x6f8288,skala:5.8,naturalne:[42,41,46]},
  podloze:{typy:{40:{img:I.kt_rynek,u:3.6,kol:0xf2e8dc,jas:1.45},41:{img:I.kt_droga,u:4.4,kol:0xc0b4a8},42:{img:I.kt_ziemia,u:4.6,kol:0xa8a096},43:{img:I.kt_deski,u:2.7,kol:0xa09488,twarda:1,obrot:0},44:{img:I.kt_popiol,u:3.6,kol:0x8e8680},46:{img:I.kt_cmentarz,u:4.6,kol:0xbcb6a4},dno:{img:I.kt_ziemia,u:4,kol:0x9c9486}},
   nakladki:[{kafle:[42],img:I.kt_popiol,u:4.4,kol:0xaaa49e,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.46,.66,n)*.92},{kafle:[42],img:I.kt_trawa,u:4.4,kol:0x8a8a72,zasieg:1,tylkoWewn:1,plamy:n=>1-kitGlad(.3,.42,n)},
