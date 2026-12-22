@@ -2,7 +2,7 @@
 // Each chapter has its own tile map, props, NPCs, lights and meshes. useWorld(ch) swaps the active one.
 // 14.11.2026: szesc rozdzialow. Solne Nabrzeze to rozdzial III kampanii, ale ma numer techniczny 6 (zapisy s3-s5 i tablice rozdzialow zostaja bez zmian).
 // CAMPAIGN = kolejnosc kampanii; chNo = numer widoczny dla gracza; chRoman = ten numer rzymski; chPrev/chNext = sasiedzi w kampanii.
-const PORT=6,CAMPAIGN=[1,2,6,3,4,5],ROMAN=['I','II','III','IV','V','VI'],chNo=c=>CAMPAIGN.indexOf(c)+1,chRoman=c=>ROMAN[chNo(c)-1]||'',chPrev=c=>CAMPAIGN[CAMPAIGN.indexOf(c)-1],chNext=c=>CAMPAIGN[CAMPAIGN.indexOf(c)+1];
+const PORT=6,AZYL=7,CAMPAIGN=[1,2,6,3,4,5],ROMAN=['I','II','III','IV','V','VI'],chNo=c=>CAMPAIGN.indexOf(c)+1,chRoman=c=>ROMAN[chNo(c)-1]||'',chPrev=c=>CAMPAIGN[CAMPAIGN.indexOf(c)-1],chNext=c=>CAMPAIGN[CAMPAIGN.indexOf(c)+1];
 const SOLID=new Set([21,22,23,24,27,31,45,48,58,59,68,69,78,80,91]),WALLC=new Set([21,48,58,59,78,80]),VOID=new Set([23,24,25]);
 let CH=2,W=null,map,PROPS,START,SHRINES,region,walls,cliffs,pillars,lavas,braziers,waters,LSRC,propObjs;
 const WORLDS={},WORLD_SEEDS={};
@@ -30,7 +30,7 @@ let MK=1.625,GW=64,GH=56,GTX=[],GTY=[];
 const FT=i=>Math.ceil(i*MK-1e-9),MP=u=>{const i=Math.floor(u);return FT(i)+(u-i)*(FT(i+1)-FT(i))};
 // 16.11.2026: odwrotnosc MP (wspolrzedna zrodlowa dla punktu wielkiej mapy); potrzebna, zeby odbicie lustrzane powstalo na wielkiej mapie, a nie w siatce zrodlowej
 const mpInv=v=>{let lo=0,hi=GW;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(MP(m)<v)lo=m;else hi=m}return lo};
-const GRID={1:[64,56],2:[64,56],3:[64,56],4:[80,70],5:[80,70],6:[64,56],9:[64,56]};
+const GRID={1:[64,56],2:[64,56],3:[64,56],4:[80,70],5:[80,70],6:[64,56],7:[104,91],9:[64,56]};
 function setGrid(ch){[GW,GH]=GRID[ch];MK=MW/GW;GTX=[];GTY=[];for(let X=0;X<MW;X++){let i=0;while(FT(i+1)<=X)i++;GTX[X]=i}for(let Y=0;Y<MH;Y++){let i=0;while(FT(i+1)<=Y)i++;GTY[Y]=i}}
 const SR=B=>({x:FT(B.x),y:FT(B.y),w:FT(B.x+B.w)-FT(B.x),h:FT(B.y+B.h)-FT(B.y)});
 // pillars and braziers stay single tiles; inlaid gold lines stay one tile thick; everything else is stretched block by block

@@ -717,6 +717,59 @@ for(const k in SPRITE_DATA)for(const c in HERO_PRE)if(k.startsWith(HERO_PRE[c])&
 
 // Efekty ataków HD (15.11.2026): 3 atlasy, komórki 320 px, 8 kolumn; spis klatek w SKM_HD (11_dwoch_graczy_gracz.js)
 SPRITE_DATA.fxhd_0='assets/efekty/f86141e6be400f946b0ac1228df014b642838f615a1553b7b82bce44520078ba.webp';SPRITE_GROUPS.fxhd_0=['core'];SPRITE_DATA.fxhd_1='assets/efekty/b3ff692e2e82fbcef6a4532e54adea9eda780565db1a2ae91590ab212a55a0cc.webp';SPRITE_GROUPS.fxhd_1=['core'];SPRITE_DATA.fxhd_2='assets/efekty/48da6a443c84a91ce4ce4bc62216de2e31b42478eefa64d7230c47379b6b7819.webp';SPRITE_GROUPS.fxhd_2=['core'];
+
+// Paczka azylu (r7, 925): malowany zestaw swiata z gry Wyprawy (domy i rekwizyty: 05a_zestaw_swiata.js, azyl: 30_azyl.js, mieszkancy: 31_zycie_azylu.js)
+Object.assign(SPRITE_DATA,{
+ kt_studnia:'assets/rekwizyty/c446fdaee7d079b5f23831d1eb815f5eca4e1bf52d72d78ec02498fa32afc720.webp',
+ kt_latarnia:'assets/rekwizyty/bacdd34f6b26f28973c0a86d158ce6d50becb9a30391d6c7af1ada8ba0654545.webp',
+ kt_wiata:'assets/rekwizyty/c47df21cf2ff1069bba26c19ee0414c76a91c7e73cc7ad290108a36660b941ca.webp',
+ kt_lawka_oparcie:'assets/rekwizyty/2d8f3fc5a7d9b30f2569842832a5bb9b8c157a5a2cc8628956ab17ba57b13c86.webp',
+ kt_lawka_prosta:'assets/rekwizyty/b9e60f583d9b83a352331ab4fb3ee14d63ecc838e3aa15c3847483f7c9487330.webp',
+ kt_donica_kamienna:'assets/rekwizyty/acc6557738aea24a86febf33729483b2452119a38aeb9b12e8a55632af05f658.webp',
+ kt_donica_drewniana:'assets/rekwizyty/7141bd99917a5c2a56d74d6c5d7f590e81374e09d136c07384a122739b3b5e8f.webp',
+ kt_donica_beczulka:'assets/rekwizyty/bb1aba19d717519841c1d3507f760cbd3ec1fe03d6759e17c3faba05a1c3d390.webp',
+ kt_stol:'assets/rekwizyty/dcde0ad51226931681b52244c5e8525376a10db03a8d62e13dad556a2f498cad.webp',
+ kt_ceber:'assets/rekwizyty/9218e86b24fd1c6afcfdbbf3baf5770c51b2226ee2fc1349139a6f29f2eed17e.webp',
+ kt_zydel:'assets/rekwizyty/f10e6f31336893a67e8d1ce18d778c79a3829cf70ec0f5db3eccbe07bfaecb15.webp',
+ kt_kosz_polan:'assets/rekwizyty/6ce468c1cd5fb12315f518c265b88528c552db00af85f66ac237b70b33002c50.webp',
+ kt_stojak:'assets/rekwizyty/7bab9e1c0c45a23a7e0f9e4642c94419bf6db1a24ce65e634b7c69c2b282f1f0.webp',
+ kt_skrzynia:'assets/rekwizyty/ed1577ee88fc94edfed660b7fdb0d5ebe51cbaaee2fed30de5588743cd59bfaa.webp',
+ kt_drogowskaz:'assets/rekwizyty/a4bd962e30047be92a757866917cb22be4451e0988a56b66efc1eef5b85c54a0.webp',
+ kt_kapliczka:'assets/rekwizyty/8dcf2193bc0ee894b44e6a327e828a400a3f8e9a24132aac328d6bb0fd7ad28b.webp',
+ kt_kosz_ogniowy:'assets/rekwizyty/d48f698e06afa176bfcc860e64a42439f821aad07731caf6303e38bb2f9bf9f5.webp',
+ kt_glaz:'assets/rekwizyty/b828c80571cda1570f563f3467eafdcdbbfc121dc7e99c73be77b0966923a2d0.webp',
+ kt_glazy:'assets/rekwizyty/4ecc64ad811f33461f72e8da9731d92236c90a33eb352e17ca1972fee07dafe8.webp',
+ kt_pniak:'assets/rekwizyty/98906c70ff44f6b96cf2f2ebeb8c5e1ab6e84d1aa7cdf725696d6e1b7f4ed3ab.webp',
+ kt_wrzos:'assets/rekwizyty/1cf9d393110fbcf4b69a0d5ab4247a2646ff0d089bb20e7a3fe654c72c7c9bc0.webp',
+ kt_kepa:'assets/rekwizyty/4f3862cb8c7bcbf6757fd496fd66737e97c23bfcde2a0a31bd8e675f3ee856f7.webp',
+ kt_paproc:'assets/rekwizyty/911d114f57632bcf075271a2d4c08274a2c6cd65c147c18a3f4954edb4ffc1ce.webp',
+ kt_trzcina:'assets/rekwizyty/64d4b8cfd44ab5fb06812e9068b4f1e887817194c4d908c7d90e0832c0279723.webp',
+ kt_brama_murek:'assets/rekwizyty/cb49f732a6a161da13be53837dfaf7a2402c1b17beb126d2d6b7e711acc6eb6d.webp',
+ kt_szyld_kufel:'assets/rekwizyty/30a6ccafeecf94ab9fea3ffba2c6ca3d1d12a8634c33669bdbeb62501c5bf678.webp',
+ kt_szyld_moneta:'assets/rekwizyty/2dc85b2a9aad255a8d286b5a9c539c9a6699f509719b80d1f3b9f9e4349db2b3.webp',
+ kt_szyld_mlot:'assets/rekwizyty/9d42234e2bfb74ea19f6e2f2542923a112e263726ff9270dc9acd25a904bb01d.webp',
+ kt_szyld_ziolo:'assets/rekwizyty/9acdbbde708ecb769adf252be998165fe872b40a318dde1f8d65c3c8774a61c2.webp',
+ kt_bruk:'assets/tekstury/728355a68f55b2e77a6e45e5ac4ead1331ba20f7a553e37ecd8d190b773d0988.webp',
+ kt_deski:'assets/tekstury/88bce62225ad4f17bf3bcb1d83047dc47659b0f7fce6823bad5cb0096a2a1103.webp',
+ kt_trawa:'assets/tekstury/40970169739a5d34198c2829a4750f1b8f2cd53607630eb3060fdd23f04e2429.webp',
+ kt_sciezka:'assets/tekstury/7b022efeb7c8eb374c1ae5eaa17f4ca8ff3e5b2ef9a068d60aa6b55cfd028c4a.webp',
+ kt_ziemia:'assets/tekstury/477907852edf2a800fb9e0cff5b7706cc8d88fb02d8b0230d5eda16b616ad0eb.webp',
+ kt_igliwie:'assets/tekstury/37c6953b83ff53907772b11a0058323ad3340d2f8df096e0a8dc5c3342bc1194.webp',
+ kt_statek:'assets/rekwizyty/74d844bc90fc26bb7ac427ea88dedfd56ad94ef6928fc816b7b360743e320d39.webp',
+ kt_lodka:'assets/rekwizyty/c6657af3d08d1158fbf3d67d05a5ad4701bc766c472561285a2960c5b8e6ccbf.webp',
+ zy_bohaterowie:'assets/npc/d7d58c538a75397123e4a8b7ae6f8dc4af2aff08df6efab4eaad488740333f67.webp',
+ zy_rybaczka:'assets/npc/28547186a271d7b2d814b8afacb64d0159a1dd3db0f05b381bd597ceb93501bb.webp',
+ zy_tragarz:'assets/npc/31a55ae5e017bffe8038ee96a0d0e9c3906a3c48c945caf45b61d8dae1cf030f.webp',
+ zy_latarnik:'assets/npc/58f4efef7c2646783322dfa30172a6eb2ec7bc6fde564e37c89d5e5607fd47ac.webp',
+ zy_nosiwoda:'assets/npc/8245cdac1c59a3d198889a5cf44fd0f80f5a2b8f64d4e205cc0104f26770996f.webp',
+ zy_sieciarz:'assets/npc/ebc1227892389558f140566fe1c93708be770b4ee5b63d5d8a75697ce794bc5c.webp',
+ zy_mewa:'assets/npc/32273630a2b4736d7743e1b6503d6fda5620e172f38f75525673fe6c282183e8.webp',
+ zy_kot:'assets/npc/8b51a1e4943a3548a804ed779478f809cafbaa4de659a2af5e82f04f76ecbcf0.webp',
+ zy_pies:'assets/npc/44297b9b3c842e75c0627badc34826f2b255b85b5f2dd617a9f85b8d7787408e.webp'
+});
+for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
+for(const k of ['zy_bohaterowie','zy_rybaczka','zy_tragarz','zy_latarnik','zy_nosiwoda','zy_sieciarz','zy_mewa','zy_kot','zy_pies'])SPRITE_RES[k]=8;
+for(const k of ['cz_trees','cz_props','cc0_water','npc_wolch','npcp_wolch'])if(!SPRITE_GROUPS[k].includes('core'))SPRITE_GROUPS[k]=[...SPRITE_GROUPS[k],'r7'];
 (()=>{
 const $=id=>document.getElementById(id);
 // 17.11.2026: przełączniki w adresie (?art=0, ?pcmenu=0, ?mp=1 itd.) działają tylko u autora (127.0.0.1 / localhost / [::1] / file:); u graczy (itch.io) zawsze null = wartości domyślne
@@ -758,7 +811,7 @@ function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 // Each chapter has its own tile map, props, NPCs, lights and meshes. useWorld(ch) swaps the active one.
 // 14.11.2026: szesc rozdzialow. Solne Nabrzeze to rozdzial III kampanii, ale ma numer techniczny 6 (zapisy s3-s5 i tablice rozdzialow zostaja bez zmian).
 // CAMPAIGN = kolejnosc kampanii; chNo = numer widoczny dla gracza; chRoman = ten numer rzymski; chPrev/chNext = sasiedzi w kampanii.
-const PORT=6,CAMPAIGN=[1,2,6,3,4,5],ROMAN=['I','II','III','IV','V','VI'],chNo=c=>CAMPAIGN.indexOf(c)+1,chRoman=c=>ROMAN[chNo(c)-1]||'',chPrev=c=>CAMPAIGN[CAMPAIGN.indexOf(c)-1],chNext=c=>CAMPAIGN[CAMPAIGN.indexOf(c)+1];
+const PORT=6,AZYL=7,CAMPAIGN=[1,2,6,3,4,5],ROMAN=['I','II','III','IV','V','VI'],chNo=c=>CAMPAIGN.indexOf(c)+1,chRoman=c=>ROMAN[chNo(c)-1]||'',chPrev=c=>CAMPAIGN[CAMPAIGN.indexOf(c)-1],chNext=c=>CAMPAIGN[CAMPAIGN.indexOf(c)+1];
 const SOLID=new Set([21,22,23,24,27,31,45,48,58,59,68,69,78,80,91]),WALLC=new Set([21,48,58,59,78,80]),VOID=new Set([23,24,25]);
 let CH=2,W=null,map,PROPS,START,SHRINES,region,walls,cliffs,pillars,lavas,braziers,waters,LSRC,propObjs;
 const WORLDS={},WORLD_SEEDS={};
@@ -786,7 +839,7 @@ let MK=1.625,GW=64,GH=56,GTX=[],GTY=[];
 const FT=i=>Math.ceil(i*MK-1e-9),MP=u=>{const i=Math.floor(u);return FT(i)+(u-i)*(FT(i+1)-FT(i))};
 // 16.11.2026: odwrotnosc MP (wspolrzedna zrodlowa dla punktu wielkiej mapy); potrzebna, zeby odbicie lustrzane powstalo na wielkiej mapie, a nie w siatce zrodlowej
 const mpInv=v=>{let lo=0,hi=GW;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(MP(m)<v)lo=m;else hi=m}return lo};
-const GRID={1:[64,56],2:[64,56],3:[64,56],4:[80,70],5:[80,70],6:[64,56],9:[64,56]};
+const GRID={1:[64,56],2:[64,56],3:[64,56],4:[80,70],5:[80,70],6:[64,56],7:[104,91],9:[64,56]};
 function setGrid(ch){[GW,GH]=GRID[ch];MK=MW/GW;GTX=[];GTY=[];for(let X=0;X<MW;X++){let i=0;while(FT(i+1)<=X)i++;GTX[X]=i}for(let Y=0;Y<MH;Y++){let i=0;while(FT(i+1)<=Y)i++;GTY[Y]=i}}
 const SR=B=>({x:FT(B.x),y:FT(B.y),w:FT(B.x+B.w)-FT(B.x),h:FT(B.y+B.h)-FT(B.y)});
 // pillars and braziers stay single tiles; inlaid gold lines stay one tile thick; everything else is stretched block by block
@@ -1625,16 +1678,23 @@ const decal=new THREE.Mesh(floorGeo,phong({map:decalTex,transparent:true,depthWr
 let decalDirty=false,decalT=0;
 
 
-// cutaway: walls and pillars between the camera and the hero dissolve into a pixel dither
+// cutaway: walls and pillars between the camera and the hero: miekkie okno wokol bohatera, brzeg okna przechodzi drobnym szumem (przeniesione z Wypraw, 925)
 const CUT={value:new THREE.Vector3(-99,0,-99)};
-function cutaway(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;
+const CUTS={value:new THREE.Vector3(-999,-999,1)};
+const CUT_SZUM='\nfloat cutSzum(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
+/* 0.275: dom zaslaniajacy bohatera chowa sie caly do podmurowki (dach, sciany, okna), sasiednie stoja; prostokaty i stopien liczy domZnikaTick (05a) */
+const DOM_N=6,CUTD={value:Array.from({length:DOM_N},()=>new THREE.Vector4(0,0,-1,-1))},CUTA={value:new Array(DOM_N).fill(0)};
+const CUT_DOM='\nuniform vec4 uDom['+DOM_N+'];uniform float uDomA['+DOM_N+'];\nfloat cutDom(vec3 p){float a=0.;for(int i=0;i<'+DOM_N+';i++){vec4 q=uDom[i];if(uDomA[i]>0.&&p.x>q.x&&p.x<q.z&&p.z>q.y&&p.z<q.w)a=max(a,uDomA[i]);}return a*smoothstep(.42,.9,p.y);}';
+const CUT_OKNO='void main() {\nif(cutDom(vCut)>cutSzum(gl_FragCoord.xy))discard;\nif(vCut.z-uCut.z>0.15&&vCut.y>0.45){float cd=length((gl_FragCoord.xy-uScr.xy)*vec2(1.,.82));if(smoothstep(uScr.z*.55,uScr.z*1.25,cd)<=cutSzum(gl_FragCoord.xy))discard;}';
+function cutaway(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uScr=CUTS;sh.uniforms.uDom=CUTD;sh.uniforms.uDomA=CUTA;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;\n#endif\nvCut=(modelMatrix*cwp).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;').replace('void main() {','void main() {\nvec2 cd=vCut.xz-uCut.xz;if(cd.y>0.3&&cd.y<12.0&&(abs(cd.x)<2.4||cd.y>2.2)&&vCut.y>0.8){float k=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);if(vCut.y>1.5||k<1.0)discard;}')};return mat}
-// 23.11.2026 (runda 868): wezsze wyciecie dla duzych modeli domow: tylko pas przed bohaterem (inaczej caly rzad domow na poludniu tracilby dachy)
-function cutawayHouse(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;\n#endif\nvCut=(modelMatrix*cwp).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;').replace('void main() {','void main() {\nvec2 cd=vCut.xz-uCut.xz;if(cd.y>-0.6&&cd.y<14.0&&abs(cd.x)<3.4-max(cd.y,0.0)*0.08&&vCut.y>0.8){float k=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);if(vCut.y>1.5||k<1.0)discard;}')};
- mat.customProgramCacheKey=()=>'cutHouse';return mat}
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;uniform vec3 uScr;'+CUT_SZUM+CUT_DOM).replace('void main() {',CUT_OKNO)};return mat}
+// 23.11.2026 (runda 868): duze modele domow; od 0.275 to samo okno co sciany
+function cutawayHouse(mat){cutaway(mat);mat.customProgramCacheKey=()=>'cutHouse';return mat}
+// drzewa i inne wysokie obrazki: przygasa cala korona (pien zostaje), a nie dziura w srodku; w, h = wymiary obrazka w polach
+function cutDrzewo(mat,w,h){const R={value:new THREE.Vector2(w*.5,h)};mat.userData.nbCut='drz';mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uDrz=R;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vDrz;uniform vec3 uCut;uniform vec2 uDrz;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0),cbo=vec4(0.,0.,0.,1.);float csx=1.,csy=1.;\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;cbo=instanceMatrix*cbo;csx=length(instanceMatrix[0].xyz);csy=length(instanceMatrix[1].xyz);\n#endif\ncbo=modelMatrix*cbo;float cdz=cbo.z-uCut.z,crx=uDrz.x*csx*.8,crz=uDrz.y*csy*'+(Math.cos(PITCH)/Math.sin(PITCH)).toFixed(3)+';\nvDrz=vec2(smoothstep(.1,.5,cdz)*(1.-smoothstep(crz,crz+.9,cdz))*(1.-smoothstep(crx,crx+1.,abs(cbo.x-uCut.x))),(modelMatrix*cwp).y);');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vDrz;'+CUT_SZUM).replace('void main() {','void main() {\nif(vDrz.x>0.&&1.-vDrz.x*.72*smoothstep(.2,1.3,vDrz.y)<=cutSzum(gl_FragCoord.xy))discard;')};mat.customProgramCacheKey=()=>'cutDrzewo';return mat}
 const WALLTEX=new Map();
 function wallTex(img){let t=WALLTEX.get(img);if(!t){t=new THREE.Texture(img);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;WALLTEX.set(img,t)}return t}
 // ściana/dach z kafelkującej tekstury HD próbkowanej po współrzędnych świata (boki: x/z + wysokość, góra: x/z), bez rozciągania na pojedynczy kafel
@@ -2163,6 +2223,9 @@ function rynekFloor(w){if(nbParam('std')==='0'||typeof OSADA_TX==='undefined')re
 function finishWorldArt(w){naveFloor(w);if(depthOn(w.ch))depthApron(w);buildRoofs(w);preparePowerFires(w);if(w.ch!==PORT)composeWorldProps(w);paint3dFinish(w);r7Decor(w);dressSettlementsHD(w);dressNeutral(w);settleWorldProps(w);if(w.ch===1&&depthOn(1))softenProps(w);const flat=new Set(['dwarf_bones','covered_corpses','beggar_bodies','doorway_bones','wheel','burnt_hay','cz_bones','cz_pelts','cz_walk','cz_wisp','cz_crow','mushrooms','ferns','brambles','reeds','wd0','sp0','wd1','sp1','wd2','sp2','wd3','sp3','wd4','sp4','wd5','sp5','wd6','sp6','wd7','sp7','wd8','sp8','wd9','sp9','wd10','sp10','wd11','sp11','scroll','book','pages','keys','seal','purse','shackles','skull']);
   const props=w.PROPS.filter(p=>!flat.has(p.k)&&!VOID.has(tileAt(Math.floor(p.x),Math.floor(p.y-.2))));
   w.groundShadows=instanced(groundFxGeo,groundShadowMat,props,p=>{const m=p.obj&&p.obj.mesh,s=p.k==='sacred_oak'?2.2:p.tree?.8:(!m&&p.port&&PORT_PROP_SIZE[p.k])?Math.min(2,PORT_PROP_SIZE[p.k][0]*.62):m?Math.min(2,Math.max(.3,m.geometry.parameters.width*Math.abs(m.scale.x)*.5)):.65;return M4.compose(V.set(p.x,.024,p.y-.1),Q.identity(),SC.set(s*1.1,1,s*.6))},false,false);
+  finishWorldLights(w)}
+// krag swiatla na ziemi i poswiata przy kazdym zrodle
+function finishWorldLights(w){
   const lights=w.LSRC.filter(l=>['fire','shrine','rune','npc','stone','merchant'].includes(l.kind)&&l.base>0&&[-1,0,1].every(dy=>[-1,0,1].every(dx=>!VOID.has(tileAt(Math.floor(l.x)+dx,Math.floor(l.z)+dy))))).slice(0,48);w.groundL=lights;
   w.groundLights=instanced(groundFxGeo,groundGlowMat,lights,l=>{const s=l.kind==='fire'?3.5:l.kind==='shrine'?3:2.2;return M4.compose(V.set(l.x,.028,l.z),Q.identity(),SC.set(s,1,s*.7))},false,false);
   lights.forEach((l,i)=>w.groundLights.setColorAt(i,new THREE.Color(l.col)));w.groundLights.instanceColor&&(w.groundLights.instanceColor.needsUpdate=true);
@@ -2183,6 +2246,328 @@ function decals(I){const dec=row=>[0,1,2,3].map(i=>{const cv=canvas(32,32);cv.ge
   DEC.pool=dec(0);DEC.spray=dec(1);DEC.scorch=dec(2);DEC.crack=dec(3);DEC.bones=dec(5)}
 
 
+// ===== ZESTAW SWIATA (925): jeden malowany styl domow, rekwizytow i podloza dla azylu i rozdzialow
+/* Wybrane i uporzadkowane z gry NIGHTBRAND: Wyprawy (Przystan, Wrzosowiska, malowana Osada). Kolejnosc:
+   1. osadzenie malowanych obrazkow na ziemi, 2. domy zaslaniajace bohatera, 3. rekwizyty malowane, 4. materialy i domy,
+   5. mury, ploty i pomosty, 6. podloze, 7. dym z kominow.
+   Skala: bohater ma 1,44 pola (180 cm), wiec 1 pole = 125 cm. Drzwi 2,15 pola, parter 2,5 pola, lawka 0,6 pola. */
+
+// ---- 1. osadzenie: obrazek jest zalamany wzdluz linii styku. To, co pod linia, lezy na ziemi, reszta stoi pionowo; cien to pas wzdluz tej samej linii
+const STOPA_N=32,STOPA_L=new Map(),STOPA_G=new WeakMap();
+function stopaLinia(img,pas){let M=STOPA_L.get(img);if(!M)STOPA_L.set(img,M={});if(M[pas]!==undefined)return M[pas];
+  const W0=img.width,H0=img.height,c=canvas(W0,H0),g=c.getContext('2d');g.drawImage(img,0,0);const d=g.getImageData(0,0,W0,H0).data,pts=[];
+  for(let x=0;x<W0;x++)for(let y=H0-1;y>=H0*(1-pas);y--)if(d[(y*W0+x)*4+3]>128){pts.push([x,H0-1-y]);break}
+  if(pts.length<2)return M[pas]=null;
+  const h=[];for(const p of pts){while(h.length>1){const a=h[h.length-2],b=h[h.length-1];if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])<=0)h.pop();else break}h.push(p)}
+  const na=x=>{if(x<=h[0][0])return h[0][1]/H0;for(let i=1;i<h.length;i++)if(x<=h[i][0]){const [a,b]=h[i-1],[e,f]=h[i];return(b+(f-b)*(x-a)/(e-a||1))/H0}return h[h.length-1][1]/H0};
+  return M[pas]={b:Array.from({length:STOPA_N+1},(_,i)=>na(i/STOPA_N*(W0-1))),na:u=>na(u*(W0-1)),x0:pts[0][0]/W0,x1:(pts[pts.length-1][0]+1)/W0}}
+// punkt obrazka na wysokosci v widziany z kamery gry trafia w ziemie w glebi; k = o ile rozsunac obraz, zeby perspektywa go nie zmniejszyla
+function stopaRzut(v){const Y=Math.sin(PITCH)*DIST,Z=Math.cos(PITCH)*DIST,k=Y/(Y-Math.min(v,Y*.5));return{k,z:-Z*(k-1)}}
+function stopaGeo(img,f,pas){let G=STOPA_G.get(f.geo);if(G)return G;
+  const w=f.geo.parameters.width,h=f.geo.parameters.height,plasko=pas===0,L=plasko?null:stopaLinia(img,pas);if(!plasko&&!L)return f.geo;
+  const ly=.012/SQ,pos=[],uv=[],nor=[],idx=[],R=4;
+  for(let i=0;i<=STOPA_N;i++){const u=i/STOPA_N,x=(u-.5)*w,b=plasko?h:L.b[i]*h,p=stopaRzut(b*SQ),m=stopaRzut(b*SQ/2);
+    pos.push(x,ly,0, x*m.k,ly,m.z, x*p.k,ly,p.z, x*p.k,ly+(h-b)*p.k,p.z);uv.push(u,0, u,b/h/2, u,b/h, u,1);for(let j=0;j<R;j++)nor.push(0,.8,.6)}
+  for(let i=0;i<STOPA_N;i++)for(let j=0;j<R-1;j++){const a=i*R+j,b=a+R;idx.push(a,b,a+1,a+1,b,b+1)}
+  G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.setIndex(idx);G.computeBoundingSphere();
+  STOPA_G.set(f.geo,G);return G}
+function stopaCienMat(){return kitM('stopaCien',()=>{const c=canvas(64,64),g=c.getContext('2d'),im=g.createImageData(64,64);
+  for(let y=0;y<64;y++)for(let x=0;x<64;x++){const v=1-y/63,u=x/63,a=(v<.4?v/.4:(1-v)/.6)*Math.min(1,Math.min(u,1-u)/.12);im.data[(y*64+x)*4+3]=Math.round(165*Math.max(0,a))}
+  g.putImageData(im,0,0);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,side:THREE.DoubleSide})})}
+function stopaCien(img,f,list,dz,pas){if(!pas||!list.length)return null;const L=stopaLinia(img,pas);if(!L)return null;
+  const w=f.geo.parameters.width,h=f.geo.parameters.height,pos=[],uv=[],idx=[],N=16;
+  list.forEach(p=>{const s=p.s||1,flip=p.flip?-1:1,o=pos.length/3;
+    for(let i=0;i<=N;i++){const t=i/N,u=L.x0-.03+(L.x1-L.x0+.06)*t,q=stopaRzut(L.na(u)*h*s*SQ),x=p.x+flip*(u-.5)*w*s*q.k,z=p.y+dz+q.z;
+      pos.push(x,.022,z-.14, x,.022,z+.02, x,.022,z+.26);uv.push(t,0, t,.4, t,1)}
+    for(let i=0;i<N;i++)for(let j=0;j<2;j++){const a=o+i*3+j,b=a+3;idx.push(a,b,a+1,a+1,b,b+1)}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+  const m=new THREE.Mesh(g,stopaCienMat());m.frustumCulled=false;m.renderOrder=1;ROOT.add(m);return m}
+
+// ---- 2. dom, ktory zaslania bohatera, chowa sie caly do podmurowki (uDom w czesci 04), sasiednie stoja
+const DOM_PKT=[[0,0],[1.6,0],[-1.6,0],[0,-1.8],[0,1.4]];
+function domLista(){if(!W.kitDomy)return[];if(W.kitDomyQ)return W.kitDomy;W.kitDomyQ=true;const L=W.kitDomy;
+ // przy sasiedzie prostokat konczy sie na wspolnej scianie, z wolnej strony obejmuje okap
+ for(const d of L){const s=(p,q,os)=>L.some(o=>o!==d&&(os==='x'?Math.abs(p-q(o))<.3&&o.z0<d.z1-.2&&o.z1>d.z0+.2:Math.abs(p-q(o))<.3&&o.x0<d.x1-.2&&o.x1>d.x0+.2));
+  d.a=0;d.on=false;d.cx=(d.x0+d.x1)/2;d.q=new THREE.Vector4(d.x0-(s(d.x0,o=>o.x1,'x')?-.02:.75),d.z0-(s(d.z0,o=>o.z1,'z')?-.02:.75),d.x1+(s(d.x1,o=>o.x0,'x')?-.02:.75),d.z1+(s(d.z1,o=>o.z0,'z')?-.02:d.przod||1))}
+ return L}
+function domZaslania(d,px,pz){const C=cam.position,py=.9;if(d.z1<pz-.1)return false;
+ for(let z=Math.max(d.z0-.3,pz+.1);z<=d.z1+.5;z+=.45){const t=(z-pz)/(C.z-pz);if(t<=0||t>=1)continue;const x=px+(C.x-px)*t,y=py+(C.y-py)*t,u=1-Math.abs(x-d.cx)/((d.x1-d.x0)/2+.45);if(u>0&&y<d.e+d.r*u)return true}return false}
+function domZnikaTick(dt){for(let i=0;i<DOM_N;i++)CUTA.value[i]=0;if(!W||!S||!W.kitDomy)return;const L=domLista();if(!L.length)return;
+ const hx=pl.x/16,hz=pl.y/16,k=[];
+ for(const d of L){let on=false;if(!pl.dead&&d.x1>hx-9&&d.x0<hx+9&&d.z1>hz-4&&d.z0<hz+16){let n=0;for(let i=0;i<DOM_PKT.length;i++)if(domZaslania(d,hx+DOM_PKT[i][0],hz+DOM_PKT[i][1])){n+=i?1:9;if(n>1)break}on=d.on?n>0:n>1}
+  d.on=on;d.a+=((on?1:0)-d.a)*Math.min(1,dt*9);if(on&&d.a>.985)d.a=1;if(!on&&d.a<.015)d.a=0;if(d.a>0)k.push([Math.abs(d.cx-hx)+Math.max(0,d.z0-hz)*.6,d])}
+ k.sort((a,b)=>a[0]-b[0]);k.slice(0,DOM_N).forEach(([,d],i)=>{CUTD.value[i].copy(d.q);CUTA.value[i]=d.a})}
+
+// ---- 3. rekwizyty malowane: wspolna tabela dla calej gry
+/* klucz: [szerokosc w polach, pas styku (jaka czesc obrazka od dolu stoi na ziemi), odcien, wlasne swiecenie, przygasa przed bohaterem, os (ulamek szerokosci, w ktorym jest podpora)] */
+const KIT={
+ studnia:[3.1,.3,0xe4dccf,.2],latarnia:[1.96,.1,0xece4d8,.26,0,.3],wiata:[5.16,.3,0xe0d6c8,.16,1],
+ lawka_oparcie:[2.2,.45,0xe0d6c8,.16],lawka_prosta:[1.9,.45,0xe0d6c8,.16],donica_kamienna:[1.5,.5,0xe0d6c8,.14],donica_drewniana:[1.4,.5,0xe0d6c8,.14],donica_beczulka:[.8,.35,0xe0d6c8,.14],
+ stol:[2.1,.4,0xc8b8a4,.12],ceber:[.85,.4,0xb8a894,.08],zydel:[.6,.4,0xb8a894,.08],kosz_polan:[.9,.45,0xb8a894,.08],stojak:[1.1,.2,0xb8aea0,.1],skrzynia:[1.35,.4,0xb8a894,.1],
+ drogowskaz:[1.15,.12,0xdcd0bc,.16],kapliczka:[1,.2,0xc4bcae,.14],kosz_ogniowy:[.95,.25,0xc8c0b4,.12],kamien1:[.75,.15,0x9c9a92,.05,1],kamien2:[1.25,.25,0xa09e96,.06,1],kamien3:[1.5,.25,0xa09e96,.06,1],
+ kurhan:[5.2,.35,0xd4ccc4,.14],glaz:[1.5,.5,0xb8b6ae,.09],glazy:[2,.4,0xb8b6ba,.09],brama_murek:[3.4,.45,0xb8b6ba,.08],pniak:[1.3,.45,0xd8ccbc,.12],kloda:[1.7,.7,0xb8b0a0,.08],trzcina:[1.35,.2,0xa8a08c,.08],lodz_wrak:[2.6,.6,0xb8b0a0,.08],
+ wrzos:[1.55,.25,0xdcd2ca,.1],kepa:[1.05,.2,0xa29a86,.05],paproc:[1.3,.12,0xc09c86,.1],
+ drzewo_bagno1:[4.6,.1,0xb0aa9c,.06,1],drzewo_bagno2:[5.2,.12,0xb0aa9c,.06,1],drzewo_bagno3:[5.4,.12,0xb0aa9c,.06,1],
+ dab_spalony:[4.45,.12,0xb4b0a8,.05,1],sosna_spalona:[1.57,.06,0xb4b0a8,.05,1],brzoza_naga:[4.47,.08,0xb4b0a8,.05,1],kikut:[2,.3,0xb4b0a8,.05],
+ kosz_zar:[1,.25,0xc8c0b4,.12],kapliczka_mech:[1.05,.2,0xb8b2a2,.1],glaz_mech:[1.7,.5,0xb8b2a2,.06],palisada_mech:[2.1,.8,0xb0a898,.06],mur_mech:[2.3,.8,0xb0aca0,.06],drogowskaz_mech:[1.2,.12,0xc8bca8,.1]};
+// wycinki z dawnych atlasow malunkow: [atlas, x, y, szer, wys, szerokosc atlasu w polach siatki]; reszta jak w KIT
+const KIT_ATLAS={swierk:['cz_trees',0,0,64,64,256],swierk_suchy:['cz_trees',64,0,64,64,256],dab_suchy:['cz_trees',128,0,64,64,256],brzoza:['cz_trees',192,0,64,64,256],sosna:['cz_trees',128,64,64,128,256],
+ pniak_siekiera:['cz_trees',0,320,64,64,256],ul:['cz_props',64,96,32,32,128],drewno:['cz_props',96,64,32,32,128],bozek:['cz_props',0,32,32,32,128]};
+Object.assign(KIT,{swierk:[4.8,.035,0xccc8be,.13,1],swierk_suchy:[4.4,.1,0xccc8be,.1,1],dab_suchy:[4.6,.12,0xccc8be,.1,1],brzoza:[4.8,.1,0xccc8be,.13,1],sosna:[4.6,.08,0xccc8be,.13,1],
+ pniak_siekiera:[1.3,.45,0xccc8be,.1],ul:[1,.3,0xccc8be,.1],drewno:[1.4,.5,0xccc8be,.1],bozek:[1.5,.2,0xccc8be,.12]});
+const KIT_WIATR=new Set(['swierk','swierk_suchy','dab_suchy','brzoza','sosna','brzoza_naga','trzcina','drzewo_bagno1','drzewo_bagno2','drzewo_bagno3']);
+// materialy i klatki sa wspolne w obrebie jednego swiata; zwolnienie swiata (releaseWorld) zwalnia je razem z nim
+const KIT_SW=new WeakMap();
+function kitSwiat(){const k=W||scene;let c=KIT_SW.get(k);if(!c)KIT_SW.set(k,c={mat:new Map(),kl:new Map(),kaw:new Map(),tex:new Map()});return c}
+function kitM(klucz,rob){const m=kitSwiat().mat;let v=m.get(klucz);if(!v)m.set(klucz,v=rob());return v}
+function kitTex(zrodlo,rep){const T=kitSwiat().tex;let t=T.get(zrodlo);if(t)return t;
+ if(typeof zrodlo==='string'){t=new THREE.TextureLoader().load(zrodlo)}else{t=new THREE.Texture(zrodlo);t.needsUpdate=true}
+ t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=nbAniso();if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;T.set(zrodlo,t);return t}
+function kitKlatka(k){const C=kitSwiat().kl;let f=C.get(k);if(f)return f;const d=KIT[k],a=KIT_ATLAS[k];if(!d)throw Error('zestaw: brak obiektu '+k);
+ let img=IMGS[a?a[0]:'kt_'+k];if(!img||!img.width)return null;
+ if(a){const D=img.width/a[5],c=canvas(a[3]*D,a[4]*D);c.getContext('2d').drawImage(img,a[1]*D,a[2]*D,c.width,c.height,0,0,c.width,c.height);img=c}
+ const w=d[0],h=w*img.height/img.width,t=kitTex(img),geo=new THREE.PlaneGeometry(w,h).translate(0,h/2,0);
+ const fr={n:phong({map:t,alphaTest:.42,side:THREE.DoubleSide,color:d[2],emissive:0xffffff,emissiveMap:t,emissiveIntensity:d[3],shininess:2}),d:new THREE.MeshDistanceMaterial({map:t,alphaTest:.42})};
+ if(d[4])cutDrzewo(fr.n,w,h);if(KIT_WIATR.has(k))foliageWind(fr);
+ f={fr,geo,img,w,h,pas:d[1],os:d[5]===undefined?.5:d[5]};C.set(k,f);return f}
+// dopisanie obiektu do swiata; o: s skala, f odbicie, kol lista pol kolizji [[dx,dy],...], sw swiatlo [kolor, moc, zasieg, wysokosc]
+function kitDodaj(k,x,z,o={}){(W.kitL||(W.kitL=[])).push({k,x,z,s:o.s||1,f:!!o.f});if(o.sw)W.LSRC.push({col:o.sw[0],base:o.sw[1],dist:o.sw[2],x:x+(o.sx||0),y:o.sw[3],z:z+.35,kind:'fire',ph:x*1.37+z})}
+function kitRysuj(){const by={};for(const p of W.kitL||[])(by[p.k]=by[p.k]||[]).push(p);W.kitL=[];
+ for(const [k,L] of Object.entries(by)){const f=kitKlatka(k);if(!f){quietErr('kitRysuj',Error('brak obrazu '+k));continue}
+  const P=L.map(p=>({x:p.x+(p.f?-1:1)*(.5-f.os)*f.w*p.s,y:p.z,flip:p.f,s:p.s})),im=new THREE.InstancedMesh(stopaGeo(f.img,f,f.pas),f.fr.n,P.length),M=new THREE.Matrix4(),A0=new THREE.Vector3(),Q0=new THREE.Quaternion(),S0=new THREE.Vector3();
+  P.forEach((p,i)=>im.setMatrixAt(i,M.compose(A0.set(p.x,0,p.y),Q0,S0.set((p.flip?-1:1)*p.s,p.s*SQ,p.s))));im.customDistanceMaterial=f.fr.d;im.castShadow=im.receiveShadow=false;im.frustumCulled=false;im.name='zestaw-'+k;ROOT.add(im);
+  stopaCien(f.img,f,P,0,f.pas)}}
+
+// ---- 4. materialy domow. Kazda para to malowana tekstura i jej mapa wypuklosci; trzecia liczba: ile pol zajmuje jedno powtorzenie, czwarta: odcien
+Object.assign(OSADA_TX,{
+ kb_tynk:['assets/tekstury/8badf3793e6f56eb690656b553b010c264f30800d2758601183d07358c8c8301.webp','assets/tekstury/e904475825df0d6cc468e70a151e301920a5f2480707ed6d659be868ad8b94b7.webp'],
+ kb_tynk_stary:['assets/tekstury/374d4497480813fafe37e9abd3c00488e9b81363dde734aa6499a07cfc0393e0.webp','assets/tekstury/11798135cc67fdfe08530062a4ef27ebec6b4ac99168637d19c1bab6008cae4b.webp'],
+ kb_mur:['assets/tekstury/2d3ac9e61eb65450559fe4ee8cf0871d8fda9adc52559bf726df3ae85dd4b7f7.webp','assets/tekstury/0c432b7ec0da90a1e2330fe75cf0151298efc99fc3061270d92cee6ca59a0ca0.webp'],
+ kb_cegla:['assets/tekstury/e9bb129136df616c30ed25d56ddde7ea266567e8c0ee5d092145e16414f0c241.webp','assets/tekstury/0da5ca31ca3658f956bbe938837ab784fee6b4cc93add0dcbc4aa4b8b24fb036.webp'],
+ kb_dachowka:['assets/tekstury/73e35e08aa717af457d1a0fd177788863ea376b93073b16acdb0a761dce06098.webp','assets/tekstury/80432ed9e65b7f7886739d7c9d51ccd0b27fcba6e2a2e175471a8049cbf676a5.webp'],
+ kb_lupek:['assets/tekstury/e464e4422aad53c2487cc715d83b89015f025865c157c1e99a9cff7e153a2a27.webp','assets/tekstury/b7e5982630456a2b3eb8510ad1410a739de9e1d1fb3ea5ff83ec8e11ce9df834.webp'],
+ kb_gont:['assets/tekstury/58b956c3dfac8cddc9b30225031eac06cb7bfbb5267d9c463a28b93fb40a1a23.webp','assets/tekstury/3ee70e0f96e3258fc35a3cc7e4343e6a26b85f50b8e7a214cce672a61d34ecd6.webp'],
+ kb_bale:['assets/tekstury/e660d50968158a8da6566b860090b648a0070095766887b4e20140c13a17282e.webp','assets/tekstury/2a6399e8296929809ce2d044e7c33f5e3088d7f55f6592f04c8ef5499f5e76f7.webp'],
+ kb_deski:['assets/tekstury/1a2c375b3542c61c7bbda9eaa9a9dc99d0e128859d707d4a34efb1131c3ef0f0.webp','assets/tekstury/ef09d585ab118d69458ff8138c1149cb40c57a1bc1405fb8d736e5a3d30fecf2.webp'],
+ kb_podloga:['assets/tekstury/153dd805c5bfeb170b3267a32de0de32c9cae6d028b597e563aaaa11b4bef65b.webp','assets/tekstury/c8b781324b124e8df7ea259285e380948eb1ee635919ebfe8997e27007068b8a.webp'],
+ kb_dab:['assets/tekstury/4ff53bfdf820def27b5ca62e810134a6c79c2d11df4c70b615d7f280b977202d.webp','assets/tekstury/a0dee7784353422db1548701ffdfad95266579c67b20ad72d6b4fc19a0e7ff57.webp'],
+ kb_bale_spalone:['assets/tekstury/d586cc6e0fda84f8a3d034494e0be4d6ff6993eb769671351b88bdded3c9417a.webp','assets/tekstury/54b12142b2971e0fef607ee0238a6f90d424ec6753822548b43e4466fa6c9871.webp'],
+ kb_belka_spalona:['assets/tekstury/0c531f7f819cbbeb3f6f70598a2fb3b78b9e045ebc81858a19f2e0a6dea17ace.webp','assets/tekstury/63e1f422dfd77f1aca2b0aefd6fb4889dbb13961c1defb78540c7dff3c116d99.webp']});
+const KIT_MT={tynk:['kb_tynk',2.4,0xeee8dc],tynk_stary:['kb_tynk_stary',2.4,0xe4dccc],mur:['kb_mur',2.05,0xd8d2c8],ciosy:['kb_mur',1.8,0xa8a096],cegla:['kb_cegla',1.1,0xd8c4b2],
+ dachowka:['kb_dachowka',1.65,0xd4c4b6],dachowka_ciemna:['kb_dachowka',1.65,0xa88e80],lupek:['kb_lupek',1.8,0xc2bfb8],gont:['kb_gont',2,0xe4d8cc],gont_ciemny:['kb_gont',2,0x8a7e74],
+ bale:['kb_bale',2.05,0xe0d4c8],deski:['kb_deski',2.05,0xe0d4c8],podloga:['kb_podloga',2.6,0xb0a294],dab:['kb_dab',1.3,0xd0c4b8],dab_ciemny:['kb_dab',.9,0x8a7a6c],
+ bale_spalone:['kb_bale_spalone',2.05,0xd8ccc0],belka_spalona:['kb_belka_spalona',1.4,0xc8bcb0]};
+function kitMat(k,kol,dwie){const d=KIT_MT[k],c=kol===undefined?d[2]:kol;return kitM('mt|'+k+'|'+c+'|'+!!dwie,()=>worldSurfN(cutaway(phong(dwie?{color:c,side:THREE.DoubleSide}:{color:c})),d[0],d[1],1.9,1.7))}
+const KIT_KOL=(k,c,o)=>kitM('kol|'+k,()=>cutaway(phong(Object.assign({color:c},o||{}))));
+// malowane okna, drzwi, wrota: tafla z obrazem na scianie, swiecace czesci z osobnej maski
+const KIT_SCIANA={okno_1:['assets/rekwizyty/f28c625909ab9fde800fa1a4950c42b8e277e8e6427c8e637ae04263edc72cce.webp',380/384,'assets/rekwizyty/1b9dcaf8bdca258231fbd82d9c3a6cbde3465f7aecbdb1bfd806f02a913e072a.webp'],
+ okno_2:['assets/rekwizyty/263874cab0c86d45fcbfdf0eb2e7df2fbdd30031a79b3386026a158200f8e408.webp',345/384,'assets/rekwizyty/08bcda469669d87b6040cc1f95ca90dfc121d8705c23dab8700a4405cb456038.webp'],
+ okno_ciemne:['assets/rekwizyty/71c7b1aa5b59af3a2e6d9ee8ae25872802ef5f68a94bb0e12a9fcfdf50677fde.webp',384/381],
+ okienko:['assets/rekwizyty/c86f47e0ee0a2764be7b53e72cbb9d15c6f09ab52021d19f53af1fee5faebbc9.webp',309/320,'assets/rekwizyty/4398bebc6c83a3070b04bca3317f2b51eaf3bfcc9233a7dccd1e1cdc96dd86af.webp'],
+ drzwi:['assets/rekwizyty/b347c1c7a05d1c62c6544baa188554c5a1efa5309a2c287853704da6c6084501.webp',277/512],drzwi_luk:['assets/rekwizyty/4d88ba6efba0b658cd7f32c621cacfb203e504d44ec8c1aa4da3d214d9df14e6.webp',352/512,'assets/rekwizyty/c822e032924bdc6ddc81eab3258b9bec9a2e6d9dd3a133156f10192f68658175.webp'],
+ wrota:['assets/rekwizyty/c7b1e3c391baab82f50a0015e89b21ce56e2c9de4e8e29b5aef95a37c4cc0529.webp',1],klapa:['assets/rekwizyty/25b1a6542018f5aa5c884ffbfe385aca3edfe683e2dc0451f0f144761898708b.webp',512/455],
+ herb:['assets/rekwizyty/d97171b84e8ed3115e3e6a88427df5128155967ffccdeab09eb8b70e1df13e5a.webp',405/512]};
+function kitObrazMat(k,ton){return kitM('ob|'+k+'|'+(ton||0),()=>{const [u,,sw]=KIT_SCIANA[k],t=kitTex(u);
+ return cutaway(phong({map:t,color:ton||0xd8d0c4,emissive:0xffffff,emissiveMap:sw?kitTex(sw):t,emissiveIntensity:sw?.62:.18,alphaTest:.5,shininess:4}))})}
+const kitLos=(a,b)=>{const s=Math.sin(a*12.9898+b*78.233)*43758.5453;return s-Math.floor(s)};
+// belka: ciosana (przekroj osmiokatny), sloje wzdluz belki; bryly grubsze niz 0,36 pola dostaja zwykly material debu
+let KIT_BELKA_NR=0;
+function kitBelkaMat(spal){return kitM('belka'+!!spal,()=>{const t=kitTex(spal?OSADA_TX.kb_belka_spalona[0]:'assets/tekstury/f6e3e26fc6875dd63f20b680e6c35465dd517c7b2d95d2a24ffab04179da4fd7.webp',true);
+ return cutaway(phong({map:t,color:spal?0xb8aca0:0xfff2e4,emissive:0xffffff,emissiveMap:t,emissiveIntensity:spal?.04:.1,shininess:6,specular:0x14100c}))})}
+function kitBelkaUV(geo){const p=geo.parameters,D=[p.width,p.height,p.depth],Z=D.slice().sort((a,b)=>b-a);if(Z[1]>.36)return false;
+ const L=D.indexOf(Z[0]),P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,n=KIT_BELKA_NR++,rz=n%4,du=(n*.373)%1,V3=['getX','getY','getZ'];
+ for(let i=0;i<P.count;i++){const nn=[Math.abs(N.getX(i)),Math.abs(N.getY(i)),Math.abs(N.getZ(i))],os=nn.indexOf(Math.max(...nn)),r=[0,1,2].filter(a=>a!==os),a=r.includes(L)?L:(D[r[0]]>=D[r[1]]?r[0]:r[1]),b=r[0]===a?r[1]:r[0];
+  U.setXY(i,P[V3[a]](i)/2.2+du,(rz+.03+(P[V3[b]](i)/D[b]+.5)*.94)*.25)}return true}
+function kitBelkaFaz(geo){const p=geo.parameters,D=[p.width,p.height,p.depth],Z=D.slice().sort((a,b)=>b-a);if(Z[1]>.36)return null;
+ const L=D.indexOf(Z[0]),A0=[0,1,2].filter(i=>i!==L),ha=D[A0[0]]/2,hb=D[A0[1]]/2,hl=D[L]/2,n=KIT_BELKA_NR,rnd=k=>kitLos(n,k),c=Math.min(ha,hb)*2*(.16+.1*rnd(1)),
+  sec=[[ha-c,hb],[-ha+c,hb],[-ha,hb-c],[-ha,-hb+c],[-ha+c,-hb],[ha-c,-hb],[ha,-hb+c],[ha,hb-c]],
+  Pt=(i,e)=>{const q=sec[i],j=.012*(rnd(i*2+e+3)-.5),v=[0,0,0];v[L]=e?hl:-hl;v[A0[0]]=q[0]*(1+j);v[A0[1]]=q[1]*(1-j);return v},pos=[];
+ for(let i=0;i<8;i++){const j=(i+1)%8,o=[0,0,0];o[A0[0]]=sec[i][0]+sec[j][0];o[A0[1]]=sec[i][1]+sec[j][1];kitTri(pos,Pt(i,0),Pt(j,0),Pt(j,1),o);kitTri(pos,Pt(i,0),Pt(j,1),Pt(i,1),o)}
+ for(const e of [0,1]){const cc=[0,0,0],o=[0,0,0];cc[L]=e?hl:-hl;o[L]=e?1:-1;for(let i=0;i<8;i++)kitTri(pos,cc,Pt(i,e),Pt((i+1)%8,e),o)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(pos.length/3*2),2));g.parameters={width:p.width,height:p.height,depth:p.depth};return g}
+// trojkat zwrocony w strone want
+function kitTri(arr,a,b,c,want){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+ if(n[0]*want[0]+n[1]*want[1]+n[2]*want[2]<0)arr.push(...a,...c,...b);else arr.push(...a,...b,...c)}
+// domy trafiaja do kawalkow 24x24 pola; kitScal laczy kazdy kawalek po materiale (kilkaset rysowan zamiast kilkunastu tysiecy)
+function kitKawal(x,z){const C=kitSwiat().kaw,k=Math.floor(x/24)+','+Math.floor(z/24);let g=C.get(k);if(!g){C.set(k,g=new THREE.Group());ROOT.add(g)}return g}
+function kitScal(){for(const g of kitSwiat().kaw.values()){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),M=new THREE.Matrix4(),by=new Map();
+ g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.osobno)return;const k=o.material.uuid+'|'+(+o.castShadow)+(+o.receiveShadow)+'|'+o.renderOrder;(by.get(k)||by.set(k,[]).get(k)).push(o)});
+ for(const L of by.values()){if(L.length<2)continue;const pos=[],nor=[],uv=[];
+  for(const o of L){const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(M.multiplyMatrices(inv,o.matrixWorld));const p=q.attributes.position,n=q.attributes.normal,t=q.attributes.uv;
+   for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));nor.push(n?n.getX(i):0,n?n.getY(i):1,n?n.getZ(i):0);uv.push(t?t.getX(i):0,t?t.getY(i):0)}q.dispose()}
+  const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));b.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  const m=new THREE.Mesh(b,L[0].material);m.castShadow=L[0].castShadow;m.receiveShadow=L[0].receiveShadow;m.renderOrder=L[0].renderOrder;g.add(m);for(const o of L){o.parent.remove(o);o.geometry.dispose()}}}
+ kitSwiat().kaw.clear()}
+/* Dom z zestawu. o: {typ, x, z, w, d, s, szyld, swiatlo}
+   typ: kamienica (kamienny parter, nadwieszone pietro z muru pruskiego, szczyt od ulicy), kantor (dach czterospadowy z wiezyczka), szopa (deski lub bale, wrota),
+        chata (bale na zrab, ganek), kaplica (kamien, przypory, dzwonniczka);
+   s (styl): tynk, tc kolor tynku, podm podmurowka, dach, sciana (szopa), h wysokosc, r stromosc, komin, spal (spalone belki);
+   swiatlo: 0..1 ile okien swieci. Front zawsze ku kamerze (poludnie). Kolizje ustawia mapa (kafel 48). */
+function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk',podm:'mur',dach:'dachowka',sciana:'deski',h:1,r:1},o.s||{}),jasno=o.swiatlo===undefined?1:o.swiatlo,
+ cx=bx+bw/2,cz=bz+bd/2,front=bz+bd,g=kitKawal(cx,cz),
+ tynk=kitMat(s.tynk,s.tc),mur=kitMat(s.podm,s.pc),ciosy=kitMat('ciosy'),dach=kitMat(s.dach,s.dc,true),dabJ=kitMat(s.spal?'belka_spalona':'dab'),dabC=kitMat(s.spal?'belka_spalona':'dab_ciemny'),zelazo=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30});
+ let E=0,rise=0,przod=1;
+ const swieci=(a,b)=>kitLos(a*3.1+bx,b*7.7+bz)<jasno;
+ const surowo=(geo,m,x,y,z,rx,ry,rz)=>{const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);q.rotation.set(rx||0,ry||0,rz||0);q.castShadow=q.receiveShadow=true;g.add(q);return q};
+ const add=(geo,m,x,y,z,rx,ry,rz)=>{if((m===dabC||m===dabJ)&&geo.type==='BoxGeometry'){const f=kitBelkaFaz(geo);if(f){kitBelkaUV(f);geo=f;m=kitBelkaMat(s.spal)}}return surowo(geo,m,x,y,z,rx,ry,rz)};
+ const B=(w,h,d,m,x,y0,z,ry)=>add(new THREE.BoxGeometry(w,h,d),m,x,y0+h/2,z,0,ry||0,0);
+ const mesh=(arr,m)=>{const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));q.computeVertexNormals();return surowo(q,m,0,0,0)};
+ // rama z czterech belek (wieniec pod okapem)
+ const wieniec=(W0,D0,y,z0)=>{for(const k of [-1,1]){B(W0,.18,.18,dabC,cx,y,z0+k*(D0/2-.09));B(.18,.18,D0-.36,dabC,cx+k*(W0/2-.09),y,z0)}B(W0-.4,.16,D0-.4,ciosy,cx,y,z0)};
+ const szczyt=(x0,x1,z0,z1,E0,ri,m,mS,oh,bezTylu)=>{const c=(x0+x1)/2,hw=(x1-x0)/2,dy=oh*ri/hw,pts=[],gp=[];
+  for(const k of [1,-1]){const r0=[c,E0+ri,z0-oh],r1=[c,E0+ri,z1+oh],e0=[c+k*(hw+oh),E0-dy,z0-oh],e1=[c+k*(hw+oh),E0-dy,z1+oh];kitTri(pts,r0,e0,e1,[k,1,0]);kitTri(pts,r0,e1,r1,[k,1,0])}
+  for(const [z,sg] of bezTylu?[[z1,1]]:[[z0,-1],[z1,1]])kitTri(gp,[x0,E0,z],[x1,E0,z],[c,E0+ri,z],[0,0,sg]);mesh(pts,m);mesh(gp,mS);B(.18,.18,z1-z0+oh*2+.1,dabC,c,E0+ri-.04,(z0+z1)/2);
+  for(const k of [1,-1])for(const z of [z0-oh,z1+oh]){const L=Math.hypot(hw+oh,ri+dy),zz=z+(z<z0?-.03:.03),q=add(new THREE.BoxGeometry(.1,.24,L),dabC,c+k*(hw+oh)/2,E0+(ri-dy)/2,zz);q.lookAt(c,E0+ri,zz)}};
+ const czterospad=(E0,ri,m,oh)=>{const a=bw/2+oh,b=bd/2+oh,k=Math.max(0,b-a),T=E0+ri,y0=E0-oh*ri/Math.min(a,b),pts=[],r0=[cx,T,cz-k],r1=[cx,T,cz+k],C=[[cx-a,y0,cz-b],[cx+a,y0,cz-b],[cx+a,y0,cz+b],[cx-a,y0,cz+b]];
+  kitTri(pts,r0,C[0],C[3],[-1,1,0]);kitTri(pts,r0,C[3],r1,[-1,1,0]);kitTri(pts,r1,C[2],C[1],[1,1,0]);kitTri(pts,r1,C[1],r0,[1,1,0]);kitTri(pts,r0,C[1],C[0],[0,1,-1]);kitTri(pts,r1,C[3],C[2],[0,1,1]);mesh(pts,m)};
+ // tafla malowana na scianie: srodek (x,y,z), obrot ry; zwraca nic, proporcje z KIT_SCIANA
+ const tafla=(k,x,y,z,ry,w,h)=>{const a=KIT_SCIANA[k][1];w=Math.min(w,(h||w/a)*a);h=w/a;const q=surowo(new THREE.PlaneGeometry(w,h),kitObrazMat(k),x,y,z,0,ry||0,0);q.castShadow=false;return[w,h]};
+ const okno=(x,y,z,ry,w,h)=>{const lit=!s.spal&&swieci(x,y+z),maly=Math.max(w,h||w)<=.66,k=!lit?'okno_ciemne':maly?'okienko':kitLos(x,z+y)<.5?'okno_1':'okno_2',[w1,h1]=tafla(k,x,y,z,ry,w,h);
+  if(lit&&NB_WIN){const n=[Math.sin(ry||0),Math.cos(ry||0)],q=surowo(new THREE.PlaneGeometry(w1*1.7,h1*1.6),winSpillMat(),x+n[0]*.012,y-h1*.2,z+n[1]*.012,0,ry||0,0);q.castShadow=q.receiveShadow=false}};
+ const drzwi=(k,x,y0,z,h)=>tafla(k,x,y0+h/2,z,0,h*KIT_SCIANA[k][1],h);
+ /* szkielet jak w prawdziwym domu z muru pruskiego: slupy narozne, podwalina i oczep, rygle pod i nad oknem, w skrajnych polach zastrzaly; wo=[srodek okna, pol wysokosci] */
+ const szkielet=(len,h0,h1,pos,ry,n,okna,wo)=>{const t=.14,sw=len/n,p0=pos(0);for(const y of [h0+.08,h1-.08])B(len+.08,.16,t+.02,dabC,p0[0],y-.08,p0[1],ry);
+  for(let k=0;k<=n;k++){const [x,z]=pos(-len/2+sw*k),c=k===0||k===n?.21:t;B(c,h1-h0,c,dabC,x,h0,z,ry)}
+  for(let k=0;k<n;k++){const [x,z]=pos(-len/2+sw*(k+.5));
+   if(okna&&okna.includes(k)){const lo=wo[0]-wo[1]-.07,hi=wo[0]+wo[1]+.07;if(lo-h0>.25)B(sw-t,.12,t,dabC,x,lo-.06,z,ry);if(h1-hi>.3)B(sw-t,.12,t,dabC,x,hi-.06,z,ry);continue}
+   if(k===0||k===n-1){const sg=k===0?1:-1,L=Math.hypot(sw,h1-h0),q=add(new THREE.BoxGeometry(t,L,t),dabC,x,(h0+h1)/2,z,0,ry||0,0);q.rotateZ(sg*Math.atan2(sw,h1-h0))}
+   B(sw-t,.12,t,dabC,x,(h0+h1)/2-.06,z,ry)}};
+ const pole=(len,n,k)=>-len/2+len*(k+.5)/n,prawa=dz=>t=>[bx+bw+.07,cz+dz-t],lewa=dz=>t=>[bx-.07,cz+dz+t];
+ const komin=(x,z,y0,top,w)=>{B(w,top-y0,w,mur,x,y0,z);B(w+.18,.14,w+.18,ciosy,x,top,z);for(const dx of [-.13,.13])add(new THREE.CylinderGeometry(.09,.1,.32,8),zelazo,x+dx,top+.3,z);if(jasno>0)(W.kitDym||(W.kitDym=[])).push([x,top+.5,z,w>.7?1.3:1])};
+ const swiatlo=(x,z,m,y)=>{if(jasno>0)W.LSRC.push({col:0xffb866,base:m*jasno,dist:4.6,x,y:y||1.5,z,kind:'fire',ph:x*1.7})};
+ if(typ!=='szopa')B(bw-.2,.07,bd-.2,kitMat('podloga'),cx,0,cz);/* widac ja, gdy dom chowa sie do podmurowki */
+
+ if(typ==='kamienica'){const F1=2.45,J=.45,G=F1+.06,nf=bw>=6?5:4,wf=bw>=6?[1,3]:[1,2],fr=front+J;E=F1+2.25*s.h;rise=bw*.52*s.r;przod=1.5;
+  B(bw,F1,bd,mur,cx,0,cz);B(bw-.06,E-F1,bd+J-.06,tynk,cx,F1,cz+J/2);B(bw+.1,.2,.3,dabC,cx,F1-.1,fr-.1);
+  const lo=G+.065,hi=E-.115,Hp=Math.min(.82,hi-lo-.16),yp=(lo+hi)/2-.02;
+  if(!s.gladki){szkielet(bw,G,E-.05,t=>[cx+t,fr+.07],0,nf,wf,[yp,Hp/2]);szkielet(bd+J,G,E-.05,prawa(J/2),Math.PI/2,3,[1],[(F1+E)/2,.41]);szkielet(bd+J,G,E-.05,lewa(J/2),-Math.PI/2,3,[1],[(F1+E)/2,.41])}
+  wieniec(bw+.18,bd+J+.18,E-.02,cz+J/2);for(const k of [-1,1]){const q=add(new THREE.BoxGeometry(.12,.12,.7),dabC,cx+k*(bw/2-.2),F1-.35,front+.2);q.rotation.x=-.6}
+  szczyt(bx,bx+bw,bz,fr,E,rise,dach,tynk,.42);
+  if(!s.gladki){const zg=fr+.07,yj=E+Math.max(1.2,rise*.45),f=(yj-E)/rise;if(f<.78){B(bw*(1-f)-.1,.14,.14,dabC,cx,yj-.07,zg);for(const k of [-1,1])B(.13,yj-E,.13,dabC,cx+k*.5,E,zg)}}
+  okno(cx-bw*.25,1.3,front+.015,0,.95,.95);for(const k of wf)okno(cx+pole(bw,nf,k),yp,fr-.015,0,Math.min(.76,bw/nf-.25),Hp);okno(cx,E+.72,fr+.012,0,.64);
+  okno(bx-.02,(F1+E)/2,cz+J/2,-Math.PI/2,.78,.82);okno(bx+bw+.02,(F1+E)/2,cz+J/2,Math.PI/2,.78,.82);okno(bx+bw+.015,1.3,cz,Math.PI/2,.8,.82);
+  drzwi(o.szyld==='kufel'?'drzwi_luk':'drzwi',cx+bw*.22,0,front+.02,2.15);
+  if(o.wykusz){const x=cx-bw*.24,z=front+.38;B(1.55,1.04,.8,tynk,x,3.8,z-.35);szczyt(x-.8,x+.8,z-.82,z+.12,4.83,.72,dach,tynk,.13);okno(x,4.32,z+.065,0,.66)}
+  if(s.komin)komin(cx+bw*.26,bz+bd*.3,E+rise*.2,E+rise+.55,.62);swiatlo(cx-bw*.3,front+.8,.75);swiatlo(cx+bw*.25,front+.8,.6)}
+ else if(typ==='kantor'){const F1=2.6,G=F1+.05,r1=2*s.r;E=F1+2.3*s.h;rise=r1*1.3;
+  B(bw,F1,bd,mur,cx,0,cz);B(bw+.08,.16,bd+.08,ciosy,cx,F1-.08,cz);B(bw-.06,E-F1,bd-.06,tynk,cx,F1,cz);
+  const lo=G+.065,hi=E-.115,Hp=Math.min(.8,hi-lo-.16),yp=(lo+hi)/2-.02,us=(F1+E)/2;
+  if(!s.gladki){szkielet(bw,G,E-.05,t=>[cx+t,front+.07],0,5,[1,2,3],[yp,Hp/2]);szkielet(bd,G,E-.05,prawa(0),Math.PI/2,4,[1,2],[us,.4]);szkielet(bd,G,E-.05,lewa(0),-Math.PI/2,4,[1,2],[us,.4]);szkielet(bw,G,E-.05,t=>[cx-t,bz-.07],Math.PI,5)}
+  wieniec(bw+.2,bd+.2,E-.02,cz);czterospad(E+.15,rise,dach,.5);
+  if(!s.bezWiezy){const d0=E+rise-r1;B(1,.9,1,tynk,cx,d0+1.4,cz);add(new THREE.ConeGeometry(.82,.9,4),kitMat('lupek',0x9ab4a8,true),cx,d0+2.75,cz,0,Math.PI/4,0);B(.03,.9,.03,zelazo,cx,d0+3.2,cz)}
+  for(const k of [-1,1])okno(cx+k*bw*.3,1.4,front+.015,0,.9);for(const k of [1,2,3])okno(cx+pole(bw,5,k),yp,front-.015,0,Math.min(.74,bw/5-.25),Hp);
+  for(const t of [-bd/8,bd/8]){okno(bx-.02,us,cz+t,-Math.PI/2,bd/4-.25,.8);okno(bx+bw+.02,us,cz+t,Math.PI/2,bd/4-.25,.8)}
+  B(1.4,F1-.08,.2,ciosy,cx,0,front+.04);drzwi('drzwi',cx,.22,front+.156,F1-.36);for(let i=0;i<2;i++)B(1.8-i*.4,.14,.5,ciosy,cx,i*.14,front+.35+(1-i)*.4);
+  if(s.komin)komin(cx-bw*.3,bz+bd*.28,E,E+.15+rise*.8+.45,.62);swiatlo(cx-bw*.32,front+.7,.7);swiatlo(cx+bw*.32,front+.7,.7)}
+ else if(typ==='szopa'){const sc=kitMat(s.sciana);E=2.9*s.h;rise=bw*.34*s.r;
+  B(bw,.5,bd,ciosy,cx,0,cz);B(bw-.06,E-.5,bd-.06,sc,cx,.5,cz);for(const a of [-1,1])for(const b of [-1,1])B(.24,E+.05,.24,dabC,cx+a*(bw/2-.06),0,cz+b*(bd/2-.06));
+  wieniec(bw+.12,bd+.12,E-.1,cz);szczyt(bx,bx+bw,bz,front,E,rise,dach,sc,.35);tafla('wrota',cx,1.2,front+.03,0,2.4);tafla('klapa',cx,E+.45,front+.03,0,.9);
+  for(const z of [bz+bd*.3,bz+bd*.7]){okno(bx-.02,1.6,z,-Math.PI/2,.66);okno(bx+bw+.02,1.6,z,Math.PI/2,.66)}
+  if(o.szyld==='mlot'){const x=bx+bw*.76,z=bz+bd*.38;B(.82,4.85,.78,mur,x,0,z);for(const y of [3.8,4.5])B(.88,.09,.84,zelazo,x,y,z);B(1.02,.18,.98,ciosy,x,4.85,z);if(jasno>0)(W.kitDym||(W.kitDym=[])).push([x,5.25,z,1.5])}}
+ else if(typ==='chata'){const LG=.26,NC=9,P0=.55,oh=.55,dX=cx-bw*.18,wX=cx+bw*.24,FD=P0-.06,PH=2.2,sc=kitMat(s.spal?'bale_spalone':'dab');E=P0+NC*LG;rise=bw*.55*s.r;przod=2.2;
+  B(bw+.14,P0,bd+.14,mur,cx,0,cz);B(bw-.3,E-P0,bd-.3,ciosy,cx,P0,cz);
+  for(let i=0;i<NC;i++){const y=P0+i*LG;for(const z of [bz+.13,front-.13])B(bw+.32,LG-.012,LG,dabJ,cx,y,z);for(const x of [bx+.13,bx+bw-.13])B(LG,LG-.012,bd+.32,dabJ,x,y+LG/2,cz)}
+  wieniec(bw+.36,bd+.36,E-.02,cz);szczyt(bx,bx+bw,bz,front,E+.1,rise,dach,kitMat('podloga',0xd8cab8),oh);
+  {const th=Math.atan2(rise,bw/2),ry=E+.1+rise,zz=front+oh+.05;for(const k of [1,-1])add(new THREE.BoxGeometry(.12,.9,.1),dabC,cx+k*Math.cos(th)*.4,ry+Math.sin(th)*.4,zz,0,0,k>0?th-Math.PI/2:Math.PI/2-th)}
+  if(o.herb)tafla('herb',cx,E+.1+rise*.36-.16,front+.09,0,1.18*KIT_SCIANA.herb[1],1.18);else okno(cx,E+.8,front+.03,0,.62);
+  drzwi('drzwi',dX,FD,front+.03,2.15);for(const k of [-1,1])B(.16,2.3,.2,dabC,dX+k*.67,FD,front+.07);B(1.62,.2,.22,dabC,dX,FD+2.18,front+.08);
+  okno(wX,1.6,front+.03,0,.95,.95);B(1.2,.12,.16,dabC,wX,1.03,front+.07);B(1.2,.12,.16,dabC,wX,2.06,front+.07);for(const k of [-1,1])B(.12,1.03,.16,dabC,wX+k*.56,1.03,front+.07);
+  okno(bx-.03,1.6,cz,-Math.PI/2,.85);okno(bx+bw+.03,1.6,cz,Math.PI/2,.85);
+  if(!o.bezGanku){B(bw-.2,FD,1.3,ciosy,cx,0,front+.65);for(let i=0;i<7;i++)B(bw-.28,.07,.18,dabJ,cx,FD-.02,front+.1+i*.19);B(1.5,.27,.4,ciosy,dX,0,front+1.5);
+   const zp=front+1.16;for(const k of [-1,1]){const x=cx+k*(bw/2-.28);B(.3,.18,.3,ciosy,x,FD,zp);B(.2,PH,.2,dabC,x,FD,zp);add(new THREE.BoxGeometry(.12,.72,.12),dabJ,x-k*.24,FD+PH-.34,zp,0,0,-k*.73)}
+   B(bw-.2,.18,.22,dabC,cx,FD+PH-.1,zp);const y1=E+.35,y2=FD+PH+.12,z2=zp+.32,L=Math.hypot(z2-front,y1-y2);surowo(new THREE.BoxGeometry(bw+.3,.1,L),dach,cx,(y1+y2)/2+.06,(front+z2)/2,Math.atan2(y1-y2,z2-front),0,0)}
+  if(s.komin!==0)komin(bx+bw*.8,cz-bd*.15,E-.3,E+.1+rise*.78,.72);swiatlo(dX+.2,front+1.05,.85)}
+ else if(typ==='kaplica'){const P0=.5;E=4.1*s.h;rise=bw*.78*s.r;przod=1.6;
+  B(bw+.3,P0,bd+.3,ciosy,cx,0,cz);B(bw-.5,.02,bd-.5,kitMat('podloga'),cx,P0,cz);B(bw,E-P0,bd,mur,cx,P0,cz);
+  // przypory: schodkowe, po trzy na bok i dwie od frontu
+  const przypora=(x,z,dx,dz)=>{for(const [h,t] of [[E*.45,.62],[E*.78,.38]]){const w=.46;B(dx?t:w,h,dz?t:w,ciosy,x+dx*t/2,0,z+dz*t/2)}};
+  for(const z of [bz+.35,cz,front-.35]){przypora(bx,z,-1,0);przypora(bx+bw,z,1,0)}for(const k of [-1,1])przypora(cx+k*(bw/2-.3),front,0,1);
+  B(bw+.24,.2,bd+.24,ciosy,cx,E-.1,cz);szczyt(bx,bx+bw,bz,front,E+.08,rise,dach,mur,.34);
+  // portal z ciosow, drzwi lukowe, okna wysokie i okragla roseta nad portalem
+  B(2.1,2.75,.24,ciosy,cx,0,front+.06);B(2.5,.22,.34,ciosy,cx,2.72,front+.08);drzwi('drzwi_luk',cx,.16,front+.19,2.4);B(2.3,.16,.7,ciosy,cx,0,front+.42);
+  for(const k of [-1,1])okno(cx+k*bw*.33,2.0,front+.02,0,.72,.8);okno(cx,E+.55,front+.03,0,1.05,1.1);
+  for(const z of [bz+bd*.28,bz+bd*.72]){okno(bx-.02,2.3,z,-Math.PI/2,.8,.88);okno(bx+bw+.02,2.3,z,Math.PI/2,.8,.88)}
+  // dzwonniczka na kalenicy
+  const zw=front-.85,y0=E+rise-.35;B(1.3,.5,1.3,mur,cx,y0,zw);for(const a of [-1,1])for(const b of [-1,1])B(.16,1.25,.16,dabC,cx+a*.48,y0+.5,zw+b*.48);wieniec(1.32,1.32,y0+1.7,zw);
+  add(new THREE.ConeGeometry(1.12,1.55,4),dach,cx,y0+2.6,zw,0,Math.PI/4,0);B(.05,.8,.05,zelazo,cx,y0+3.3,zw);B(.34,.05,.05,zelazo,cx,y0+3.75,zw);
+  add(new THREE.CylinderGeometry(.16,.3,.46,12),KIT_KOL('zloto',0xb08a40,{emissive:0x2a1c06,specular:0x806020,shininess:30}),cx,y0+1.22,zw);E+=.4;rise+=1.2;swiatlo(cx,front+1,1.05,1.9)}
+ else throw Error('zestaw: nieznany typ domu '+typ);
+ if(o.szyld)kitSzyld(g,o.szyld,bx+bw+.5,front+(typ==='kamienica'?.75:.35),B,dabC);
+ (W.kitDomy||(W.kitDomy=[])).push({x0:bx,z0:bz,x1:bx+bw,z1:front,e:E+.2,r:rise,przod})}
+// szyld: malowana deska na wsporniku, buja sie w tickach (kitZycieTick)
+function kitSzyld(g,k,x,z,B,mat){B(.14,2.75,.14,mat,x,0,z);const img=IMGS['kt_szyld_'+k];if(!img)return;const S1=1.5,m=new THREE.Mesh(new THREE.PlaneGeometry(S1,S1),cutaway(new THREE.MeshBasicMaterial({map:kitTex(img),color:0xc8beaa,alphaTest:.4,side:THREE.DoubleSide})));
+ m.position.set(x+S1*.47,2.86-S1/2,z+.05);m.userData.osobno=true;g.add(m);(W.kitSzyldy||(W.kitSzyldy=[])).push({m,x:m.position.x,y:m.position.y,S:S1,ph:x*1.7});W.LSRC.push({col:0xffc888,base:.5,dist:3,x:x+.7,y:2.1,z:z+.7,kind:'fire',ph:x})}
+
+// ---- 5. mury i ploty: lista odcinkow [x1,z1,x2,z2]; kolizje ustawia mapa
+function kitMur(list,kol){let k=7;const rnd=()=>kitLos(++k,1),put=[];
+ for(const [x1,z1,x2,z2] of list){const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz),th=Math.atan2(dz,dx),px=-Math.sin(th),pz=Math.cos(th),at=(a,off)=>[x1+Math.cos(th)*a+px*off,z1+Math.sin(th)*a+pz*off];
+  const row=(y0,h0,hv,dep,start,l0,lv)=>{let a0=start;while(a0<L){const l=l0+rnd()*lv,a=Math.max(a0,0),b=Math.min(a0+l,L);a0+=l;if(b-a<.2)continue;const h=h0+rnd()*hv,[x,z]=at((a+b)/2,0);put.push([x,y0+h/2,z,b-a+.01,h,dep+rnd()*.012,-th+(rnd()-.5)*.03,(rnd()-.5)*.02,.84+rnd()*.16])}};
+  row(0,.28,.07,.4,0,.55,.5);row(.27,.25,.07,.42,-.1-rnd()*.4,.55,.5);
+  let a0=-.2;while(a0<L){const l=.8+rnd()*.5,a=Math.max(a0,0),b=Math.min(a0+l,L);a0+=l;if(b-a<.25)continue;const h=.13+rnd()*.03,[x,z]=at((a+b)/2,(rnd()-.5)*.03);put.push([x,.53+h/2,z,b-a-.012,h,.5+rnd()*.05,-th+(rnd()-.5)*.025,(rnd()-.5)*.02,.88+rnd()*.12])}}
+ if(!put.length)return;const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),kitMat('mur',kol||0xd2ccc2),put.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),c=new THREE.Color();
+ put.forEach(([x,y,z,w,h,d,ry,rz,sh],i)=>{m4.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,ry,rz,'YXZ')),new THREE.Vector3(w,h,d));im.setMatrixAt(i,m4);im.setColorAt(i,c.setScalar(sh))});
+ im.instanceColor.needsUpdate=true;im.castShadow=im.receiveShadow=true;im.frustumCulled=false;im.name='zestaw-mur';ROOT.add(im)}
+// plot z ciosanych belek: slupy z ostrym czubkiem, trzy zerdzie na przeslo; bramy: [x,z,szerokosc]
+function kitPlot(list,bramy,spal){const P=[],Nn=[],U=[],m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();let k=0;const rnd=()=>kitLos(++k,2);
+ const put=(geo,x,y,z,rx,ry,rz)=>{m4.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(rx,ry,rz,'YXZ')),new THREE.Vector3(1,1,1));const g=geo.index?geo.toNonIndexed():geo;g.applyMatrix4(m4);for(const [A0,n] of [[P,'position'],[Nn,'normal'],[U,'uv']])A0.push(...g.attributes[n].array)};
+ const belka=(w,h,d)=>{const b=new THREE.BoxGeometry(w,h,d),f=kitBelkaFaz(b)||b;kitBelkaUV(f);return f};
+ for(const [x1,z1,x2,z2] of list){const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz),a=-Math.atan2(dz,dx),n=Math.max(1,Math.round(L/1.8)),nx=Math.sin(-a),nz=Math.cos(-a),at=t=>[x1+dx*t,z1+dz*t];
+  for(let i=0;i<=n;i++){const [x,z]=at(i/n),h=1.22+rnd()*.18,tx=(rnd()-.5)*.07,tz=(rnd()-.5)*.07;put(belka(.17,h,.17),x,h/2-.05,z,tx,a,tz);const c=new THREE.ConeGeometry(.12,.26,4);c.rotateY(Math.PI/4);put(c,x-Math.sin(tz)*h*.5,h+.08,z+Math.sin(tx)*h*.5,tx,a,tz)}
+  for(let i=0;i<n;i++){const [xa,za]=at(i/n),[xb,zb]=at((i+1)/n),sl=L/n+.28,cx=(xa+xb)/2+nx*.11,cz=(za+zb)/2+nz*.11;for(const [j,hh] of [[0,.38],[1,.74],[2,1.06]]){let y=hh+(rnd()-.5)*.06,r=(rnd()-.5)*.05;if(j===0&&rnd()<.14){y=.22;r=(rnd()<.5?1:-1)*.24}put(belka(sl,.1,.09),cx,y,cz,0,a,r)}}}
+ for(const [x,z,w] of bramy||[]){for(const s of [-1,1]){const h=2.55;put(belka(.24,h,.24),x+s*w/2,h/2-.05,z,0,0,0);put(new THREE.BoxGeometry(.4,.2,.4),x+s*w/2,.05,z,0,0,0);put(belka(.12,.7,.12),x+s*(w/2-.3),2.05,z,0,0,s*.7)}put(belka(w+.9,.22,.26),x,2.55,z,0,0,0);put(belka(w+.5,.16,.2),x,2.78,z,0,0,0)}
+ if(!P.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));
+ const m=new THREE.Mesh(g,kitBelkaMat(spal));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.name='zestaw-plot';ROOT.add(m)}
+
+// ---- 6. podloze: ciagla siatka z malowanych tekstur
+/* typy: {kafel:{img,u (pol na powtorzenie),kol,obrot}}; nakladki: [{kafle:[..],img,u,kol,zasieg,plamy}] rysowane na sasiednich nawierzchniach z postrzepionym brzegiem;
+   brzeg: kafle, ktore schodza lagodnie pod wode (naturalny brzeg); woda: kafel wody. Cien przy scianach i wilgoc przy wodzie sa w kolorach wierzcholkow, wiec nie ma skokow po kaflach */
+function kitGlad(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
+function kitOdl(X,Z,r,jest){let d=r+1;for(let z=Math.floor(Z)-r-1;z<=Z+r;z++)for(let x=Math.floor(X)-r-1;x<=X+r;x++){if(!jest(x,z))continue;const dx=Math.max(x-X,0,X-x-1),dz=Math.max(z-Z,0,Z-z-1),q=Math.hypot(dx,dz);if(q<d)d=q}return d}
+function kitSzum(x,y){const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=h(ix,iy),b=h(ix+1,iy),c=h(ix,iy+1),d=h(ix+1,iy+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const kitFbm=(x,y,s)=>.62*kitSzum(x*.3+s,y*.3)+.38*kitSzum(x*.85+s*3,y*.85+7);
+function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,sciany=[48],domyslny,zakres}){const map=W.map,NB4=4,[X0,Z0,X1,Z1]=zakres||[0,0,MW,MH],
+ kaf=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return -1;let t=map[y*MW+x];if(t===31||t===27)t=W.under[y*MW+x]||domyslny;if(sciany.includes(t))t=W.under[y*MW+x]||domyslny;return t},
+ mokro=(x,z)=>kaf(x,z)===woda,mur=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH&&sciany.includes(map[z*MW+x]),brz=new Set(brzeg),ladN=(x,z)=>brz.has(kaf(x,z)),tone=new THREE.Color();
+ // odcien w punkcie: lagodna zmiennosc, wilgoc przy wodzie, cien pod sciana
+ const ton=(X,Z,kol,blisko)=>{const sh=.93+.05*Math.sin(X*.31+Z*.17)+.04*Math.cos(Z*.53-X*.12)+(kitSzum(X*.21+5,Z*.21)-.5)*.14,n=Math.sin(X*1.37+Z*.71)*.5+Math.cos(Z*1.13-X*.59)*.5;
+  const wet=blisko&1?1-kitGlad(0,2.6,kitOdl(X,Z,3,mokro)+n*.45):0,wal=blisko&2?1-kitGlad(0,1.5,kitOdl(X,Z,2,mur)+n*.25):0;
+  tone.setHex(kol).multiplyScalar(sh*(1-.34*wet)*(1-.4*wal));tone.r*=1-.06*wet;tone.b*=1+.04*wet;return tone};
+ const flagi=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let f=0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){if(mokro(x+a,y+b))f|=1;if(mur(x+a,y+b))f|=2;if(ladN(x+a,y+b)&&Math.abs(a)<=2&&Math.abs(b)<=2)f|=4}flagi[y*MW+x]=f}
+ // wysokosc: przy naturalnym brzegu grunt schodzi pod lustro wody, wiec linia brzegu sama wychodzi nieregularna
+ const wys=(X,Z)=>{const dW=kitOdl(X,Z,2,mokro),dL=kitOdl(X,Z,2,(x,z)=>!mokro(x,z)&&kaf(x,z)!==-1),d=(dW>0?dW:-dL)+(kitSzum(X*.9,Z*.9)-.5)*.9;return -.62*(1-kitGlad(-1.1,.62,d))};
+ const siatki=new Map(),dodaj=(klucz,f,x,y,n,h,alfa)=>{let s=siatki.get(klucz);if(!s)siatki.set(klucz,s={f,pos:[],uv:[],col:[],idx:[]});const b=s.pos.length/3;
+  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const X=x+i/n,Z=y+j/n,c=ton(X,Z,f.kol,flagi[y*MW+x]);s.pos.push(X,h?h(X,Z)+(f.y||0):f.y||0,Z);s.uv.push((f.obrot?Z:X)/f.u,-(f.obrot?X:Z)/f.u);s.col.push(c.r,c.g,c.b);if(alfa)s.col.push(alfa(X,Z))}
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i,c=a+n+1;if(alfa){const C=s.col,q=k=>C[k*4+3];if(q(a)+q(a+1)+q(c)+q(c+1)===0)continue}s.idx.push(a,c,c+1,a,c+1,a+1)}};
+ for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y),fl=flagi[y*MW+x],nat=(fl&1)&&(fl&4);
+  if(t===woda){if(nat)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
+  const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
+ nakladki.forEach((f,ni)=>{const S0=new Set(f.kafle),jest=(x,z)=>S0.has(kaf(x,z)),R=Math.ceil(f.zasieg)+2;f.y=.004+ni*.003;
+  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||t===woda||!typy[t]||typy[t].twarda)continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=brz.has(t)&&(flagi[y*MW+x]&5)===5;
+   dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))})}});
+ for(const [k,s] of siatki){const g=new THREE.BufferGeometry(),nak=k[0]==='n';g.setAttribute('position',new THREE.Float32BufferAttribute(s.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(s.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(s.col,nak?4:3));g.setIndex(s.idx);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,phong({map:kitTex(s.f.img,true),vertexColors:true,shininess:4,specular:0x07090a,...(nak?{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1-+k.slice(1),polygonOffsetUnits:-1-+k.slice(1)}:{})}));
+  m.receiveShadow=true;m.frustumCulled=false;if(nak)m.renderOrder=-10+ +k.slice(1);m.name='podloze-'+k;ROOT.add(m)}}
+// krawedzie pomostu i nabrzeza: kafel desek -> belka i pale, kafel bruku -> ciosy
+function kitNabrzeze(deski=43,woda=45,naturalne=[42]){const M=W.map,t=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return woda;const i=y*MW+x;return M[i]===31?W.under[i]:M[i]},K=[],D=[],P=[];
+ for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){const a=t(x,y);if(a===woda||naturalne.includes(a))continue;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])if(t(x+dx,y+dy)===woda){(a===deski?D:K).push([x+.5+dx*.45,y+.5+dy*.45,dx]);if(a===deski&&(x+y)%3===0)P.push([x+.5+dx*.55,y+.5+dy*.55])}}
+ const lay=(geo,mat,L,h)=>{if(L.length)instanced(geo,mat,L,([x,y,dx])=>{M4.makeRotationY(dx?Math.PI/2:0);M4.setPosition(x,h,y);return M4})};
+ lay(new THREE.BoxGeometry(1.01,.8,.24),kitMat('mur',0xb8b2a8),K,-.36);lay(new THREE.BoxGeometry(1,.1,.42),kitMat('mur',0xd2ccc2),K,.05);
+ lay(new THREE.BoxGeometry(1.01,.34,.14),kitMat('dab_ciemny',0x9a8878),D,-.12);lay(new THREE.BoxGeometry(1.02,.1,.2),kitMat('dab',0xb8a898),D,.05);
+ W.kitPale=P;if(P.length)instanced(new THREE.CylinderGeometry(.13,.16,1.7,8),kitMat('dab_ciemny',0x9a8878),P,([x,y])=>M4.makeTranslation(x,-.1,y))}
+
+// ---- 7. zycie swiata: dym z kominow, bujajace sie szyldy
+const KIT_DYM={w:null,p:null,t:0},KIT_DYM_N=30;
+function kitZycieTick(dt){const on=W&&S&&W.kitDym&&W.kitDym.length&&GFX.fx>0;KIT_DYM.t+=dt;const t=KIT_DYM.t;
+ if(W)for(const s of W.kitSzyldy||[]){const a=Math.sin(t*1.25+s.ph)*.045+Math.sin(t*.53+s.ph*2)*.02;s.m.rotation.z=a;s.m.position.x=s.x+s.S/2*Math.sin(a);s.m.position.y=s.y+s.S/2*(1-Math.cos(a))}
+ if(KIT_DYM.w!==W||!on){if(KIT_DYM.p){KIT_DYM.p.parent&&KIT_DYM.p.parent.remove(KIT_DYM.p);KIT_DYM.p.geometry.dispose();KIT_DYM.p.material.dispose();KIT_DYM.p=null}KIT_DYM.w=null;if(!on)return}
+ const src=W.kitDym;if(!KIT_DYM.p){const N=src.length*KIT_DYM_N,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));g.setAttribute('aLife',new THREE.BufferAttribute(new Float32Array(N),1));g.setAttribute('aSize',new THREE.BufferAttribute(new Float32Array(N),1));
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{uPx:{value:500},uCol:{value:new THREE.Color(0xa4aebb)},uA:{value:.1}},
+   vertexShader:'attribute float aLife;attribute float aSize;uniform float uPx;varying float vL;void main(){vL=aLife;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=aSize*uPx/-mv.z;gl_Position=projectionMatrix*mv;}',
+   fragmentShader:'uniform vec3 uCol;uniform float uA;varying float vL;void main(){vec2 d=gl_PointCoord-.5;float r=length(d)*2.;if(r>1.)discard;float a=(1.-r*r)*smoothstep(0.,.15,vL)*pow(1.-vL,1.5)*uA;gl_FragColor=vec4(uCol,a);}'});
+  const p=new THREE.Points(g,mat);p.frustumCulled=false;p.renderOrder=6;W.group.add(p);KIT_DYM.p=p;KIT_DYM.w=W}
+ const g=KIT_DYM.p.geometry,P=g.attributes.position.array,L=g.attributes.aLife.array,Z=g.attributes.aSize.array;KIT_DYM.p.material.uniforms.uPx.value=renderer.domElement.height*cam.projectionMatrix.elements[5]*.5;
+ for(let s=0;s<src.length;s++){const [x,y,z,k]=src[s];for(let i=0;i<KIT_DYM_N;i++){const j=s*KIT_DYM_N+i,l=(t*.09/k+i/KIT_DYM_N+s*.37)%1,sw=Math.sin(t*.7+i*1.9+s)*.42*l;P[j*3]=x+l*l*1.6*k+sw;P[j*3+1]=y+l*3.1*k;P[j*3+2]=z+l*.35+sw*.5;L[j]=l;Z[j]=(.75+l*2.6)*k}}
+ g.attributes.position.needsUpdate=g.attributes.aLife.needsUpdate=g.attributes.aSize.needsUpdate=true}
 // Chapter II meshes: M4 floor, M5 walls, M6 props, M8 transitions
 // 15.11.2026: malowany punkt centralny mapy (obraz z przezroczystoscia) jako stojacy rekwizyt: pionowa plaszczyzna rozciagnieta o SQ jak inne rekwizyty, normalne jak w rekwizytach rozdz. IV
 function nbAniso(){const m=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():4;return Math.max(1,Math.min(m,Math.max(4,GFX.aniso||4)))}
@@ -3271,11 +3656,7 @@ function buildBrzeznica(I){
   }
 }
 
-// chapter III cuts buildings only in a circle around the hero, so the domes stay visible in front of him
-const CUTS={value:new THREE.Vector3(-999,-999,0)};
-function cutCircle(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uScr=CUTS;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;\n#endif\nvCut=(modelMatrix*cwp).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;uniform vec3 uScr;').replace('void main() {','void main() {\nif(vCut.z-uCut.z>0.3&&vCut.y>0.6){float dd=length(gl_FragCoord.xy-uScr.xy);if(dd<uScr.z)discard;if(dd<uScr.z*1.3&&mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0)<1.0)discard;}')};return mat}
+function cutCircle(mat){return cutaway(mat)}
 // Chapter III meshes: reuses the Lower City stone and village ground, adds golden domes, lit windows and rot
 /* 23.11.2026 (autor: nowe moduly Zlotogrodu): waska kamienica z podcieniem, narozna kamienica ze schodami, kamienica z wykuszem, mala kaplica.
    Kazda bryla budowana w ukladzie lokalnym (front = +z) i obracana wg ZL_NOWE; tekstury autora: tynk wapienny, mur kamienny, dachowka, miedz, stare zlocenie. */
@@ -4098,7 +4479,7 @@ function chojrakHouse(w){const n=w.npcs.find(q=>q.id==='chojrak');if(!n||!w.roof
  if(w.clearways)for(const i of ho)w.clearways.delete(i);
  r.chata=true;r.pad=3;w.chata={x:r.x,y:r.y,w:r.w,h:r.h,door:[dx,dy],r};addShelter(w,{x:r.x,y:r.y,w:r.w,h:r.h,door:[dx,dy],tiles:ho,kind:'chata'})}
 function initWorld(ch){setGrid(ch);/* 22.11.2026 (autor): staly uklad zamiast losowania przy kazdym uruchomieniu; Czarnobor: ziarno 1349 (z 12 sprawdzonych: ciemny las, malo wysokich sosen), Cytadela: ziarno nie zmienia ukladu. Powrot do losowania: (Math.random()*2147483647)|0 */if((ch===4||ch===5)&&WORLD_SEEDS[ch]===undefined)WORLD_SEEDS[ch]=1349;
-  const w=upscaleWorld(ch===1?genBrzeznica():ch===2?genDolne():ch===3?genStolica():ch===9?genDungeon((Math.random()*2147483647)|0):ch===PORT?genSolneNabrzeze():ch===5?genCytadela(WORLD_SEEDS[ch]):genCzarnobor(WORLD_SEEDS[ch]));if(ch<4)enrich(w,ch);
+  const w=ch===AZYL?genAzyl():upscaleWorld(ch===1?genBrzeznica():ch===2?genDolne():ch===3?genStolica():ch===9?genDungeon((Math.random()*2147483647)|0):ch===PORT?genSolneNabrzeze():ch===5?genCytadela(WORLD_SEEDS[ch]):genCzarnobor(WORLD_SEEDS[ch]));if(ch<4)enrich(w,ch);
   if(ch===9)w.rooms=w.rooms.map(R=>Object.assign(SR(R),{k:R.k}));
   Object.assign(w,{ch,group:new THREE.Group(),propObjs:[],npcMeshes:{},walls:[],cliffs:[],pillars:[],lavas:[],braziers:[],waters:[],rots:[],shallow:[],LSRC:[]});
   if(ch>=2&&ch<=6){const sp=chojrakSpot(w);if(sp)w.npcs.push({id:'chojrak',art:'chojrak',name:(EN?'Chojrak, Lapsed Paladin':'Chojrak, paladyn bez Zakonu'),x:sp[0],y:sp[1],lines:[]})}
@@ -4174,6 +4555,8 @@ function initWorld(ch){setGrid(ch);/* 22.11.2026 (autor): staly uklad zamiast lo
     w.braziers.forEach(([x,y])=>lsrc(0xff6a1a,1.4,7,x+.5,1.6,y+.6,'fire'));
     for(const p of w.PROPS){if(p.k==='rune_lantern')lsrc(0x4a90e0,.6,3.5,p.x,1,p.y-.9,'rune');if(p.exit)lsrc(0x58b4ff,1.3,6.5,p.x,1.5,p.y-.3,'rune')}
     w.shrines.forEach((s,i)=>lsrc(0x5fb0ff,1.2,5,s.x/16,1.2,s.y/16+.6,'shrine',{si:i}));
+  }else if(ch===AZYL){
+    for(const n of w.npcs)if(!n.boh)lsrc(0xffc070,.3,4,n.x/16,1.3,n.y/16-.4,'npc',{npc:n.id});
   }else if(ch===PORT){
     w.braziers.forEach(([x,y])=>lsrc(0xff8a3a,1.45,7.5,x+.5,1.5,y+.6,'fire'));
     w.shrines.forEach((s,i)=>lsrc(0xffc070,1.1,5,s.x/16,1.2,s.y/16+.6,'shrine',{si:i}));
@@ -4189,7 +4572,7 @@ function initWorld(ch){setGrid(ch);/* 22.11.2026 (autor): staly uklad zamiast lo
   w.zoneLight=lsrc(0xff6a1a,0,7,0,1,0,'zone');w.merchantLight=lsrc(0xffb060,1.4,6,0,1.1,0,'merchant');
   WORLDS[ch]=w;
 }
-function ensureWorld(ch){if(!chapterReady(ch))return loadGroup(groupFor(ch)).then(()=>ensureWorld(ch));if(WORLDS[ch])return;if(ch===4&&!IMGS.cz_ground||ch===5&&!IMGS.cy_ground||ch===PORT&&!IMGS.port_atlas)throw Error((EN?'Missing graphics for act ':'Brak grafik rozdziału ')+ch);initWorld(ch);useWorld(ch);ROOT=W.group;try{[null,buildBrzeznica,buildDolne,buildStolica,buildCzarnobor,buildCytadela,buildSolneNabrzeze][ch](IMGS);fitWorldProps(W,ch);finishWorldArt(W);try{chunkWorld(W)}catch(e){quietErr('chunkWorld',e)}for(const n of W.npcs){const fr=A[n.art],m=new THREE.Mesh(geo32,fr[0].n);if(fr[0].d){m.customDistanceMaterial=fr[0].d;m.castShadow=true}ROOT.add(m);W.npcMeshes[n.id]=m}try{wallShade()}catch(e){quietErr('wallShade',e)}buildMini()}finally{ROOT=scene}}
+function ensureWorld(ch){if(!chapterReady(ch))return loadGroup(groupFor(ch)).then(()=>ensureWorld(ch));if(WORLDS[ch])return;if(ch===4&&!IMGS.cz_ground||ch===5&&!IMGS.cy_ground||ch===PORT&&!IMGS.port_atlas||ch===AZYL&&!IMGS.kt_bruk)throw Error((EN?'Missing graphics for act ':'Brak grafik rozdziału ')+ch);initWorld(ch);useWorld(ch);ROOT=W.group;try{[null,buildBrzeznica,buildDolne,buildStolica,buildCzarnobor,buildCytadela,buildSolneNabrzeze,buildAzyl][ch](IMGS);if(ch===AZYL)finishWorldLights(W);else{fitWorldProps(W,ch);finishWorldArt(W);try{chunkWorld(W)}catch(e){quietErr('chunkWorld',e)}}for(const n of W.npcs){const fr=A[n.art],m=new THREE.Mesh(geo32,fr[0].n);if(fr[0].d){m.customDistanceMaterial=fr[0].d;m.castShadow=true}ROOT.add(m);W.npcMeshes[n.id]=m}if(ch!==AZYL)try{wallShade()}catch(e){quietErr('wallShade',e)}buildMini()}finally{ROOT=scene}}
 function useWorld(ch){CH=ch;W=WORLDS[ch];setGrid(ch);if(A&&A.collectorC5){if(!A.collectorC0)A.collectorC0=A.collector;A.collector=ch===5?A.collectorC5:A.collectorC0}
   if(A&&A.bossC5){if(!A.boss0)A.boss0=A.boss;A.boss=ch===5?A.bossC5:A.boss0}
   ({map,PROPS,LSRC,propObjs,walls,cliffs,pillars,lavas,braziers,waters,region}=W);START=W.start;SHRINES=W.shrines;
@@ -4487,7 +4870,7 @@ function buildAnims(imgs,group="all"){
     else if(k==='drowner')anims.drowner={rise:row(S_,0,0,2),walk:row(S_,0,2,4),attack:row(S_,1,0,2),death:row(S_,1,2,4),sheet:1};
     else anims[k]={walk:row(S_,0,0,4,kd),attack:row(S_,1,0,2,kd),death:row(S_,1,2,4,kd),sheet:1}}
   // NPC models (12.11.2026): one sheet per character, 4 columns x 256 px (frames 0-2 idle, frame 3 = dead/gone), in the group of the act where they live
-  const NPC_GROUPS={'core':['chojrak','marga','elder','wit','nawoj'],'r2':['mila','tharm','rudna'],'r3':['heri','izolda','ottokar','aurel','seweryna'],'r4':['wierz','bartosz','wolch','dobromir'],'r5':['skryba','straznik','pieczetnik','lucjan'],'r6':['ambrozy','wieslawa']};
+  const NPC_GROUPS={'core':['chojrak','marga','elder','wit','nawoj'],'r2':['mila','tharm','rudna'],'r3':['heri','izolda','ottokar','aurel','seweryna'],'r4':['wierz','bartosz','wolch','dobromir'],'r5':['skryba','straznik','pieczetnik','lucjan'],'r6':['ambrozy','wieslawa'],'r7':['wolch']};
   for(const g in NPC_GROUPS)if(has(g))for(const k of NPC_GROUPS[g])if(imgs['npc_'+k])anims[k]=row('npc_'+k,0,0,4,k==='tharm'?'ghost':'npc');
   // old one-piece hero (protagonist_a/b): only a fallback behind heroD, so its frames are built on first use, not at start (5.11.2026: ~35 MB of canvases)
   if(has("core"))Object.defineProperty(anims,'hero',{configurable:true,enumerable:false,get(){const v={idle_down:row(ha,0),walk_down:row(ha,1),walk_up:row(ha,2),walk_side:row(ha,3),roll:row(ha,4),hurt:row(ha,5,0,2),
@@ -7139,7 +7522,8 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
    room.cover.visible=!(S&&(inside(pl)||inside(pl2)));
   }
   CUT.value.set(S&&!pl.dead?pl.x/16:-99,0,S&&!pl.dead?pl.y/16:-99);
-  if(S&&!pl.dead&&(CH===3||CH===4)){V.set(pl.x/16,.9,pl.y/16).project(cam);CUTS.value.set((V.x+1)/2*rt.width,(V.y+1)/2*rt.height,rt.height*.16)}else CUTS.value.set(-999,-999,0);
+  if(S&&!pl.dead){V.set(pl.x/16,.9,pl.y/16).project(cam);CUTS.value.set((V.x+1)/2*rt.width,(V.y+1)/2*rt.height,rt.height*.155)}else CUTS.value.set(-999,-999,1);
+  domZnikaTick(dt);kitZycieTick(dt);azylZycieTick(dt);
   if(S){const art=chapterArt()?ART_LIGHT[CH]:null;plLight.color.setHex(art?art[0]:0xffd2a0);plLight.distance=art?art[2]:13;plLight.position.set(pl.x/16,2.4,pl.y/16);plLight.intensity=pl.dead?.6:(art?art[1]:2.05)+Math.sin(clock*9)*(art?.025:.06);{const dp=depthOn();if(dp){plLight.intensity*=dp[4];plLight.distance*=dp[5]}}}else plLight.position.set(tx,2.4,tz);
   let bi=0;const bdp=depthOn(),blob=(x,z,s)=>{if(bi>=MAXB)return;if(bdp)s=s*1.55+.25;V.set(x,.03,z);SC.set(s,1,s*(bdp?.5:.6));M4.compose(V,Q.set(0,0,0,1),SC);blobs.setMatrixAt(bi++,M4);nb3dShadow(x,z,s)};
   // NPCs of the active chapter
@@ -7148,9 +7532,10 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
     if(n.art==='tharm'){setFrame(m,at(fr,clock,4));m.material.opacity=st.state==='fading'?.85*Math.max(0,st.t/1.5):.6+.25*Math.sin(clock*3)}
     else if(st.state==='dead')setFrame(m,fr[3]);
     else if(NPC_STILL.has(n.art)&&!NPC_STILL_OFF)setFrame(m,fr[0]);// 16.11.2026: klatki tych NPC roznia sie szumem tekstury, wiec stoja na jednej klatce, a zycie daje oddech z kodu
+    else if(n.boh)setFrame(m,pong(fr,clock+n.x*.7,3.4));
     else setFrame(m,at(n.art==='marga'?fr:(fr._s3||(fr._s3=fr.slice(0,3))),clock+n.x,n.art==='wit'?5:n.art==='elder'?1.5:3));
     const br=NPC_STILL.has(n.art)&&!NPC_STILL_OFF&&st.state!=='dead'?Math.sin(clock*1.7+n.x*.37)*.011:0;
-    m.castShadow=false;m.position.set(n.x/16,npcLift(m)*(1+br*2),n.y/16);m.scale.set(1-br*.5,SQ*(1+br*2),1);if(n.art!=='tharm')blob(n.x/16,n.y/16,1)}
+    m.castShadow=false;m.position.set(n.x/16,npcLift(m)*(1+br*2),n.y/16);m.scale.set((1-br*.5)*(n.face||1),SQ*(1+br*2),1);if(n.art!=='tharm')blob(n.x/16,n.y/16,1)}
   if(S){
     heroMesh.visible=!(SETT.flash&&clock<(pl.blinkUntil||0)&&pl.roll<=0&&!pl.dead&&Math.floor(clock*24)%2);
     {const hf=heroFrame();S.heroHF=hf;setFrame(heroMesh,hf)}// 14.11.2026 (decyzja autora): zaklęcie ostrza nie barwi już sprite'a bohatera (heroBladeMat); żywioł widać na cięciach, iskrach i statusach
@@ -10286,8 +10671,8 @@ ${Ti} .premium-go{min-height:56px!important;font-size:20px!important;margin-top:
 document.head.append(st);
 })();
 // load sprite sheets, then start the loop
-const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r2','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
-function groupFor(ch){return ch>=2&&ch<=6?'r'+ch:'core'}
+const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r7','r2','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
+function groupFor(ch){return ch>=2&&ch<=7?'r'+ch:'core'}
 function chapterReady(ch){return GROUP_STATE[groupFor(ch)]?.ready===true}
 // 925: rozdzial jest gotowy do gry, gdy wczytane sa jego grafiki i arkusze wybranego bohatera
 function groupReady(ch){return chapterReady(ch)&&GROUP_STATE['h_'+charId()].ready}
@@ -13833,6 +14218,179 @@ function recHud(){let el=$('recPas');const on=!!(S&&S.rec&&pl&&S.phase==='play'&
   const f=recForm(),k=`${Math.round(S.rm||0)}|${Math.ceil(S.rStand||0)}`;el.hidden=false;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('h',f>0);el.classList.toggle('c',f<0);el.querySelector('.mk').style.left=(50+(S.rm||0)/2)+'%';
   el.querySelector('.bf').textContent=S.rStand>0?(EN?'Not one step back · ':'Ani kroku wstecz · ')+Math.ceil(S.rStand)+' s':''}
 {const h0=hud;hud=function(){const r=h0.apply(this,arguments);recHud();return r}}
+// ===== AZYL (925): schronienie bohaterow, zbudowane od zera z zestawu swiata (05a)
+/* Miejsce, ktorego noc nie znalazla: zatoka, nabrzeze z pomostem, kaplica na osi rynku, gospoda, kantor, chata i kuznia, ognisko bohaterow, brama na trakt.
+   Pole = 125 cm, polnoc u gory mapy, kamera patrzy z poludnia: wysokie rzeczy stoja na polnocy i po bokach, na poludniu tylko niskie.
+   Kafle: 40 bruk, 41 sciezka, 42 trawa, 43 deski, 45 woda, 48 budynek, 31 kolizja rekwizytu. */
+const AZYL_PLAN={
+ srodek:[51.5,52.6],/* ognisko */
+ domy:[
+  {typ:'chata',x:29,z:43,w:6,d:5,herb:true,s:{dach:'gont',r:.95}},
+  {typ:'kamienica',x:37,z:39,w:6,d:6,szyld:'kufel',wykusz:true,s:{tynk:'tynk',tc:0xeadcc4,dach:'dachowka',komin:1}},
+  {typ:'kaplica',x:48,z:36,w:7,d:9,s:{podm:'mur',dach:'lupek',h:.9,r:.95}},
+  {typ:'kantor',x:62,z:39,w:7,d:6,s:{tynk:'tynk_stary',tc:0xdcd6c6,dach:'lupek',komin:1,h:.95}},
+  {typ:'szopa',x:72,z:43,w:6,d:5,szyld:'mlot',s:{sciana:'deski',dach:'gont_ciemny',r:1.1}}],
+ // rekwizyty: [klucz, x, z, {s skala, f odbicie, kol pola kolizji wzgledem kafla, sw swiatlo}]
+ rekwizyty:[
+  ['studnia',60.6,50.6,{kol:[[-1,0],[0,0],[-1,-1],[0,-1]]}],
+  ...[[41.2,56.6,1],[62.6,56.6],[54.9,34.2],[40.6,34.2,1],[67.4,34.2],[48.6,65.2,1],[54.4,65.2],[35.6,50.2,1],[70.4,50.2]].map(([x,z,f])=>['latarnia',x,z,{f:!!f,kol:[[0,0]],sw:[0xffb866,.95,5.6,1.34*SQ],sx:f?-.55:.55}]),
+  // ognisko: lawki i pniaki wokol, drewno na zapas
+  ['lawka_prosta',47.5,50.3,{kol:[[-1,0],[0,0]]}],['lawka_prosta',55.6,50.3,{f:1,kol:[[-1,0],[0,0]]}],['kosz_polan',58.4,51.4,{kol:[[0,0]]}],
+  // gospoda, kantor, kaplica
+  ['donica_drewniana',38.7,46.9,{}],['stol',35.4,46.9,{kol:[[-1,0],[0,0]]}],['zydel',36.8,47.4,{}],['zydel',34.1,47.3,{f:1}],['donica_beczulka',43.1,46.8,{kol:[[0,0]]}],
+  ['donica_kamienna',49.0,46.2,{kol:[[0,0]]}],['donica_kamienna',54.0,46.2,{f:1,kol:[[0,0]]}],['kosz_ogniowy',47.1,46.6,{kol:[[0,0]],ogien:1}],['kosz_ogniowy',55.9,46.6,{f:1,kol:[[0,0]],ogien:1}],
+  ['donica_drewniana',62.6,46.7,{}],['donica_drewniana',68.4,46.7,{f:1}],['lawka_oparcie',70.9,46.4,{f:1,kol:[[-1,0],[0,0]]}],
+  // nabrzeze i pomost
+  ['skrzynia',41.9,35.4,{kol:[[0,0]]}],['skrzynia',43.1,34.7,{f:1,s:.9,kol:[[0,0]]}],['ceber',44.3,35.5,{}],['wiata',63.6,35.6,{f:1,kol:[[-2,0],[1,0]]}],['kosz_polan',46.4,35.2,{kol:[[0,0]]}],
+  // kuznia i plac cwiczen
+  ['pniak_siekiera',71.4,50.4,{kol:[[0,0]]}],['drewno',78.9,48.6,{kol:[[0,0]]}],['stojak',72.4,52.8,{kol:[[0,0]]}],['stojak',77.4,52.8,{f:1,kol:[[0,0]]}],['ceber',78.8,50.4,{}],
+  // brama i trakt
+  ['drogowskaz',47.4,69.9,{}],['kapliczka',56.2,69.8,{f:1}],['glazy',43.8,69.6,{kol:[[0,0]]}],
+  // boki
+  ['drewno',28.2,49.4,{kol:[[0,0]]}],['ul',26.3,52.4,{kol:[[0,0]]}],['ul',27.8,53.3,{f:1,kol:[[0,0]]}],['ul',25.4,54.1,{kol:[[0,0]]}],['bozek',79.6,58.2,{f:1,kol:[[0,0]]}],['glaz',33.4,61.4,{kol:[[0,0]]}],['glaz',74.2,62.2,{f:1,kol:[[0,0]]}],['glazy',26.8,36.2,{kol:[[0,0]]}],['glazy',81.4,37.2,{f:1,kol:[[0,0]]}]],
+ mur:[[24,67.6,48.6,67.6],[54.4,67.6,82,67.6]],brama:[51.5,67.6,5],plot:[[70,54.2,80,54.2],[70,49.5,70,54.2],[80,49.5,80,54.2]],plotBrama:[]};
+const azylBrzeg=x=>{const d=Math.abs(x-52.5),k=kitGlad(17,33,d);return 31-15*k+(d>14.5?(kitSzum(x*.42,3.1)-.5)*2.4*Math.min(1,(d-14.5)/3):0)};
+function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array(MW*MH),PROPS=[],P=AZYL_PLAN,set=(x,z,t)=>{if(x>=0&&z>=0&&x<MW&&z<MH)map[z*MW+x]=t},get=(x,z)=>map[z*MW+x];
+ const rect=(x0,z0,x1,z1,t)=>{for(let z=z0;z<z1;z++)for(let x=x0;x<x1;x++)set(x,z,t)},[ox,oz]=P.srodek;
+ // woda i brzeg
+ for(let x=0;x<MW;x++){const b=azylBrzeg(x+.5);for(let z=0;z<MH;z++)if(z+.5<b)set(x,z,45)}
+ // rynek: bruk wokol ogniska z nierownym brzegiem, uliczki na nabrzeze, sciezki do chaty, kuzni i bramy
+ for(let z=44;z<62;z++)for(let x=34;x<72;x++){const dx=(x+.5-ox)/14.2,dz=(z+.5-oz)/7.2,r=Math.hypot(dx,dz)+(kitSzum(x*.45,z*.45)-.5)*.3;if(r<1)set(x,z,40)}
+ rect(36,45,70,48,40);rect(44,36,47,46,40);rect(56,36,61,46,40);rect(38,32,69,37,40);
+ rect(28,48,38,51,41);rect(66,48,79,51,41);rect(50,58,53,76,41);for(let z=58;z<76;z++)if(kitSzum(z*.6,9)>.45)set(49,z,41);else set(53,z,41);rect(71,51,79,54,41);
+ // pomost
+ rect(56,18,60,32,43);rect(53,16,63,20,43);
+ const kol=(x,z)=>{if(x<0||z<0||x>=MW||z>=MH)return;const i=z*MW+x;if(map[i]===31||map[i]===48)return;under[i]=map[i];map[i]=31};
+ for(const d of P.domy){for(let z=d.z;z<d.z+d.d;z++)for(let x=d.x;x<d.x+d.w;x++){const i=z*MW+x;under[i]=map[i];map[i]=48}
+  if(d.typ==='chata')for(let x=d.x;x<d.x+d.w;x++)kol(x,d.z+d.d);if(d.typ==='kaplica')for(const z of [d.z,d.z+Math.floor(d.d/2),d.z+d.d-1]){kol(d.x-1,z);kol(d.x+d.w,z)}
+  if(d.szyld)kol(Math.floor(d.x+d.w+.5),Math.floor(d.z+d.d+(d.typ==='kamienica'?.75:.35)))}
+ for(const [k,x,z,o] of P.rekwizyty)for(const [a,b] of o.kol||[])kol(Math.floor(x)+a,Math.floor(z-.05)+b);
+ for(let a=-1;a<=1;a++)for(let b=-1;b<=0;b++)kol(Math.floor(ox)+a,Math.floor(oz)+b);
+ const odc=L=>{for(const [x1,z1,x2,z2] of L){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)*2);for(let i=0;i<=n;i++)kol(Math.floor(x1+(x2-x1)*i/n),Math.floor(z1+(z2-z1)*i/n))}};odc(P.mur);odc(P.plot);
+ // granica: dokola las, za brama trakt zamkniety
+ const las=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const i=z*MW+x;if(map[i]===45||map[i]===43)continue;const poza=x<24||x>=83||z>=70||(z<41&&(x<27||x>=80));if(poza)kol(x,z)}
+ // drzewa: rzadsza siatka z przesunieciem; w glebi gesciej, przy scianach domow nigdy
+ const R=rng(925007),drz=[];for(let gz=8;gz<MH-1;gz+=2.35)for(let gx=9;gx<MW-6;gx+=2.6){const x=gx+(R()-.5)*1.9,z=gz+(R()-.5)*1.7,r=R(),q=R();const b=azylBrzeg(x);if(z<b+1.1)continue;
+  const bok=x<25.5||x>82.5,pol=z>72.6,gora=z<41.5&&(x<27.5||x>80.5);if(!(bok||pol||gora))continue;if(pol&&Math.abs(x-51.5)<3.4+(z-72)*.12)continue;if(!pol&&x>23.4&&x<84.6&&z>42&&r<.45)continue;
+  drz.push([q<.56?'swierk':q<.72?'sosna':q<.86?'brzoza':q<.95?'swierk':'dab_suchy',x,z,.86+R()*.34,R()<.5])}
+ // drzewa wewnatrz: kilka brzoz przy domach
+ for(const [k,x,z,s,f] of [['brzoza',26.8,46.6,.95,0],['brzoza',80.8,46.2,1,1],['sosna',33.9,40.4,1,0],['swierk',36.0,38.6,.9,1],['swierk',70.3,40.2,.95,0],['brzoza',71.6,38.4,.9,1],['brzoza',30.4,60.2,1,0],['brzoza',77.4,60.6,1.05,1],['sosna',26.2,62.4,1,1]]){drz.push([k,x,z,s,!!f]);kol(Math.floor(x),Math.floor(z-.1))}
+ // ziele: kepy przy murach, na skraju bruku i pod drzewami
+ const zi=[];for(let z=36;z<73;z+=1)for(let x=22;x<86;x+=1){const r=R(),r2=R(),r3=R(),f=R()<.5;if(get(x,z)!==42)continue;const n=kitFbm(x*.8,z*.8,4),brz=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>[40,41,48].includes(get(x+a,z+b))),p=(brz?.3:.1)+(n>.56?.2:0);if(r>p)continue;
+  zi.push([r3<.38?'kepa':r3<.68?'wrzos':'paproc',x+.2+r2*.6,z+.3+r*2,.75+R()*.35,f])}
+ for(let x=22;x<84;x+=1.7){const b=azylBrzeg(x);if(Math.abs(x-52.5)>16.5&&R()<.7)zi.push(['trzcina',x+R(),b+.25+R()*.5,.8+R()*.3,R()<.5])}
+ return{map,under,PROPS,clearways:new Set(),roofs:[],start:{x:51.5*TS,y:57*TS},shrines:[],region:()=>'azyl',idle:[],drz,zi,
+  npcs:[{id:'chojrak',art:'chojrak',name:EN?'Chojrak, Lapsed Paladin':'Chojrak, paladyn bez Zakonu',x:58.9*TS,y:23.4*TS,lines:[]},
+   {id:'marga',art:'marga',name:EN?'Marga':'Marga',x:44.4*TS,y:47.9*TS,lines:[]},
+   {id:'wolch',art:'wolch',name:EN?'Wolch the Priest':'Wołch, żerca',x:53.9*TS,y:47.4*TS,lines:[]}]}}
+// swiatlo: pozny zmierzch, cieple okna, zloto na dachach, chlodna woda
+ATM[AZYL]={amb:0xb2b4c4,ai:1.28,hs:0xc0cfe0,hg:0x80684e,hi:.86,fog:0x4a5a68,fd:.0068,clear:0x30424e,mi:.5,mc:0xffd9ae,cold:0xdfe8f4,warm:0xffe6c4};
+DEPTH_CH[AZYL]=[.95,.95,1.35,1.25,1,1.1,0x232c28];GRADE[AZYL]=[[.97,.99,1.05],[1.07,1.01,.92],1.06,1.05];ART_LIGHT[AZYL]=[0xffe6c8,.9,9];
+function buildAzyl(I){const P=AZYL_PLAN,[ox,oz]=P.srodek;zyBohaterowie(W);
+ kitPodloze({domyslny:42,brzeg:[42],zakres:[8,4,97,88],
+  typy:{40:{img:I.kt_bruk,u:3.4,kol:0xb4aca0},41:{img:I.kt_sciezka,u:4.2,kol:0xb0a08c},42:{img:I.kt_trawa,u:4.4,kol:0x9aa088},43:{img:I.kt_deski,u:2.7,kol:0xb0a294,twarda:1,obrot:0},dno:{img:I.kt_ziemia,u:4,kol:0xb8b09a}},
+  nakladki:[{kafle:[42],img:I.kt_igliwie,u:3.8,kol:0x94907c,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.5,.7,n)*.8},{kafle:[41],img:I.kt_sciezka,u:4.2,kol:0xb0a08c,zasieg:.9,na:[40]},{kafle:[42],img:I.kt_trawa,u:4.4,kol:0x9aa088,zasieg:1.05}]});
+ kitNabrzeze();W.water=waterHD(I.cc0_water,W.waters,-.19,5.8,0x7c9a9c,true);
+ for(const d of P.domy)kitDom(d);kitScal();
+ for(const [k,x,z,o] of P.rekwizyty){kitDodaj(k,x,z,o);if(o.ogien){const h=KIT[k][0]*1.77;addFlame(ROOT,x,h*SQ*.78,z+.05,.6);W.LSRC.push({col:0xff7a2a,base:1.05,dist:6,x,y:1.5,z:z+.3,kind:'fire',ph:x*1.3})}}
+ for(const [k,x,z,s,f] of [...W.drz,...W.zi])kitDodaj(k,x,z,{s,f});kitRysuj();
+ kitMur(P.mur);kitPlot(P.plot,[P.brama]);
+ azylOgnisko(ox,oz);azylLodzie(I)}
+// duze ognisko: krag kamieni, ulozone polana, trzy plomienie
+function azylOgnisko(x,z){const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),geo=new THREE.DodecahedronGeometry(.24,0),im=new THREE.InstancedMesh(geo,kitMat('mur',0xb0a89c),13),c=new THREE.Color();
+ for(let i=0;i<13;i++){const a=i/13*Math.PI*2+kitLos(i,3)*.12;m.compose(new THREE.Vector3(x+Math.cos(a)*1.12,.1,z+Math.sin(a)*1.05),q.setFromEuler(e.set(kitLos(i,1)*3,kitLos(i,2)*3,0)),new THREE.Vector3(1,.85+kitLos(i,5)*.4,1));im.setMatrixAt(i,m);im.setColorAt(i,c.setScalar(.8+kitLos(i,4)*.25))}
+ im.castShadow=im.receiveShadow=true;ROOT.add(im);
+ for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,g=new THREE.CylinderGeometry(.085,.11,1.25,7),l=new THREE.Mesh(g,kitMat('bale_spalone',0xa89888));l.position.set(x+Math.cos(a)*.34,.42,z+Math.sin(a)*.32);l.rotation.set(Math.sin(a)*.72,0,-Math.cos(a)*-.72,'YXZ');l.castShadow=true;ROOT.add(l)}
+ for(const [a,b,s] of [[0,.05,1.9],[-.32,.2,1.3],[.34,.16,1.35]])addFlame(ROOT,x+a,.25,z+b,s);
+ W.LSRC.push({col:0xff8236,base:2.5,dist:11,x,y:1.5,z:z+.25,kind:'fire',ph:1.7})}
+// statek autora przy glowicy pomostu i lodz wioslowa: malowane obrazy
+function azylLodzie(I){const st=I.kt_statek,w=13,h=w*st.height/st.width,t=kitTex(st),g=new THREE.PlaneGeometry(w,h).translate(0,h/2,0),n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,.8,.6);
+ const m=new THREE.Mesh(g,phong({map:t,alphaTest:.35,color:0xe6e2dc,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.1,side:THREE.DoubleSide}));m.scale.y=SQ;m.position.set(68.2,-.75,25.4);m.name='azyl-statek';ROOT.add(m);W.statek=m;
+ W.LSRC.push({col:0xffb866,base:1,dist:6,x:68.2+w*.44,y:h*SQ*.74,z:25.8,kind:'fire',ph:2.3},{col:0xffc888,base:.8,dist:6,x:68.2-w*.2,y:1.4,z:26.4,kind:'fire',ph:5.1});
+ const l=I.kt_lodka,wl=3.6,d=wl*l.height/l.width/.564,tl=kitTex(l),gl=new THREE.PlaneGeometry(wl,d).rotateX(-Math.PI/2),ml=new THREE.Mesh(gl,phong({map:tl,alphaTest:.35,color:0xa8a29c,emissive:0xffffff,emissiveMap:tl,emissiveIntensity:.07}));ml.position.set(53.2,-.02,26.4);ml.renderOrder=3;ROOT.add(ml);
+ const sh=new THREE.Mesh(gl,new THREE.MeshBasicMaterial({map:tl,color:0,transparent:true,opacity:.35,depthWrite:false}));sh.position.set(53.32,-.05,26.62);sh.renderOrder=2;ROOT.add(sh);W.lodka=ml}
+// ===== ZYCIE AZYLU (925): bohaterowie przy ognisku, mieszkancy, zwierzeta
+/* Zachowanie mieszkancow i zwierzat przeniesione z Wypraw (0.146-0.231). Stan zyje w W.zy, a obiekty w grupie swiata, wiec znikaja razem z azylem.
+   Bohaterowie przy ognisku to zwykle postacie do rozmowy (id 'h_'+klasa); wybrany bohater ma stan 'gone', bo gra nim gracz. */
+const ZY_WIERSZ={r:0,k:1,z:2,d:3,m:4,x:5};
+// miejsca przy ogniu: [klasa, x, z, strona] (strona 1 = patrzy w prawo); Goran i Milena stoja za ogniem przodem do kamery
+const ZY_OGNISKO=[['z',49.1,52.3,1],['d',48.3,54.1,1],['k',50.2,50.8,1],['m',52.9,50.7,1],['r',53.9,52.4,-1],['x',54.7,54.2,-1]];
+const zyKlatki=(im,wiersz,roz,rodzaj,ile=4)=>Array.from({length:ile},(_,c)=>procFrame(im,c*roz,wiersz*roz,roz,roz,rodzaj));
+function zyArt(k){const key='zy_'+k;if(A[key])return A[key];const im=IMGS[key];if(!im)return null;const jasny=k==='mewa'?[0xb4b8bc,.12]:/^(kot|pies)$/.test(k)?[0x9c9a92,.05]:[0xa09488,.04];
+ const R=[0,1,2].map(r=>zyKlatki(im,r,32,'portCrew'));for(const L of R)for(const f of L){f.n.color.setHex(jasny[0]);f.n.emissiveMap=f.n.map;f.n.emissiveIntensity=jasny[1]}return A[key]=R}
+function zyBohaterArt(c){const key='boh_'+c;if(A[key])return A[key];const im=IMGS.zy_bohaterowie;if(!im)return null;return A[key]=zyKlatki(im,ZY_WIERSZ[c],64,'npc')}
+function zyBohaterowie(w){for(const [c,x,z,f] of ZY_OGNISKO){if(!zyBohaterArt(c))continue;w.npcs.push({id:'h_'+c,boh:c,art:'boh_'+c,name:heroName(c,1),x:x*TS,y:z*TS,face:f,talkR:24,lines:[]});const i=Math.floor(z-.05)*MW+Math.floor(x);if(w.map[i]!==31){w.under[i]=w.map[i];w.map[i]=31}}}
+// droga po wolnych polach (przeszukiwanie wszerz i prostowanie)
+function zyWolne(x,y){return x>=0&&y>=0&&x<MW&&y<MH&&!SOLID.has(W.map[y*MW+x])}
+const zyPunkt=(x,z)=>zyWolne(Math.floor(x),Math.floor(z));
+function zyDroga(ax,az,bx,bz){const sx=Math.floor(ax),sy=Math.floor(az),tx=Math.floor(bx),ty=Math.floor(bz);if(!zyWolne(tx,ty))return null;
+ const prev=new Map(),k=(x,y)=>y*MW+x,q=[[sx,sy]];prev.set(k(sx,sy),-1);let hit=false;
+ for(let h=0;h<q.length&&!hit;h++){const [x,y]=q[h];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=x+dx,ny=y+dy,nk=k(nx,ny);
+   if(prev.has(nk)||!zyWolne(nx,ny))continue;if(dx&&dy&&(!zyWolne(x+dx,y)||!zyWolne(x,y+dy)))continue;prev.set(nk,k(x,y));if(nx===tx&&ny===ty){hit=true;break}q.push([nx,ny])}}
+ if(!hit&&!(sx===tx&&sy===ty))return null;
+ const pts=[];for(let c=k(tx,ty);c!==-1&&c!==undefined;c=prev.get(c))pts.push([c%MW+.5,Math.floor(c/MW)+.5]);pts.reverse();pts[0]=[ax,az];pts[pts.length-1]=[bx,bz];
+ const los=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(d/.2);for(let i=1;i<n;i++){const u=i/n,x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;for(const [ox,oz] of [[.3,.3],[-.3,.3],[.3,-.3],[-.3,-.3]])if(!zyPunkt(x+ox,z+oz))return false}return true};
+ const out=[pts[0]];let i=0;while(i<pts.length-1){let j=pts.length-1;while(j>i+1&&!los(pts[i],pts[j]))j--;out.push(pts[j]);i=j}return out}
+// trasy mieszkancow: [x, z, czynnosc?]; latarnik chodzi od latarni do latarni
+const ZY_TRASY={
+ rybaczka:[[54.6,17.6,1],[58,25.6],[50.4,34.6,1],[45.5,40.6],[41.4,48.8,1],[46,47.6]],
+ tragarz:[[42.7,36.7,1],[57.6,33.6],[61.2,18.6,1],[58.5,40.4],[66.4,48.6,1],[58.4,46.6]],
+ nosiwoda:[[59.0,52.1,1],[40.4,48.4],[33.2,50.2,1],[45,50.9],[72.6,50.6,1]],
+ sieciarz:[[53.9,18.6,1],[57.4,28.2],[47.6,34.6,1],[65.2,34.4,1],[58.6,37.4]]};
+let ZY_CIEN=null;
+function zyCienMat(){if(ZY_CIEN)return ZY_CIEN;const c=canvas(64,64),g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return ZY_CIEN=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false})}
+function zyPostac(art,cien=true){const mesh=new THREE.Mesh(geo32,art[1][0].n);mesh.castShadow=false;W.group.add(mesh);let sh=null;if(cien){sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),zyCienMat());sh.renderOrder=2;W.group.add(sh)}return{art,mesh,cien:sh}}
+function zyBuild(){const Z=W.zy={t:0,ludzie:[],mewy:[],kot:null,pies:null,pts:null},P=AZYL_PLAN,R=rng(5521);
+ const lat=P.rekwizyty.filter(r=>r[0]==='latarnia').map(([,x,z,o])=>[x+(o.f?-.55:.55),1.34*SQ,z+.08]);
+ const trasy={...ZY_TRASY,latarnik:lat.map(([x,,z])=>{const q=[[x-1.05,z+.35],[x+1.05,z+.35],[x,z+1.1]].find(q=>zyPunkt(q[0],q[1]));return q?[q[0],q[1],1,x]:null}).filter(Boolean)};let nr=0;
+ for(const k in trasy){const art=zyArt(k),st=trasy[k].filter(s=>zyPunkt(s[0],s[1]));if(!art||st.length<2)continue;const i=(nr++*2)%st.length;Z.ludzie.push({...zyPostac(art),stops:st,i,x:st[i][0],z:st[i][1],path:null,pi:0,mode:'idle',mt:1+R()*2,face:1,ph:R()*9})}
+ // mewy: trzy kraza nad zatoka, dwie siedza na palach pomostu
+ Z.pale=(W.kitPale||[]).filter(p=>p[1]<30).map(([x,z])=>[x,.75,z]);const am=zyArt('mewa');
+ if(am)for(let i=0;i<5;i++){const g={...zyPostac(am,false),ph:R()*9,face:1,post:-1,fl:R()*5,nf:3+R()*5,land:12+R()*25};zyOrbita(g,R);const n=i===3?3:Z.pale.length-4;if(i<3||!Z.pale[n]){g.mode='fly';g.a=R()*6.28}else{const p=Z.pale[n];Object.assign(g,{mode:'perch',post:n,x:p[0],y:p[1],z:p[2],pt:20+R()*30,pz:0,pose:0,face:R()<.5?1:-1})}Z.mewy.push(g)}
+ const ak=zyArt('kot');if(ak)Z.kot={...zyPostac(ak),x:50.1,z:54.5,ph:R()*5,face:1};
+ const ap=zyArt('pies');if(ap){const st=[[36.6,48.8],[43.4,49.4],[50.2,48.6],[58.2,48.8],[66.6,48.9]].filter(s=>zyPunkt(s[0],s[1]));if(st.length>1)Z.pies={...zyPostac(ap),stops:st,i:0,dir:1,x:st[0][0],z:st[0][1],path:null,pi:0,mode:'idle',mt:2,st:0,face:1}}
+ // cmy przy kloszach i iskry nad ogniskiem
+ Z.lat=lat;const NM=lat.length*3,NS=26,N=NM+NS,g=new THREE.BufferGeometry();for(const [n,s] of [['position',3],['aCol',3],['aA',1],['aSize',1]])g.setAttribute(n,new THREE.BufferAttribute(new Float32Array(N*s),s));
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending,uniforms:{uPx:{value:500}},
+  vertexShader:'attribute vec3 aCol;attribute float aA;attribute float aSize;uniform float uPx;varying vec3 vC;varying float vA;void main(){vC=aCol;vA=aA;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=max(1.5,aSize*uPx/-mv.z);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;gl_FragColor=vec4(vC*(1.-r*r)*vA,1.);}'});
+ const p=new THREE.Points(g,mat);p.frustumCulled=false;p.renderOrder=8;W.group.add(p);Z.pts=p;Z.ns=NS}
+function zyOrbita(g,R){g.cx=52+(R()-.5)*18;g.cz=17+(R()-.5)*8;g.rx=4+R()*6;g.rz=2+R()*3;g.h=3.4+R()*2.2;g.w=(R()<.5?-1:1)*(.16+R()*.1)}
+function zyLudzieTick(m,dt,t,hx,hz){const near=Math.hypot(hx-m.x,hz-m.z)<1.5;let row=1,fi=Math.floor(t*2.2+m.ph)%4;
+ if(m.mode==='walk'){if(near)m.face=hx>=m.x?1:-1;else{const tg=m.path[m.pi],dx=tg[0]-m.x,dz=tg[1]-m.z,d=Math.hypot(dx,dz),st=1.35*dt;
+   if(d<=st){m.x=tg[0];m.z=tg[1];m.pi++;if(m.pi>=m.path.length){const s=m.stops[m.i];m.mode=s[2]?'act':'idle';m.mt=s[2]?4.2:1.5+Math.random()*3;if(s[3]!==undefined)m.face=s[3]>=m.x?1:-1}}
+   else{m.x+=dx/d*st;m.z+=dz/d*st;if(Math.abs(dx)>.05)m.face=dx>0?1:-1}row=0;fi=Math.floor(t*6.5+m.ph)%4}}
+ else{m.mt-=dt;if(m.mode==='act'){row=2;fi=Math.max(0,Math.min(3,Math.floor((1-m.mt/4.2)*4)))}if(near&&m.mode==='idle'){m.face=hx>=m.x?1:-1;m.mt=Math.max(m.mt,.8)}
+  if(m.mt<=0){if(m.mode==='act'){m.mode='idle';m.mt=1+Math.random()*1.5}else{for(let q=0;q<m.stops.length;q++){m.i=(m.i+1)%m.stops.length;const s=m.stops[m.i],p=zyDroga(m.x,m.z,s[0],s[1]);if(p&&p.length>1){m.path=p;m.pi=1;m.mode='walk';break}}if(m.mode!=='walk')m.mt=2}}}
+ setFrame(m.mesh,m.art[row][fi]);m.mesh.position.set(m.x,npcLift(m.mesh),m.z);m.mesh.scale.set(m.face,SQ,1);m.cien.position.set(m.x,.035,m.z);m.cien.scale.set(1.1,1,.65)}
+function zyMewaTick(g,Z,dt,t,hx,hz){let row=1,fi=0,s=.62;
+ if(g.mode==='fly'){g.a+=g.w*dt;const dx=-Math.sin(g.a)*g.rx*g.w;g.x=g.cx+Math.cos(g.a)*g.rx;g.z=g.cz+Math.sin(g.a)*g.rz;g.y=g.h+Math.sin(t*.6+g.ph)*.25;if(Math.abs(dx)>.02)g.face=dx>0?1:-1;
+  g.fl-=dt;if(g.fl<-1.3){g.fl=g.nf;g.nf=4+Math.random()*6}const m=g.fl<0;row=m?0:1;fi=m?Math.floor(t*9+g.ph)%4:Math.floor(t*1.1+g.ph)%4;
+  g.land-=dt;if(g.land<=0){const i=Z.pale.findIndex((p,i)=>!Z.mewy.some(o=>o.post===i)&&Math.hypot(hx-p[0],hz-p[2])>4);if(i>=0){g.post=i;g.mode='go';g.tg=Z.pale[i];g.then='perch'}else g.land=10}}
+ else if(g.mode==='go'){const dx=g.tg[0]-g.x,dy=g.tg[1]-g.y,dz=g.tg[2]-g.z,d=Math.hypot(dx,dy,dz),st=2.4*dt;row=0;fi=Math.floor(t*9+g.ph)%4;if(Math.abs(dx)>.02)g.face=dx>0?1:-1;
+  if(d<=st){[g.x,g.y,g.z]=g.tg;if(g.then==='perch'){g.mode='perch';g.pt=20+Math.random()*35;g.pz=0;g.pose=0}else{g.mode='fly';g.land=25+Math.random()*25}}else{g.x+=dx/d*st;g.y+=dy/d*st;g.z+=dz/d*st}}
+ else{row=2;s=.5;g.pt-=dt;g.pz-=dt;if(g.pz<=0){g.pose=[0,0,0,1,1,2,3][Math.floor(Math.random()*7)];g.pz=1.2+Math.random()*2.6}fi=g.pose;
+  if(Math.hypot(hx-g.x,hz-g.z)<2.4||g.pt<=0){g.post=-1;zyOrbita(g,Math.random);g.a=Math.atan2(g.z-g.cz,g.x-g.cx);g.mode='go';g.then='fly';g.tg=[g.cx+Math.cos(g.a)*g.rx,g.h,g.cz+Math.sin(g.a)*g.rz]}}
+ setFrame(g.mesh,g.art[row][fi]);g.mesh.scale.set(g.face*s,SQ*s,1);g.mesh.position.set(g.x,g.mode==='perch'?g.y-.109*SQ*s:g.y-.875*SQ*s,g.z)}
+// pies chodzi ulica przed domami, siada i drapie sie; kot lezy przy ogniu i oblizuje sie, a przy bohaterze podnosi glowe
+function zyPiesTick(p,dt,t){let row=1,fi=2;
+ if(p.mode==='walk'){const tg=p.path[p.pi],dx=tg[0]-p.x,dz=tg[1]-p.z,d=Math.hypot(dx,dz),st=1.05*dt;if(d<=st){p.x=tg[0];p.z=tg[1];p.pi++;if(p.pi>=p.path.length){const siad=Math.random()<.65;p.mode=siad?'siad':'idle';p.st=0;p.zaj=null;p.mt=siad?5+Math.random()*5:.6}}else{p.x+=dx/d*st;p.z+=dz/d*st;if(Math.abs(dx)>.05)p.face=dx>0?1:-1}row=0;fi=Math.floor(t*7)%4}
+ else if(p.mode==='siad'){p.st+=dt;p.mt-=dt;if(p.st<.7){row=1;fi=p.st<.35?0:1}else if(p.mt>1.1){const u=p.st-.7;if(!p.zaj)p.zaj=[2+Math.random()*2,Math.random()<.5?0:1];if(u>p.zaj[0]&&u<p.zaj[0]+1.4){row=2;fi=p.zaj[1]}else{row=1;fi=2+Math.floor(t*1.6)%2}}else{row=2;fi=p.mt>.55?2:3}if(p.mt<=0){p.mode='idle';p.mt=.1}}
+ else{p.mt-=dt;row=2;fi=2;if(p.mt<=0){let n=p.i+p.dir;if(n<0||n>=p.stops.length){p.dir=-p.dir;n=p.i+p.dir}const s=p.stops[n],q=zyDroga(p.x,p.z,s[0],s[1]);if(q&&q.length>1){p.i=n;p.path=q;p.pi=1;p.mode='walk'}else{p.dir=-p.dir;p.mt=1}}}
+ const s=.55;setFrame(p.mesh,p.art[row][fi]);p.mesh.position.set(p.x,npcLift(p.mesh)*s,p.z);p.mesh.scale.set(p.face*s,SQ*s,1);p.cien.position.set(p.x,.035,p.z);p.cien.scale.set(1.05,1,.45)}
+function zyKotTick(k,t,hx,hz){const d=Math.hypot(hx-k.x,hz-k.z),s=.47,fi=d<2.2?2:(t+k.ph)%5<3.2?3:2;if(d<2.2)k.face=hx>=k.x?1:-1;setFrame(k.mesh,k.art[2][fi]);k.mesh.scale.set(k.face*s,SQ*s,1);k.mesh.position.set(k.x,.02-.109*SQ*s,k.z);k.cien.position.set(k.x,.035,k.z);k.cien.scale.set(.7,1,.4)}
+function azylZycieTick(dt){if(!W||CH!==AZYL||!S)return;if(!W.zy)zyBuild();const Z=W.zy,t=(Z.t+=dt),hx=pl.x/16,hz=pl.y/16;
+ for(const m of Z.ludzie)zyLudzieTick(m,dt,t,hx,hz);for(const g of Z.mewy)zyMewaTick(g,Z,dt,t,hx,hz);if(Z.kot)zyKotTick(Z.kot,t,hx,hz);if(Z.pies)zyPiesTick(Z.pies,dt,t);
+ if(W.lodka){W.lodka.position.y=-.02+Math.sin(t*1.1)*.03;W.lodka.rotation.z=Math.sin(t*.9)*.03;W.lodka.rotation.x=Math.sin(t*.7+1)*.018}if(W.statek){W.statek.position.y=-.75+Math.sin(t*.6)*.035;W.statek.rotation.z=Math.sin(t*.45)*.006}
+ const g=Z.pts.geometry,P=g.attributes.position.array,C=g.attributes.aCol.array,Al=g.attributes.aA.array,Q=g.attributes.aSize.array,[ox,oz]=AZYL_PLAN.srodek;Z.pts.visible=GFX.fx>0;Z.pts.material.uniforms.uPx.value=renderer.domElement.height*cam.projectionMatrix.elements[5]*.5;let j=0;
+ Z.lat.forEach(([x,y,z],l)=>{for(let i=0;i<3;i++,j++){const a=t*(1.7+i*.6)+l*2.1+i*2.09,r=.22+.14*Math.sin(t*2.9+i*1.3+l);P[j*3]=x+Math.cos(a)*r;P[j*3+1]=y+.05+Math.sin(t*4.1+i*2+l)*.12;P[j*3+2]=z+Math.sin(a)*r*.7;C[j*3]=1;C[j*3+1]=.88;C[j*3+2]=.62;Al[j]=.55+.45*Math.sin(t*13+i*5+l*3);Q[j]=.09}});
+ for(let i=0;i<Z.ns;i++,j++){const l=(t*.42+i/Z.ns)%1,sw=Math.sin(t*2.6+i*2.3)*.3*l;P[j*3]=ox+sw+Math.sin(i*7.1)*.5*(1-l*.5);P[j*3+1]=.7+l*4.2;P[j*3+2]=oz-.1+Math.cos(i*5.3)*.3*(1-l)+sw*.4;C[j*3]=1;C[j*3+1]=.55+.3*(1-l);C[j*3+2]=.18;Al[j]=(1-l)*(1-l)*(.7+.3*Math.sin(t*20+i));Q[j]=.16*(1-l*.6)}
+ for(const n in g.attributes)g.attributes[n].needsUpdate=true;zyMorzeTick(hz)}
+// szum morza: petla 16 s z dwiema falami liczona raz; glosniej na pomoscie, cicho przy bramie
+function zyMorzeTick(hz){if(!AC)return;if(!sfxBuffers.has('zyMorze')){const sr=AC.sampleRate,n=sr*16,b=AC.createBuffer(2,n,sr);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let br=0,lp=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;br=(br+.02*w)*.996;lp+=(w-lp)*.08;const ph=(i/sr+c*.35)/8%1,sw=Math.pow(Math.sin(Math.PI*Math.min(1,ph/.75)),2)*(ph<.75?1:0);d[i]=(br*3.2*(.25+.75*sw)+lp*.22*Math.pow(sw,3))*.9}const f=Math.floor(sr*.05);for(let i=0;i<f;i++){const k=i/f;d[i]=d[i]*k+d[n-f+i]*(1-k)}}
+  sfxBuffers.set('zyMorze',b)}
+ loopSnd('zyMorze','zyMorze',.05+.3*Math.max(0,Math.min(1,1-(hz-26)/24)))}
 // ===== KONIEC: start petli gry
 requestAnimationFrame(frame);
 })();

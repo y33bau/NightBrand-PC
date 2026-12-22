@@ -33,7 +33,7 @@ const PAM=new Map();function dane(f){if(PAM.has(f))return PAM.get(f);let b=fs.re
  if(CH){
   await T(`STORY=false;STORYMODE=false;goFull=()=>{};try{finishTutorial()}catch(e){};SETT.qmode="${PLAN.jakosc||'high'}";try{qualityFromMode();gfxApply()}catch(e){};try{loadGroup(${CH})}catch(e){};1`);
   if(PLAN.start)L('start: '+await T(PLAN.start));
-  await czekaj(`groupReady(${CH})`,120000);const st=await T(`start(${CH});1`);if(st!=='1')L('start: '+st);await czekaj(`!!(S&&S.phase==='play'&&CH===${CH})`,60000);
+  await czekaj(`groupReady(${CH})`,120000);const st=await T(`start(${CH});1`);if(st!=='1')L('start: '+st);if(st.startsWith('ERR')){await b.close();process.exit(2)}await czekaj(`!!(S&&S.phase==='play'&&CH===${CH})`,60000);
   await T(`{const z0=nb3dZoom;nb3dZoom=function(d){return z0(d)*(window.__z||1)}};S.intro=false;S.notice=null;S.noticeQueue=[];S.dialog=null;S.banner=null;try{TRN.god=true}catch(e){};1`);
   if(!PLAN.hud)await T(`renderer.domElement.classList.add('kadr');{const s=document.createElement('style');s.textContent='*{visibility:hidden!important}canvas.kadr{visibility:visible!important}';document.head.append(s)};1`);
   if(!PLAN.wrogowie)await T(`window.__bezWrogow=setInterval(()=>{try{window.__t("for(const e of S.enemies)if(!e.__zost){e.x=-9999;e.y=-9999};pl.inv=9;pl.hp=pl.max")}catch(e){}},60);1`);

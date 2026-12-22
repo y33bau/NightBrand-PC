@@ -166,7 +166,8 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
    room.cover.visible=!(S&&(inside(pl)||inside(pl2)));
   }
   CUT.value.set(S&&!pl.dead?pl.x/16:-99,0,S&&!pl.dead?pl.y/16:-99);
-  if(S&&!pl.dead&&(CH===3||CH===4)){V.set(pl.x/16,.9,pl.y/16).project(cam);CUTS.value.set((V.x+1)/2*rt.width,(V.y+1)/2*rt.height,rt.height*.16)}else CUTS.value.set(-999,-999,0);
+  if(S&&!pl.dead){V.set(pl.x/16,.9,pl.y/16).project(cam);CUTS.value.set((V.x+1)/2*rt.width,(V.y+1)/2*rt.height,rt.height*.155)}else CUTS.value.set(-999,-999,1);
+  domZnikaTick(dt);kitZycieTick(dt);azylZycieTick(dt);
   if(S){const art=chapterArt()?ART_LIGHT[CH]:null;plLight.color.setHex(art?art[0]:0xffd2a0);plLight.distance=art?art[2]:13;plLight.position.set(pl.x/16,2.4,pl.y/16);plLight.intensity=pl.dead?.6:(art?art[1]:2.05)+Math.sin(clock*9)*(art?.025:.06);{const dp=depthOn();if(dp){plLight.intensity*=dp[4];plLight.distance*=dp[5]}}}else plLight.position.set(tx,2.4,tz);
   let bi=0;const bdp=depthOn(),blob=(x,z,s)=>{if(bi>=MAXB)return;if(bdp)s=s*1.55+.25;V.set(x,.03,z);SC.set(s,1,s*(bdp?.5:.6));M4.compose(V,Q.set(0,0,0,1),SC);blobs.setMatrixAt(bi++,M4);nb3dShadow(x,z,s)};
   // NPCs of the active chapter
@@ -175,9 +176,10 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
     if(n.art==='tharm'){setFrame(m,at(fr,clock,4));m.material.opacity=st.state==='fading'?.85*Math.max(0,st.t/1.5):.6+.25*Math.sin(clock*3)}
     else if(st.state==='dead')setFrame(m,fr[3]);
     else if(NPC_STILL.has(n.art)&&!NPC_STILL_OFF)setFrame(m,fr[0]);// 16.11.2026: klatki tych NPC roznia sie szumem tekstury, wiec stoja na jednej klatce, a zycie daje oddech z kodu
+    else if(n.boh)setFrame(m,pong(fr,clock+n.x*.7,3.4));
     else setFrame(m,at(n.art==='marga'?fr:(fr._s3||(fr._s3=fr.slice(0,3))),clock+n.x,n.art==='wit'?5:n.art==='elder'?1.5:3));
     const br=NPC_STILL.has(n.art)&&!NPC_STILL_OFF&&st.state!=='dead'?Math.sin(clock*1.7+n.x*.37)*.011:0;
-    m.castShadow=false;m.position.set(n.x/16,npcLift(m)*(1+br*2),n.y/16);m.scale.set(1-br*.5,SQ*(1+br*2),1);if(n.art!=='tharm')blob(n.x/16,n.y/16,1)}
+    m.castShadow=false;m.position.set(n.x/16,npcLift(m)*(1+br*2),n.y/16);m.scale.set((1-br*.5)*(n.face||1),SQ*(1+br*2),1);if(n.art!=='tharm')blob(n.x/16,n.y/16,1)}
   if(S){
     heroMesh.visible=!(SETT.flash&&clock<(pl.blinkUntil||0)&&pl.roll<=0&&!pl.dead&&Math.floor(clock*24)%2);
     {const hf=heroFrame();S.heroHF=hf;setFrame(heroMesh,hf)}// 14.11.2026 (decyzja autora): zaklęcie ostrza nie barwi już sprite'a bohatera (heroBladeMat); żywioł widać na cięciach, iskrach i statusach

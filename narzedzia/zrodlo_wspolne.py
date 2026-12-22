@@ -8,6 +8,7 @@ CZESCI=[
  ('03_three_teren.js','/* ============ THREE SETUP ============ */'),
  ('04_three_sciany_ciecze.js','// cutaway: walls and pillars'),
  ('05_three_skala_dekoracje.js','// Shared sheets keep identical proportions'),
+ ('05a_zestaw_swiata.js','// ===== ZESTAW SWIATA (925)'),
  ('06_three_siatki_rozdzialow.js','// Chapter II meshes'),
  ('07_swiatla_uklad_map.js','// lights: many sources per chapter'),
  ('08_sprite_sheets.js','/* ============ SPRITE SHEETS ============ */'),
@@ -32,6 +33,8 @@ CZESCI=[
  ('27_menu_usprawnienia.js','// ===== Menu PC: usprawnienia 13.11.2026'),
  ('28_bohaterowie.js','// ===== NOWI BOHATEROWIE (925)'),
  ('29_rectulus.js','// ===== RECTULUS (925): szosty bohater, wskrzeszony legionista (przeniesiony z gry NIGHTBRAND: Wyprawy)'),
+ ('30_azyl.js','// ===== AZYL (925)'),
+ ('31_zycie_azylu.js','// ===== ZYCIE AZYLU (925)'),
  ('99_koniec.js','// ===== KONIEC: start petli gry'),
 ]
 ZNAK='/* ============ WORLDS ============ */'  # po tym rozpoznajemy glowny plik gry

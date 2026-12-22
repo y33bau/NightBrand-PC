@@ -1,13 +1,20 @@
-// cutaway: walls and pillars between the camera and the hero dissolve into a pixel dither
+// cutaway: walls and pillars between the camera and the hero: miekkie okno wokol bohatera, brzeg okna przechodzi drobnym szumem (przeniesione z Wypraw, 925)
 const CUT={value:new THREE.Vector3(-99,0,-99)};
-function cutaway(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;
+const CUTS={value:new THREE.Vector3(-999,-999,1)};
+const CUT_SZUM='\nfloat cutSzum(vec2 p){return fract(52.9829189*fract(dot(floor(p),vec2(.06711056,.00583715))));}';
+/* 0.275: dom zaslaniajacy bohatera chowa sie caly do podmurowki (dach, sciany, okna), sasiednie stoja; prostokaty i stopien liczy domZnikaTick (05a) */
+const DOM_N=6,CUTD={value:Array.from({length:DOM_N},()=>new THREE.Vector4(0,0,-1,-1))},CUTA={value:new Array(DOM_N).fill(0)};
+const CUT_DOM='\nuniform vec4 uDom['+DOM_N+'];uniform float uDomA['+DOM_N+'];\nfloat cutDom(vec3 p){float a=0.;for(int i=0;i<'+DOM_N+';i++){vec4 q=uDom[i];if(uDomA[i]>0.&&p.x>q.x&&p.x<q.z&&p.z>q.y&&p.z<q.w)a=max(a,uDomA[i]);}return a*smoothstep(.42,.9,p.y);}';
+const CUT_OKNO='void main() {\nif(cutDom(vCut)>cutSzum(gl_FragCoord.xy))discard;\nif(vCut.z-uCut.z>0.15&&vCut.y>0.45){float cd=length((gl_FragCoord.xy-uScr.xy)*vec2(1.,.82));if(smoothstep(uScr.z*.55,uScr.z*1.25,cd)<=cutSzum(gl_FragCoord.xy))discard;}';
+function cutaway(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uScr=CUTS;sh.uniforms.uDom=CUTD;sh.uniforms.uDomA=CUTA;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;\n#endif\nvCut=(modelMatrix*cwp).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;').replace('void main() {','void main() {\nvec2 cd=vCut.xz-uCut.xz;if(cd.y>0.3&&cd.y<12.0&&(abs(cd.x)<2.4||cd.y>2.2)&&vCut.y>0.8){float k=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);if(vCut.y>1.5||k<1.0)discard;}')};return mat}
-// 23.11.2026 (runda 868): wezsze wyciecie dla duzych modeli domow: tylko pas przed bohaterem (inaczej caly rzad domow na poludniu tracilby dachy)
-function cutawayHouse(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;\n#endif\nvCut=(modelMatrix*cwp).xyz;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;').replace('void main() {','void main() {\nvec2 cd=vCut.xz-uCut.xz;if(cd.y>-0.6&&cd.y<14.0&&abs(cd.x)<3.4-max(cd.y,0.0)*0.08&&vCut.y>0.8){float k=mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.0);if(vCut.y>1.5||k<1.0)discard;}')};
- mat.customProgramCacheKey=()=>'cutHouse';return mat}
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCut;uniform vec3 uCut;uniform vec3 uScr;'+CUT_SZUM+CUT_DOM).replace('void main() {',CUT_OKNO)};return mat}
+// 23.11.2026 (runda 868): duze modele domow; od 0.275 to samo okno co sciany
+function cutawayHouse(mat){cutaway(mat);mat.customProgramCacheKey=()=>'cutHouse';return mat}
+// drzewa i inne wysokie obrazki: przygasa cala korona (pien zostaje), a nie dziura w srodku; w, h = wymiary obrazka w polach
+function cutDrzewo(mat,w,h){const R={value:new THREE.Vector2(w*.5,h)};mat.userData.nbCut='drz';mat.onBeforeCompile=sh=>{sh.uniforms.uCut=CUT;sh.uniforms.uDrz=R;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vDrz;uniform vec3 uCut;uniform vec2 uDrz;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 cwp=vec4(transformed,1.0),cbo=vec4(0.,0.,0.,1.);float csx=1.,csy=1.;\n#ifdef USE_INSTANCING\ncwp=instanceMatrix*cwp;cbo=instanceMatrix*cbo;csx=length(instanceMatrix[0].xyz);csy=length(instanceMatrix[1].xyz);\n#endif\ncbo=modelMatrix*cbo;float cdz=cbo.z-uCut.z,crx=uDrz.x*csx*.8,crz=uDrz.y*csy*'+(Math.cos(PITCH)/Math.sin(PITCH)).toFixed(3)+';\nvDrz=vec2(smoothstep(.1,.5,cdz)*(1.-smoothstep(crz,crz+.9,cdz))*(1.-smoothstep(crx,crx+1.,abs(cbo.x-uCut.x))),(modelMatrix*cwp).y);');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vDrz;'+CUT_SZUM).replace('void main() {','void main() {\nif(vDrz.x>0.&&1.-vDrz.x*.72*smoothstep(.2,1.3,vDrz.y)<=cutSzum(gl_FragCoord.xy))discard;')};mat.customProgramCacheKey=()=>'cutDrzewo';return mat}
 const WALLTEX=new Map();
 function wallTex(img){let t=WALLTEX.get(img);if(!t){t=new THREE.Texture(img);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;WALLTEX.set(img,t)}return t}
 // ściana/dach z kafelkującej tekstury HD próbkowanej po współrzędnych świata (boki: x/z + wysokość, góra: x/z), bez rozciągania na pojedynczy kafel

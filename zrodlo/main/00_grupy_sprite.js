@@ -717,3 +717,56 @@ for(const k in SPRITE_DATA)for(const c in HERO_PRE)if(k.startsWith(HERO_PRE[c])&
 
 // Efekty ataków HD (15.11.2026): 3 atlasy, komórki 320 px, 8 kolumn; spis klatek w SKM_HD (11_dwoch_graczy_gracz.js)
 SPRITE_DATA.fxhd_0='assets/efekty/f86141e6be400f946b0ac1228df014b642838f615a1553b7b82bce44520078ba.webp';SPRITE_GROUPS.fxhd_0=['core'];SPRITE_DATA.fxhd_1='assets/efekty/b3ff692e2e82fbcef6a4532e54adea9eda780565db1a2ae91590ab212a55a0cc.webp';SPRITE_GROUPS.fxhd_1=['core'];SPRITE_DATA.fxhd_2='assets/efekty/48da6a443c84a91ce4ce4bc62216de2e31b42478eefa64d7230c47379b6b7819.webp';SPRITE_GROUPS.fxhd_2=['core'];
+
+// Paczka azylu (r7, 925): malowany zestaw swiata z gry Wyprawy (domy i rekwizyty: 05a_zestaw_swiata.js, azyl: 30_azyl.js, mieszkancy: 31_zycie_azylu.js)
+Object.assign(SPRITE_DATA,{
+ kt_studnia:'assets/rekwizyty/c446fdaee7d079b5f23831d1eb815f5eca4e1bf52d72d78ec02498fa32afc720.webp',
+ kt_latarnia:'assets/rekwizyty/bacdd34f6b26f28973c0a86d158ce6d50becb9a30391d6c7af1ada8ba0654545.webp',
+ kt_wiata:'assets/rekwizyty/c47df21cf2ff1069bba26c19ee0414c76a91c7e73cc7ad290108a36660b941ca.webp',
+ kt_lawka_oparcie:'assets/rekwizyty/2d8f3fc5a7d9b30f2569842832a5bb9b8c157a5a2cc8628956ab17ba57b13c86.webp',
+ kt_lawka_prosta:'assets/rekwizyty/b9e60f583d9b83a352331ab4fb3ee14d63ecc838e3aa15c3847483f7c9487330.webp',
+ kt_donica_kamienna:'assets/rekwizyty/acc6557738aea24a86febf33729483b2452119a38aeb9b12e8a55632af05f658.webp',
+ kt_donica_drewniana:'assets/rekwizyty/7141bd99917a5c2a56d74d6c5d7f590e81374e09d136c07384a122739b3b5e8f.webp',
+ kt_donica_beczulka:'assets/rekwizyty/bb1aba19d717519841c1d3507f760cbd3ec1fe03d6759e17c3faba05a1c3d390.webp',
+ kt_stol:'assets/rekwizyty/dcde0ad51226931681b52244c5e8525376a10db03a8d62e13dad556a2f498cad.webp',
+ kt_ceber:'assets/rekwizyty/9218e86b24fd1c6afcfdbbf3baf5770c51b2226ee2fc1349139a6f29f2eed17e.webp',
+ kt_zydel:'assets/rekwizyty/f10e6f31336893a67e8d1ce18d778c79a3829cf70ec0f5db3eccbe07bfaecb15.webp',
+ kt_kosz_polan:'assets/rekwizyty/6ce468c1cd5fb12315f518c265b88528c552db00af85f66ac237b70b33002c50.webp',
+ kt_stojak:'assets/rekwizyty/7bab9e1c0c45a23a7e0f9e4642c94419bf6db1a24ce65e634b7c69c2b282f1f0.webp',
+ kt_skrzynia:'assets/rekwizyty/ed1577ee88fc94edfed660b7fdb0d5ebe51cbaaee2fed30de5588743cd59bfaa.webp',
+ kt_drogowskaz:'assets/rekwizyty/a4bd962e30047be92a757866917cb22be4451e0988a56b66efc1eef5b85c54a0.webp',
+ kt_kapliczka:'assets/rekwizyty/8dcf2193bc0ee894b44e6a327e828a400a3f8e9a24132aac328d6bb0fd7ad28b.webp',
+ kt_kosz_ogniowy:'assets/rekwizyty/d48f698e06afa176bfcc860e64a42439f821aad07731caf6303e38bb2f9bf9f5.webp',
+ kt_glaz:'assets/rekwizyty/b828c80571cda1570f563f3467eafdcdbbfc121dc7e99c73be77b0966923a2d0.webp',
+ kt_glazy:'assets/rekwizyty/4ecc64ad811f33461f72e8da9731d92236c90a33eb352e17ca1972fee07dafe8.webp',
+ kt_pniak:'assets/rekwizyty/98906c70ff44f6b96cf2f2ebeb8c5e1ab6e84d1aa7cdf725696d6e1b7f4ed3ab.webp',
+ kt_wrzos:'assets/rekwizyty/1cf9d393110fbcf4b69a0d5ab4247a2646ff0d089bb20e7a3fe654c72c7c9bc0.webp',
+ kt_kepa:'assets/rekwizyty/4f3862cb8c7bcbf6757fd496fd66737e97c23bfcde2a0a31bd8e675f3ee856f7.webp',
+ kt_paproc:'assets/rekwizyty/911d114f57632bcf075271a2d4c08274a2c6cd65c147c18a3f4954edb4ffc1ce.webp',
+ kt_trzcina:'assets/rekwizyty/64d4b8cfd44ab5fb06812e9068b4f1e887817194c4d908c7d90e0832c0279723.webp',
+ kt_brama_murek:'assets/rekwizyty/cb49f732a6a161da13be53837dfaf7a2402c1b17beb126d2d6b7e711acc6eb6d.webp',
+ kt_szyld_kufel:'assets/rekwizyty/30a6ccafeecf94ab9fea3ffba2c6ca3d1d12a8634c33669bdbeb62501c5bf678.webp',
+ kt_szyld_moneta:'assets/rekwizyty/2dc85b2a9aad255a8d286b5a9c539c9a6699f509719b80d1f3b9f9e4349db2b3.webp',
+ kt_szyld_mlot:'assets/rekwizyty/9d42234e2bfb74ea19f6e2f2542923a112e263726ff9270dc9acd25a904bb01d.webp',
+ kt_szyld_ziolo:'assets/rekwizyty/9acdbbde708ecb769adf252be998165fe872b40a318dde1f8d65c3c8774a61c2.webp',
+ kt_bruk:'assets/tekstury/728355a68f55b2e77a6e45e5ac4ead1331ba20f7a553e37ecd8d190b773d0988.webp',
+ kt_deski:'assets/tekstury/88bce62225ad4f17bf3bcb1d83047dc47659b0f7fce6823bad5cb0096a2a1103.webp',
+ kt_trawa:'assets/tekstury/40970169739a5d34198c2829a4750f1b8f2cd53607630eb3060fdd23f04e2429.webp',
+ kt_sciezka:'assets/tekstury/7b022efeb7c8eb374c1ae5eaa17f4ca8ff3e5b2ef9a068d60aa6b55cfd028c4a.webp',
+ kt_ziemia:'assets/tekstury/477907852edf2a800fb9e0cff5b7706cc8d88fb02d8b0230d5eda16b616ad0eb.webp',
+ kt_igliwie:'assets/tekstury/37c6953b83ff53907772b11a0058323ad3340d2f8df096e0a8dc5c3342bc1194.webp',
+ kt_statek:'assets/rekwizyty/74d844bc90fc26bb7ac427ea88dedfd56ad94ef6928fc816b7b360743e320d39.webp',
+ kt_lodka:'assets/rekwizyty/c6657af3d08d1158fbf3d67d05a5ad4701bc766c472561285a2960c5b8e6ccbf.webp',
+ zy_bohaterowie:'assets/npc/d7d58c538a75397123e4a8b7ae6f8dc4af2aff08df6efab4eaad488740333f67.webp',
+ zy_rybaczka:'assets/npc/28547186a271d7b2d814b8afacb64d0159a1dd3db0f05b381bd597ceb93501bb.webp',
+ zy_tragarz:'assets/npc/31a55ae5e017bffe8038ee96a0d0e9c3906a3c48c945caf45b61d8dae1cf030f.webp',
+ zy_latarnik:'assets/npc/58f4efef7c2646783322dfa30172a6eb2ec7bc6fde564e37c89d5e5607fd47ac.webp',
+ zy_nosiwoda:'assets/npc/8245cdac1c59a3d198889a5cf44fd0f80f5a2b8f64d4e205cc0104f26770996f.webp',
+ zy_sieciarz:'assets/npc/ebc1227892389558f140566fe1c93708be770b4ee5b63d5d8a75697ce794bc5c.webp',
+ zy_mewa:'assets/npc/32273630a2b4736d7743e1b6503d6fda5620e172f38f75525673fe6c282183e8.webp',
+ zy_kot:'assets/npc/8b51a1e4943a3548a804ed779478f809cafbaa4de659a2af5e82f04f76ecbcf0.webp',
+ zy_pies:'assets/npc/44297b9b3c842e75c0627badc34826f2b255b85b5f2dd617a9f85b8d7787408e.webp'
+});
+for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
+for(const k of ['zy_bohaterowie','zy_rybaczka','zy_tragarz','zy_latarnik','zy_nosiwoda','zy_sieciarz','zy_mewa','zy_kot','zy_pies'])SPRITE_RES[k]=8;
+for(const k of ['cz_trees','cz_props','cc0_water','npc_wolch','npcp_wolch'])if(!SPRITE_GROUPS[k].includes('core'))SPRITE_GROUPS[k]=[...SPRITE_GROUPS[k],'r7'];
