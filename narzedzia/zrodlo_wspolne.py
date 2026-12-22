@@ -36,6 +36,7 @@ CZESCI=[
  ('30_azyl.js','// ===== AZYL (925)'),
  ('31_zycie_azylu.js','// ===== ZYCIE AZYLU (925)'),
  ('32_kaganek.js','// ===== KAGANEK POWROTU (925)'),
+ ('33_moby.js','// ===== NOWE ARKUSZE WROGOW (925)'),
  ('99_koniec.js','// ===== KONIEC: start petli gry'),
 ]
 ZNAK='/* ============ WORLDS ============ */'  # po tym rozpoznajemy glowny plik gry

@@ -770,3 +770,22 @@ Object.assign(SPRITE_DATA,{
 for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
 for(const k of ['zy_bohaterowie','zy_rybaczka','zy_tragarz','zy_latarnik','zy_nosiwoda','zy_sieciarz','zy_mewa','zy_kot','zy_pies'])SPRITE_RES[k]=8;
 for(const k of ['cz_trees','cz_props','cc0_water','npc_wolch','npcp_wolch'])if(!SPRITE_GROUPS[k].includes('core'))SPRITE_GROUPS[k]=[...SPRITE_GROUPS[k],'r7'];
+// 925: nowe arkusze wrogow (33_moby.js): te same klucze, nowe pliki w wysokiej rozdzielczosci
+Object.assign(SPRITE_DATA,{mob_possessed:'assets/wrogowie/5e7577f953b4d4d17d0ebb18609c8289ce778a4cc8e28edc535a9c8a8b62e2e4.webp',
+ mob_ghoul:'assets/wrogowie/24ce0c9898d4ac9e9d9cf0a3d5c2e01322c451493cef5ef4e9cf325436b3abb7.webp',
+ mob_knight:'assets/wrogowie/1f4d54a81969beaf9f553cddff188457fbc73984da7d0d2b2b7c3456ae6280c9.webp',
+ mob_shieldman:'assets/wrogowie/5643d94eab8e48e5676959619fa5ec4ea90598f3f5c25deee28daf077cfd97cd.webp',
+ mob_wolf:'assets/wrogowie/acd200949540e9a2e60ee83adb585270aa8d3aadf5b25d03f1deb3369969a193.webp',
+ mob_bandit:'assets/wrogowie/e90d94c6b24b6d8bba48766b9cdbfd16ab1df76c25ec00347a49ed27a2255db4.webp',
+ mob_xbow:'assets/wrogowie/6680deb76e9a9746fa6add5769528b3c91664a05b2c2440c9e691cc3727196b1.webp',
+ mob_strzygon:'assets/wrogowie/46498888b359860335d4d23b602bfc3e55d3db54e333bc72be3cfff8346393d2.webp',
+ mob_wight:'assets/wrogowie/3eb1d0d135afc0187ca9404979544ef2d8e1112ab96f3f5870861dd592c5bb3d.webp',
+ mob_bies:'assets/wrogowie/d0579d58b9d37d09a187376fdf032cb6b5b2212258eeddd3dd071a8d656767a6.webp',
+ mob_zmora:'assets/wrogowie/ee0155682629b58951dec7e0161eb4f4d6da6b83630679cbffefd8776e98c7b0.webp',
+ mob_drowner:'assets/wrogowie/e27ddfd1ff238406c78a93052a66764c9e4bf9599e93e82e2c88a0179da5e332.webp',
+ mob_drowner_up:'assets/wrogowie/8b8cc63129b99bfdce9929e2ee6183266378afec942f95d98aef64ff89be4d6b.webp',
+ boss_zrost:'assets/wrogowie/438e54a84c9dd8d74a614528b575ce547a848c093a4e744c94e61c05d35591fe.webp',
+ strzyga:'assets/wrogowie/ac600ff076beada155da5cd860215843a25fad629029c333d470cfcfd0743da6.webp',
+ strzyga_b:'assets/wrogowie/9c5b52e911fc663efec565c5c1a078a776b81f516e5b6b8b3ff6d1b98449d5b2.webp',
+ leszy:'assets/wrogowie/cf43395909aa9aea61ae2230d9d260468d6c1097f7cd640c5e59deb4c9ed762c.webp'});
+SPRITE_GROUPS.mob_drowner_up=['r4'];for(const k of ['possessed','ghoul','knight','shieldman','wolf','bandit','xbow','strzygon','wight','bies','zmora','drowner','drowner_up'])SPRITE_RES['mob_'+k]=8;for(const k of ['boss_zrost','leszy','strzyga','strzyga_b'])SPRITE_RES[k]=6;

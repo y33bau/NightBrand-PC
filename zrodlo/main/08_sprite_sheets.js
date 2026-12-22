@@ -282,11 +282,12 @@ function buildAnims(imgs,group="all"){
     }:{})
   };
   // New mob models (12.11.2026): one sheet per enemy, 4 columns x 2 rows of 256 px (row 0 walk, row 1: two attack frames + two death frames); on-screen size matches the old sheets
-  for(const g in MOB_GROUPS)if(has(g))for(const k of MOB_GROUPS[g].concat(MOB_GUEST[g]||[])){const S_='mob_'+k;if(!imgs[S_])continue;const kd=k==='wraith'||k==='wisp'?'propc':undefined;
+  for(const g in MOB_GROUPS)if(has(g))for(const k of MOB_GROUPS[g].concat(MOB_GUEST[g]||[])){const S_='mob_'+k;if(!imgs[S_])continue;if(mobyNowy(imgs[S_])){anims[k]=mobyArkusz(imgs[S_],k,k==='drowner'?imgs.mob_drowner_up:null);continue}const kd=k==='wraith'||k==='wisp'?'propc':undefined;
     if(k==='glz_fx')anims.glzFx={fly:row(S_,0,0,4,'fx'),splash:[...row(S_,2,0,4,'fx'),...row(S_,3,0,4,'fx')]};
     else if(k==='glizzard')anims.glizzard={walk:row(S_,0),idle:row(S_,1),tell:row(S_,2),attack:[row(S_,3,1,2)[0],row(S_,3,2,3)[0]],hurt:row(S_,4,0,2),death:row(S_,4,2,4),curl:row(S_,5,0,2),sheet:1};
     else if(k==='drowner')anims.drowner={rise:row(S_,0,0,2),walk:row(S_,0,2,4),attack:row(S_,1,0,2),death:row(S_,1,2,4),sheet:1};
     else anims[k]={walk:row(S_,0,0,4,kd),attack:row(S_,1,0,2,kd),death:row(S_,1,2,4,kd),sheet:1}}
+  {const B=mobyBossowie(imgs);if(has('core')&&B.boss)anims.boss=B.boss;if(has('r4'))for(const k of ['leszy','strzyga'])if(B[k])anims[k]=B[k]}
   // NPC models (12.11.2026): one sheet per character, 4 columns x 256 px (frames 0-2 idle, frame 3 = dead/gone), in the group of the act where they live
   const NPC_GROUPS={'core':['chojrak','marga','elder','wit','nawoj'],'r2':['mila','tharm','rudna'],'r3':['heri','izolda','ottokar','aurel','seweryna'],'r4':['wierz','bartosz','wolch','dobromir'],'r5':['skryba','straznik','pieczetnik','lucjan'],'r6':['ambrozy','wieslawa'],'r7':['wolch']};
   for(const g in NPC_GROUPS)if(has(g))for(const k of NPC_GROUPS[g])if(imgs['npc_'+k])anims[k]=row('npc_'+k,0,0,4,k==='tharm'?'ghost':'npc');
