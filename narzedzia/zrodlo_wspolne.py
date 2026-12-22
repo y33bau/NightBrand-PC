@@ -11,7 +11,7 @@ CZESCI=[
  ('05a_zestaw_swiata.js','// ===== ZESTAW SWIATA (925)'),
  ('05b_warsztat_map.js','// ===== WARSZTAT MAP (925)'),
  ('06_three_siatki_rozdzialow.js','// Chapter II meshes'),
- ('06a_osada.js','// ===== ROZDZIAL I: SPALONA OSADA (925)'),('06b_dolne.js','// ===== ROZDZIAL II: DOLNE MIASTO (925)'),('06c_port.js','// ===== ROZDZIAL III: SOLNE NABRZEZE (925)'),('06d_zlotogrod.js','// ===== ROZDZIAL IV: UPADLY ZLOTOGROD (925)'),('06e_czarnobor.js','// ===== ROZDZIAL V: CZARNOBOR (925)'),('06f_cytadela.js','// ===== ROZDZIAL VI: CYTADELA WIERZYCIELI (925)'),
+ ('06a_osada.js','// ===== ROZDZIAL I: SPALONA OSADA (925)'),('06b_dolne.js','// ===== ROZDZIAL II: DOLNE MIASTO (925)'),('06c_port.js','// ===== ROZDZIAL III: SOLNE NABRZEZE (925)'),('06d_zlotogrod.js','// ===== ROZDZIAL IV: UPADLY ZLOTOGROD (925)'),('06e_czarnobor.js','// ===== ROZDZIAL V: CZARNOBOR (925)'),('06f_cytadela.js','// ===== ROZDZIAL VI: CYTADELA WIERZYCIELI (925)'),('06g_krypta.js','// ===== KRYPTA POD OSADA (925)'),
  ('07_swiatla_uklad_map.js','// lights: many sources per chapter'),
  ('08_sprite_sheets.js','/* ============ SPRITE SHEETS ============ */'),
  ('09_audio_ustawienia_grafika.js','/* ============ AUDIO ============ */'),

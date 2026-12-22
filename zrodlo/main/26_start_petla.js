@@ -993,8 +993,8 @@ ${Ti} .premium-go{min-height:56px!important;font-size:20px!important;margin-top:
 document.head.append(st);
 })();
 // load sprite sheets, then start the loop
-const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r7','r2','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
-function groupFor(ch){return ch>=2&&ch<=7?'r'+ch:'core'}
+const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r7','r2','r9','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
+function groupFor(ch){return ch>=2&&ch<=7||ch===9?'r'+ch:'core'}
 function chapterReady(ch){return GROUP_STATE[groupFor(ch)]?.ready===true}
 // 925: rozdzial jest gotowy do gry, gdy wczytane sa jego grafiki i arkusze wybranego bohatera
 function groupReady(ch){return chapterReady(ch)&&GROUP_STATE['h_'+charId()].ready}

@@ -32,7 +32,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  // --- cmentarz: murek, brama, rzedy grobow
  M.mur([62,11.8,87,11.8],[62,11.8,62,24],[87,11.8,87,24],[62,24,69,24],[73.2,24,87,24]);
  for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[80,18.8,'krzyz'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[80.4,22.2,'nagrobek'],[83.1,22,'nagrobek']])M.r(k,x,z,{f:(x*7|0)%2});
- M.r('dab_spalony',77.4,21.6).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
+ M.r('dab_spalony',61.6,22.4).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
  // --- rynek i ulice
  M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('drogowskaz',54.4,53.6).r('zwloki',45.6,53,{prop:{ambush:1}});
  M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).latarnia(76.9,45);
@@ -56,7 +56,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  const GAT=[['sosna_spalona',5,1.15],['brzoza_naga',3],['dab_spalony',2.4,1.05],['kikut',1.6]];
  M.las({ziarno:92511,gat:GAT,krok:[2.55,2.35],blok:0,gdzie:(x,z)=>{if(!OSADA_BRZEG(x,z)||droga(x)&&z>78||Math.abs(z-47.8)<3.2&&(x<12||x>92))return 0;return z>84?.5:.86}});
  // pojedyncze drzewa w srodku: przy plotach i za domami, nigdy na ulicy ani przed frontem
- M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)?.62:0});
+ M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)&&!(Math.abs(x-74.5)<6&&z>15&&z<23)?.62:0});
  M.ziele({ziarno:92513,na:[42,46],gat:[['kepa',6],['wrzos',1,.75]],gestosc:.085,brzegi:.22,zakres:[2,6,102,88]});
  M.ziele({ziarno:92514,na:[42],gat:[['glaz',2,.7],['pniak',1,.7]],gestosc:.006,brzegi:.004,zakres:[10,12,94,82]});
  {const R=rng(92515);for(let i=0;i<34;i++){const a=i/34*6.283,x=84+Math.cos(a)*(9.6+R()*.8),z=70.5+Math.sin(a)*(6+R()*.6);if(M.get(Math.floor(x),Math.floor(z))===42&&R()<.7)M.r('trzcina',x,z,{s:.8+R()*.4,f:R()<.5})}}

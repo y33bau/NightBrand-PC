@@ -8,7 +8,7 @@ const SPRITE_GROUPS={
   "cc0_c5_atrament": ["r5"],
   "cc0_c5_dywan": ["r5"],
   "cc0_c5_dziedziniec": ["r5"],
-  "cc0_c5_loch": ["r5"],
+  "cc0_c5_loch": ["r5","r9"],
   "cc0_c5_marmur": ["r5"],
   "cc0_c5_pieczec": ["r5"],
   "cc0_c5_skarbiec": ["r5"],
@@ -4641,7 +4641,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  // --- cmentarz: murek, brama, rzedy grobow
  M.mur([62,11.8,87,11.8],[62,11.8,62,24],[87,11.8,87,24],[62,24,69,24],[73.2,24,87,24]);
  for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[80,18.8,'krzyz'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[80.4,22.2,'nagrobek'],[83.1,22,'nagrobek']])M.r(k,x,z,{f:(x*7|0)%2});
- M.r('dab_spalony',77.4,21.6).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
+ M.r('dab_spalony',61.6,22.4).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
  // --- rynek i ulice
  M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('drogowskaz',54.4,53.6).r('zwloki',45.6,53,{prop:{ambush:1}});
  M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).latarnia(76.9,45);
@@ -4665,7 +4665,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  const GAT=[['sosna_spalona',5,1.15],['brzoza_naga',3],['dab_spalony',2.4,1.05],['kikut',1.6]];
  M.las({ziarno:92511,gat:GAT,krok:[2.55,2.35],blok:0,gdzie:(x,z)=>{if(!OSADA_BRZEG(x,z)||droga(x)&&z>78||Math.abs(z-47.8)<3.2&&(x<12||x>92))return 0;return z>84?.5:.86}});
  // pojedyncze drzewa w srodku: przy plotach i za domami, nigdy na ulicy ani przed frontem
- M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)?.62:0});
+ M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)&&!(Math.abs(x-74.5)<6&&z>15&&z<23)?.62:0});
  M.ziele({ziarno:92513,na:[42,46],gat:[['kepa',6],['wrzos',1,.75]],gestosc:.085,brzegi:.22,zakres:[2,6,102,88]});
  M.ziele({ziarno:92514,na:[42],gat:[['glaz',2,.7],['pniak',1,.7]],gestosc:.006,brzegi:.004,zakres:[10,12,94,82]});
  {const R=rng(92515);for(let i=0;i<34;i++){const a=i/34*6.283,x=84+Math.cos(a)*(9.6+R()*.8),z=70.5+Math.sin(a)*(6+R()*.6);if(M.get(Math.floor(x),Math.floor(z))===42&&R()<.7)M.r('trzcina',x,z,{s:.8+R()*.4,f:R()<.5})}}
@@ -5014,6 +5014,63 @@ function buildCytadela925(I){const bordo=KIT_KOL('bordo',0x5c1a22),wew={m:kitMat
   bryly:()=>{for(const z of [69.4,39.4])kitCzesc(kitKawal(52,z),'brama',52,0,z,{sx:1.15,mat:{ciosy:kitMatCz('ciosy',0xd2ced6)}})},
   wiecej:()=>{W.LSRC.push({col:0x9a6aff,base:1.4,dist:9,x:52,y:1.6,z:11.4,kind:'rune',ph:1},{col:0xffcf70,base:1.1,dist:10,x:86,y:1.8,z:50.6,kind:'fire',ph:2})}})}
 MAPY[5]={gen:genCytadela925,buduj:buildCytadela925};
+// ===== KRYPTA POD OSADA (925): losowe podziemie z zestawu swiata
+/* Przy kazdym zejsciu nowy uklad: sala wejscia, krypty ze spiacymi umarlymi, sala z kociolkiem i sala Echa z jednym wejsciem. Uklad, ktory nie przejdzie
+   sprawdzenia (sala bez dojscia, zla brama), jest odrzucany. W kazdej krypcie jedna scenka przy scianie, srodek sal wolny do walki.
+   Kafle: 40 posadzka, 41 korytarz, 46 goly grunt z grobami, 21 mur. */
+function genKrypta925(){const seed=(Math.random()*2147483647)|0;let w=null;for(let i=0;i<160&&!w;i++)w=genKryptaProba(seed+i*7717,false);return w||genKryptaProba(seed,true)}
+function genKryptaProba(seed,byleJaka){const M=mapaNowa(21),r=rng(seed),ri=(a,b)=>a+((r()*(b-a+1))|0),sale=[],sr=R=>[R.x+(R.w>>1),R.y+(R.h>>1)],odl=(a,b)=>{const [p,q]=sr(a),[s,t]=sr(b);return Math.abs(p-s)+Math.abs(q-t)};
+ const miesci=R=>R.x>=5&&R.y>=6&&R.x+R.w<=MW-5&&R.y+R.h<=MH-5&&sale.every(o=>R.x+R.w+5<=o.x||o.x+o.w+5<=R.x||R.y+R.h+5<=o.y||o.y+o.h+5<=R.y);
+ const losuj=(n,ile,w0,w1,h0,h1,k,war)=>{for(let i=0;i<n&&sale.length<ile;i++){const R={x:0,y:0,w:ri(w0,w1),h:ri(h0,h1),k};R.x=ri(5,MW-5-R.w);R.y=ri(6,MH-5-R.h);if(miesci(R)&&(!war||war(R)))sale.push(R)}};
+ losuj(300,1,24,28,17,20,'boss');const B=sale[0];if(!B)return null;losuj(500,2,15,18,11,13,'start',R=>odl(R,B)>54);if(sale.length<2)return null;losuj(1200,10,13,20,10,14,'crypt');if(sale.length<7&&!byleJaka)return null;
+ for(const R of sale)M.rect(R.x,R.y,R.x+R.w,R.y+R.h,40);
+ // korytarze: 3 pola szerokosci, zalamane pod katem prostym; drzewo rozpinajace i dwie petle
+ const kor=new Set(),kop=(x,z)=>{if(x<3||z<3||x>MW-4||z>MH-4)return;if(M.get(x,z)===21){M.set(x,z,41);kor.add(z*MW+x)}};
+ const lacz=(a,b)=>{const [x0,z0]=sr(a),[x1,z1]=sr(b),h=(p,q,z)=>{for(let x=Math.min(p,q)-1;x<=Math.max(p,q)+1;x++)for(let d=-1;d<2;d++)kop(x,z+d)},v=(p,q,x)=>{for(let z=Math.min(p,q)-1;z<=Math.max(p,q)+1;z++)for(let d=-1;d<2;d++)kop(x+d,z)};if(r()<.5){h(x0,x1,z0);v(z0,z1,x1)}else{v(z0,z1,x0);h(x0,x1,z1)}};
+ const reszta=sale.slice(1),sa=[reszta[0]],poza=reszta.slice(1);while(poza.length){let bi=0,bj=0,bd=1e9;poza.forEach((o,i)=>sa.forEach((t,j)=>{const d=odl(o,t);if(d<bd){bd=d;bi=i;bj=j}}));lacz(poza[bi],sa[bj]);sa.push(poza.splice(bi,1)[0])}
+ for(let i=0;i<2;i++){const a=reszta[ri(0,reszta.length-1)],b=reszta[ri(0,reszta.length-1)];if(a!==b)lacz(a,b)}
+ // sala Echa: zamurowac przebite korytarze i przekopac jedno wejscie z najblizszej krypty (tam stoi kociolek)
+ const pierscien=fn=>{for(let z=B.y-1;z<=B.y+B.h;z++)for(let x=B.x-1;x<=B.x+B.w;x++)if(x<B.x||z<B.y||x>=B.x+B.w||z>=B.y+B.h)fn(x,z)};
+ pierscien((x,z)=>{M.set(x,z,21);kor.delete(z*MW+x)});const krypty=sale.filter(R=>R.k==='crypt');if(!krypty.length)return null;const pre=krypty.reduce((a,b)=>odl(a,B)<=odl(b,B)?a:b);pre.k='pre';lacz(pre,B);
+ let brama=0;pierscien((x,z)=>{if(M.get(x,z)!==21)brama++});if(!byleJaka&&(brama<3||brama>6))return null;
+ // nic nie stoi przy wylotach korytarzy
+ const wolne=new Set();for(const i of kor){const x=i%MW,z=(i/MW)|0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++)wolne.add((z+b)*MW+x+a)}
+ const pusto=(x,z,p,d)=>{for(let b=Math.floor(z-d);b<=z+.01;b++)for(let a=Math.floor(x-p);a<=x+p-.01;a++)if(M.get(a,b)!==40&&M.get(a,b)!==46||wolne.has(b*MW+a))return false;return true};
+ // rekwizyt tylko tam, gdzie jest miejsce; p = polowa szerokosci
+ const st=(k,x,z,p,o)=>{if(!pusto(x,z,p,1))return false;M.r(k,x,z,o);return true},swiecznik=(x,z,f)=>st('kandelabr',x,z,.6,{f:!!f,sw:[0xffc070,.95,5.4,1.5]}),kosz=(x,z,f)=>{if(!pusto(x,z,.6,1))return false;M.kosz(x,z,f);return true};
+ // schody na powierzchnie w polnocnej scianie
+ const schody=(R,exit)=>{const c=R.x+(R.w>>1);for(let o=0;o<R.w;o++)for(const s of [1,-1]){const x=c+s*o;if(x-3<R.x||x+3>R.x+R.w-1)continue;let ok=true;for(let a=-2;a<=2&&ok;a++)for(let b=-3;b<=2;b++)if(b<0?M.get(x+a,R.y+b)!==21:wolne.has((R.y+b)*MW+x+a)){ok=false;break}
+  if(!ok)continue;for(let a=-1;a<=1;a++)M.kol(x+a,R.y);M.PROPS.push({k:'schody',x:x+.5,y:R.y+.9,exit});for(let a=-3;a<=3;a++)for(let b=0;b<5;b++)wolne.add((R.y+b)*MW+x+a);return x}return null};
+ const S0=sale[1],sx=schody(S0,'start'),bx=schody(B,'boss');if(sx===null||bx===null)return null;
+ const sceny=['rzad','groby','kosci','samotny','filar','zbroje','rzad','groby'];for(let i=sceny.length-1;i>0;i--){const j=(r()*(i+1))|0;[sceny[i],sceny[j]]=[sceny[j],sceny[i]]}let nr=0;
+ for(const R of sale){const [cx,cz]=sr(R),L=R.x+2,P=R.x+R.w-2,G=R.y+1.4,D=R.y+R.h-1.2;
+  if(R.k==='start'){kosz(sx-4.6,G,0);kosz(sx+5.6,G,1);st('kosci',P-.6,D,1.1,{f:1});continue}
+  if(R.k==='boss'){for(const [x,z] of [[R.x+5.5,R.y+5.5],[R.x+R.w-5.5,R.y+5.5],[R.x+5.5,R.y+R.h-4.5],[R.x+R.w-5.5,R.y+R.h-4.5]])if(pusto(x,z,.6,1))M.filar(x,z,{h:4.4,r:.5});
+   st('posag_a',bx-4.2,G,1,{s:1.25,kol:[[0,0]]});st('posag_a',bx+5.2,G,1,{s:1.25,f:1,kol:[[0,0]]});st('sarkofag',R.x+2.2,cz+1,1.4);st('sarkofag',R.x+R.w-2.2,cz+1,1.4,{f:1});for(const [x,z,f] of [[L,G],[P,G,1],[L,D],[P,D,1]])kosz(x,z,f);continue}
+  if(R.k==='pre'){for(const [x,z] of [[cx,cz],[cx-3,cz],[cx+3,cz],[cx,cz+2],[cx,cz-2],[cx-4,cz+2],[cx+4,cz-2]])if(!M.shrines.length&&pusto(x+.5,z+.5,1.6,2)){M.kociolek(x+.5,z+1);break}swiecznik(L,G,0);swiecznik(P,G,1);continue}
+  // pierwsza scenka z listy, ktora sie zmiesci; kazda krypta dostaje choc jedno swiatlo
+  const ile=()=>M.plan.rek.length+M.plan.filary.length,ogni=()=>M.plan.plomien.length+M.plan.rek.filter(q=>q[3].sw).length,o0=ogni();for(let proba=0;proba<sceny.length;proba++){const p0=ile();scena(sceny[nr++%sceny.length],R,cx,cz,L,P,G,D);if(ile()-p0>1)break}
+  if(ogni()===o0)for(const [x,y,f] of [[L,G,0],[P,G,1],[L,D,0],[P,D,1],[L,cz,0],[P,cz,1]])if(kosz(x,y,f))break}
+ function scena(s,R,cx,cz,L,P,G,D){if(s==='rzad'){const n=R.w>16?3:2,kr=(R.w-4)/n;for(let i=0;i<n;i++)st('sarkofag',L+kr*(i+.5),G+.4,1.4,{f:i%2===1});for(let i=1;i<n;i++)swiecznik(L+kr*i,G-.1,i%2);if(n<3)swiecznik(P,D,1)}
+  else if(s==='groby'){M.kolo(cx,cz,R.w*.42,R.h*.4,46,.35,[40]);for(let i=0;i<4;i++)st(i%2?'krzyz':'nagrobek',cx-R.w*.27+i*R.w*.18,cz-R.h*.16+(i%2)*1.3,.7,{f:i>1});kosz(r()<.5?L:P,G,0)}
+  else if(s==='kosci'){const lewo=r()<.5,x=lewo?L+.6:P-.6;st('kosci',x,G+.2,1.1,{f:!lewo});st('czaszki',x+(lewo?2.3:-2.3),G,.8,{f:lewo});kosz(lewo?P:L,G,lewo)}
+  else if(s==='samotny'){st('posag_a',cx,G-.1,1,{s:1.15,kol:[[0,0]]});st('sarkofag',cx,G+3.7,1.4);swiecznik(cx-2.4,G+3.4,0);swiecznik(cx+2.4,G+3.4,1)}
+  else if(s==='filar'){const f=r()<.5;st('filar_zwalony',f?L+1.4:P-1.4,D-.6,1.6,{f});if(pusto(f?P-1.5:L+1.5,G+2,.6,1))M.filar(f?P-1.5:L+1.5,G+2,{h:4,r:.44});swiecznik(f?P:L,G,!f)}
+  else{st('sarkofag',cx,G+.4,1.4);st('zbroja',cx-2.4,G,.7);st('zbroja',cx+2.4,G,.7,{f:1});kosz(L,G,0);kosz(P,G,1)}}
+ if(!M.shrines.length&&!byleJaka)return null;
+ // dojscie do kazdej sali
+ const zly=new Set([21,31,48]),byl=new Uint8Array(MW*MH),stos=[(S0.y+3)*MW+sx];byl[stos[0]]=1;while(stos.length){const i=stos.pop();for(const d of [1,-1,MW,-MW]){const n=i+d;if(byl[n]||zly.has(M.map[n]))continue;byl[n]=1;stos.push(n)}}
+ if(!byleJaka)for(const R of sale){const [x,z]=sr(R);let ok=false;for(let b=-2;b<=2&&!ok;b++)for(let a=-2;a<=2;a++)if(byl[(z+b)*MW+x+a]){ok=true;break}if(!ok)return null}
+ M.rooms=sale;M.seed=seed;M.idle=[...sr(S0),10,6];M.region=()=>'hall';M.start0(sx+.5,S0.y+3.4);return M}
+ATM[9]={amb:0x8a8e9e,ai:1.22,hs:0x98a2b4,hg:0x342c2c,hi:.7,fog:0x12141b,fd:.0092,clear:0x08090d,mi:.26,mc:0xb8c4da,cold:0xdce4f2,warm:0xffe2c4};
+DEPTH_CH[9]=[.95,.95,1.35,1.25,1,1.1,0x14161c];GRADE[9]=[[.95,1,1.05],[1.08,1.01,.92],1.02,1.1];ART_LIGHT[9]=[0xffe6c8,1.15,9.5];GRID[9]=[104,91];
+function buildKrypta925(I){const sc={m:kitMat('ciosy',0x8c8e90),c:kitMat('granit',0x7c7e84),pil:6};
+ mapaBuduj(I,{mur:0x8c8e90,filar:{m:kitMat('granit',0x8c8e96),c:kitMat('ciosy',0xa09ea0)},sciany:{skala:{k:'kt_skala',u:4.8,kol:0x6c6e76},styl:()=>sc,wysoko:4.2},
+  podloze:{domyslny:40,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,40:{img:I.cc0_c5_loch,u:4.6,kol:0xa6a8ac},41:{img:I.kt_bruk,u:3.8,kol:0x8c8e92},46:{img:I.kt_ziemia,u:4.6,kol:0x7c746c}},
+   nakladki:[{kafle:[46],img:I.kt_ziemia,u:4.6,kol:0x7c746c,zasieg:1.1,na:[40]},{kafle:[40,41],img:I.kt_ziemia,u:4.6,kol:0x5e5a56,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.54,.72,n)*.6}]},
+  bryly:()=>{for(const p of W.PROPS)if(p.exit){const x=p.x,z=p.y,g=kitKawal(x,z);kitCzesc(g,'portal',x,0,z-.72,{sx:1.12,sy:1.12,mat:{ciosy:kitMatCz('ciosy',0xa4a6ac)}});kitCzesc(g,'schody',x,-.12,z-.6,{sx:1.15,sy:.9,sz:.95,mat:{ciosy:kitMatCz('ciosy',0xa4a6ac)}});
+   const q=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.5),phong({color:0x0c1016,emissive:0x16273a,emissiveIntensity:1}));q.position.set(x,1.3,z-.74);g.add(q);W.LSRC.push({col:0x8cc4ff,base:1.3,dist:7,x,y:1.8,z:z+.5,kind:'rune',ph:x%9})}}})}
+MAPY[9]={gen:genKrypta925,buduj:buildKrypta925};
 // lights: many sources per chapter, only the 10 closest to the camera feed a fixed pool of point lights
 const LPOOL=[];for(let i=0;i<10;i++){const l=new THREE.PointLight(0xffffff,0,8,2);scene.add(l);LPOOL.push(l)}
 const plLight=new THREE.PointLight(0xffd2a0,2.1,13,2);plLight.castShadow=true;plLight.shadow.mapSize.set(1024,1024);plLight.shadow.camera.near=.2;plLight.shadow.camera.far=16;plLight.shadow.bias=-.002;plLight.shadow.radius=2;scene.add(plLight);
@@ -8107,14 +8164,14 @@ const DG_END={boss:(EN?'The bones fall apart one by one. None bears a trace of f
   leszy:(EN?'The roots crumble between the slabs. The shadow of antlers fades.':'Korzenie kruszą się między płytami. Cień poroża gaśnie.'),strzyga:(EN?'The second beat breaks off. A handful of dust is left in the sarcophagus.':'Urywa się drugie bicie. W sarkofagu zostaje garść pyłu.')};
 function releaseWorld(ch){const old=WORLDS[ch];if(!old)return;scene.remove(old.group);const keep=new Set([geo32,geo64,geoC,geoT,geo64w,floorGeo,groundFxGeo,groundShadowMat,groundGlowMat,groundGlowTex,haloGeo,haloMat,coreMat,waterTex,lavaTex]),seen=new Set();const remember=v=>{if(!v||typeof v!=='object'||seen.has(v))return;seen.add(v);if(v.isMaterial){keep.add(v);for(const x of Object.values(v))if(x&&x.isTexture)keep.add(x)}else if(Array.isArray(v))v.forEach(remember);else if(!v.isTexture)Object.values(v).forEach(remember)};remember(A);for(const [k,w] of Object.entries(WORLDS))if(+k!==ch)w.group.traverse(o=>{if(o.geometry){keep.add(o.geometry);if(o.geometry.userData&&o.geometry.userData.chunkBase)keep.add(o.geometry.userData.chunkBase)}for(const m of [].concat(o.material||[])){keep.add(m);for(const v of Object.values(m))if(v&&v.isTexture)keep.add(v)}});const resources=new Set(),views=[];old.group.traverse(o=>{if(o.geometry){const b=o.geometry.userData&&o.geometry.userData.chunkBase;if(b){views.push(o.geometry);resources.add(b)}else resources.add(o.geometry)}for(const m of [].concat(o.material||[],o.customDistanceMaterial||[],o.customDepthMaterial||[])){resources.add(m);for(const v of Object.values(m))if(v&&v.isTexture)resources.add(v)}});for(const v of views)if(!keep.has(v.userData.chunkBase))v.dispose();/* 23.11.2026: widok kawalka zwalniany tylko razem z baza (inaczej skasowalby bufory wspolne z innym swiatem) */for(const r of resources)if(!keep.has(r)&&r.dispose)r.dispose();old.group.clear();delete WORLDS[ch]}
 function releaseDungeon(){releaseWorld(9)}
-function makeDungeon(){releaseDungeon();initWorld(9);useWorld(9);ROOT=W.group;buildDungeon(IMGS);fitWorldProps(W,9);finishWorldArt(W);ROOT=scene;buildMini()}
+function makeDungeon(){releaseDungeon();initMapa(9);useWorld(9);ROOT=W.group;try{MAPY[9].buduj(IMGS);finishWorldLights(W);buildMini()}finally{ROOT=scene}}
 // everything lying around belongs to the level we leave; coins on the ground are picked up on the way
 function stashEntities(){if(pl2)asP2(clearSwordTransient);clearSwordTransient();S.swordTrails=[];for(const p of S.picks)if(p.k==='c'){if(p.returned)S.coins+=p.v||1;else awardCoins(p.v||1)}
   for(const m of [...S.enemies.map(e=>e.mesh),...S.picks.flatMap(p=>[p.mesh,p.glow]),...S.vfx.map(f=>f.mesh),...S.corpses.map(c=>c.mesh),...S.zones.map(z=>z.mesh),...(S.eproj||[]).map(f=>f.mesh)])if(m)scene.remove(m);
   for(const c of S.corpses)if(c.own)c.mesh.material.dispose();S.enemies=[];S.picks=[];S.vfx=[];S.waves=[];S.corpses=[];S.zones=[];S.eproj=[];S.quakes=[];S.delayed=[];S.parts=[];S.leszy=null;S.collector=null;S.merchant=null;
   for(const g of S.golems){g.x=pl.x+rnd(-10,10);g.y=pl.y+rnd(-6,6)}
   Object.assign(pl,{roll:0,swingT:0,inv:1,atk:null,block:false,charging:false,atkHeld:false});camTarget.set(pl.x/16,0,pl.y/16)}
-function enterDungeon(){play('doorIn',0);const fog=canvas(MW,MH);fog.getContext('2d').drawImage(MINI.fog,0,0);const dec=canvas(WW,WH);dec.getContext('2d').drawImage(decalC,0,0);
+function enterDungeon(){if(!chapterReady(9)){loadGroup('r9');return say(EN?'The stairs vanish into the dark. Wait a moment and try again.':'Schody nikną w ciemności. Odczekaj chwilę i spróbuj jeszcze raz.')}play('doorIn',0);const fog=canvas(MW,MH);fog.getContext('2d').drawImage(MINI.fog,0,0);const dec=canvas(WW,WH);dec.getContext('2d').drawImage(decalC,0,0);
   S.dgBack={x:W.crypt.x,y:W.crypt.y+12,shr:S.shr,fog,dec};
   makeDungeon();pl.x=START.x;pl.y=START.y;stashEntities();
   S.shr=W.shrines.map(()=>60);S.dg={done:false,boss:null,margaT:0};
@@ -11470,8 +11527,8 @@ ${Ti} .premium-go{min-height:56px!important;font-size:20px!important;margin-top:
 document.head.append(st);
 })();
 // load sprite sheets, then start the loop
-const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r7','r2','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
-function groupFor(ch){return ch>=2&&ch<=7?'r'+ch:'core'}
+const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r7','r2','r9','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
+function groupFor(ch){return ch>=2&&ch<=7||ch===9?'r'+ch:'core'}
 function chapterReady(ch){return GROUP_STATE[groupFor(ch)]?.ready===true}
 // 925: rozdzial jest gotowy do gry, gdy wczytane sa jego grafiki i arkusze wybranego bohatera
 function groupReady(ch){return chapterReady(ch)&&GROUP_STATE['h_'+charId()].ready}

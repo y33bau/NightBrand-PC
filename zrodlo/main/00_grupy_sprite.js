@@ -8,7 +8,7 @@ const SPRITE_GROUPS={
   "cc0_c5_atrament": ["r5"],
   "cc0_c5_dywan": ["r5"],
   "cc0_c5_dziedziniec": ["r5"],
-  "cc0_c5_loch": ["r5"],
+  "cc0_c5_loch": ["r5","r9"],
   "cc0_c5_marmur": ["r5"],
   "cc0_c5_pieczec": ["r5"],
   "cc0_c5_skarbiec": ["r5"],
