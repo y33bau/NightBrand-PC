@@ -1,11 +1,11 @@
-Stan na 2026-11-17, cache 810, rola agent główny
+Stan na 2026-12-22, cache 925, rola gamedev (sekcje 1, 2, 4 i 6 po remake'u; liczby w 2b z 810)
 
 # Podręcznik agenta: NightBrand PC
 Cel: nowy agent zaczyna pracę w kilka minut, bez odkrywania gry od nowa. Zasady: `AGENTS.md`. Stan bieżący: `docs/STAN.md`. Gdy coś tu nie zgadza się z kodem, popraw ten plik na końcu rundy.
 
 ## 1. Gdzie co jest
 Jedno repo **y33bau/NightBrand-PC** (`add_repo` z push, `git clone --depth 1`, timeout 10 min):
-- `zrodlo/main/`: źródło głównego JS w **28 częściach (00–27)** + `OSTATNI_BUILD.txt`.
+- `zrodlo/main/`: źródło głównego JS w częściach **00–33 i 99** + `OSTATNI_BUILD.txt` (kolejność = nazwa pliku).
 - `gra/`: zbudowana gra (index.html, sw.js, WERSJA.txt, assets/, ikony `icon-*.png`).
 - `narzedzia/`: `zbuduj.py`, `rozloz.py`, `wydaj.py`, `sprawdz.py`, `dymny.js`, testy `test-*.cjs`, `teksty/mktest.py`.
 - `teksty/`: teksty PL/EN, kanon fabuły. `docs/`: ten plik, `STAN.md`, `logi/`, `logo/` (źródła logo, piętna, ikona .ico), układ assetów.
@@ -15,23 +15,23 @@ Pliki w `gra/assets/` mają nazwy = SHA-256 treści (podkatalogi `ui/`, `ikony/`
 | Co | Jak znaleźć |
 |---|---|
 | Główny JS gry | znacznik `/* ============ WORLDS ============ */` (`narzedzia/zrodlo_wspolne.py: glowny()`) |
-| SPRITE_DATA | `grep -l "const SPRITE_DATA=" gra/assets/*.js` |
+| Obrazy gry | tabela `OBRAZY` na początku części 00: `klucz:[plik, paczki, gęstość]` |
 | three.js | poza źródłem, nie ruszać |
 | CSS | główny ok. 146 KB (`ls -S gra/assets/*.css`); CSS nowego menu jest w JS (część 27) |
 | Manifest | `gra/assets/manifest.json` |
 | Service worker | `gra/sw.js`: `const C='nightbrand-codex-RRRRMMDD-NNN'`, `F=[...]`, `L=[...]` (leniwe) |
 | Dziennik | `gra/WERSJA.txt` |
 
-Części źródła: 00_grupy_sprite, 01_start_jezyk (LANG, `I18N_DOM`, stałe `NIGHT`, `BREAK_AT`), 02_swiaty (`PORT`, `CAMPAIGN`), 03_three_teren, 04_three_sciany_ciecze, 05_three_skala_dekoracje, 06_three_siatki_rozdzialow, 07_swiatla_uklad_map, 08_sprite_sheets, 09_audio_ustawienia_grafika (SETT, GPRE/GFX, `KB_DEF`), 10_stan_gry, 11_dwoch_graczy_gracz, 12_walka, 13_wrogowie, 14_umiejetnosci (`openLevelUpNow`), 15_etapy (`startBreak`), 16_krypta, 17_render (`heroMotion`), 18_minimapa, 19_hud, 20_fabula, 21_muzyka, 22_postac_zapis_ustawienia (`HEROES`, PERKS, CHALS), 23_instrukcja_sterowanie (`manPage`), 24_pad_samouczek_bledy, 25_grafika_wydajnosc, 26_start_petla, **27_menu_usprawnienia** (ok. 1800 linii: nowe menu, ekran powitalny `#nbPow`, Instrukcja, Pauza, Kronika, Kaplica, stała `LOKALNIE`; CSS w `style.textContent` z prefiksami `${O}`/`${Z}` = `'#orient'.repeat(N)` dla wysokiej specyficzności). Szukaj: `grep -n "function nazwa" zrodlo/main/*.js`.
+Części źródła (od 925): 00 tabela obrazów i paczki wczytywania; 01 język (`LANG`, `I18N_DOM`); 02 `PORT`, `CAMPAIGN`; 03–05 three.js, ściany, cienie; **05a zestaw świata** (domy, rekwizyty, podłoże, osadzenie); **05b warsztat map** (siatka 104×91, świat z planu, palisady, przepaście, wrota); **06a–06g plany map** (Osada, Dolne Miasto, port, Złotogród, Czarnobór, Cytadela, krypta); 07 światła; 08 arkusze postaci; 09 dźwięk i ustawienia; 10–16 stan gry, walka, wrogowie, umiejętności, etapy nocy, krypta; 17 rysowanie; 18–21 minimapa, HUD, fabuła, muzyka; 22–27 zapis, menu, Kronika, Opcje; 28 nowi bohaterowie; 29 Rectulus; 30–31 azyl; 32 kaganek; 33 nowi wrogowie.
 
 Foldery `web\`, `demo-hd2d\`, `gra-2d\` na komputerze autora są nieaktualne. Nigdy nie uruchamiaj ani nie każ uruchamiać `zbuduj.bat`, `sync-i-build.bat`, `tools\build.cjs`.
 
 ## 2. Mapa kodu (szukaj po nazwach)
-- **Rozdziały** (`CH` w kodzie): 1 Spalona Osada (`genBrzeznica`/`buildBrzeznica`), 2 Dolne Miasto (`genDolne`/`buildDolne`), 3 Złotogród (`genStolica`/`buildStolica`), 4 Czarnobór (`genCzarnobor`/`buildCzarnobor`), 5 Cytadela (`genCytadela`/`buildCytadela`), **6 Port / Solne Nabrzeże** (`PORT=6`, `S.solne`), 9 krypta (`dg`, pod cmentarzem rozdz. I). Kolejność w kampanii: `CAMPAIGN=[1,2,6,3,4,5]`, więc port to rozdział III. Mapa MW×MH = 104×91 kafli; generatory na siatce GW×GH, `upscaleWorld` rozciąga.
-- **Kafle SOLID**: 21,22,23,24,27,31,45,48,58,59,68,69,78,80,91 (31 kolizja rekwizytu, 24 lawa, 23 przepaść, 27 koksownik, 45/90 woda ch1, 91 bagno ch4, 64/65 bród/bagno, 54 kałuża, 43/44/48 chaty, 59 domy, 21 mur, 78/80 ściany/kraty ch5). Sprawdź dla portu przed zmianą.
-- **Dekoracje**: `enrich(w,ch)`, `decorFill`, `thinFires`, `deepMarsh`, `dressNeutral` (`NP_CFG`), `layoutPatch1`. Rekwizyt: `prop(...)`, `reserve(...)`. Osadzenie na podłożu: `propFoot`, `settleProp`, `npcLift`.
-- **Ciecze i podłoża**: `liquidMat`, `lavaHD`, `waterHD`, `shoreFX`; `CC0_FLOORS[ch]`, `cc0FloorCells`, `groundMaterial`, `HD_TEX`.
-- **Ściany**: `worldSurf`, `wallTex`, `addWalls`, `cutCircle`/`cutaway`. Ściany `*_walls` to pixel-art: skalowanie AI psuje styl.
+- **Rozdziały** (`CH`): 1 Spalona Osada, 2 Dolne Miasto, 3 Złotogród, 4 Czarnobór, 5 Cytadela, **6 Solne Nabrzeże** (`PORT`), **7 azyl** (`AZYL`), 9 krypta pod Osadą. Kolejność: `CAMPAIGN=[1,2,6,3,4,5]`.
+- **Mapa** = jeden plik 06x: `gen()` układa siatkę kolizji i listę obiektów, `buduj()` stawia je z zestawu. Współrzędne w polach mapy (1 pole = 125 cm = 16 px, bohater 1,44 pola). Bez losowania w grze: ten sam układ za każdym razem.
+- **Dom**: wpis w planie `{typ,x,z,w,d,s:{ściana,dach,...}}`, materiały i proporcje w 05a. Dom zasłaniający bohatera chowa się do podmurówki (`domZnikaTick`).
+- **Rekwizyt**: obraz `kt_nazwa` w tabeli `OBRAZY`, wymiary i kolizja w 05a/05b. Osadzenie liczy `stopaGeo`: dół obrazu leży na ziemi, reszta stoi.
+- **Zasada wyglądu**: jeden malowany styl, mało obiektów (budynek, kilka sprzętów, reszta rośliny lub płot), wysokie drzewa po bokach.
 - **Noc**: `NIGHT=960` (16 min), `BREAK_AT=480` (północ), `stageTick`, `startBreak` (Poborca; V: Leszy, VI: Arcysędzia Rachmistrz; kram Margi `wait:120`; kociołki `S.pot` odnawiane tutaj), `S.merchant`. Serduszko 3%.
 - **Walka**: `attackHit`, `damageEnemy`, `onParry`, `riMul`, `activateSlot`, `ACTIVE_CFG`, `waveTick`, `BR` (gałęzie stylów: Obrońca, Zabójca, Mistrz fal), `SK`, `STY`, `SKM`, `skAdd`, `emitCombatEffect`. Pickupy: `dropPick`. XP: `awardXp`. Nawigacja: `NAV`, `navUpdate`.
 - **Awans**: `openLevelUpNow` (14): 4 karty, klawisze 1–4, R przerzut.
@@ -98,7 +98,7 @@ Każdy bohater: 8 perków, 10 wyzwań, własne zbroje z Kaplicy, własne statyst
 ### Zapis (localStorage)
 `pn_prog` (poziom postaci, perki, wyzwania, rekordy), `pn_embers` (Kaplica), `pn_meta` (Kronika, statystyki), `pn_save` (zapis na start nocy; brak zapisu w środku nocy), `pn_access` (ustawienia grafiki i dostępności), `pn_keys` (klawisze), `pn_lang`, `pn_diff`, `pn_story`, `pn_mus`, `pn_sfx`, `pn_fts`, `pn_dmg`, `pn_bri`, `pn_hints`, `pn_tut_h`, `pn_mp`, `pn_errors` (raport błędów), `pn_trainer` (tryb testera), `pn_powitanie`, `nb_pc_last_chapter`, `nb_fs`, `nbLayoutImg` (edytor menu). Eksport/import zapisu do pliku: Opcje → Dane zapisu.
 
-### 2a. Klasy postaci (pięć)
+### 2a. Klasy postaci (sześć)
 | Litera | Imię | Klasa PL / EN | Broń, cecha |
 |---|---|---|---|
 | r | Hadræn | Rycerz / Knight | miecz |
@@ -106,8 +106,9 @@ Każdy bohater: 8 perków, 10 wyzwań, własne zbroje z Kaplicy, własne statyst
 | z | Mira | Tancerka Popiołu / Ash Dancer (dawniej Zabójczyni) | ostrza, techniki rend/fan/ldance |
 | d | Iwo | Dzwonnik / Bellringer | młot, co trzecie parowanie ogłusza tonem |
 | m | Milena | Woskownica / Candlebound | lichtarz-włócznia, Żywy Knot, pas wosku |
+| x | Rectulus | Legionista / Legionary | gladius i tarcza (część 29) |
 
-**Pole `who` w PERKS/CHALS/technikach: brak wartości = Rycerz** (`(d.who||'r')` w 22 i 27), a nie „wszyscy”. Każdą zmianę walki i flag klas sprawdzaj dla pięciu wariantów.
+**Pole `who` w PERKS/CHALS/technikach: brak wartości = Rycerz** (`(d.who||'r')` w 22 i 27), a nie „wszyscy”. Każdą zmianę walki i flag klas sprawdzaj dla sześciu wariantów.
 
 ## 3. Przepis A: zmiana kodu
 1. `git checkout -b <temat>` od aktualnego main.
@@ -118,9 +119,9 @@ Każdy bohater: 8 perków, 10 wyzwań, własne zbroje z Kaplicy, własne statyst
 - **Pułapka `OSTATNI_BUILD.txt`**: po próbnym buildzie do katalogu tymczasowego strażnik zablokuje build do `gra/`. Rozwiązanie: `git checkout zrodlo/main/OSTATNI_BUILD.txt`, ale tylko jeśli `gra/` się nie zmieniało.
 
 ## 4. Przepis B: nowy obraz / zasób
-- `python3 narzedzia/wydaj.py dodaj gra PLIK KATEGORIA` (ui|ikony|tla|…): nazwa = SHA-256, wpis w manifeście i sw.js. Potem podmień hash w źródle i przebuduj (przepis A).
+- `python3 narzedzia/wydaj.py dodaj gra PLIK KATEGORIA` (ui|ikony|tla|…): nazwa = SHA-256, wpis w manifeście i sw.js. Potem wpis w tabeli `OBRAZY` (część 00) albo podmiana hasha w źródle, przebudowa (przepis A) i `python3 narzedzia/leniwe.py gra` (ustala, co się wczytuje na starcie).
 - CSS w assets: `wydaj.py rehash gra css STARY_HASH plik_EDITS.py`, gdzie `EDITS=[("stare","nowe")]`, każde „stare” dokładnie raz.
-- Brak polecenia `usun`: stare pliki zostają (lista w `docs/STAN.md`).
+- Usuwanie: `wydaj.py usun gra HASH…`; najpierw `node narzedzia/nieuzywane-obrazy.cjs` (co jest bez odwołania). Nazwy obrazów bywają składane w kodzie: `kt_`+nazwa, `mob_`, `npc_`, `port_`, `zy_`, `intro`+numer.
 - Ikony `gra/icon-*.png` nie mają hasha: podmieniasz wprost, nowy cache wymusza odświeżenie.
 - Webp: tekstury 1024, jakość 80–86, `method=6`; UI z alfą ok. 90, `alpha_quality=100`; pixel-art postaci bezstratnie. Grafika bez alfy: flood-fill od krawędzi + despill. PNG z ChatGPT: maska alfa ≥128.
 - Logo od 809: `ui/9a743efa…`; piętno w ozdobnikach `ui/3e41296d…`; pieczęć Kaplicy `ui/753315fb…`. Źródła w `docs/logo/`.
@@ -138,6 +139,8 @@ git add -A && git commit -m "Kopia NightBrand-PC main <sha> (cache N)" && git pu
 Potem: zip itch.io (`wydaj.py itch gra /mnt/user-data/outputs/NightBrand_itch_<cache>.zip`) na pulpit, log `docs/logi/LOG_SESJI_RRRR-MM-DD.md` i aktualizacja `docs/STAN.md` (commit na main po publikacji albo w gałęzi rundy przed nią).
 
 ## 6. Testy (oszczędnie; testuje głównie autor)
+- **Od 925: `node narzedzia/kadry.cjs gra KATALOG ROZDZIAL plan.json`** robi zdjęcia i uruchamia kod w grze (na karcie graficznej, ok. 30 s, można 3–4 naraz). Zgłasza błędy strony i brakujące pliki. Kadr z polem `x`,`y` przestawia bohatera; bez nich go nie rusza.
+- `node narzedzia/martwy-kod.cjs` (nieosiągalne funkcje, nieczytane zmienne) i `nieuzywane-obrazy.cjs` po większych zmianach.
 - Domyślnie: `node --check` + sprawdz.py. Kosmetyka = sam build. Przeglądarka tylko na prośbę autora albo przy ryzykownej zmianie (walka, zapis): jeden celowany test.
 - **Haczyk**: `python3 narzedzia/teksty/mktest.py gra /tmp/gt` robi kopię z `window.__t=s=>eval(s)` (dawny `window.__T` nie istnieje). Serwer: `python3 -m http.server 8819 --bind 127.0.0.1` w `/tmp/gt`. Playwright + swiftshader, okno 1920×1080; w chmurze ok. 1 kl./s; nigdy dwa Chromium naraz.
 - **Nowe menu**: `#start1` ukryty (czekaj na `#start1:not([disabled])` w stanie `attached`); ekran powitalny: przycisk albo `sessionStorage.nbPow=1`; stary `#sArc` → `#startN` → `#prepGo` nie działa. Start nocy: `__t('openPrep(1);PREP.train=true;renderPrep();beginRun()')`. Awans: `__t('S.opening=0;S.notice=0;openLevelUpNow()')`. Zakładki Instrukcji: `#manTabs [data-t=...]`.
