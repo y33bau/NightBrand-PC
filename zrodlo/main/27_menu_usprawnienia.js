@@ -1862,6 +1862,3 @@ ${O} .pcg-mode:not(.on){opacity:.74!important}`;
  const L='#nbP .ls,#kapList,#opts .nbq-l,#kbBind';
  setInterval(()=>{for(const e of document.querySelectorAll(L)){if(!e.offsetParent)continue;e.classList.toggle('nb-more',e.scrollHeight>e.clientHeight+12&&e.scrollTop+e.clientHeight<e.scrollHeight-8)}},300);
 }catch(e){quietErr('przeglad2211',e)}})();
-requestAnimationFrame(frame);
-})();
-

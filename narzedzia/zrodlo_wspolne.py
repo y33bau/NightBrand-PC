@@ -30,6 +30,8 @@ CZESCI=[
  ('25_grafika_wydajnosc.js','// Runda 308: dynamiczna rozdzielczosc'),
  ('26_start_petla.js','// Accessible title presentation'),
  ('27_menu_usprawnienia.js','// ===== Menu PC: usprawnienia 13.11.2026'),
+ ('28_bohaterowie.js','// ===== NOWI BOHATEROWIE (925)'),
+ ('99_koniec.js','// ===== KONIEC: start petli gry'),
 ]
 ZNAK='/* ============ WORLDS ============ */'  # po tym rozpoznajemy glowny plik gry
 def glowny(G):

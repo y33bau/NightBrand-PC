@@ -638,5 +638,68 @@ const SPRITE_GROUPS={
 // Rycerz, nowy styl (15.11.2026): arkusz Wypadu (4 klatki: bok, dol, gora; rzad 4 = powrot: bok, dol, gora)
 SPRITE_DATA.knight_lunge='assets/bohaterowie/1f76d653dbc6ba1a746da6d304996a61bbc6d9cba69ea996059bf3e316272727.webp';SPRITE_RES.knight_lunge=4;SPRITE_GROUPS.knight_lunge=['core'];
 
+// 925: BOHATEROWIE W NOWYM STYLU (przeniesieni z gry NIGHTBRAND: Wyprawy, arkusze malowane 2048x3072, klatka 512 px).
+// Uklad arkuszy bez zmian; nowe: *_roll (przewrot w trzech kierunkach, u Iwa celowo brak: autor woli jego wypad) i *_smuga_db/_dc (smugi lekkich ciosow, rysuje je 28_bohaterowie.js).
+// Porownanie tylko lokalnie: ?bohaterowie=starzy
+const HERO_ARK={
+ dzw_d:'assets/bohaterowie/6d3e0236cc6b75205ae25ebf40e916cb96e5e2229667996ab2a9dac5bc7dd0f1.webp',
+ dzw_db:'assets/bohaterowie/0cf7607567dfadb2eb94b26a483fd7f827da62db27a18e246e6ea2973018f9ce.webp',
+ dzw_dc:'assets/bohaterowie/7c53e2a76b860f4a314bd209320156ad6d9ffb07bcc1bf0f0abf67aed47aa56b.webp',
+ dzw_dd:'assets/bohaterowie/de94517aaf93232fefc1c5efa852cdc92777723fce727dd510d9e0dc42fc03d6.webp',
+ dzw_def:'assets/bohaterowie/003b116bc235c913a3f1e26aef6edf1479a1be6ed7d1ff5953fa4f13df7945f3.webp',
+ dzw_ex:'assets/bohaterowie/12e3a122f59ef153b40ae6fc47cd34b537607d0a3ad035d4342035fa6a1eddf6.webp',
+ dzw_sk:'assets/bohaterowie/ad8920ea77cb934ffeb76b765126edd83ab41e1baad5243c799dd17e02978326.webp',
+ dzw_smuga_db:'assets/bohaterowie/f2c419a46917246b29982fb0039dfae2387df279f6d351bdc81bf5460aa34e90.webp',
+ dzw_smuga_dc:'assets/bohaterowie/be08ea7b3bb71f7b170a1335be375ce14a1d150eb12257b2e6bbf5de2c9822f6.webp',
+ dzw_zas:'assets/bohaterowie/31fbddbe7dce90e180cd2cd9bbadf7f57e177effd79e6b6801e5740ffb443136.webp',
+ kat_d:'assets/bohaterowie/c14ba532c6f69941f4a6d9f836285217144d9933b573cb67e6f1c231472c3ae9.webp',
+ kat_db:'assets/bohaterowie/e85f81dc81f6d8ff7a3c8334f16a379e51acecc7c23df73daf22ebb2e6ad2f9d.webp',
+ kat_dc:'assets/bohaterowie/71c11f9400c4a5dced714e533079c7580540b16aeca6e82fd410b6a995b83239.webp',
+ kat_dd:'assets/bohaterowie/23fa013e46ec60d2109de66791d59825ffc746eade1370b41a4bdef090eee801.webp',
+ kat_death:'assets/bohaterowie/08ad5087fd2e5ac44c69a3804bf1b7b8b352d149e0b18e2ce2c6ef41e28c1425.webp',
+ kat_def:'assets/bohaterowie/91b9cd9476d76317499893bf8626c7cc64643d09b8cb1309a6fb97047c16e0f1.webp',
+ kat_hook:'assets/bohaterowie/bc3da80c84a4895aeb132119aec8f31308114e27ba92962cc3c3575992e45a76.webp',
+ kat_leap:'assets/bohaterowie/a24298a64bfdee1091d25282c409f1ad857a81c4ec6d2987c87e51c46a642f36.webp',
+ kat_roll:'assets/bohaterowie/6be465ab1707655586b8e3a2251a56b95b47afaa7573e09dffb8a0c2badf3b71.webp',
+ kat_smuga_db:'assets/bohaterowie/6cc6ae535f6d102e5486f449c05e62afd058baf34374800c78f5b7f66972e6fc.webp',
+ kat_smuga_dc:'assets/bohaterowie/a07e53aeb6f81104843f2e0f811fafa81a7b9cddcef4beddb3bbf939e68fdbbe.webp',
+ kat_whirl:'assets/bohaterowie/52abe29d6b98fcca896fa5d4096c93c57ba55eb6287750771224002c03414090.webp',
+ knight_d:'assets/bohaterowie/682875fbca8a72e317c7e12a6a8f43fd860e16febecb6e3ddb3caf5531d88721.webp',
+ knight_db:'assets/bohaterowie/360464466dbc0b3407f0aac09476678518c61981a8e6a41c8213ed8a5554ac5d.webp',
+ knight_dc:'assets/bohaterowie/4ddca7851f1b76d5e5befcbbd2befe26437c5d3631ce448193cacc47dace630a.webp',
+ knight_dd:'assets/bohaterowie/e5f3439b0dbac2fb2655efac7eaa1e8b43aa0b4d32ebe4dc01595ab522b26936.webp',
+ knight_death:'assets/bohaterowie/372df3e7fb2479800dc0fe5b4bdb730582d86f5108117eea10ea23aaafdebd16.webp',
+ knight_def:'assets/bohaterowie/05d5f6230249dac9e4200d0819413fa915bf31ea38d0a4f7a9e4a446291cf572.webp',
+ knight_lunge:'assets/bohaterowie/dd1df1c731aa74b7b51cd50aea03829056145d52192879c71efe0b8160167d12.webp',
+ knight_roll:'assets/bohaterowie/eafdf81888e5259075367ef563f8fa1f3562a76e4060d318b5ee9f1cfbbcde6e.webp',
+ knight_smuga_db:'assets/bohaterowie/b08c40a9a154ccc151398abc8d3d63c675e34b794b52630e7abbe887583c68aa.webp',
+ knight_smuga_dc:'assets/bohaterowie/7fb5e28a3f50499c92e43b632caa51bfe9c20fa2f1ef55314633aa5b7f68ef89.webp',
+ knight_whirl:'assets/bohaterowie/15701082fdc8fa7a23f20875a4d36c8fbbb47bd227bd4fd7a92eee5f2bdcb3cf.webp',
+ mil_d:'assets/bohaterowie/b9dcd93684fe4d1bc1e121b5b2001a3c6fec76f7d14cc89ceba5efde0778019d.webp',
+ mil_db:'assets/bohaterowie/267af8f0d022d9fc3494ab3132c07a8284c974be7192cf1711cba3ef7f6ed5dc.webp',
+ mil_dc:'assets/bohaterowie/3f0a232d8fc537a0bbb77e4505c8e644da06b7b8c1d767676731157fdfa35f1b.webp',
+ mil_dd:'assets/bohaterowie/107c23f4e47f13d28f098dc861303edec88f86c8129d1ff7b46b704c7f495475.webp',
+ mil_def:'assets/bohaterowie/7364b6ad4a845bf280f433161d55092fb7f8901e3d92fd780ae43fe9c5fc5d5b.webp',
+ mil_ex:'assets/bohaterowie/f0ac2ea3c5319bae3e9a010581d24062c637e4e8e6f979384a05d72bf4f76c50.webp',
+ mil_roll:'assets/bohaterowie/93af8571ab3fe9c3acb3d89410b28df814717172fecdcc71950cf0ac70aaa6bb.webp',
+ mil_sk:'assets/bohaterowie/d3022ba7318086614944ce8d682435962961752e7d559931715b86aecd88e714.webp',
+ mil_smuga_db:'assets/bohaterowie/f1e3bd520f5d99e72196fada557648f71596b90d152c4db9344b9fb7c3be842b.webp',
+ mil_smuga_dc:'assets/bohaterowie/67e0ee6b6492a9b69111d8b3d9936a57edcbab93429ff6646d748a9e7c54fa9d.webp',
+ zab_atk45:'assets/bohaterowie/4c4636c96d74ba45ceb118b1934b06c72bbfd2fa0e5876ea4311d3d183a7cef1.webp',
+ zab_d:'assets/bohaterowie/55ab407d238e3051fe1f7cf9fccba814bc7535c8334145223e471c3ce53c0a26.webp',
+ zab_db:'assets/bohaterowie/a273c503a608321771b009e16b29fab7b619859bcc06c524172dd3e2f19233c3.webp',
+ zab_dc:'assets/bohaterowie/a2a06f1e72fdab0b8d0705bc65158182b0f41a58004044716503a54f1642b742.webp',
+ zab_dd:'assets/bohaterowie/1522dea3c7bbad113b0056fda8a9c0e383230f7d4bb77a433616d4921438d3d2.webp',
+ zab_death:'assets/bohaterowie/e029ca9a1ba47fa2fe3d5ce9281982b7176d40bad78a23b0ac9fbd7588003cd7.webp',
+ zab_def:'assets/bohaterowie/7f4c9a798c4546b7e0bc7e64c1083617d14e7333310d5db2590226b0fcb86f65.webp',
+ zab_fan:'assets/bohaterowie/f4e85595c766088c1cfb7f7a616e7573cfe49ed59048f0cf71d6ba3c95acb1c8.webp',
+ zab_rend:'assets/bohaterowie/299bb7a749f535a9888fdbae30ecbeb80d336c91b64aef725c224997e156b7a0.webp',
+ zab_roll:'assets/bohaterowie/55c66351b070b26c15a71dba713f7a3baf4826cb2073782009888da00d5ea237.webp',
+ zab_smuga_db:'assets/bohaterowie/29bd30e58268d568b936cc8ef93b38f7dd3c6c4caf1409315fe0696cce0659b6.webp',
+ zab_smuga_dc:'assets/bohaterowie/92b77aaa620fef58a1a9df085dd3d582c477665f320da5fee0012a150cd80594.webp',
+ zab_whirl:'assets/bohaterowie/93c7e90d343f87662e5c06d1093476ece32fb9d137d4e3a78ba9a85584221d7e.webp'};
+if(!((location.protocol==='file:'||/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))&&/[?&]bohaterowie=starzy(&|$)/.test(location.search)))
+ for(const k in HERO_ARK){SPRITE_DATA[k]=HERO_ARK[k];SPRITE_GROUPS[k]=['core'];SPRITE_RES[k]=8}
+
 // Efekty ataków HD (15.11.2026): 3 atlasy, komórki 320 px, 8 kolumn; spis klatek w SKM_HD (11_dwoch_graczy_gracz.js)
 SPRITE_DATA.fxhd_0='assets/efekty/f86141e6be400f946b0ac1228df014b642838f615a1553b7b82bce44520078ba.webp';SPRITE_GROUPS.fxhd_0=['core'];SPRITE_DATA.fxhd_1='assets/efekty/b3ff692e2e82fbcef6a4532e54adea9eda780565db1a2ae91590ab212a55a0cc.webp';SPRITE_GROUPS.fxhd_1=['core'];SPRITE_DATA.fxhd_2='assets/efekty/48da6a443c84a91ce4ce4bc62216de2e31b42478eefa64d7230c47379b6b7819.webp';SPRITE_GROUPS.fxhd_2=['core'];

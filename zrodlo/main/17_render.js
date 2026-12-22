@@ -3,7 +3,7 @@ const camTarget=new THREE.Vector3();let idleA=0;
 // slasher hero v2 (S1-S4 sheets): every state has its own drawn-sword animation
 function heroFrameV2(D){const MI=S&&S.mil&&D.mil?D.mil:null,fd=()=>Math.abs(pl.fx)>Math.abs(pl.fy)?'side':pl.fy>0?'down':'up',ix=(a,i)=>a[Math.max(0,Math.min(a.length-1,i|0))];
   if(MI&&pl.atk&&pl.atk.kind==='gut')return ix(MI.gut[fd()],pl.atk.stage==='hold'?(1-pl.atk.t/MIL.gut.hold)*3.99:3);
-  if(pl.roll>0)return MI&&pl.milEffT>0?ix(MI.eff[fd()],pl.rollT/.3*4):ix(D.roll,pl.rollT/.3*4);
+  if(pl.roll>0)return MI&&pl.milEffT>0?ix(MI.eff[fd()],pl.rollT/.3*4):D.rollDir?(a=>ix(a,pl.rollT/.3*a.length))(D.rollDir[Math.abs(pl.rvx||0)>=Math.abs(pl.rvy||0)?'side':pl.rvy>0?'down':'up']):ix(D.roll,pl.rollT/.3*4);
   const K=S&&S.kat&&D.kat?D.kat:S&&S.kn&&D.kn?D.kn:S&&S.dzw&&D.dzw?D.dzw:null,Z=S&&S.zab&&D.zab?D.zab:null,DZ=S&&S.dzw&&D.dzw?D.dzw:null;
   if(DZ&&pl.tonT>0&&!pl.atk)return ix(DZ.ton,(.5-pl.tonT)/.5*4);if(DZ&&DZ.cast&&pl.castT>0&&!pl.atk)return ix(DZ.cast[fd()],(.45-pl.castT)/.45*4);
   if(K&&pl.atk&&pl.atk.kind==='whirl'){const a=pl.atk;if(a.stage==='rec')return ix(K.whirlRec,(1-a.t/WHIRL.recovery)*4);if(a.elapsed<.12)return ix(K.whirlWind,a.elapsed/.12*4);return at(K.whirlLoop,a.elapsed,13.3,true)}
@@ -34,6 +34,15 @@ function bloodFix(img,y0,hh){try{const w=img.width,h=img.height,c=canvas(w,h),g=
 // rozciagniecie przy zrywie, przysiad po skoku i uniku. TYLKO wyglad: nie zmienia pl.x/pl.y, zasiegow, czasow ani trafien. Wylacza je opcja wstrzasow (SETT.shake); do porownania u autora ?ruch=0 (tylko lokalnie: ten sam warunek co LOKALNIE w czesci 27, tam jest w domknieciu).
 const HERO_MOTION_OFF=NB_LOKALNIE&&nbParam('ruch')==='0',HERO_MOTION=new WeakMap();
 const NPC_STILL=new Set(['wolch','bartosz','wierz','dobromir','nawoj','rudna','straznik','pieczetnik','lucjan','marga','chojrak']),NPC_STILL_OFF=NB_LOKALNIE&&nbParam('ruch')==='0';
+// 925: stopy bohatera tuz nad ziemia, liczone raz z klatki postoju (najnizszy nieprzezroczysty wiersz), a cien pod stopami, nie pod srodkiem obrazka
+const HERO_FOOT=new WeakMap();
+function heroFootLift(){const fr=A&&A.heroD&&A.heroD.idle_down&&A.heroD.idle_down[0],img=fr&&fr.n&&fr.n.map&&fr.n.map.image;if(!img||!heroMesh)return S&&S.zab?.1:0;let v=HERO_FOOT.get(img);
+  if(v===undefined){propFoot(img);const R=PROP_RAWB.get(img);if(!R)return S&&S.zab?.1:0;const g=heroMesh.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;v=.02-(bb.max.y-R.b*(bb.max.y-bb.min.y))*SQ;HERO_FOOT.set(img,v)}return v}
+const HERO_STOPA_X=new WeakMap();let heroStopaPx=0;
+function heroStopaX(dt){const m=heroMesh&&heroMesh.visible&&heroMesh.material,img=m&&m.map&&m.map.image;if(!img||!img.width||!m.map.repeat||m.map.repeat.x<.999)return 0;let v=HERO_STOPA_X.get(img);
+  if(v===undefined){v=0;try{const N=64,c=canvas(N,N),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,N,N);const d=g.getImageData(0,0,N,N).data;let y1=-1;for(let y=N-1;y>=0&&y1<0;y--)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>110){y1=y;break}
+    if(y1>0){let s=0,n=0;for(let y=Math.max(0,y1-3);y<=y1;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>110){s+=x+.5;n++}if(n)v=s/n/N-.5}}catch(e){v=0}HERO_STOPA_X.set(img,v)}
+  const bb=heroMesh.geometry.boundingBox||(heroMesh.geometry.computeBoundingBox(),heroMesh.geometry.boundingBox),cel=Math.max(-.6,Math.min(.6,v*(bb.max.x-bb.min.x)*heroMesh.scale.x));heroStopaPx+=(cel-heroStopaPx)*Math.min(1,(dt||0)*16);return heroStopaPx}
 function heroMotion(p,mesh,hs,dt,rz0){let j=HERO_MOTION.get(p);if(!j){j={x:p.x,y:p.y,vx:0,vy:0,lean:0,px:0,py:0,sx:1,sy:1,lift:0,sq:0,st:''};HERO_MOTION.set(p,j)}
   if(HERO_MOTION_OFF||!SETT.shake||p.dead){j.x=p.x;j.y=p.y;j.vx=j.vy=j.lean=j.px=j.py=j.lift=j.sq=0;j.sx=j.sy=1;j.st='';mesh.rotation.z=rz0;return}
   if(dt>0){const dx=p.x-j.x,dy=p.y-j.y;j.x=p.x;j.y=p.y;if(Math.abs(dx)+Math.abs(dy)>48){j.vx=j.vy=0}else{const k=Math.min(1,dt*14);j.vx+=(dx/dt-j.vx)*k;j.vy+=(dy/dt-j.vy)*k}
@@ -173,11 +182,11 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
     heroMesh.visible=!(SETT.flash&&clock<(pl.blinkUntil||0)&&pl.roll<=0&&!pl.dead&&Math.floor(clock*24)%2);
     {const hf=heroFrame();S.heroHF=hf;setFrame(heroMesh,hf)}// 14.11.2026 (decyzja autora): zaklęcie ostrza nie barwi już sprite'a bohatera (heroBladeMat); żywioł widać na cięciach, iskrach i statusach
     const hs=pl.atk&&FACEK.includes(pl.atk.kind)?(pl.fx>=0?1:-1):pl.roll>0||pl.dead?pl.s:A.heroD&&A.heroD.v2&&!pl.atk&&(pl.parryT>0||pl.broken>0||(pl.hurtT>0&&!pl.block))?(pl.fx>=0?1:-1):pl.swingT>0?(pl.swingDir===2?pl.swingS:1):(pl.charging||pl.block)&&Math.abs(pl.fx)>Math.abs(pl.fy)?(pl.fx>0?1:-1):(pl.dir===2?pl.s:1);
-    const guardRecoil=!pl.dead?recoilAmount(pl.visualGuard):0;heroMesh.position.set((pl.x+(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.7)/16,S.zab?.1:0,(pl.y+(pl.visualGuard?pl.visualGuard.dy:0)*guardRecoil*.7)/16);heroMesh.rotation.z=-(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.018;heroMesh.scale.set(hs,SQ,1);heroMotion(pl,heroMesh,hs,dt,heroMesh.rotation.z);dzwDraw(hs);drawP2(dt);mpHudTick();
+    const guardRecoil=!pl.dead?recoilAmount(pl.visualGuard):0;heroMesh.position.set((pl.x+(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.7)/16,heroFootLift(),(pl.y+(pl.visualGuard?pl.visualGuard.dy:0)*guardRecoil*.7)/16);heroMesh.rotation.z=-(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.018;heroMesh.scale.set(hs,SQ,1);heroMotion(pl,heroMesh,hs,dt,heroMesh.rotation.z);dzwDraw(hs);try{heroSmugaDraw()}catch(er){quietErr('smuga',er)}drawP2(dt);mpHudTick();
     S.qBreak=Math.max(0,(S.qBreak||0)-dt);S.qPop=Math.max(0,(S.qPop||0)-dt);
     // charges orbit the hero as sparks; runes of time and reach leave their own orbiting motes
     const orbit=(n,r,sp,col,z)=>{if(dt<=0)return;for(let i=0;i<n;i++){const a=clock*sp+i*Math.PI*2/n;S.parts.push({k:'e',x:pl.x+Math.cos(a)*r,y:pl.y+Math.sin(a)*r*.6,z,vx:0,vy:0,vz:0,c:col,life:.05})}};
-    if(!pl.dead)blob(pl.x/16,pl.y/16,1);if(pl2&&!pl2.dead)blob(pl2.x/16,pl2.y/16,1);heroMark(0,pl);heroMark(1,pl2);
+    if(!pl.dead)blob(pl.x/16+heroStopaX(dt),pl.y/16,1);if(pl2&&!pl2.dead)blob(pl2.x/16,pl2.y/16,1);heroMark(0,pl);heroMark(1,pl2);
     for(const e of S.enemies){
       const an=A[e.type];let fr;
       if(e.portArt){

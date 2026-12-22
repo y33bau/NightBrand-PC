@@ -638,6 +638,69 @@ const SPRITE_GROUPS={
 // Rycerz, nowy styl (15.11.2026): arkusz Wypadu (4 klatki: bok, dol, gora; rzad 4 = powrot: bok, dol, gora)
 SPRITE_DATA.knight_lunge='assets/bohaterowie/1f76d653dbc6ba1a746da6d304996a61bbc6d9cba69ea996059bf3e316272727.webp';SPRITE_RES.knight_lunge=4;SPRITE_GROUPS.knight_lunge=['core'];
 
+// 925: BOHATEROWIE W NOWYM STYLU (przeniesieni z gry NIGHTBRAND: Wyprawy, arkusze malowane 2048x3072, klatka 512 px).
+// Uklad arkuszy bez zmian; nowe: *_roll (przewrot w trzech kierunkach, u Iwa celowo brak: autor woli jego wypad) i *_smuga_db/_dc (smugi lekkich ciosow, rysuje je 28_bohaterowie.js).
+// Porownanie tylko lokalnie: ?bohaterowie=starzy
+const HERO_ARK={
+ dzw_d:'assets/bohaterowie/6d3e0236cc6b75205ae25ebf40e916cb96e5e2229667996ab2a9dac5bc7dd0f1.webp',
+ dzw_db:'assets/bohaterowie/0cf7607567dfadb2eb94b26a483fd7f827da62db27a18e246e6ea2973018f9ce.webp',
+ dzw_dc:'assets/bohaterowie/7c53e2a76b860f4a314bd209320156ad6d9ffb07bcc1bf0f0abf67aed47aa56b.webp',
+ dzw_dd:'assets/bohaterowie/de94517aaf93232fefc1c5efa852cdc92777723fce727dd510d9e0dc42fc03d6.webp',
+ dzw_def:'assets/bohaterowie/003b116bc235c913a3f1e26aef6edf1479a1be6ed7d1ff5953fa4f13df7945f3.webp',
+ dzw_ex:'assets/bohaterowie/12e3a122f59ef153b40ae6fc47cd34b537607d0a3ad035d4342035fa6a1eddf6.webp',
+ dzw_sk:'assets/bohaterowie/ad8920ea77cb934ffeb76b765126edd83ab41e1baad5243c799dd17e02978326.webp',
+ dzw_smuga_db:'assets/bohaterowie/f2c419a46917246b29982fb0039dfae2387df279f6d351bdc81bf5460aa34e90.webp',
+ dzw_smuga_dc:'assets/bohaterowie/be08ea7b3bb71f7b170a1335be375ce14a1d150eb12257b2e6bbf5de2c9822f6.webp',
+ dzw_zas:'assets/bohaterowie/31fbddbe7dce90e180cd2cd9bbadf7f57e177effd79e6b6801e5740ffb443136.webp',
+ kat_d:'assets/bohaterowie/c14ba532c6f69941f4a6d9f836285217144d9933b573cb67e6f1c231472c3ae9.webp',
+ kat_db:'assets/bohaterowie/e85f81dc81f6d8ff7a3c8334f16a379e51acecc7c23df73daf22ebb2e6ad2f9d.webp',
+ kat_dc:'assets/bohaterowie/71c11f9400c4a5dced714e533079c7580540b16aeca6e82fd410b6a995b83239.webp',
+ kat_dd:'assets/bohaterowie/23fa013e46ec60d2109de66791d59825ffc746eade1370b41a4bdef090eee801.webp',
+ kat_death:'assets/bohaterowie/08ad5087fd2e5ac44c69a3804bf1b7b8b352d149e0b18e2ce2c6ef41e28c1425.webp',
+ kat_def:'assets/bohaterowie/91b9cd9476d76317499893bf8626c7cc64643d09b8cb1309a6fb97047c16e0f1.webp',
+ kat_hook:'assets/bohaterowie/bc3da80c84a4895aeb132119aec8f31308114e27ba92962cc3c3575992e45a76.webp',
+ kat_leap:'assets/bohaterowie/a24298a64bfdee1091d25282c409f1ad857a81c4ec6d2987c87e51c46a642f36.webp',
+ kat_roll:'assets/bohaterowie/6be465ab1707655586b8e3a2251a56b95b47afaa7573e09dffb8a0c2badf3b71.webp',
+ kat_smuga_db:'assets/bohaterowie/6cc6ae535f6d102e5486f449c05e62afd058baf34374800c78f5b7f66972e6fc.webp',
+ kat_smuga_dc:'assets/bohaterowie/a07e53aeb6f81104843f2e0f811fafa81a7b9cddcef4beddb3bbf939e68fdbbe.webp',
+ kat_whirl:'assets/bohaterowie/52abe29d6b98fcca896fa5d4096c93c57ba55eb6287750771224002c03414090.webp',
+ knight_d:'assets/bohaterowie/682875fbca8a72e317c7e12a6a8f43fd860e16febecb6e3ddb3caf5531d88721.webp',
+ knight_db:'assets/bohaterowie/360464466dbc0b3407f0aac09476678518c61981a8e6a41c8213ed8a5554ac5d.webp',
+ knight_dc:'assets/bohaterowie/4ddca7851f1b76d5e5befcbbd2befe26437c5d3631ce448193cacc47dace630a.webp',
+ knight_dd:'assets/bohaterowie/e5f3439b0dbac2fb2655efac7eaa1e8b43aa0b4d32ebe4dc01595ab522b26936.webp',
+ knight_death:'assets/bohaterowie/372df3e7fb2479800dc0fe5b4bdb730582d86f5108117eea10ea23aaafdebd16.webp',
+ knight_def:'assets/bohaterowie/05d5f6230249dac9e4200d0819413fa915bf31ea38d0a4f7a9e4a446291cf572.webp',
+ knight_lunge:'assets/bohaterowie/dd1df1c731aa74b7b51cd50aea03829056145d52192879c71efe0b8160167d12.webp',
+ knight_roll:'assets/bohaterowie/eafdf81888e5259075367ef563f8fa1f3562a76e4060d318b5ee9f1cfbbcde6e.webp',
+ knight_smuga_db:'assets/bohaterowie/b08c40a9a154ccc151398abc8d3d63c675e34b794b52630e7abbe887583c68aa.webp',
+ knight_smuga_dc:'assets/bohaterowie/7fb5e28a3f50499c92e43b632caa51bfe9c20fa2f1ef55314633aa5b7f68ef89.webp',
+ knight_whirl:'assets/bohaterowie/15701082fdc8fa7a23f20875a4d36c8fbbb47bd227bd4fd7a92eee5f2bdcb3cf.webp',
+ mil_d:'assets/bohaterowie/b9dcd93684fe4d1bc1e121b5b2001a3c6fec76f7d14cc89ceba5efde0778019d.webp',
+ mil_db:'assets/bohaterowie/267af8f0d022d9fc3494ab3132c07a8284c974be7192cf1711cba3ef7f6ed5dc.webp',
+ mil_dc:'assets/bohaterowie/3f0a232d8fc537a0bbb77e4505c8e644da06b7b8c1d767676731157fdfa35f1b.webp',
+ mil_dd:'assets/bohaterowie/107c23f4e47f13d28f098dc861303edec88f86c8129d1ff7b46b704c7f495475.webp',
+ mil_def:'assets/bohaterowie/7364b6ad4a845bf280f433161d55092fb7f8901e3d92fd780ae43fe9c5fc5d5b.webp',
+ mil_ex:'assets/bohaterowie/f0ac2ea3c5319bae3e9a010581d24062c637e4e8e6f979384a05d72bf4f76c50.webp',
+ mil_roll:'assets/bohaterowie/93af8571ab3fe9c3acb3d89410b28df814717172fecdcc71950cf0ac70aaa6bb.webp',
+ mil_sk:'assets/bohaterowie/d3022ba7318086614944ce8d682435962961752e7d559931715b86aecd88e714.webp',
+ mil_smuga_db:'assets/bohaterowie/f1e3bd520f5d99e72196fada557648f71596b90d152c4db9344b9fb7c3be842b.webp',
+ mil_smuga_dc:'assets/bohaterowie/67e0ee6b6492a9b69111d8b3d9936a57edcbab93429ff6646d748a9e7c54fa9d.webp',
+ zab_atk45:'assets/bohaterowie/4c4636c96d74ba45ceb118b1934b06c72bbfd2fa0e5876ea4311d3d183a7cef1.webp',
+ zab_d:'assets/bohaterowie/55ab407d238e3051fe1f7cf9fccba814bc7535c8334145223e471c3ce53c0a26.webp',
+ zab_db:'assets/bohaterowie/a273c503a608321771b009e16b29fab7b619859bcc06c524172dd3e2f19233c3.webp',
+ zab_dc:'assets/bohaterowie/a2a06f1e72fdab0b8d0705bc65158182b0f41a58004044716503a54f1642b742.webp',
+ zab_dd:'assets/bohaterowie/1522dea3c7bbad113b0056fda8a9c0e383230f7d4bb77a433616d4921438d3d2.webp',
+ zab_death:'assets/bohaterowie/e029ca9a1ba47fa2fe3d5ce9281982b7176d40bad78a23b0ac9fbd7588003cd7.webp',
+ zab_def:'assets/bohaterowie/7f4c9a798c4546b7e0bc7e64c1083617d14e7333310d5db2590226b0fcb86f65.webp',
+ zab_fan:'assets/bohaterowie/f4e85595c766088c1cfb7f7a616e7573cfe49ed59048f0cf71d6ba3c95acb1c8.webp',
+ zab_rend:'assets/bohaterowie/299bb7a749f535a9888fdbae30ecbeb80d336c91b64aef725c224997e156b7a0.webp',
+ zab_roll:'assets/bohaterowie/55c66351b070b26c15a71dba713f7a3baf4826cb2073782009888da00d5ea237.webp',
+ zab_smuga_db:'assets/bohaterowie/29bd30e58268d568b936cc8ef93b38f7dd3c6c4caf1409315fe0696cce0659b6.webp',
+ zab_smuga_dc:'assets/bohaterowie/92b77aaa620fef58a1a9df085dd3d582c477665f320da5fee0012a150cd80594.webp',
+ zab_whirl:'assets/bohaterowie/93c7e90d343f87662e5c06d1093476ece32fb9d137d4e3a78ba9a85584221d7e.webp'};
+if(!((location.protocol==='file:'||/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))&&/[?&]bohaterowie=starzy(&|$)/.test(location.search)))
+ for(const k in HERO_ARK){SPRITE_DATA[k]=HERO_ARK[k];SPRITE_GROUPS[k]=['core'];SPRITE_RES[k]=8}
+
 // Efekty ataków HD (15.11.2026): 3 atlasy, komórki 320 px, 8 kolumn; spis klatek w SKM_HD (11_dwoch_graczy_gracz.js)
 SPRITE_DATA.fxhd_0='assets/efekty/f86141e6be400f946b0ac1228df014b642838f615a1553b7b82bce44520078ba.webp';SPRITE_GROUPS.fxhd_0=['core'];SPRITE_DATA.fxhd_1='assets/efekty/b3ff692e2e82fbcef6a4532e54adea9eda780565db1a2ae91590ab212a55a0cc.webp';SPRITE_GROUPS.fxhd_1=['core'];SPRITE_DATA.fxhd_2='assets/efekty/48da6a443c84a91ce4ce4bc62216de2e31b42478eefa64d7230c47379b6b7819.webp';SPRITE_GROUPS.fxhd_2=['core'];
 (()=>{
@@ -4155,11 +4218,11 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   const c=canvas(w,h),g=c.getContext('2d');g.drawImage(img,x,y,w,h-lift,0,0,w,h-lift);
   // 15.11.2026: mocniejsze kolory wszystkich wrogow i NPC (nasycenie i kontrast w polcieniach), raz przy wczytaniu klatki.
   // Takze Dzwonnik i Woskownica (stare arkusze). Bez Rycerza, Zabojczyni i Kata (nowe arkusze, juz nasycone) i bez zalogi portu.
-  if((kind===undefined||kind===null||kind==='boss'||kind==='npc'||kind==='thin'||kind==='propc'||kind==='ghost')&&!/^(hero_|zab_|knight_|kat_|dzw_|mil_)/.test(key||'')){const idc=g.getImageData(0,0,w,h),q=idc.data;
+  if((kind===undefined||kind===null||kind==='boss'||kind==='npc'||kind==='thin'||kind==='propc'||kind==='ghost')&&!(kind==='npc'&&density>=8)&&!/^(hero_|zab_|knight_|kat_|dzw_|mil_)/.test(key||'')){const idc=g.getImageData(0,0,w,h),q=idc.data;
     for(let i=0;i<q.length;i+=4){if(!q[i+3])continue;const l=.299*q[i]+.587*q[i+1]+.114*q[i+2],k=Math.pow(Math.max(l,1)/255,.12);for(let j=0;j<3;j++)q[i+j]=Math.max(0,Math.min(255,(l+(q[i+j]-l)*1.6)*k))}
     g.putImageData(idc,0,0)}
   // nowy styl bohaterow (malowane HD, 15.11.2026): bez rozjasnianej krawedzi w teksturze i z cienszym konturem
-  const hdHero=/^(knight_|zab_|kat_|dzw_|mil_)/.test(key||''); /* 15.11.2026: + Dzwonnik i Woskownica w nowym stylu */
+  const hdHero=/^(knight_|zab_|kat_|dzw_|mil_)/.test(key||''),npcHD=kind==='npc'&&density>=8;/* 925: malowane postacie (arkusze 512 px): bez doklejanego konturu, gladkie pomniejszanie, wlasne barwy */ /* 15.11.2026: + Dzwonnik i Woskownica w nowym stylu */
   if(density>=2&&(kind===undefined||kind==='boss')&&!hdHero){const id0=g.getImageData(0,0,w,h),p=id0.data,w0=density,w1=Math.round(density*2.5),A=new Uint8Array(w*h);
     if(!/^(hero_|kat_|zab_|knight_|dzw_|mil_)/.test(img.nbKey||'')){const nm=sheetNorm(img);if(Math.abs(nm.gl-1)>.01||Math.abs(nm.gs-1)>.01)for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=Math.max(0,Math.min(255,(l+(p[i]-l)*nm.gs)*nm.gl));p[i+1]=Math.max(0,Math.min(255,(l+(p[i+1]-l)*nm.gs)*nm.gl));p[i+2]=Math.max(0,Math.min(255,(l+(p[i+2]-l)*nm.gs)*nm.gl))}}for(let i=0;i<w*h;i++)A[i]=p[i*4+3]>127?1:0;
     for(let yy=w1;yy<h;yy++)for(let xx=w1;xx<w;xx++){const i=yy*w+xx;if(!A[i]||!A[i-w0*w-w0]||A[i-w1*w-w1])continue;const j=i*4;p[j]=Math.min(255,p[j]*1.3+19);p[j+1]=Math.min(255,p[j+1]*1.3+24);p[j+2]=Math.min(255,p[j+2]*1.3+38)}
@@ -4177,7 +4240,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   }
   // outline: every empty pixel touching the figure gets a rim colour that also glows a little, so figures read against any floor
   // 'thin': ragged bosses full of loose pixels (crows, rags) get a single-pixel rim
-  const ol=kind==='npc'?OUTLINE.npc:(kind===undefined||kind===null||kind==='propc'||kind==='thin')?(/^(kat|zab|knight|dzw|mil)_/.test(key||'')?OUTLINE.kat:OUTLINE.char):null;
+  const ol=(hdHero||npcHD)&&kind!=='fx'?null:kind==='npc'?OUTLINE.npc:(kind===undefined||kind===null||kind==='propc'||kind==='thin')?(/^(kat|zab|knight|dzw|mil)_/.test(key||'')?OUTLINE.kat:OUTLINE.char):null;
   // 64 px frames get a 2 px rim so it looks as thick on screen as the 1 px rim of the 32 px frames
   // same result as growing the rim one pixel per pass (4-neighbour), computed in two sweeps: pixels within N steps of the figure
   if(ol){const N=Math.ceil((hdHero?.75:logicalW>=64&&kind!=='thin'&&kind!=='npc'?OUTLINE_W64:1)*density),D=new Int32Array(w*h),d0=d.slice();
@@ -4192,7 +4255,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
     g.putImageData(id,0,0)}
   eg.putImageData(ed,0,0);
   const em=texFrom(ec);
-  if(hdHero&&kind!=='fx'&&typeof renderer!=='undefined'&&renderer&&(renderer.capabilities.isWebGL2||((w&(w-1))===0&&(h&(h-1))===0))){for(const map of [tex,em]){map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.generateMipmaps=true}} /* 16.11.2026: malowani bohaterowie probkowani gladko (bez ziarna i migotania detali) */
+  if((hdHero||npcHD)&&kind!=='fx'&&typeof renderer!=='undefined'&&renderer&&(renderer.capabilities.isWebGL2||((w&(w-1))===0&&(h&(h-1))===0))){for(const map of [tex,em]){map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.generateMipmaps=true}} /* 16.11.2026: malowani bohaterowie probkowani gladko (bez ziarna i migotania detali) */
   if(kind==='portCrew'){
     // The painted cutouts already contain a fine edge. Filter each isolated cell at camera distance.
     for(const map of [tex,em]){
@@ -4204,7 +4267,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   if(kind==='ghost')return{n:new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,transparent:true,opacity:.85,fog:false})};
   let padB=0,vis=1;if(kind==='prop'){let r=h-1;for(;r>=0;r--){let o=false;for(let q=0;q<w;q++)if(d[(r*w+q)*4+3]>=128){o=true;break}if(o)break}padB=Math.min(.15,Math.max(0,(h-1-r)/h));if(padB<.01)padB=0;let u=0;for(;u<=r;u++){let o=false;for(let q=0;q<w;q++)if(d[(u*w+q)*4+3]>=128){o=true;break}if(o)break}vis=(r-u+1)/h}
   return{padB,vis,
-    n:(m=>{if(ol&&kind!=='npc')moonRim(m,density/w);return m})(phong({map:tex,emissiveMap:em,emissive:0xffffff,emissiveIntensity:kind==='npc'?.5:1,alphaTest:.5,side:THREE.DoubleSide,color:hdHero?0xdadada:/^hero_/.test(key||'')?0xb4b4b4:kind==='npc'?0xa4a4a4:0xffffff})) /* 16.11.2026: nowi bohaterowie 85% zamiast 70% */,
+    n:(m=>{if((ol||hdHero)&&kind!=='npc')moonRim(m,hdHero?density/w*.5:density/w,hdHero?.2:1);return m})(phong({map:tex,emissiveMap:em,emissive:0xffffff,emissiveIntensity:kind==='npc'?.5:hdHero?.25:1,alphaTest:hdHero||npcHD?.4:.5,side:THREE.DoubleSide,color:hdHero?0xb0b0b0:npcHD?0xbcb8b0:/^hero_/.test(key||'')?0xb4b4b4:kind==='npc'?0xa4a4a4:0xffffff})) /* 16.11.2026: nowi bohaterowie 85% zamiast 70%; 0.79 (autor: bohater ostrzejszy i jaskrawszy niz postacie Przystani): 69%, wlasne swiatlo .25 (bylo 1), poswiata krawedzi .2 */,
     // rarely used variants are made on first use (setFrame reads fr[mode]); 5.11.2026
     get f(){return lazyMat(this,'f',()=>flashMat(tex))},
     get i(){return lazyMat(this,'i',()=>phong({map:tex,emissiveMap:em,emissive:0xffffff,color:0x8fd0ff,alphaTest:.5,side:THREE.DoubleSide}))},
@@ -4280,7 +4343,9 @@ function capeRecolor(img,cls,v){const P=CAPE_PAL[v],C=CAPE_CFG[cls];if(!P||!C)re
   for(let i=0;i<N;i++){if(!M[i])continue;const j=i*4;let t=((.3*p[j]+.59*p[j+1]+.11*p[j+2])/255-.04)/.72;t=t<0?0:t>1?1:Math.pow(t,.9);
     const A=t<.5?P[0]:P[1],B=t<.5?P[1]:P[2],u=t<.5?t/.5:(t-.5)/.5;p[j]=A[0]+(B[0]-A[0])*u;p[j+1]=A[1]+(B[1]-A[1])*u;p[j+2]=A[2]+(B[2]-A[2])*u}
   g.putImageData(id,0,0);c.nbDensity=img.nbDensity;c.nbKey=img.nbKey;return c}
-function skinRecolor(img,cls,arm,cape){let o=img;if(arm)o=armorRecolor(o,cls,arm);if(cape)o=capeRecolor(o,cls,cape);return o}
+/* 925: przemalowany arkusz (pancerz, plaszcz) pamieta oryginal, zeby przewrot kierunkowy dzialal tez w kolorowym rynsztunku */
+function skinRecolor(img,cls,arm,cape){let o=img;if(arm)o=armorRecolor(o,cls,arm);if(cape)o=capeRecolor(o,cls,cape);if(o!==img)o.nbSrc=img;return o}
+const nbSame=(a,b)=>!!a&&!!b&&(a===b||a.nbSrc===b);
 const MOB_GROUPS={'core':['possessed','ghoul','bat','dwarf','knight','warden','shieldman'],'r3':['madman','hound','rotknight','militia','marauder','gravedigger'],'r4':['goat','wolf','bandit','xbow','drowner','strzygon','zmora','wisp','bies','wight'],'r5':['guard','scribe','executioner','debtor','wraith','courtraven','paperrat','bookgolem','condemned','judge','arbiter','cursed'],'r2':['glizzard','glz_fx']};
 /* 23.11.2026 (runda 866): goscie z innych rozdzialow; ich arkusze mob_* sa tez w grupie danego rozdzialu (00_grupy_sprite.js), madman w core */
 const MOB_GUEST={core:['madman'],r2:['militia'],r4:['gravedigger'],r5:['rotknight','marauder']};
@@ -4288,13 +4353,13 @@ function buildAnims(imgs,group="all"){
   const has=g=>group==="all"||group===g;
   const bz=has("r3")&&!imgs.morhad?beastSheet():null,bs=(c,r)=>procFrame(bz,c*64,r*64,64,64);
   // sheets redrawn at 64x64 (same layout, cells twice as big) are detected by their width and drawn at the same size in the world
-  const HI=new Set(['protagonist_a','protagonist_b','village_undead','order_deep_dead','ally_npcs','effects_pickups','collector','zl_en_a','zl_en_b','npc_new','cz_en_a','cz_en_b','cz_en_c','cz_npc','shield_dead','goat_beast','cy_en_a','cy_en_b','cy_en_c','cy_en_d','zl_en_c','cy_npc','hero_d','hero_db','hero_dc','hero_dd','hero_def','knight_d','knight_db','knight_dc','knight_dd','knight_def','knight_death','knight_whirl','knight_lunge','kat_death','kat_leap','kat_whirl','kat_hook','zab_d','zab_db','zab_dc','zab_dd','zab_def','zab_death','zab_rend','zab_fan','zab_whirl','zab_atk45','dzw_d','dzw_db','dzw_dc','dzw_dd','dzw_def','dzw_ex','dzw_sk','dzw_zas','mil_d','mil_db','mil_dc','mil_dd','mil_def','mil_ex','mil_sk','mil_fx','golem_a','golem_b']);
+  const HI=new Set(['protagonist_a','protagonist_b','village_undead','order_deep_dead','ally_npcs','effects_pickups','collector','zl_en_a','zl_en_b','npc_new','cz_en_a','cz_en_b','cz_en_c','cz_npc','shield_dead','goat_beast','cy_en_a','cy_en_b','cy_en_c','cy_en_d','zl_en_c','cy_npc','hero_d','hero_db','hero_dc','hero_dd','hero_def','knight_d','knight_db','knight_dc','knight_dd','knight_def','knight_death','knight_whirl','knight_lunge','kat_death','kat_leap','kat_whirl','kat_hook','zab_d','zab_db','zab_dc','zab_dd','zab_def','zab_death','zab_rend','zab_fan','zab_whirl','zab_atk45','dzw_d','dzw_db','dzw_dc','dzw_dd','dzw_def','dzw_ex','dzw_sk','dzw_zas','mil_d','mil_db','mil_dc','mil_dd','mil_def','mil_ex','mil_sk','mil_fx','knight_roll','kat_roll','zab_roll','mil_roll','golem_a','golem_b']);
   const row=(sheet,r,from=0,to=4,kind,size=32)=>{const k=(HI.has(sheet)||sheet.startsWith('mob_')||sheet.startsWith('npc_'))&&imgs[sheet].width/(imgs[sheet].nbDensity||1)>=256?2:1,cs=size*k;const out=[];for(let c=from;c<to;c++)out.push(procFrame(imgs[sheet],c*cs,r*cs,cs,cs,kind,k>1?2:0));return out};
   const ha='protagonist_a',hb='protagonist_b',vu='village_undead',od='order_deep_dead',an='ally_npcs',fx='effects_pickups';
   const pick=has('core')?row(fx,5,0,4,'fx'):[];
   const mkHeroD=()=>({idle_down:row('hero_d',0),idle_side:row('hero_d',1),idle_up:row('hero_d',2),walk_down:row('hero_d',3),walk_side:row('hero_d',4),walk_up:row('hero_d',5),
       ...(imgs.hero_db&&imgs.hero_dc&&imgs.hero_dd?{v2:true,light:{side:[0,1,2].map(i=>row('hero_db',i)),down:[3,4,5].map(i=>row('hero_db',i)),up:[0,1,2].map(i=>row('hero_dc',i))},heavy:{side:row('hero_dc',3),down:row('hero_dc',4),up:row('hero_dc',5)},
-        guard:((imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)&&imgs.hero_def)?[row('hero_def',3)[1],row('hero_def',4)[0],row('hero_def',5)[0],row('hero_def',3)[1]]:row('hero_dd',0),guard_walk:row('hero_dd',1),parry:row('hero_dd',2),...(imgs.hero_def?{parryDir:{side:row('hero_def',0),down:row('hero_def',1),up:row('hero_def',2)},guardWalkDir:{side:row('hero_def',3),down:row('hero_def',4),up:row('hero_def',5)}}:{}),broken:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?4:3),roll:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?3:4),hurt:row('hero_dd',5,0,2),charge:row('hero_dd',5,2,4)}:{}),...(imgs.kat_death&&imgs.kat_leap&&imgs.kat_whirl?{kat:{death:[...row('kat_death',0),...row('kat_death',1,0,2)],leap:{side:row('kat_leap',0),down:row('kat_leap',1),up:row('kat_leap',2)},whirlWind:row('kat_whirl',0),whirlLoop:[...row('kat_whirl',1),...row('kat_whirl',2)],whirlRec:row('kat_whirl',3),...(imgs.kat_hook?{hook:{side:[...row('kat_hook',0),...row('kat_hook',1)],down:[...row('kat_hook',2),...row('kat_hook',3)],up:[...row('kat_hook',4),...row('kat_hook',5)]}}:{})}}:{}),...(imgs.dzw_ex&&imgs.dzw_sk?{dzw:{death:[...row('dzw_ex',0),...row('dzw_ex',1)],leap:{side:row('dzw_ex',2),down:row('dzw_ex',3),up:row('dzw_ex',4)},ton:row('dzw_ex',5),whirlWind:row('dzw_sk',0),whirlLoop:row('dzw_sk',1),whirlRec:row('dzw_sk',2),echo:{side:row('dzw_sk',3),down:row('dzw_sk',4),up:row('dzw_sk',5)},...(imgs.dzw_zas?{cast:{side:row('dzw_zas',0),down:row('dzw_zas',1),up:row('dzw_zas',2)},emp:{side:row('dzw_zas',3),down:row('dzw_zas',4),up:row('dzw_zas',5)}}:{})}}:{}),...(imgs.mil_ex&&imgs.mil_sk?{mil:{death:[...row('mil_ex',0),...row('mil_ex',1)],eff:{side:row('mil_sk',1),down:row('mil_sk',0),up:row('mil_sk',2)},gut:{side:row('mil_sk',4),down:row('mil_sk',3),up:row('mil_sk',5)}}}:{}),...(imgs.knight_death&&imgs.knight_whirl?{kn:{death:[...row('knight_death',0),...row('knight_death',1,0,2)],...(imgs.knight_lunge?(()=>{const r=row('knight_lunge',3,0,3);return{lunge:{side:[...row('knight_lunge',0),r[0]],down:[...row('knight_lunge',1),r[1]],up:[...row('knight_lunge',2),r[2]]}}})():{}),whirlWind:row('knight_whirl',0),whirlLoop:[...row('knight_whirl',1),...row('knight_whirl',2)],whirlRec:row('knight_whirl',3)}}:{}),...(imgs.zab_death&&imgs.zab_rend&&imgs.zab_whirl&&imgs.zab_fan?{zab:{death:[...row('zab_death',0),...row('zab_death',1,0,2)],rend:{side:[...row('zab_rend',0),...row('zab_rend',1)],down:[...row('zab_rend',2),...row('zab_rend',3)],up:[...row('zab_rend',4),...row('zab_rend',5)]},fan:{side:[...row('zab_fan',0),...row('zab_fan',1)],down:[...row('zab_fan',2),...row('zab_fan',3)],up:[...row('zab_fan',4),...row('zab_fan',5)]},whirlWind:row('zab_whirl',0),whirlLoop:[...row('zab_whirl',1),...row('zab_whirl',2),...row('zab_whirl',3),...row('zab_whirl',4)],whirlRec:row('zab_whirl',5),...(imgs.zab_atk45?{hit:[{side:row('zab_atk45',0),down:row('zab_atk45',2),up:row('zab_atk45',4)},{side:row('zab_atk45',1),down:row('zab_atk45',3),up:row('zab_atk45',5)}]}:{})}}:{})});
+        guard:((imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)&&imgs.hero_def)?[row('hero_def',3)[1],row('hero_def',4)[0],row('hero_def',5)[0],row('hero_def',3)[1]]:row('hero_dd',0),guard_walk:row('hero_dd',1),parry:row('hero_dd',2),...(imgs.hero_def?{parryDir:{side:row('hero_def',0),down:row('hero_def',1),up:row('hero_def',2)},guardWalkDir:{side:row('hero_def',3),down:row('hero_def',4),up:row('hero_def',5)}}:{}),broken:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?4:3),roll:row('hero_dd',(imgs.zab_dd&&imgs.hero_dd===imgs.zab_dd)?3:4),hurt:row('hero_dd',5,0,2),charge:row('hero_dd',5,2,4),/* 925: przewrot w trzech kierunkach po 6 klatek */...(()=>{for(const p of ['knight','zab','kat','mil'])if(imgs[p+'_roll']&&nbSame(imgs.hero_dd,imgs[p+'_dd']))return{rollDir:{side:row(p+'_roll',0,0,6),down:row(p+'_roll',1,0,6),up:row(p+'_roll',2,0,6)}};return{}})()}:{}),...(imgs.kat_death&&imgs.kat_leap&&imgs.kat_whirl?{kat:{death:[...row('kat_death',0),...row('kat_death',1,0,2)],leap:{side:row('kat_leap',0),down:row('kat_leap',1),up:row('kat_leap',2)},whirlWind:row('kat_whirl',0),whirlLoop:[...row('kat_whirl',1),...row('kat_whirl',2)],whirlRec:row('kat_whirl',3),...(imgs.kat_hook?{hook:{side:[...row('kat_hook',0),...row('kat_hook',1)],down:[...row('kat_hook',2),...row('kat_hook',3)],up:[...row('kat_hook',4),...row('kat_hook',5)]}}:{})}}:{}),...(imgs.dzw_ex&&imgs.dzw_sk?{dzw:{death:[...row('dzw_ex',0),...row('dzw_ex',1)],leap:{side:row('dzw_ex',2),down:row('dzw_ex',3),up:row('dzw_ex',4)},ton:row('dzw_ex',5),whirlWind:row('dzw_sk',0),whirlLoop:row('dzw_sk',1),whirlRec:row('dzw_sk',2),echo:{side:row('dzw_sk',3),down:row('dzw_sk',4),up:row('dzw_sk',5)},...(imgs.dzw_zas?{cast:{side:row('dzw_zas',0),down:row('dzw_zas',1),up:row('dzw_zas',2)},emp:{side:row('dzw_zas',3),down:row('dzw_zas',4),up:row('dzw_zas',5)}}:{})}}:{}),...(imgs.mil_ex&&imgs.mil_sk?{mil:{death:[...row('mil_ex',0),...row('mil_ex',1)],eff:{side:row('mil_sk',1),down:row('mil_sk',0),up:row('mil_sk',2)},gut:{side:row('mil_sk',4),down:row('mil_sk',3),up:row('mil_sk',5)}}}:{}),...(imgs.knight_death&&imgs.knight_whirl?{kn:{death:[...row('knight_death',0),...row('knight_death',1,0,2)],...(imgs.knight_lunge?(()=>{const r=row('knight_lunge',3,0,3);return{lunge:{side:[...row('knight_lunge',0),r[0]],down:[...row('knight_lunge',1),r[1]],up:[...row('knight_lunge',2),r[2]]}}})():{}),whirlWind:row('knight_whirl',0),whirlLoop:[...row('knight_whirl',1),...row('knight_whirl',2)],whirlRec:row('knight_whirl',3)}}:{}),...(imgs.zab_death&&imgs.zab_rend&&imgs.zab_whirl&&imgs.zab_fan?{zab:{death:[...row('zab_death',0),...row('zab_death',1,0,2)],rend:{side:[...row('zab_rend',0),...row('zab_rend',1)],down:[...row('zab_rend',2),...row('zab_rend',3)],up:[...row('zab_rend',4),...row('zab_rend',5)]},fan:{side:[...row('zab_fan',0),...row('zab_fan',1)],down:[...row('zab_fan',2),...row('zab_fan',3)],up:[...row('zab_fan',4),...row('zab_fan',5)]},whirlWind:row('zab_whirl',0),whirlLoop:[...row('zab_whirl',1),...row('zab_whirl',2),...row('zab_whirl',3),...row('zab_whirl',4)],whirlRec:row('zab_whirl',5),...(imgs.zab_atk45?{hit:[{side:row('zab_atk45',0),down:row('zab_atk45',2),up:row('zab_atk45',4)},{side:row('zab_atk45',1),down:row('zab_atk45',3),up:row('zab_atk45',5)}]}:{})}}:{})});
   if(group==='hero'){const an={heroD:imgs.hero_d?mkHeroD():null};fixHeroD(an.heroD,imgs);return an}
   const anims={
     ...(has("core")?{
@@ -6889,7 +6954,7 @@ const camTarget=new THREE.Vector3();let idleA=0;
 // slasher hero v2 (S1-S4 sheets): every state has its own drawn-sword animation
 function heroFrameV2(D){const MI=S&&S.mil&&D.mil?D.mil:null,fd=()=>Math.abs(pl.fx)>Math.abs(pl.fy)?'side':pl.fy>0?'down':'up',ix=(a,i)=>a[Math.max(0,Math.min(a.length-1,i|0))];
   if(MI&&pl.atk&&pl.atk.kind==='gut')return ix(MI.gut[fd()],pl.atk.stage==='hold'?(1-pl.atk.t/MIL.gut.hold)*3.99:3);
-  if(pl.roll>0)return MI&&pl.milEffT>0?ix(MI.eff[fd()],pl.rollT/.3*4):ix(D.roll,pl.rollT/.3*4);
+  if(pl.roll>0)return MI&&pl.milEffT>0?ix(MI.eff[fd()],pl.rollT/.3*4):D.rollDir?(a=>ix(a,pl.rollT/.3*a.length))(D.rollDir[Math.abs(pl.rvx||0)>=Math.abs(pl.rvy||0)?'side':pl.rvy>0?'down':'up']):ix(D.roll,pl.rollT/.3*4);
   const K=S&&S.kat&&D.kat?D.kat:S&&S.kn&&D.kn?D.kn:S&&S.dzw&&D.dzw?D.dzw:null,Z=S&&S.zab&&D.zab?D.zab:null,DZ=S&&S.dzw&&D.dzw?D.dzw:null;
   if(DZ&&pl.tonT>0&&!pl.atk)return ix(DZ.ton,(.5-pl.tonT)/.5*4);if(DZ&&DZ.cast&&pl.castT>0&&!pl.atk)return ix(DZ.cast[fd()],(.45-pl.castT)/.45*4);
   if(K&&pl.atk&&pl.atk.kind==='whirl'){const a=pl.atk;if(a.stage==='rec')return ix(K.whirlRec,(1-a.t/WHIRL.recovery)*4);if(a.elapsed<.12)return ix(K.whirlWind,a.elapsed/.12*4);return at(K.whirlLoop,a.elapsed,13.3,true)}
@@ -6920,6 +6985,15 @@ function bloodFix(img,y0,hh){try{const w=img.width,h=img.height,c=canvas(w,h),g=
 // rozciagniecie przy zrywie, przysiad po skoku i uniku. TYLKO wyglad: nie zmienia pl.x/pl.y, zasiegow, czasow ani trafien. Wylacza je opcja wstrzasow (SETT.shake); do porownania u autora ?ruch=0 (tylko lokalnie: ten sam warunek co LOKALNIE w czesci 27, tam jest w domknieciu).
 const HERO_MOTION_OFF=NB_LOKALNIE&&nbParam('ruch')==='0',HERO_MOTION=new WeakMap();
 const NPC_STILL=new Set(['wolch','bartosz','wierz','dobromir','nawoj','rudna','straznik','pieczetnik','lucjan','marga','chojrak']),NPC_STILL_OFF=NB_LOKALNIE&&nbParam('ruch')==='0';
+// 925: stopy bohatera tuz nad ziemia, liczone raz z klatki postoju (najnizszy nieprzezroczysty wiersz), a cien pod stopami, nie pod srodkiem obrazka
+const HERO_FOOT=new WeakMap();
+function heroFootLift(){const fr=A&&A.heroD&&A.heroD.idle_down&&A.heroD.idle_down[0],img=fr&&fr.n&&fr.n.map&&fr.n.map.image;if(!img||!heroMesh)return S&&S.zab?.1:0;let v=HERO_FOOT.get(img);
+  if(v===undefined){propFoot(img);const R=PROP_RAWB.get(img);if(!R)return S&&S.zab?.1:0;const g=heroMesh.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;v=.02-(bb.max.y-R.b*(bb.max.y-bb.min.y))*SQ;HERO_FOOT.set(img,v)}return v}
+const HERO_STOPA_X=new WeakMap();let heroStopaPx=0;
+function heroStopaX(dt){const m=heroMesh&&heroMesh.visible&&heroMesh.material,img=m&&m.map&&m.map.image;if(!img||!img.width||!m.map.repeat||m.map.repeat.x<.999)return 0;let v=HERO_STOPA_X.get(img);
+  if(v===undefined){v=0;try{const N=64,c=canvas(N,N),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,N,N);const d=g.getImageData(0,0,N,N).data;let y1=-1;for(let y=N-1;y>=0&&y1<0;y--)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>110){y1=y;break}
+    if(y1>0){let s=0,n=0;for(let y=Math.max(0,y1-3);y<=y1;y++)for(let x=0;x<N;x++)if(d[(y*N+x)*4+3]>110){s+=x+.5;n++}if(n)v=s/n/N-.5}}catch(e){v=0}HERO_STOPA_X.set(img,v)}
+  const bb=heroMesh.geometry.boundingBox||(heroMesh.geometry.computeBoundingBox(),heroMesh.geometry.boundingBox),cel=Math.max(-.6,Math.min(.6,v*(bb.max.x-bb.min.x)*heroMesh.scale.x));heroStopaPx+=(cel-heroStopaPx)*Math.min(1,(dt||0)*16);return heroStopaPx}
 function heroMotion(p,mesh,hs,dt,rz0){let j=HERO_MOTION.get(p);if(!j){j={x:p.x,y:p.y,vx:0,vy:0,lean:0,px:0,py:0,sx:1,sy:1,lift:0,sq:0,st:''};HERO_MOTION.set(p,j)}
   if(HERO_MOTION_OFF||!SETT.shake||p.dead){j.x=p.x;j.y=p.y;j.vx=j.vy=j.lean=j.px=j.py=j.lift=j.sq=0;j.sx=j.sy=1;j.st='';mesh.rotation.z=rz0;return}
   if(dt>0){const dx=p.x-j.x,dy=p.y-j.y;j.x=p.x;j.y=p.y;if(Math.abs(dx)+Math.abs(dy)>48){j.vx=j.vy=0}else{const k=Math.min(1,dt*14);j.vx+=(dx/dt-j.vx)*k;j.vy+=(dy/dt-j.vy)*k}
@@ -7059,11 +7133,11 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
     heroMesh.visible=!(SETT.flash&&clock<(pl.blinkUntil||0)&&pl.roll<=0&&!pl.dead&&Math.floor(clock*24)%2);
     {const hf=heroFrame();S.heroHF=hf;setFrame(heroMesh,hf)}// 14.11.2026 (decyzja autora): zaklęcie ostrza nie barwi już sprite'a bohatera (heroBladeMat); żywioł widać na cięciach, iskrach i statusach
     const hs=pl.atk&&FACEK.includes(pl.atk.kind)?(pl.fx>=0?1:-1):pl.roll>0||pl.dead?pl.s:A.heroD&&A.heroD.v2&&!pl.atk&&(pl.parryT>0||pl.broken>0||(pl.hurtT>0&&!pl.block))?(pl.fx>=0?1:-1):pl.swingT>0?(pl.swingDir===2?pl.swingS:1):(pl.charging||pl.block)&&Math.abs(pl.fx)>Math.abs(pl.fy)?(pl.fx>0?1:-1):(pl.dir===2?pl.s:1);
-    const guardRecoil=!pl.dead?recoilAmount(pl.visualGuard):0;heroMesh.position.set((pl.x+(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.7)/16,S.zab?.1:0,(pl.y+(pl.visualGuard?pl.visualGuard.dy:0)*guardRecoil*.7)/16);heroMesh.rotation.z=-(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.018;heroMesh.scale.set(hs,SQ,1);heroMotion(pl,heroMesh,hs,dt,heroMesh.rotation.z);dzwDraw(hs);drawP2(dt);mpHudTick();
+    const guardRecoil=!pl.dead?recoilAmount(pl.visualGuard):0;heroMesh.position.set((pl.x+(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.7)/16,heroFootLift(),(pl.y+(pl.visualGuard?pl.visualGuard.dy:0)*guardRecoil*.7)/16);heroMesh.rotation.z=-(pl.visualGuard?pl.visualGuard.dx:0)*guardRecoil*.018;heroMesh.scale.set(hs,SQ,1);heroMotion(pl,heroMesh,hs,dt,heroMesh.rotation.z);dzwDraw(hs);try{heroSmugaDraw()}catch(er){quietErr('smuga',er)}drawP2(dt);mpHudTick();
     S.qBreak=Math.max(0,(S.qBreak||0)-dt);S.qPop=Math.max(0,(S.qPop||0)-dt);
     // charges orbit the hero as sparks; runes of time and reach leave their own orbiting motes
     const orbit=(n,r,sp,col,z)=>{if(dt<=0)return;for(let i=0;i<n;i++){const a=clock*sp+i*Math.PI*2/n;S.parts.push({k:'e',x:pl.x+Math.cos(a)*r,y:pl.y+Math.sin(a)*r*.6,z,vx:0,vy:0,vz:0,c:col,life:.05})}};
-    if(!pl.dead)blob(pl.x/16,pl.y/16,1);if(pl2&&!pl2.dead)blob(pl2.x/16,pl2.y/16,1);heroMark(0,pl);heroMark(1,pl2);
+    if(!pl.dead)blob(pl.x/16+heroStopaX(dt),pl.y/16,1);if(pl2&&!pl2.dead)blob(pl2.x/16,pl2.y/16,1);heroMark(0,pl);heroMark(1,pl2);
     for(const e of S.enemies){
       const an=A[e.type];let fr;
       if(e.portArt){
@@ -13533,6 +13607,48 @@ ${O} .pcg-mode:not(.on){opacity:.74!important}`;
  const L='#nbP .ls,#kapList,#opts .nbq-l,#kbBind';
  setInterval(()=>{for(const e of document.querySelectorAll(L)){if(!e.offsetParent)continue;e.classList.toggle('nb-more',e.scrollHeight>e.clientHeight+12&&e.scrollTop+e.clientHeight<e.scrollHeight-8)}},300);
 }catch(e){quietErr('przeglad2211',e)}})();
+// ===== NOWI BOHATEROWIE (925): smugi lekkich ciosow, skala przewrotow (przeniesione z gry NIGHTBRAND: Wyprawy 0.238-0.252)
+/* Smugi lekkich ciosow sa namalowane w osobnych arkuszach (*_smuga_db: bok i przod, *_smuga_dc: tyl) o tej samej siatce co arkusz ataku.
+   Klatka smugi nalezy do klatki postaci, wiec nie zalezy od czasu ani etapu ciosu. Zastepuja ciecie rysowane z kodu; silne ciosy bez zmian. */
+const SMUGA_MAP=new WeakMap(),SMUGA_TINT={fire:0xffa050,ice:0xa8e0ff,poison:0x9cff6a,blood:0xff4058};let smugaMesh=null,SMUGA_N=0;
+function smugaBuild(D,img,rows0){
+  const W=img.naturalWidth||img.width,cs=W/4,mini=document.createElement('canvas');mini.width=mini.height=32;const mg=mini.getContext('2d',{willReadFrequently:true});let n=SMUGA_N;
+  const rows=rows0||[...D.light.side,...D.light.down];
+  for(let r=0;r<rows.length&&r<6;r++)for(let c=0;c<rows[r].length&&c<4;c++){
+    if(c===3)continue;/* 0.249: klatka 4 lekkiego ciosu to ta sama klatka co poza gotowosci (idle[0], 08_sprite_sheets), wiec smuga pojawiala sie w stojce */
+    mg.clearRect(0,0,32,32);mg.drawImage(img,c*cs,r*cs,cs,cs,0,0,32,32);const q=mg.getImageData(0,0,32,32).data;let any=false;for(let i=3;i<q.length;i+=4)if(q[i]>12){any=true;break}
+    if(!any)continue;
+    const cv=document.createElement('canvas');cv.width=cv.height=cs;cv.getContext('2d').drawImage(img,c*cs,r*cs,cs,cs,0,0,cs,cs);
+    const tex=texFrom(cv);tex.magFilter=tex.minFilter=THREE.LinearFilter;
+    SMUGA_MAP.set(rows[r][c],new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));n++}
+  SMUGA_N=n}
+/* 0.241: ta sama nakladka dla Gorana (kat), Miry (zab), Iwa (dzw) i Mileny (mil); prefiks arkuszy jak w applyHeroSkin */
+{const b0=buildAnims;buildAnims=function(imgs){const r=b0.apply(this,arguments);try{if(r&&r.heroD)SMUGA_N=0;
+  const pre=katOn()&&imgs.kat_d?'kat':zabOn()&&imgs.zab_d?'zab':dzwOn()&&imgs.dzw_d?'dzw':milOn()&&imgs.mil_d?'mil':charId()==='r'&&imgs.knight_d&&imgs.knight_dd&&imgs.knight_def?'knight':null;
+  if(pre&&r&&r.heroD&&r.heroD.light&&imgs[pre+'_smuga_db']){smugaBuild(r.heroD,imgs[pre+'_smuga_db']);if(imgs[pre+'_smuga_dc']&&r.heroD.light.up)smugaBuild(r.heroD,imgs[pre+'_smuga_dc'],r.heroD.light.up)}}catch(er){quietErr('smugaBuild',er)}return r}}
+function heroSmugaDraw(){
+  const m=SMUGA_N>0&&S&&S.heroHF&&heroMesh&&heroMesh.visible?SMUGA_MAP.get(S.heroHF):null;
+  if(!m){if(smugaMesh)smugaMesh.visible=false;return}
+  if(!smugaMesh){smugaMesh=new THREE.Mesh(geo32,m);smugaMesh.renderOrder=6;smugaMesh.frustumCulled=false;scene.add(smugaMesh)}
+  const t=COMBAT_TRAIL[encLevel()[0]]||embTrail();m.color.setHex(SMUGA_TINT[t]||0xffffff);
+  smugaMesh.material=m;smugaMesh.position.copy(heroMesh.position);smugaMesh.scale.copy(heroMesh.scale);smugaMesh.rotation.copy(heroMesh.rotation);
+  /* 0.239 (autor: czubek smugi konczy sie przed czubkiem miecza): nakladka powiekszona wzgledem srodka klatki, wiec czubki wychodza dalej od postaci */
+  const k=SMUGA_SK;if(k!==1){smugaMesh.scale.x*=k;smugaMesh.scale.y*=k;smugaMesh.position.y-=.875*(k-1)*heroMesh.scale.y}
+  smugaMesh.visible=true}
+const SMUGA_SK=1.18;
+/* ciecie z kodu zostaje dla silnych ciosow; Mira: tylko trzy pierwsze lekkie, 4-5 maja wlasny arkusz zab_atk45 bez smugi */
+const smugaSkip=a=>!!(a&&a.kind!=='h'&&SMUGA_N>0&&!(pl2&&S&&S.mpTurn===2)/* drugi gracz: ciecie z kodu, nakladka jest tylko dla heroMesh */&&(a.combo==null||a.combo<3));
+{const e0=emitWeaponSlash;emitWeaponSlash=function(a,c,s,R,owner){if((owner===undefined||owner===pl)&&smugaSkip(a))return null;return e0.apply(this,arguments)}}
+{const k0=katSlashFx;katSlashFx=function(a){if(smugaSkip(a))return true;return k0.apply(this,arguments)}}
+
+/* Arkusze przewrotow narysowano w wiekszej skali niz stojka: klatki sa pomniejszane wzgledem stop wg pomiaru pola sylwetki (tabela) i dodatkowo w srodku przewrotu (UNIK_M) */
+const UNIK_MAP=new Map(),
+  /* 0.252: skala klatek uniku wg pomiaru arkuszy: pole sylwetki klatki do pola stojki (1/pierwiastek, dla danego kierunku), potem dodatkowo m (glowa i barki w przysiadzie sa ok. 1,5x wieksze niz w stojce przy tym samym polu). Rectulus (stary przewrot, mierzony 1,0-1,05) bez zmian. */
+  UNIK_TAB={"knight":{"side":[0.88,0.86,0.92,0.89,0.88,0.84],"down":[0.82,0.85,0.82,0.84,0.82,0.78],"up":[0.86,0.88,0.9,0.9,0.86,0.82]},"zab":{"side":[0.89,0.91,0.93,0.93,0.95,0.87],"down":[0.86,0.98,0.88,0.91,0.93,0.82],"up":[0.87,0.93,0.91,0.96,0.91,0.82]},"kat":{"side":[0.9,0.96,0.97,0.97,0.97,0.94],"down":[0.77,0.8,0.86,0.83,0.81,0.78],"up":[0.88,0.95,0.95,0.94,0.96,0.91]},"mil":{"side":[0.82,0.88,0.88,0.93,0.94,0.85],"down":[0.77,0.8,0.84,0.81,0.8,0.74],"up":[0.87,0.92,0.91,0.97,0.92,0.84]}},UNIK_M=[.78,.8,.86,.88,.92,.78];
+{const b1=buildAnims;buildAnims=function(imgs){const r=b1.apply(this,arguments);try{const R=r&&r.heroD&&r.heroD.rollDir;if(R){UNIK_MAP.clear();const h=['knight','zab','kat','mil'].find(k=>imgs[k+'_roll']&&nbSame(imgs.hero_dd,imgs[k+'_dd']));const T=h&&UNIK_TAB[h];
+  if(T)for(const d of ['side','down','up'])(R[d]||[]).forEach((f,i)=>{const k=(T[d][i]||1)*(UNIK_M[i]||.85);UNIK_MAP.set(f,k)})}}catch(er){quietErr('unik',er)}return r}}
+{const hm0=heroMotion;heroMotion=function(p,mesh){const r=hm0.apply(this,arguments);try{if(p===pl&&p.roll>0&&UNIK_MAP.size&&S&&S.heroHF){const k=UNIK_MAP.get(S.heroHF);if(k&&k<1){mesh.scale.x*=k;mesh.scale.y*=k}}}catch(er){quietErr('unik',er)}return r}}
+// ===== KONIEC: start petli gry
 requestAnimationFrame(frame);
 })();
 
