@@ -35,6 +35,7 @@ CZESCI=[
  ('29_rectulus.js','// ===== RECTULUS (925): szosty bohater, wskrzeszony legionista (przeniesiony z gry NIGHTBRAND: Wyprawy)'),
  ('30_azyl.js','// ===== AZYL (925)'),
  ('31_zycie_azylu.js','// ===== ZYCIE AZYLU (925)'),
+ ('32_kaganek.js','// ===== KAGANEK POWROTU (925)'),
  ('99_koniec.js','// ===== KONIEC: start petli gry'),
 ]
 ZNAK='/* ============ WORLDS ============ */'  # po tym rozpoznajemy glowny plik gry

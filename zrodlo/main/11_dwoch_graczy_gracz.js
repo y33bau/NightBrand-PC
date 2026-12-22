@@ -312,7 +312,7 @@ const NPC_CHOICE={
 function setChoiceButtons(opts){const row=$('witChoices'),ids=['witLeave','witKill'];for(let i=2;i<4;i++){const id='witOpt'+i;if(!$(id)){const b=document.createElement('button');b.id=id;b.type='button';b.className='go alt';b.hidden=true;b.addEventListener('click',e=>{e.stopPropagation();chooseNpc(i)});row.appendChild(b)}ids.push(id)}
   ids.forEach((id,i)=>{const b=$(id);b.hidden=!opts[i];if(opts[i])b.textContent=(i+1)+'. '+opts[i].t})}
 function offerChoice(n){const c=NPC_CHOICE[n.id],o=c.opts(n);S.witChoice=true;S.choiceOpts=o;$('witChoices').hidden=false;document.querySelector('#dialog .next').hidden=true;$('dlgTxt').textContent=c.ask(n);setChoiceButtons(o);resetInput();$('witLeave').focus()}
-function chooseNpc(i){if(!S||!S.witChoice||!S.dialog||!S.choiceOpts?.[i])return;const n=S.dialog,k=S.choiceOpts[i].k;S.witChoice=false;S.choiceOpts=null;$('witChoices').hidden=true;document.querySelector('#dialog .next').hidden=false;resetInput();S.choiceMade=k;S.dlg=NL(n).length-1;advanceDialog();S.choiceMade=null}
+function chooseNpc(i){if(S&&S.azyl)return azylWybor(i);if(!S||!S.witChoice||!S.dialog||!S.choiceOpts?.[i])return;const n=S.dialog,k=S.choiceOpts[i].k;S.witChoice=false;S.choiceOpts=null;$('witChoices').hidden=true;document.querySelector('#dialog .next').hidden=false;resetInput();S.choiceMade=k;S.dlg=NL(n).length-1;advanceDialog();S.choiceMade=null}
 // co klatkę: odroczone skutki wyborów (upiory, elita Rudnej, wartę Ottokara, chorągiew Heriego)
 function questTick(dt){if(!S||S.phase!=='play')return;try{affixTick(dt)}catch(e){quietErr('affixTick',e)}
   /* 22.11.2026: skutek klamstwa wobec Izoldy (EN niezatwierdzone) */

@@ -264,8 +264,8 @@ document.head.append(st)})();
 (()=>{try{
  const b=document.querySelector('#title .pc-journey-mode');if(!b)return;
  const seg=document.createElement('span');seg.className='nb2-seg';seg.setAttribute('aria-hidden','true');
- const a1=document.createElement('i'),a2=document.createElement('i');a1.textContent=EN?'Story':'Fabularny';a2.textContent='Arcade';seg.append(a1,a2);b.append(seg);
- const sync=()=>{a1.classList.toggle('is-on',!!STORYMODE);a2.classList.toggle('is-on',!STORYMODE);b.setAttribute('aria-label',(EN?'Game mode: ':'Tryb gry: ')+(STORYMODE?a1.textContent:'Arcade'))};
+ const a1=document.createElement('i'),a2=document.createElement('i');a1.textContent=EN?'Campaign':'Kampania';a2.textContent=EN?'Expeditions':'Wyprawy';seg.append(a1,a2);b.append(seg);
+ const sync=()=>{a1.classList.toggle('is-on',!!STORYMODE);a2.classList.toggle('is-on',!STORYMODE);b.setAttribute('aria-label',(EN?'Game mode: ':'Tryb gry: ')+(STORYMODE?a1:a2).textContent)};
  sync();b.addEventListener('click',()=>setTimeout(sync,0));for(const id of ['sFab','sArc'])$(id)?.addEventListener('click',()=>setTimeout(sync,0));
  const st0=b.querySelector('strong');if(st0)new MutationObserver(sync).observe(st0,{childList:true,characterData:true,subtree:true});
  const Z='#orient'.repeat(90),U='min(.05981vw,.10627vh)',st=document.createElement('style');st.id='nb2-mode-seg';st.textContent=
@@ -1038,7 +1038,7 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
  function potwierdz(){if(blok)return;blok=true;W.classList.add('potw');B[wyb].classList.add('potw');try{uiSnd('card')}catch(e){}
   const q=prog();if(q.char!==wyb){q.char=wyb;q.sel=[];PREP.perks=[];saveProg()}
   setTimeout(()=>{blok=false;W.classList.remove('potw');B[wyb].classList.remove('potw');const t=tryb;zamknij();
-   if(t==='prep')openPrep(PREP.ch||1);else{omin=true;try{title.querySelector('.premium-journey')?.click()}finally{omin=false}}},650)}
+   if(t==='prep')openPrep(PREP.ch||1);else azylStart()},650)}
  function rozmiar(){CV.width=ST.clientWidth;CV.height=ST.clientHeight}
  const poz=f=>`${(f%4)*100/3}% ${f<4?0:100}%`;
  function klatka(now){if(W.hidden){anim=0;return}const t=(now-t0)/100,f=Math.floor(t)%8,m=t%1;pa.style.setProperty('background-position',poz(f),'important');pb.style.setProperty('background-position',poz((f+1)%8),'important');pa.style.setProperty('opacity',String(1-m),'important');pb.style.setProperty('opacity',String(m),'important');

@@ -1143,7 +1143,7 @@ ${Z} .nbo-sep{height:1px;background:linear-gradient(90deg,#0000,#b08a4a55,#0000)
  function refreshJourney(){
   if(title.hidden)return;
   placeProfile();put(ashValue,String(EMB.e));put(levelValue,String(prog().lv));levelBlock.title=prog().lv>=PMAX?T('Poziom maksymalny','Max level'):prog().xp+' / '+PNEED(prog().lv)+' XP';levelBlock.style.setProperty('--nb-xp',prog().lv>=PMAX?1:Math.max(0,Math.min(1,prog().xp/PNEED(prog().lv)))); /* 15.11.2026: pasek postepu poziomu w menu glownym */
-  put(modeName,STORYMODE?T('Fabularny','Story'):'Arcade');
+  put(modeName,STORYMODE?T('Kampania','Campaign'):T('Wyprawy','Expeditions'));
   for(const i of CAMPAIGN){
    const b=$('start'+i);let label=b.querySelector('.pc-chapter-label');
    if(!label){label=make('span','pc-chapter-label');label.append(make('small','',T('Rozdział ','Act ')+CHR[i-1]),make('strong','',CHN[i-1]));b.append(label)}
@@ -1159,7 +1159,7 @@ ${Z} .nbo-sep{height:1px;background:linear-gradient(90deg,#0000,#b08a4a55,#0000)
  // The same menu hierarchy serves Escape, controller B and visible Back buttons.
  const backOrigins={},backScreens=['lang','conf','opts','manual','kap','prep','pause','lvl','shop','end'];let forwardingBack=false,backTicket=0;
  const currentBackScreen=()=>{for(const id of backScreens)if(!$(id).hidden)return id;return !title.hidden?(title.classList.contains('pc-home')?'home':'chapters'):null};
- function nativeBack(id){forwardingBack=true;try{$(id).click()}finally{forwardingBack=false}}
+ function nativeBack(id){forwardingBack=true;try{/* 925: zdarzenie zamiast click(), bo click() wywolany w trakcie click() (pad: A na „Wróć”) nic nie robi */$(id).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))}finally{forwardingBack=false}}
  function focusBack(el,screen){const ticket=++backTicket;setTimeout(()=>{if(ticket!==backTicket||currentBackScreen()!==screen)return;const parent=screen==='home'||screen==='chapters'?title:$(screen),target=el&&el.offsetParent!==null?el:[...parent.querySelectorAll('button,input,summary')].find(b=>!b.disabled&&b.offsetParent!==null);target?.focus({preventScroll:true})},70)}
  function restoreBackOrigin(id){const origin=backOrigins[id]||{screen:title.classList.contains('pc-home')?'home':'chapters'};if(origin.screen==='home'||origin.screen==='chapters'){title.hidden=false;title.classList.toggle('pc-home',origin.screen==='home')}else if($(origin.screen)){title.hidden=true;$(origin.screen).hidden=false}focusBack(origin.focus,origin.screen)}
  const backOpeners=[['#optsBtn','opts'],['#manBtn','manual'],['#kapBtn','kap'],['#kronBtn','kap'],['.pc-language','lang']];
@@ -1177,7 +1177,7 @@ ${Z} .nbo-sep{height:1px;background:linear-gradient(90deg,#0000,#b08a4a55,#0000)
   if(screen==='conf'){nativeBack('confNo');return true}
   if(screen==='opts'){nativeBack('optsBack');restoreBackOrigin('opts');return true}
   if(screen==='manual'){nativeBack('manBack');restoreBackOrigin('manual');return true}
-  if(screen==='kap'){nativeBack('kapBack');restoreBackOrigin('kap');return true}
+  if(screen==='kap'){const az=S&&S.okno;nativeBack('kapBack');if(!az)restoreBackOrigin('kap');return true}
   if(screen==='prep'){nativeBack('prepBack');title.classList.remove('pc-home');focusBack($('start'+(PREP.ch||1)),'chapters');return true}
   if(screen==='chapters'){nativeBack(home.id);return true}
   if(screen==='pause'){togglePause(false);return true}
@@ -1656,10 +1656,10 @@ ${J} .premium-map .m2-ch:not(:disabled):is(:hover,:focus-visible,.pf) .pc-chapte
    [$('shop').querySelector('.lvlhead h2'),'heads',3,T('Kram Margi',"Marga’s Stall")],
    [journeyTitle,'play',1,T('Mapa podróży','Journey map')]
   ])glyph(el,a,n,text,'heading');
-  glyph($('sFab'),'heads',6,T('Fabularny','Story'),'mode');glyph($('sArc'),'heads',7,'Arcade','mode');
+  glyph($('sFab'),'heads',6,T('Kampania','Campaign'),'mode');glyph($('sArc'),'heads',7,T('Wyprawy','Expeditions'),'mode');
   glyph(home,'flow',0,T('Menu główne','Main menu'),'action');
   glyph(modeInfo.querySelector('small'),'flow',1,T('Tryb gry','Game mode'),'action');
-  glyph(modeInfo.querySelector('strong'),'heads',STORYMODE?6:7,STORYMODE?T('Fabularny','Story'):'Arcade','action');
+  glyph(modeInfo.querySelector('strong'),'heads',STORYMODE?6:7,STORYMODE?T('Kampania','Campaign'):T('Wyprawy','Expeditions'),'action');
   for(const [el,n,text] of [[prepare,4,T('Przygotuj się','Prepare')],[$('prepGo'),5,T('Wyrusz w noc','Set out')]]){
    // Loading/error feedback remains live text, with the original handler and timing.
    if(el.textContent.trim()===text)glyph(el,'heads',n,text,'action');else{el.classList.remove('pcg-action');el.querySelector(':scope>.pcg-glyph')?.remove();el.setAttribute('aria-label',el.textContent.trim())}
