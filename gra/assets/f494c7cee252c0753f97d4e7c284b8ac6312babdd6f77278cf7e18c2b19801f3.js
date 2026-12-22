@@ -801,7 +801,7 @@ Object.assign(SPRITE_DATA,{
 });
 for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
 // 925: malowane obiekty w jednym stylu (atlasy, opis w 05a KIT_OB)
-for(const [k,h,g] of [['ob_wsp','4ee208bfed12bd4e25382e04caf8c2e4aed68c716e8b51c9b3ca373801f7d1b2',['core']],['ob_drz','ecfaa134ffb216b6db9834f64305f46a42f4526d3dffd438f5c7ee8d484a0dac',['core']],['ob_r2','42c51c356066999df88baceadc3a212b8b1bffe652419f7156fc91017bdc7755',['r2','r9']],['ob_r3','ff0cc316624ea3d1d6e3ae8ba1f2c15863fb7ca4911e6fd3059be3a3c30eb2ce',['r3']],['ob_r4','43cd2448fa1e3258d976420e931dbcd2ee7aec91f5da750bd2d4e0b1b2089ae8',['r4']],['ob_r5','9804404ad7b1da7c22dadd7a5486cf6f4da63437d2bd39876acb902b8e2700d7',['r5','r9']]]){SPRITE_DATA[k]='assets/rekwizyty/'+h+'.webp';SPRITE_GROUPS[k]=g}
+for(const [k,h,g] of [['ob_wsp','4ee208bfed12bd4e25382e04caf8c2e4aed68c716e8b51c9b3ca373801f7d1b2',['core']],['ob_drz','ecfaa134ffb216b6db9834f64305f46a42f4526d3dffd438f5c7ee8d484a0dac',['core']],['ob_r2','42c51c356066999df88baceadc3a212b8b1bffe652419f7156fc91017bdc7755',['r2','r5','r9']],['ob_r3','ff0cc316624ea3d1d6e3ae8ba1f2c15863fb7ca4911e6fd3059be3a3c30eb2ce',['r3']],['ob_r4','43cd2448fa1e3258d976420e931dbcd2ee7aec91f5da750bd2d4e0b1b2089ae8',['r4']],['ob_r5','9804404ad7b1da7c22dadd7a5486cf6f4da63437d2bd39876acb902b8e2700d7',['r5','r9']]]){SPRITE_DATA[k]='assets/rekwizyty/'+h+'.webp';SPRITE_GROUPS[k]=g}
 
 const KT_CORE='droga rynek popiol cmentarz deski_spalone dab_spalony sosna_spalona brzoza_naga kikut kurhan namiot palenisko lozko polki lodz_wrak studnia latarnia stol ceber zydel kosz_polan stojak skrzynia drogowskaz kapliczka kosz_ogniowy glaz glazy pniak wrzos kepa paproc trzcina szyld_kufel szyld_moneta szyld_mlot szyld_ziolo bruk deski trawa sciezka ziemia igliwie lawka_prosta donica_beczulka wiata'.split(' '),
  KT_R4='torf grobla mech bloto drzewo_bagno1 drzewo_bagno2 drzewo_bagno3 kamien1 kamien2 kamien3 chata_pale leze owczarnia skala'.split(' ');
@@ -1945,7 +1945,7 @@ function waterHD(li,cells,Y,RU,col,deep){if(!li||!cells||!cells.length)return nu
  const CV=[];for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(i*i+j*j<=9)CV.push([i*.3,j*.3]);const cover=(vx,vy)=>{let n=0;for(const [ox,oy] of CV)if(L.has(Math.floor(vx+ox)+','+Math.floor(vy+oy)))n++;return n/CV.length};
  const wob=(x,y)=>.14*(Math.sin(x*2.3+y*1.1)+Math.sin(y*2.9-x*1.7))+.05*Math.sin(x*6.1+y*5.3);
  const pos=[],uv=[],cl=[],aw=[],idx=[];for(const k of ring){const [x,y]=k.split(',').map(Number);const b=pos.length/3;
-  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const vx=x+i/N,vy=y+j/N;pos.push(vx,Y,vy);uv.push(vx/RU,-vy/RU);const d=shore(vx,vy),v=deep?1.1-.4*Math.min(d,2.5)/2.5:1-.12*Math.min(d,1.5)/1.5;cl.push(v,v,v);const t=Math.min(1,Math.max(0,(cover(vx,vy)+wob(vx,vy)-.32)/.36));aw.push(t*t*(3-2*t))}
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const vx=x+i/N,vy=y+j/N;pos.push(vx,Y,vy);uv.push(vx/RU,-vy/RU);const d=shore(vx,vy),v=deep?1.1-.4*Math.min(d,2.5)/2.5:1-.12*Math.min(d,1.5)/1.5;cl.push(v,v,v);const t=W.kitBrzeg?Math.min(1,Math.max(0,(Y-W.kitBrzeg(vx,vy)+.004)/(Y<-.12?.09:.05))):Math.min(1,Math.max(0,(cover(vx,vy)+wob(vx,vy)-.32)/.36));aw.push(t*t*(3-2*t))}
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=b+j*(N+1)+i;if(aw[a]+aw[a+1]+aw[a+N+1]+aw[a+N+2]===0)continue;idx.push(a,a+N+1,a+1,a+1,a+N+1,a+N+2)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.setAttribute('aw',new THREE.Float32BufferAttribute(aw,1));g.setIndex(idx);g.computeVertexNormals();
  const mat=liquidMat({map:lt,color:col,vertexColors:true,shininess:deep?36:26,specular:deep?0x1e2a38:0x161c1c},2),mesh=new THREE.Mesh(g,mat);
@@ -2689,24 +2689,27 @@ function kitGlad(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(
 function kitOdl(X,Z,r,jest){let d=r+1;for(let z=Math.floor(Z)-r-1;z<=Z+r;z++)for(let x=Math.floor(X)-r-1;x<=X+r;x++){if(!jest(x,z))continue;const dx=Math.max(x-X,0,X-x-1),dz=Math.max(z-Z,0,Z-z-1),q=Math.hypot(dx,dz);if(q<d)d=q}return d}
 function kitSzum(x,y){const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=h(ix,iy),b=h(ix+1,iy),c=h(ix,iy+1),d=h(ix+1,iy+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 const kitFbm=(x,y,s)=>.62*kitSzum(x*.3+s,y*.3)+.38*kitSzum(x*.85+s*3,y*.85+7);
-function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,sciany=[48],domyslny,zakres}){const map=W.map,NB4=4,[X0,Z0,X1,Z1]=zakres||[0,0,MW,MH],
+function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,glebia=.62,sciany=[48],domyslny,zakres}){const map=W.map,NB4=4,plytko=Array.isArray(woda),/* woda [kody] + mala glebia = brod: da sie przez niego przejsc */toWoda=t=>plytko?woda.includes(t):t===woda,[X0,Z0,X1,Z1]=zakres||[0,0,MW,MH],
  kaf=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return -1;let t=map[y*MW+x];if(t===31||t===27)t=W.under[y*MW+x]||domyslny;if(sciany.includes(t))t=W.under[y*MW+x]||domyslny;return t},
- mokro=(x,z)=>kaf(x,z)===woda,mur=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH&&sciany.includes(map[z*MW+x]),brz=new Set(brzeg),ladN=(x,z)=>brz.has(kaf(x,z)),tone=new THREE.Color();
+ mokro=(x,z)=>toWoda(kaf(x,z)),mur=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH&&sciany.includes(map[z*MW+x]),brz=new Set(brzeg),ladN=(x,z)=>brz.has(kaf(x,z)),tone=new THREE.Color();
  // odcien w punkcie: lagodna zmiennosc, wilgoc przy wodzie, cien pod sciana
  const ton=(X,Z,kol,blisko,jas)=>{const sh=.93+.05*Math.sin(X*.31+Z*.17)+.04*Math.cos(Z*.53-X*.12)+(kitSzum(X*.21+5,Z*.21)-.5)*.14,n=Math.sin(X*1.37+Z*.71)*.5+Math.cos(Z*1.13-X*.59)*.5;
   const wet=blisko&1?1-kitGlad(0,2.6,kitOdl(X,Z,3,mokro)+n*.45):0,wal=blisko&2?1-kitGlad(0,1.5,kitOdl(X,Z,2,mur)+n*.25):0;
   tone.setHex(kol).multiplyScalar(sh*(1-.34*wet)*(1-.4*wal)*(jas||1));tone.r*=1-.06*wet;tone.b*=1+.04*wet;return tone};
  const flagi=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let f=0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){if(mokro(x+a,y+b))f|=1;if(mur(x+a,y+b))f|=2;if(ladN(x+a,y+b)&&Math.abs(a)<=2&&Math.abs(b)<=2)f|=4}flagi[y*MW+x]=f}
  // wysokosc: przy naturalnym brzegu grunt schodzi pod lustro wody, wiec linia brzegu sama wychodzi nieregularna
- const wys=(X,Z)=>{const dW=kitOdl(X,Z,2,mokro),dL=kitOdl(X,Z,2,(x,z)=>!mokro(x,z)&&kaf(x,z)!==-1),d=(dW>0?dW:-dL)+(kitSzum(X*.9,Z*.9)-.5)*.9;return -.62*(1-kitGlad(-1.1,.62,d))};
+ // linia brzegu z usrednionej okolicy (promien 1.8 pola), wiec schodki siatki zamieniaja sie w lagodny luk
+ const PROB=[];for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)if(i*i+j*j<=17)PROB.push([i*.44,j*.44,1.25-Math.hypot(i,j)/4.6]);const PSUM=PROB.reduce((a,p)=>a+p[2],0);
+ const wys=(X,Z)=>{let s=0;for(const [a,b,w] of PROB)if(mokro(Math.floor(X+a),Math.floor(Z+b)))s+=w;const d=(.5-s/PSUM)*2.7+(kitSzum(X*.9,Z*.9)-.5)*.7;return -glebia*(1-kitGlad(-1.1,.62,d))};
+ W.kitBrzeg=(X,Z)=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=Math.floor(X+a*.9),z=Math.floor(Z+b*.9),t=kaf(x,z);if(t!==-1&&!toWoda(t)&&!brz.has(t))return -9}return wys(X,Z)};/* przy pomoscie i nabrzezu woda dochodzi do krawedzi */
  const siatki=new Map(),dodaj=(klucz,f,x,y,n,h,alfa,jest)=>{let s=siatki.get(klucz);if(!s)siatki.set(klucz,s={f,pos:[],uv:[],col:[],idx:[]});const b=s.pos.length/3;
   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){let X=x+i/n,Z=y+j/n;/* nakladka zachodzi na wlasna nawierzchnie, zeby na styku nie bylo ciemnej kreski */if(jest){if(!i&&jest(x-1,y))X-=.06;if(i===n&&jest(x+1,y))X+=.06;if(!j&&jest(x,y-1))Z-=.06;if(j===n&&jest(x,y+1))Z+=.06}const c=ton(X,Z,f.kol,flagi[y*MW+x],f.jas);s.pos.push(X,h?h(X,Z)+(f.y||0):f.y||0,Z);s.uv.push((f.obrot?Z:X)/f.u,-(f.obrot?X:Z)/f.u);s.col.push(c.r,c.g,c.b);if(alfa)s.col.push(alfa(X,Z))}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i,c=a+n+1;if(alfa){const C=s.col,q=k=>C[k*4+3];if(q(a)+q(a+1)+q(c)+q(c+1)===0)continue}s.idx.push(a,c,c+1,a,c+1,a+1)}};
  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y),fl=flagi[y*MW+x],nat=(fl&1)&&(fl&4);
-  if(t===woda){if(nat)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
+  if(toWoda(t)){if(nat||plytko)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
   if(typy[t]===null)continue;const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
  nakladki.forEach((f,ni)=>{const S0=new Set(f.kafle),jest=(x,z)=>S0.has(kaf(x,z)),R=Math.ceil(f.zasieg)+2;f.y=.004+ni*.003;
-  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||t===woda||!typy[t]||typy[t].twarda)continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=brz.has(t)&&(flagi[y*MW+x]&5)===5;
+  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||toWoda(t)&&!(f.na&&f.na.includes(t)&&flagi[y*MW+x]&4)||!toWoda(t)&&(!typy[t]||typy[t].twarda))continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=(brz.has(t)||toWoda(t))&&(flagi[y*MW+x]&5)===5;
    dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))},self?null:jest)}});
  for(const [k,s] of siatki){const g=new THREE.BufferGeometry(),nak=k[0]==='n';g.setAttribute('position',new THREE.Float32BufferAttribute(s.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(s.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(s.col,nak?4:3));g.setIndex(s.idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,phong({map:kitTex(s.f.img,true),vertexColors:true,shininess:4,specular:0x07090a,...(nak?{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1-+k.slice(1),polygonOffsetUnits:-1-+k.slice(1)}:{})}));
@@ -2765,7 +2768,7 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
   if(o.ogien)M.ogien(x,z,o.ogien,k==='stos'?{stos:o.s||1}:o);if(o.prop)PROPS.push(o.wpis=Object.assign({k,x,y:z},o.prop));return M};/* prop z polem osobno: 1 dostaje wlasna siatke (znika albo zmienia sie w grze) */
  // filar: podstawa zajmuje jedno pole; most: kafle 25 nad przepascia; tory: szyny bez kolizji; wrota: brama konca rozdzialu
  M.filar=(x,z,o={})=>{plan.filary.push([x,z,o]);kol(Math.floor(x),Math.floor(z));return M};
- M.most=(x0,z0,x1,z1,t=25)=>{M.rect(x0,z0,x1,z1,t);plan.mosty.push([x0,z0,x1,z1,t]);return M};M.tory=(...L)=>{plan.tory.push(...L);return M};
+ M.most=(x0,z0,x1,z1,t=25,wzdluz)=>{M.rect(x0,z0,x1,z1,t);plan.mosty.push([x0,z0,x1,z1,t,wzdluz]);return M};M.tory=(...L)=>{plan.tory.push(...L);return M};
  M.wrota=(x,z)=>{plan.wrota.push([x,z]);return M};
  // plomien na rekwizycie (y) albo na ziemi; wpis PROPS.fire czyta minimapa, iskry i ostrzezenia
  M.ogien=(x,z,n,o={})=>{plan.plomien.push({x,z,n,y:o.py,stos:o.stos});PROPS.push({k:'ogien',x,y:z,fire:true,big:n>1})};
@@ -2790,6 +2793,14 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
  M.ziele=({ziarno,na=[42],gat,gestosc=.12,brzegi=.3,zakres=[0,0,MW,MH],krok=1})=>{const R=rng(ziarno),suma=gat.reduce((a,g)=>a+g[1],0);for(let z=zakres[1];z<zakres[3];z+=krok)for(let x=zakres[0];x<zakres[2];x+=krok){const r=R(),dx=R(),dz=R(),q=R()*suma,sk=R(),f=R()<.5;if(!na.includes(get(x,z)))continue;
    const n=kitFbm(x*.8,z*.8,4),br=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const t=get(x+a,z+b);return t!==get(x,z)&&t!==31&&t!==45}),p=(br?brzegi:gestosc)+(n>.56?gestosc*1.6:0);if(r>p)continue;
    let m=q,g=gat[0];for(const e of gat){if(m<e[1]){g=e;break}m-=e[1]}plan.rek.push([g[0],x+.2+dx*.6,z+.3+dz*.6,{s:(g[2]||1)*(.75+sk*.4),f}])}return M};
+ /* zagroda przy budynku: plot z wejsciem (strona s/w/e/n, srodek g) i to, co w niej rosnie: 'ogrod' rzedy ziela, 'sad' drzewka, 'wybieg' trawa i siano */
+ M.zagroda=(x,z,w,d,{wej='s',co='ogrod',g,drzewa=['jarzab','glog'],ziarno=1}={})=>{const X=x+w,Z=z+d,q=1.35,c=g===undefined?(wej==='s'||wej==='n'?x+w/2:z+d/2):g,L=[];
+  for(const [s,x1,z1,x2,z2] of [['n',x,z,X,z],['s',x,Z,X,Z],['w',x,z,x,Z],['e',X,z,X,Z]]){if(s!==wej){L.push([x1,z1,x2,z2]);continue}if(s==='n'||s==='s'){if(c-q>x+.4)L.push([x,z1,c-q,z1]);if(c+q<X-.4)L.push([c+q,z1,X,z1])}else{if(c-q>z+.4)L.push([x1,z,x1,c-q]);if(c+q<Z-.4)L.push([x1,c+q,x1,Z])}}
+  M.plot(...L);const R=rng(ziarno*977+Math.round(x*31+z));
+  if(co==='ogrod'){let n=0;for(let b=z+.9;b<Z-.5;b+=1.05,n++)for(let a=x+.7;a<X-.45;a+=.82)if(R()<.86)M.r(['kepa','paproc','wrzos'][n%3],a+(R()-.5)*.16,b+(R()-.5)*.1,{s:n%3?.5+R()*.12:.68+R()*.16,f:R()<.5,kol:0})}
+  else if(co==='sad'){for(let b=z+2;b<Z-.6;b+=3)for(let a=x+1.8;a<X-1;a+=3.2)M.r(drzewa[(R()*drzewa.length)|0],a+(R()-.5)*.4,b+(R()-.5)*.3,{s:.62+R()*.14,f:R()<.5,kol:[[0,0]]});for(let i=0;i<w*d*.22;i++)M.r(R()<.6?'kepa':'wrzos',x+.6+R()*(w-1.2),z+.8+R()*(d-1.2),{s:.6+R()*.3,f:R()<.5,kol:0})}
+  else{M.r('siano',x+w*.32,z+1.9,{s:.9});for(let i=0;i<w*d*.3;i++)M.r('kepa',x+.6+R()*(w-1.2),z+1+R()*(d-1.4),{s:.6+R()*.35,f:R()<.5,kol:0})}
+  return M};
  // ognisko mocy (kociolek): stoi pole za miejscem, w ktorym leczy
  M.kociolek=(x,z)=>{M.shrines.push({x:x*TS,y:z*TS});plan.kociolki.push([x,z-.55]);kol(Math.floor(x),Math.floor(z-.6));return M};
  M.kamien=(i,k,x,z,o={})=>M.r(k,x,z,Object.assign({prop:{stone:i}},o));
@@ -2825,9 +2836,9 @@ function mapaBuduj(I,o){const P=W.plan,pd=Object.assign({domyslny:42,brzeg:[42],
 // ognisko mocy: obrazek kociolka ustawia preparePowerFires (część 11)
 function kitKociolki(L){L.forEach(([x,z],i)=>{const m=new THREE.Mesh(geo32,new THREE.MeshBasicMaterial({visible:false}));m.position.set(x,0,z);m.scale.y=SQ;ROOT.add(m);W.propObjs.push({mesh:m,frames:[],fps:0,ph:0,kind:'shrine',si:i})});if(L.length)preparePowerFires(W)}
 // ziemia za krawedzia mapy: ten sam obraz, ciemniejszy, wiec mapa nie konczy sie uskokiem
-function kitObrzeze({img,u,kol}){const t=kitTex(img,true),A=[[-40,-40,MW+40,0],[-40,MH,MW+40,MH+40],[-40,0,0,MH],[MW,0,MW+40,MH]],pos=[],uv=[],idx=[];
+function kitObrzeze({img,u,kol,jas=1}){const t=kitTex(img,true),A=[[-40,-40,MW+40,0],[-40,MH,MW+40,MH+40],[-40,0,0,MH],[MW,0,MW+40,MH]],pos=[],uv=[],idx=[];
  for(const [x0,z0,x1,z1] of A){const b=pos.length/3;for(const [x,z] of [[x0,z0],[x1,z0],[x1,z1],[x0,z1]]){pos.push(x,-.004,z);uv.push(x/u,-z/u)}idx.push(b,b+3,b+2,b,b+2,b+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,phong({map:t,color:kol,shininess:3,specular:0x050505}));m.name='obrzeze';ROOT.add(m)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,phong({map:t,color:kol,shininess:3,specular:0x050505}));m.material.color.multiplyScalar(jas);m.name='obrzeze';ROOT.add(m)}
 /* ---- 4. zgliszcza: kamienna podmurowka, resztki zrebu, osmalone slupy, zawalone krokwie i komin, ktory przetrwal ogien; o: {x,z,w,d,f} */
 function kitRuina(o){const {x:X,z:Z,w,d}=o,cx=X+w/2,cz=Z+d/2,g=kitKawal(cx,cz),los=k=>kitLos(X*1.3+k,Z*2.1),mur=kitMat('mur',0xbcb4aa),ciosy=kitMat('ciosy'),zr=kitMat('bale_spalone',0xc8bcb0),bel=kitBelkaMat(true);let n=0;
  const add=(geo,m,x,y,z,rx,ry,rz)=>{const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);q.rotation.set(rx||0,ry||0,rz||0);q.castShadow=q.receiveShadow=true;g.add(q);return q},
@@ -2884,8 +2895,8 @@ function kitSciany(o){const M=W.map,SC=new Set(o.kafle||[21]),wys=o.wysoko||3.3,
   put(g,new THREE.BoxGeometry(1.001,.2,1.16),s.c,x+.5,h+.1,z+.5);if(pd){put(g,new THREE.BoxGeometry(1.001,.36,.2),s.c,x+.5,.18,z+1.06);if(s.pas&&h>2.6)put(g,new THREE.BoxGeometry(1.001,.12,.1),s.pas,x+.5,h-.62,z+1.03)}if(s.blanki&&(x+z)%2===0)put(g,new THREE.BoxGeometry(.98,.6,.7),s.m,x+.5,h+.48,z+.5);
    if(pd&&s.pil&&h>2.6&&x%s.pil===0){put(g,new THREE.BoxGeometry(.74,h+.42,.4),s.m,x+.5,(h+.42)/2,z+1.12);put(g,new THREE.BoxGeometry(.96,.3,.62),s.c,x+.5,h+.4,z+1.14);put(g,new THREE.BoxGeometry(.98,.5,.6),s.c,x+.5,.25,z+1.14);if(s.pas)put(g,new THREE.BoxGeometry(.8,.12,.46),s.pas,x+.5,h-.62,z+1.12)}}
  // skala
- const S1=o.skala,pos=[],col=[],idx=[],hv=(x,z)=>{let s=0;for(const [a,b] of [[0,0],[-1,0],[0,-1],[-1,-1]])s+=H(x+a,z+b);return s/4*(.92+kitSzum(x*.6,z*.6)*.5)+.02};
- for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const d=od[z*MW+x];if(d<1||d===1&&!glaz1[z*MW+x]||d>ZA)continue;const b=pos.length/3,c0=(X,Z)=>{let m=0;for(const [a,e] of [[0,0],[-1,0],[0,-1],[-1,-1]]){const i=Math.max(0,Math.min(MH-1,Z+e))*MW+Math.max(0,Math.min(MW-1,X+a));m+=Math.min(ZA,od[i])}return Math.max(0,1-(m/4-1)/(ZA-1.5))**1.25};
+ const S1=o.skala,pos=[],col=[],idx=[],hv=(x,z)=>{let s=0;for(const [a,b] of [[0,0],[-1,0],[0,-1],[-1,-1]])s+=H(x+a,z+b);return S1.gladka?s/4+.06:s/4*(.92+kitSzum(x*.6,z*.6)*.5)+.02};/* gladka: kamienny dach murow zamiast skaly */
+ for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const d=od[z*MW+x];if(d<1||d===1&&!glaz1[z*MW+x]||d>ZA)continue;const b=pos.length/3,c0=(X,Z)=>{let m=0;for(const [a,e] of [[0,0],[-1,0],[0,-1],[-1,-1]]){const i=Math.max(0,Math.min(MH-1,Z+e))*MW+Math.max(0,Math.min(MW-1,X+a));m+=Math.min(ZA,od[i])}return Math.max(0,1-(m/4-1)/(ZA-1.5))**(S1.gladka?.8:1.25)};
   for(const [a,e] of [[0,0],[1,0],[0,1],[1,1]]){pos.push(x+a,hv(x+a,z+e),z+e);const k=c0(x+a,z+e);col.push(k,k,k)}idx.push(b,b+2,b+1,b+1,b+2,b+3)}
  if(idx.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,kitMatI(S1.k,S1.u,S1.kol,{vertexColors:true}));m.receiveShadow=true;m.frustumCulled=false;m.name='skala';ROOT.add(m)}}
 // filary: kwadratowa baza, osmiokatny trzon, glowica; o.zlamany = kikut
@@ -2902,7 +2913,8 @@ function kitOtchlan(o,I){const M=W.map,P=W.plan,G=o.gleboko||7,nad=(x,z)=>P.most
  const K=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){if(pu(x,z)||[21].includes(M[z*MW+x]))continue;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(pu(x+a,z+b)&&!nad(x+a,z+b))K.push([x+.5+a*.4,z+.5+b*.4,a])}
  const c=o.c||kitMat('ciosy');kitMosty(P.mosty,c,o.m||kitMat('mur'));if(K.length)instanced(new THREE.BoxGeometry(1.01,.3,.36),c,K,([x,z,a])=>{M4.makeRotationY(a?Math.PI/2:0);M4.setPosition(x,.06,z);return M4})}
 function kitMosty(L,c,mur){const put=(q,geo,mt,x,y,z,rx,rz)=>{const e=new THREE.Mesh(geo,mt);e.position.set(x,y,z);e.rotation.set(rx||0,0,rz||0);e.castShadow=e.receiveShadow=true;q.add(e)};
- for(const [x0,z0,x1,z1,t] of L){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
+ for(const [x0,z0,x1,z1,t,wzdluz] of L){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
+    /* kladka polnoc-poludnie: porecze po bokach, wejscia otwarte */if(wzdluz){for(const x of [x0-.12,x1+.12]){put(q,new THREE.BoxGeometry(.3,.36,d+.4),dab,x,-.14,cz);put(q,new THREE.BoxGeometry(.13,.12,d+.3),dab,x,.86,cz);put(q,new THREE.BoxGeometry(.1,.1,d+.2),dab,x,.48,cz);for(let i=0,n=Math.max(2,Math.round(d/1.8));i<=n;i++)put(q,new THREE.BoxGeometry(.2,1.08+kitLos(i,x)*.12,.2),dab,x,.42,z0+.1+(d-.2)*i/n)}continue}
     for(const z of [z0+.2,z1-.2]){put(q,new THREE.BoxGeometry(w+.8,.36,.3),dab,cx,-.2,z);put(q,new THREE.BoxGeometry(w+.6,.12,.12),dab,cx,.86,z);for(let x=x0;x<=x1;x+=w/4)put(q,new THREE.BoxGeometry(.2,1.05,.2),dab,x,.42,z)}continue}
   put(q,new THREE.BoxGeometry(w+.4,.5,d),mur,cx,-.27,cz);// luk: lamana podpora z klincow
   for(const z of [z0+.5,cz,z1-.5])for(let i=0;i<7;i++){const a=(i+.5)/7*Math.PI,r=w/2+.2;put(q,new THREE.BoxGeometry(w*.25,.5,.9),c,cx+Math.cos(a)*r*.94,-2.4+Math.sin(a)*1.75,z,0,Math.atan2(Math.cos(a)*1.75,-Math.sin(a)*r*.94)+Math.PI)}
@@ -4572,7 +4584,7 @@ function beastSheet(){
 const OSADA_BRZEG=(x,z)=>x<9.5+(kitSzum(z*.23,2)-.5)*4||x>94.5+(kitSzum(z*.23,7)-.5)*4||z<11+(kitSzum(x*.21,4)-.5)*3||z>82.5+(kitSzum(x*.21,9)-.5)*3;
 function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  // staw i strumien, potem drogi: rynek (40), ulice (41), cmentarz (46)
- M.kolo(84,70.5,9.2,5.6,45,.35);M.rect(80,60,82,75,42);
+ M.kolo(84,70.5,9.2,5.6,45,.35);M.rect(80,60,82,66,42);M.rect(80,66,81,74,45);
  M.rect(62,12,87,24,46);
  M.droga([[51.5,96],[51.6,78],[50.6,66],[51.2,52]],4.4,41);M.droga([[-4,48.6],[16,46.8],[34,47.6],[51,48.6],[70,47],[88,46.6],[108,48.8]],4.2,41);
  M.droga([[12,25.6],[30,26.4],[52,25.4],[66,25.8],[84,25.6]],3.3,41);M.droga([[54.8,46],[54.6,34],[53.6,26]],3,41);M.droga([[25.4,46],[24.6,34],[25,27]],2.6,41);
@@ -4598,24 +4610,23 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  for(const x of [80.1,82.05,84,85.95])M.r('polki',x,34.9,{s:.95,kol:[[-1,0],[0,0]]});M.r('stol',81.4,37.9,{kol:[[-1,0],[0,0]]}).r('stol',84.8,37.9,{f:1,kol:[[-1,0],[0,0],[-2,0]]}).r('skrzynia',86.2,38.8,{kol:[[0,0]]}).r('beczka',79.8,38.9,{s:.8,kol:[[0,0]]});
  // --- cmentarz: murek, brama, rzedy grobow
  M.mur([62,11.8,87,11.8],[62,11.8,62,24],[87,11.8,87,24],[62,24,69,24],[73.2,24,87,24]);
- for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[67,18.4,'krzyz'],[80,18.8,'krzyz'],[82.6,18.4,'nagrobek'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[67.3,22.2,'nagrobek'],[80.4,22.2,'nagrobek'],[83.1,22,'krzyz']])M.r(k,x,z,{f:(x*7|0)%2});
+ for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[80,18.8,'krzyz'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[80.4,22.2,'nagrobek'],[83.1,22,'nagrobek']])M.r(k,x,z,{f:(x*7|0)%2});
  M.r('dab_spalony',77.4,21.6).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
  // --- rynek i ulice
- M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('woz',40.6,52.4,{f:1}).r('drogowskaz',54.4,53.6).r('kolo',38,51.2).r('beczka',58,43.2).r('zwloki',45.6,53,{prop:{ambush:1}});
- M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).r('beczka',89.4,43).r('skrzynia',77,43.6).r('kosz_polan',89.6,41.4).latarnia(76.9,45);
- M.r('kon',33.6,49.8).r('czerep',47.8,57.5).r('czerep',54.8,60.6,{f:1}).r('czerep',47.6,63.6).r('czerep',54.9,70,{f:1}).r('kruk',57.6,65);
- M.r('zwloki',20.4,49.6).r('kolo',19,45).r('siano',11.6,44.4).r('beczka',36,44.6).r('zwloki',66,49.4,{prop:{ambush:1}}).r('kruk',65.6,45.2,{f:1});
- M.r('beczka',35.6,22.6).r('kolo',45,23.4).r('zwloki',57.6,27.6,{prop:{ambush:1}}).r('drewno',23.4,22.4).r('pniak',12.8,24).r('kon',46.6,28.2,{f:1}).r('siano',56.8,20.4);
- M.latarnia(23.2,24).r('ceber',22.8,22.9);
+ M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('drogowskaz',54.4,53.6).r('zwloki',45.6,53,{prop:{ambush:1}});
+ M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).latarnia(76.9,45);
+ M.r('kon',33.6,49.8).r('czerep',54.8,60.6,{f:1}).r('czerep',47.6,63.6);
+ M.r('siano',11.6,44.4).r('zwloki',66,49.4,{prop:{ambush:1}});
+ M.r('zwloki',57.6,27.6,{prop:{ambush:1}});
+ M.latarnia(23.2,24);
  // --- oboz Zakonu: resztki palisady, namioty, stos, choragwie
  M.palisada([14,71,14,81],[14,71,23.6,71],[27.8,71,37,71],[37,71,37,77.6]);M.brama(25.7,71,4.2);
- M.r('namiot',18,75.4).r('namiot',33,75.2,{f:1}).r('namiot',18.4,80.6,{s:.92}).r('stos',25.8,77.4,{ogien:2}).r('choragiew',22.4,74).r('choragiew',29.6,74,{f:1}).r('skrzynia',30.4,79.6).r('stojak',21.8,78.6).r('czerep',23.4,69.8).r('czerep',28.2,69.8,{f:1}).r('beczka',35,79.8);
+ M.r('namiot',18,75.4).r('namiot',33,75.2,{f:1}).r('namiot',18.4,80.6,{s:.92}).r('stos',25.8,77.4,{ogien:2}).r('choragiew',22.4,74).r('choragiew',29.6,74,{f:1}).r('stojak',21.8,78.6).r('czerep',23.4,69.8).r('czerep',28.2,69.8,{f:1});
  // --- staw
- M.r('lodz_wrak',86.6,64.6,{f:1}).r('kosz_polan',79.7,62.4).r('ceber',80.2,63.6).r('glazy',93.2,66.4).r('glaz',75,73.4);
+ M.r('lodz_wrak',86.6,64.6,{f:1}).r('glazy',93.2,66.4);
  // --- plac przy bramie poludniowej: tu zaczyna sie noc
- M.kosz(48,80.4).kosz(55.2,80.4,1);M.r('beczka',57.4,78.6).r('siano',62.4,76.4).r('zwloki',58.6,72.6);
- M.plot([6,82.6,48.2,82.6],[54.8,82.6,97,82.6],[57,74,66,74],[66,74,66,79]);M.brama(51.5,82.6,6.4);
- M.plot([38,29.8,38,34.4],[31,34.4,38,34.4],[21,30,21,34.6],[10.6,34.6,21,34.6],[57,30.2,66,30.2],[66,30.2,66,33.8],[38.6,63.4,40.4,63.4],[57.2,52.8,57.2,53.6]);
+ M.kosz(48,80.4).kosz(55.2,80.4,1);
+ M.plot([6,82.6,48.2,82.6],[54.8,82.6,97,82.6]); /* domy: przy kazdym zagroda albo ogrod, dalej juz tylko trawa */M.zagroda(19.8,36.4,3.8,5.8,{ziarno:1}).zagroda(55.2,55.4,3.4,5.8,{ziarno:2}).zagroda(37.8,54.6,3.6,6.6,{co:'wybieg',ziarno:3}).zagroda(58.6,72.4,11,8,{co:'sad',wej:'w',drzewa:['brzoza_naga','dab_spalony'],ziarno:4});M.r('drewno',23.2,21);M.brama(51.5,82.6,6.4);
  // cztery groby spalonych na krancach osady
  M.kamien(0,'nagrobek',12.6,28.6).kamien(1,'nagrobek',91.2,29.2).kamien(2,'nagrobek',11.8,66.4).kamien(3,'nagrobek',73,79.6);
  M.kociolek(32.5,30.4).kociolek(86,58.4);
@@ -4625,7 +4636,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  M.las({ziarno:92511,gat:GAT,krok:[2.55,2.35],blok:0,gdzie:(x,z)=>{if(!OSADA_BRZEG(x,z)||droga(x)&&z>78||Math.abs(z-47.8)<3.2&&(x<12||x>92))return 0;return z>84?.5:.86}});
  // pojedyncze drzewa w srodku: przy plotach i za domami, nigdy na ulicy ani przed frontem
  M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)?.62:0});
- M.ziele({ziarno:92513,na:[42,46],gat:[['kepa',6],['wrzos',1,.75]],gestosc:.055,brzegi:.17,zakres:[2,6,102,88]});
+ M.ziele({ziarno:92513,na:[42,46],gat:[['kepa',6],['wrzos',1,.75]],gestosc:.085,brzegi:.22,zakres:[2,6,102,88]});
  M.ziele({ziarno:92514,na:[42],gat:[['glaz',2,.7],['pniak',1,.7]],gestosc:.006,brzegi:.004,zakres:[10,12,94,82]});
  {const R=rng(92515);for(let i=0;i<34;i++){const a=i/34*6.283,x=84+Math.cos(a)*(9.6+R()*.8),z=70.5+Math.sin(a)*(6+R()*.6);if(M.get(Math.floor(x),Math.floor(z))===42&&R()<.7)M.r('trzcina',x,z,{s:.8+R()*.4,f:R()<.5})}}
  M.start0(51.5,78.6);M.region=()=>'village';
@@ -4667,26 +4678,26 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
  for(const [x,z] of [[14.5,17.5],[24.5,17.5],[41.5,17.5],[50.5,17.5]])M.filar(x,z,{h:3.4,r:.34});
  M.r('filar_zwalony',36.6,49.4);
  // --- krypta przodkow: sarkofagi w dwoch rzedach, posagi krolow przy wejsciach
- for(const x of [10.5,14.5,19.5,24.5,28.5])M.r('sarkofag',x,13.6,{f:x>19});for(const x of [10.5,19.5,28.5])M.r('sarkofag',x,20.4,{f:x>19});
- M.r('posag',19.5,29.4,{f:1}).r('posag',12.6,29.4).r('posag',42.6,29.4).r('posag',49.6,29.4,{f:1}).r('posag',7.8,34).r('posag',7.8,46.4).r('posag',55,33.4,{f:1}).r('posag',55,47.4,{f:1});
+ for(const x of [10.5,14.5,19.5,24.5,28.5])M.r('sarkofag',x,13.6,{f:x>19});
+ M.r('posag',19.5,29.4,{f:1}).r('posag',12.6,29.4).r('posag',42.6,29.4).r('posag',49.6,29.4,{f:1});
  // --- zbrojownia
- for(const x of [38,41.4,45.4,49])M.r('kilofy',x,12.8,{f:x>44});for(const x of [37.4,54.4])M.r('stojak',x,15.6,{f:x>44});M.r('skrzynia',52.2,12.9).r('skrzynia',53.6,13.2,{f:1}).r('sztandar_klanu',43.4,12.4).r('sztandar_klanu',51,12.4,{f:1}).r('lancuchy',37.6,21).r('wozek',53.4,21.6,{f:1}).r('kosci',45.6,18.6);
- for(const x of [16,30,37,51])M.r('sztandar_klanu',x,28.9,{f:x>32});for(const x of [9.6,23,30])M.r('kilofy',x,50.2,{f:x>20});M.r('kosci',22.4,45.8).r('kosci',50.6,34.8,{f:1}).r('lancuchy',52.4,50.2);
+ for(const x of [39.4,47.6])M.r('kilofy',x,12.8,{f:x>44});for(const x of [37.4,54.4])M.r('stojak',x,15.6,{f:x>44});M.r('skrzynia',52.2,12.9).r('sztandar_klanu',43.4,12.4).r('sztandar_klanu',51,12.4,{f:1});
+ for(const x of [16,30,37,51])M.r('sztandar_klanu',x,28.9,{f:x>32});M.r('kosci',22.4,45.8);
  for(const [x,z] of [[16,34.6],[16,44.6],[30,34.6],[30,44.6],[44,34.6],[44,44.6],[55,37],[55,42.9]])M.kosz(x,z,++i%2);for(const [x,z] of [[17,14],[22,20.8],[47.4,14.4],[40,21]])M.kosz(x,z,++i%2);
  // --- domy w jaskini: kamien po dach, lupek
  const kam={tynk:'mur',tc:0xc4beb8,podm:'granit',pc:0xb8b4b4,dach:'lupek',dc:0xa8a6a6};
  M.dom({typ:'kamienica',x:18,z:56,w:6,d:7,swiatlo:.7,s:kam});M.dom({typ:'kantor',x:26,z:56,w:8,d:7,swiatlo:.6,szyld:'mlot',s:Object.assign({bezWiezy:1},kam)});M.dom({typ:'kamienica',x:36,z:56,w:6,d:7,swiatlo:.3,s:kam});M.dom({typ:'chata',x:50,z:57,w:6,d:6,swiatlo:.5,s:Object.assign({r:.9},kam)});
  M.dom({typ:'kamienica',x:8,z:70,w:6,d:7,swiatlo:.4,s:kam});M.dom({typ:'szopa',x:17,z:70,w:7,d:6,swiatlo:0,s:Object.assign({sciana:'bale'},kam)});M.dom({typ:'kamienica',x:37,z:69,w:6,d:8,swiatlo:.6,s:kam});M.dom({typ:'chata',x:46,z:70,w:7,d:6,swiatlo:.2,s:Object.assign({r:.9},kam)});
- M.latarnia(17,64.4).latarnia(34.8,63.6,1).latarnia(43.2,68.6).latarnia(26,77.6,1).latarnia(53.8,74.8,1);M.r('studnia',29,72.8).r('lawka_prosta',25.6,63.8).r('beczka',25.2,64.8,{kol:0}).r('beczka',48.8,63.9).r('skrzynia',44.6,76.6).r('wozek',26.8,68.6).r('kosz_polan',24.8,76.4).r('ceber',30.8,72.9).r('kosci',38.6,79.8).r('zwloki',21,79.6).r('glazy',55,70).r('glaz',9.4,62.4).r('glazy',30.4,82).r('wozek',47.4,81.4,{f:1});
+ M.latarnia(17,64.4).latarnia(34.8,63.6,1).latarnia(43.2,68.6).latarnia(26,77.6,1).latarnia(53.8,74.8,1);M.r('studnia',29,72.8).r('lawka_prosta',25.6,63.8).r('glazy',55,70).r('glazy',30.4,82);
  // --- kuznia: piece przy scianie, w srodku wrota na powierzchnie
- M.r('piec',72.5,13.4).r('piec',94,13.4,{f:1}).r('miechy',76.4,13.8).r('miechy',90,13.8,{f:1}).r('sztandar_klanu',79,13.2).r('sztandar_klanu',87.4,13.2,{f:1}).r('sztandar_klanu',67,13.2).r('sztandar_klanu',99.4,13.2,{f:1});M.wrota(83,12);
- for(const [x,z] of [[73,20.6],[92,20.6],[73,51.4],[92,51.4],[76.5,34.6],[90,34.6]])M.r('kowadlo',x,z,{f:x>83});M.r('kilofy',99.2,22.6).r('kilofy',99.2,33.4).r('kilofy',67,46.4).r('wozek',98.8,28.2,{f:1}).r('wozek',98.6,40,{f:1}).r('lancuchy',67,18.8).r('lancuchy',67,61.6).r('kosci',78,39.8).r('kosci',89,60.2,{f:1}).r('drewno',67.2,24.4).r('ceber',74.8,21.4).r('stojak',67.2,34.2);
+ M.r('piec',72.5,13.4).r('piec',94,13.4,{f:1}).r('miechy',76.4,13.8).r('miechy',90,13.8,{f:1}).r('sztandar_klanu',79,13.2).r('sztandar_klanu',87.4,13.2,{f:1});M.wrota(83,12);
+ for(const [x,z] of [[73,20.6],[92,20.6],[73,51.4],[92,51.4]])M.r('kowadlo',x,z,{f:x>83});M.r('kilofy',99.2,33.4).r('wozek',98.8,28.2,{f:1});
  for(const [x,z] of [[69.5,17.6],[96.6,17.6],[79.6,33.8],[86.6,33.8],[79.6,45.6],[86.6,45.6],[69,41],[97.4,46.6],[72,61.4],[94.4,61.4]])M.kosz(x,z,++i%2);
  for(const [x,z] of [[69.4,29.4],[96.6,30.6],[96.8,49],[68.6,57.8],[98.6,19.4]])M.r('beczki',x,z,{prop:{osobno:1}});
  for(const w of [[95.8,74.6],[93.2,83.6]])M.r('beczki',...w,{prop:{osobno:1}});for(const p of M.PROPS)if(p.k==='beczki')p.k='black_powder';
  // --- kopalnia: tory, stemple, wozki, zyly
  M.tory([89.5,63.4,89.5,78.4],[67,78.8,99,78.8]);M.brama(89.5,66.2,6.2).brama(89.5,70.4,6.2);
- M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('kilofy',82,72.4).r('beczki',97.6,82.2,{f:1}).r('kosci',84.6,83.4).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('drewno',86.2,75.4).r('filar_zwalony',78.4,84.4).r('zwloki',91.8,75.4);
+ M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('filar_zwalony',78.4,84.4);
  for(const [x,z] of [[78.6,75.4],[95.4,81.4],[69.2,75.8]])M.kosz(x,z);
  // cztery runiczne latarnie i ogniska mocy
  M.kamien(0,'runa',29.6,20.6).kamien(1,'runa',99,25.6).kamien(2,'runa',9.2,79.2).kamien(3,'runa',98.6,62.6);
@@ -4743,19 +4754,20 @@ function genPort925(){const M=mapaNowa(45),NPC=Object.fromEntries(PORT_LUDZIE.ma
  M.dom({typ:'szopa',x:8,z:29,w:9,d:8,swiatlo:0,s:{sciana:'deski',dach:'gont_ciemny'}});M.dom({typ:'szopa',x:20,z:30,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont'}});M.dom({typ:'chata',x:8,z:51,w:8,d:6,swiatlo:.5,s:{dach:'gont_ciemny'}});M.dom({typ:'kamienica',x:21,z:49,w:6,d:8,swiatlo:.6,s:st(0xa8a094,'lupek')});
  M.dom({typ:'szopa',x:76,z:29,w:9,d:8,swiatlo:0,s:{sciana:'deski',dach:'gont'}});M.dom({typ:'kamienica',x:76,z:49,w:6,d:8,swiatlo:.5,s:st(0xb89a8a,'dachowka_ciemna')});M.dom({typ:'szopa',x:86,z:51,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});
  // --- przeprawa: kolowroty, zurawie, polery
- M.r('kolowrot',18.5,18.2).r('kolowrot',85.5,18.2,{f:1}).r('dzwig',27.4,28.4).r('dzwig',74.8,28.2,{f:1}).r('wiecierz',15.8,22.6).r('siec',20.8,23.4).r('beczka_ryby',82.9,23.2).r('siec',87.8,22.4,{f:1}).r('pacholek',49.6,22.6).r('pacholek',55.4,22.6,{f:1}).r('ladunek',46.2,5.4).r('worki',59.4,5.2,{f:1});
- for(const [x,z] of [[6,27.4],[30.4,32],[36.7,26],[67.3,26],[73.6,33],[98,30],[30.4,60],[36.7,58],[67.3,58],[73.6,60]])M.r('pale_lina',x,z,{f:x>50,kol:[[0,0]]});
+ M.r('kolowrot',18.5,18.2).r('kolowrot',85.5,18.2,{f:1}).r('dzwig',27.4,28.4).r('dzwig',74.8,28.2,{f:1}).r('siec',20.8,23.4).r('siec',87.8,22.4,{f:1}).r('pacholek',49.6,22.6).r('pacholek',55.4,22.6,{f:1}).r('ladunek',46.2,5.4).r('worki',59.4,5.2,{f:1});
+ for(const [x,z] of [[30.4,32],[36.7,26],[67.3,26],[73.6,33],[36.7,58],[67.3,58]])M.r('pale_lina',x,z,{f:x>50,kol:[[0,0]]});
  // --- zachod: sol
- for(const [x,z,f] of [[9.6,41.4],[12.6,41],[15.8,41.4,1],[9.8,47.4,1],[13.2,47.8],[27.8,38.6]])M.r('worki',x,z,{f:!!f});M.r('ladunek',18.6,38.8).r('beczka',6.4,38.4).r('beczka',29,46.6).r('kotwica',7,48.8).r('ladunek',17.8,56.6,{f:1}).r('kosz_polan',17.4,52.6).r('wiecierz',28.9,56.4).r('lawka_prosta',12,58.8).r('kufer_stary',29,64.6);
+ for(const [x,z,f] of [[9.6,41.4],[12.6,41],[27.8,38.6]])M.r('worki',x,z,{f:!!f});M.r('lawka_prosta',12,58.8);
  // --- srodek: blokada Zakonu na placu
- M.r('choragiew',48.6,38.6).r('choragiew',56.6,38.6,{f:1}).r('szubienica',62.4,41.4).r('zwloki',63.4,46.6).r('woz',42.4,46.6).r('dyby',61,57.9).r('kruk',66,46.4,{f:1}).r('skrzynia',48.6,30).r('ladunek',65.4,33.6).r('ladunek',57,30.4,{f:1,kol:0}).r('beczka',46.3,56).r('lawka_prosta',41,58.2).r('beczka_ryby',48.2,51.4).r('studnia',47.4,61.6).r('worki',65.8,54.6);
- M.plan.rek=M.plan.rek.filter(r=>!(r[0]==='ladunek'&&r[1]===57));
+ M.r('choragiew',48.6,38.6).r('choragiew',56.6,38.6,{f:1}).r('szubienica',62.4,41.4).r('lawka_prosta',41,58.2).r('studnia',47.4,61.6);
+ M.rect(17,51,21,57,42);M.zagroda(17,51.4,3.5,5.4,{ziarno:5});
  // --- wschod: rybacy
- M.r('lodz_stara',92,38.8).r('wrak',96.6,45.2,{f:1}).r('siec',89.4,37.4).r('wiecierz',88,39.2,{f:1}).r('deski_stare',94,42.6).r('beczka_ryby',86.4,46.4).r('kufer_stary',96,33.4,{f:1}).r('ladunek',90.8,31.4).r('kotwica',84.2,58.6,{f:1}).r('kosz_polan',95.4,57.4).r('beczka',74.8,56.6).r('pale_stare',90.6,48.4).r('trzcina',98.4,38).r('trzcina',97.8,48.6,{f:1});
+ M.r('lodz_stara',92,38.8).r('wrak',96.6,45.2,{f:1}).r('siec',89.4,37.4).r('pale_stare',90.6,48.4).r('trzcina',98.4,38).r('trzcina',97.8,48.6,{f:1});
  // --- nabrzeze pod skarpa: wozy, stragan, blokada
- M.r('wiata',17,66.6).r('ladunek',12.4,66.2).r('worki',21.8,66.4,{f:1}).r('woz',33.4,76.2).r('kon',28.4,77.4,{f:1}).r('siano',12,77.6).r('beczka',8.4,74.2).r('kolo',38.4,78).r('ladunek',63.4,75.6,{f:1}).r('worki',67.8,76.4).r('wrak',88.6,77).r('zwloki',76.4,72.6).r('zwloki',41,72.8).r('choragiew',46.6,76.4).r('choragiew',57.4,76.4,{f:1}).r('kruk',84,64.8).r('czerep',47.8,66.8).r('czerep',56.6,66.8,{f:1}).r('kotwica',95,73.4,{f:1}).r('glazy',6.6,80.8).r('glaz',71.4,80.6);
- for(const [x,z,f] of [[48.6,26.6],[56.4,26.6,1],[18.8,40.2],[59,47.2,1],[46.6,72.6],[57.6,72.6,1],[87.6,41.4,1],[25,59.4],[80,59.6,1]])M.kosz(x,z,f);
+ M.r('wiata',17,66.6).r('worki',21.8,66.4,{f:1}).r('woz',33.4,76.2).r('kon',28.4,77.4,{f:1}).r('ladunek',63.4,75.6,{f:1}).r('choragiew',46.6,76.4).r('choragiew',57.4,76.4,{f:1}).r('czerep',47.8,66.8).r('czerep',56.6,66.8,{f:1}).r('glazy',6.6,80.8).r('glaz',71.4,80.6);
+ for(const [x,z,f] of [[48.6,26.6],[56.4,26.6,1],[18.8,40.2],[46.6,72.6],[57.6,72.6,1],[87.6,41.4,1],[25,59.4],[80,59.6,1]])M.kosz(x,z,f);
  for(const [x,z,f] of [[29.6,41],[37.4,41,1],[66.6,41],[74.4,41,1],[16,25.4],[88,25.4,1],[23.4,67.2],[36.8,66.6],[67.4,66.6,1],[81,67.2],[93.4,67.2,1],[49.4,20],[55.6,14,1]])M.latarnia(x,z,f);
+ M.ziele({ziarno:661,na:[42],gat:[['kepa',5],['wrzos',2,.8],['paproc',1.5]],gestosc:.16,brzegi:.3});M.ziele({ziarno:662,na:[40],gat:[['kepa',5,.8],['wrzos',1,.7]],gestosc:.012,brzegi:.05,zakres:[5,24,99,82]});{const R=rng(663);for(let z=34;z<52;z++)for(let x=87;x<100;x++)if(M.get(x,z)===42&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.get(x+a,z+b)===45)&&R()<.55)M.r('trzcina',x+.2+R()*.6,z+.3+R()*.5,{s:.8+R()*.4,f:R()<.5})}
  M.brama(52,81,5.6);
  M.kociolek(25.4,42).kociolek(80.4,42);
  M.start0(52,78.6);M.region=()=>'port';M.idle=[52,44,13,8];
@@ -4804,24 +4816,25 @@ function genZlotogrod925(){const M=mapaNowa(21);
  M.dom({typ:'szopa',x:72,z:48,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});M.dom({typ:'chata',x:84,z:48,w:8,d:6,swiatlo:.5,s:ch({dach:'gont'})});M.dom({typ:'kamienica',x:59,z:62,w:6,d:7,swiatlo:.3,s:st(0xa09a90,{dach:'lupek'})});M.dom({typ:'chata',x:70,z:64,w:9,d:6,swiatlo:.4,s:ch()});M.dom({typ:'szopa',x:85,z:63,w:8,d:7,swiatlo:0,s:{sciana:'deski',dach:'gont'}});M.dom({typ:'chata',x:62,z:77,w:8,d:6,swiatlo:.3,s:ch({dach:'gont_mech'})});M.dom({typ:'szopa',x:87,z:77,w:8,d:6,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});
  // --- plac
  M.r('fontanna_krol',52,34);for(const [x,z,f] of [[42,28],[62,28,1],[42,40],[62,40,1]])M.r('swiety',x,z,{f:!!f});
- M.r('choragiew_krol',46.4,23.8).r('choragiew_krol',57.6,23.8,{f:1}).r('nedzarze',44,24.6).r('nedzarze',60.4,24.4,{f:1}).r('nedzarze',47.4,26.6,{s:.85}).r('dzwon',36.4,24.4).r('kareta',66.6,31.2,{f:1}).r('wozek_reczny',37,34.6);
+ M.r('choragiew_krol',46.4,23.8).r('choragiew_krol',57.6,23.8,{f:1}).r('nedzarze',44,24.6).r('nedzarze',60.4,24.4,{f:1}).r('kareta',66.6,31.2,{f:1});
  for(const [x,z] of [[38,21.6],[38,31],[38,45],[47.4,47],[47.4,56],[47.4,66.4],[47.4,78]]){M.r('latarnia_zl',x,z,{f:1,sw:[0xffb060,1,6,2.3]});M.r('latarnia_zl',104-x,z,{sw:[0xffb060,1,6,2.3]})}
- for(const z of [51.6,61.4,72.4,84])for(const x of [47.6,56.4])M.kosz(x,z,x>50);for(const x of [47.6,56.4])M.kosz(x,23.4,x>50);
+ for(const z of [51.6,72.4])for(const x of [47.6,56.4])M.kosz(x,z,x>50);for(const x of [47.6,56.4])M.kosz(x,23.4,x>50);
  // --- dzielnica rodow
- M.kamien(0,'misa',19.6,20.2);for(const [x,z,k] of [[8,24.4,'jarzab'],[12.4,23.6,'glog'],[17.4,24.8,'jarzab'],[24,23.6,'glog'],[29.4,24.4,'jarzab']])M.r(k,x,z,{s:.86});
- M.plot([6,21.8,10.6,21.8],[14.4,21.8,20,21.8],[6,26.3,20,26.3]);M.r('kareta',9.6,39.4).r('kareta',26.6,18.2,{f:1}).r('klatka',33.4,38.8).r('nedzarze',21.4,40.2).r('beczka',5.4,37.4).r('choragiew_krol',5.6,18).r('donica_beczulka',11.6,17).r('donica_beczulka',15.4,17,{f:1}).r('lawka_prosta',27,37.6).r('czerep',33.6,45).r('czerep',70.6,45.4,{f:1}).r('kruk',5.4,45).r('zwloki',14.4,44);
+ M.kamien(0,'misa',19.6,20.2);for(const [x,z,k] of [[8,24.4,'jarzab'],[12.4,23.6,'glog'],[17.4,24.8,'jarzab'],[24,23.6,'glog'],[29.4,24.4,'jarzab'],[23,45,'jarzab'],[9,45.6,'glog'],[36,8.4,'jarzab']])M.r(k,x,z,{s:.86});
+ M.plot([6,21.8,10.6,21.8],[14.4,21.8,20,21.8],[6,26.3,20,26.3]);M.r('kareta',9.6,39.4).r('donica_beczulka',11.6,17).r('donica_beczulka',15.4,17,{f:1}).r('lawka_prosta',27,37.6);
  for(const [x,z,f] of [[22.6,17.6],[4.9,27.6],[14,37.4],[23,37.4,1]])M.latarnia(x,z,f);
  // --- klasztor ognia
  M.r('stos',85.6,31,{ogien:2});M.kamien(1,'misa',78.4,25.6);for(const z of [16,22,28,34])for(const x of [76.4,95.6])M.filar(x,z,{h:z===22&&x>90||z===34&&x<80?0:3.6,zlamany:z===22&&x>90||z===34&&x<80});
- M.r('choragiew',79.6,20.6).r('choragiew',92.4,20.6,{f:1}).r('czerep',80.6,43.2).r('czerep',89.6,43.2,{f:1}).r('czerep',71.2,25.8).r('czerep',71.2,34.6).r('nagrobek',93.4,26).r('nagrobek',93.4,36.6).r('nagrobek',78.2,37.6).r('drewno',89.6,33.4).r('drewno',81.4,34,{f:1}).r('kolo',91.6,29).r('zwloki',88.4,36.4).r('zwloki',80.2,29.4).r('stos',94,13.4).r('stos',77.8,13.4);
+ M.r('choragiew',79.6,20.6).r('choragiew',92.4,20.6,{f:1}).r('czerep',80.6,43.2).r('czerep',89.6,43.2,{f:1}).r('drewno',89.6,33.4);
  for(const [x,z,f] of [[80.8,22.4],[91.4,22.4,1],[83.4,38.6],[86.8,38.6,1]])M.kosz(x,z,f);
  // --- biedota: zachod
- M.kamien(2,'misa',37.4,71.2);M.r('siano',5.8,58.4).r('beczka',16.4,56.4).r('beczka',26.4,57.4).r('stos',43.4,56.4,{ogien:1}).r('nedzarze',42.4,53).r('nedzarze',14.4,73).r('klatka',25.8,73.2).r('wozek_reczny',43.6,71).r('kolo',14.2,62.4).r('kon',36.4,62.6).r('kruk',5.2,75.4).r('stos',20,75.8,{ogien:1}).r('nedzarze',27.4,85.2,{f:1}).r('beczka',18.4,79.4).r('siano',42,85.4).r('dyby',44.6,63.6).r('kosz_polan',15.6,53).r('ceber',26,71).r('pniak_siekiera',5.6,85);
+ M.kamien(2,'misa',37.4,71.2);M.r('stos',43.4,56.4,{ogien:1}).r('nedzarze',42.4,53).r('nedzarze',14.4,73).r('wozek_reczny',43.6,71).r('stos',20,75.8,{ogien:1}).r('siano',42,85.4);
  // --- biedota: wschod
- M.kamien(3,'misa',84.6,74);M.r('szubienica',65.4,53.6).r('zwloki',68,56.4).r('kruk',60.4,52.8).r('beczka',82,56.2).r('stos',95.4,60.4,{ogien:1}).r('nedzarze',89.6,57.2).r('nedzarze',68.4,60.4,{f:1}).r('wozek_reczny',83,67.2,{f:1}).r('klatka',58.6,72.6).r('stos',72.4,75.8,{ogien:1}).r('siano',97.4,83).r('kon',74.2,84.8,{f:1}).r('beczka',85.4,82.4).r('kolo',98,65.4).r('nedzarze',94.6,85).r('kosz_polan',93.6,53).r('ceber',80.6,69.4).r('dyby',60.6,85);
+ M.kamien(3,'misa',84.6,74);M.r('szubienica',65.4,53.6).r('zwloki',68,56.4).r('stos',95.4,60.4,{ogien:1}).r('nedzarze',89.6,57.2).r('nedzarze',68.4,60.4,{f:1}).r('stos',72.4,75.8,{ogien:1}).r('siano',97.4,83);
  for(const [x,z,f] of [[17,57.8],[41.4,59],[26,76.2],[12.6,76],[70,58],[86.4,61.2],[70.6,76.4,1],[92,76]])M.latarnia(x,z,f);
- for(const [x,z] of [[36.4,68.8],[43.8,64.6],[9,72.6],[21.6,80.8],[40.2,82],[66.8,73],[78.4,58.8],[92.6,74.6],[76,78.4],[34.8,40.6]])M.r('zarodnia',x,z,{prop:{k:'rot_bloom'}});
- M.ziele({ziarno:71,na:[42],gat:[['kepa',5],['paproc',1.4],['glazy',.7,.8]],gestosc:.05,brzegi:.14});M.ziele({ziarno:72,na:[57],gat:[['kepa',4],['paproc',2]],gestosc:.3,brzegi:.4});
+ for(const [x,z] of [[36.4,68.8],[43.8,64.6],[9,72.6],[26.6,79.6],[40.2,82],[66.8,73],[78.4,58.8],[92.6,74.6],[76,78.4],[34.8,40.6]])M.r('zarodnia',x,z,{prop:{k:'rot_bloom'}});
+ M.ziele({ziarno:71,na:[42],gat:[['kepa',5],['paproc',1.4],['wrzos',1.2,.8]],gestosc:.085,brzegi:.2});M.ziele({ziarno:73,na:[41,50],gat:[['kepa',5,.75]],gestosc:.006,brzegi:.03});M.ziele({ziarno:72,na:[57],gat:[['kepa',4],['paproc',2]],gestosc:.3,brzegi:.4});
+ M.zagroda(17.2,78,4.8,6,{co:'wybieg',wej:'e',ziarno:6}).zagroda(93.4,47.8,5.6,5.6,{wej:'s',ziarno:7}).zagroda(70.6,77.4,4,6,{ziarno:8});
  M.brama(52,86.4,6.4);M.kociolek(60.4,45.4).kociolek(24.6,61.2);
  M.start0(52,82.6);M.region=ZL_REGION;M.idle=[52,45,15,10];M.gates=[[52*TS,23*TS],[13.5*TS,17*TS]];
  M.npc('izolda',EN?'Countess Isolda of Vermar':'Hrabina Izolda z Vermarów',18,17.4,IZOLDA_LINES).npc('ottokar',EN?"Count Ottokar, King's Treasurer":'Hrabia Ottokar, skarbnik korony',29.2,17.6,OTTOKAR_LINES).npc('aurel',EN?'Young Aurel of House Halder':'Młody Aurel z rodu Halderów',20.4,37.6,AUREL_LINES).npc('heri',EN?'Heri of the Royal Guard':'Heri, wojak z gwardii królewskiej',34.4,52.4,HERI_LINES).npc('seweryna',EN?'Seweryna, the Mourning Seamstress':'Seweryna, Krawcowa Żałobna',13.6,58.2,SEWERYNA_LINES).npc('chojrak',CHOJRAK_NM(),58.2,80.6);
@@ -4832,10 +4845,146 @@ function genZlotogrod925(){const M=mapaNowa(21);
 ATM[3]={amb:0x9298a4,ai:1.3,hs:0xacb0bc,hg:0x3e3834,hi:.78,fog:0x20202a,fd:.0082,clear:0x100c0e,mi:.4,mc:0xd2cad0,cold:0xe4e6f2,warm:0xffeed8};
 DEPTH_CH[3]=[.95,.95,1.35,1.25,1,1.1,0x221c1a];GRADE[3]=[[.96,.98,1.05],[1.05,1.01,.94],1.02,1.07];ART_LIGHT[3]=[0xfff0dc,1.06,9.5];GRID[3]=[104,91];
 function buildZlotogrod925(I){const cj=OSADA_TX.tp_ciosy_jasne[0],mm={m:kitMat('ciosy_jasne',0xbab6ac),c:kitMat('ciosy'),pil:7,blanki:1},kl={m:kitMat('ciosy_jasne',0x96928c),c:kitMat('ciosy',0x8e867c),pil:6},bl={img:I.kt_bloto,u:3.2,kol:0x7a2028,jas:1.5};
- mapaBuduj(I,{mur:0xc4bcae,filar:{m:kitMat('ciosy_jasne',0xa89a88),c:kitMat('ciosy')},sciany:{skala:{k:'kt_skala',u:4.6,kol:0x7e7672},styl:(x,z)=>x>=70&&z>=9&&z<44?kl:mm,wysoko:4.2},
+ mapaBuduj(I,{mur:0xc4bcae,filar:{m:kitMat('ciosy_jasne',0xa89a88),c:kitMat('ciosy')},sciany:{skala:{k:'kt_skala',u:4.6,kol:0x7e7672,gladka:1},styl:(x,z)=>x>=70&&z>=9&&z<44?kl:mm,wysoko:4.2},
   podloze:{domyslny:41,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,50:{img:cj,u:3.6,kol:0xa6a6a8},51:{img:I.kt_bruk,u:3.8,kol:0xf0e2c8,jas:1.12},41:{img:I.kt_bruk,u:3.8,kol:0xb8b0a4},42:{img:I.kt_ziemia,u:4.6,kol:0xa8988a},54:bl,56:{img:I.kt_popiol,u:4.6,kol:0xb8a498,jas:1.1},57:{img:I.kt_trawa,u:4.4,kol:0x8a8468},dno:{img:I.kt_ziemia,u:4,kol:0x9c9a90}},
    nakladki:[{kafle:[42],img:I.kt_ziemia,u:4.6,kol:0xa8988a,zasieg:1.1,na:[41,51]},{kafle:[41],img:I.kt_bruk,u:3.8,kol:0xb8b0a4,zasieg:.6,na:[42,57]},{kafle:[56],img:I.kt_popiol,u:4.6,kol:0xb8a498,zasieg:1.2,na:[41]},Object.assign({kafle:[54],zasieg:.9,na:[42,41,50]},bl),{kafle:[41],img:I.kt_ziemia,u:4.6,kol:0x9a8c7e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.24,.36,n))*.8}]}})}
 MAPY[3]={gen:genZlotogrod925,buduj:buildZlotogrod925};
+// ===== ROZDZIAL V: CZARNOBOR (925): dolina ulozona od nowa z zestawu
+/* Od poludnia: oboz uciekinierow za palisada, laki i rzeka z kladka, pole kurhanow z kamiennym kregiem na wschodzie, dalej na zachodzie bagno z grobla i chata
+   na palach, na wschodzie gesty bor ze Swietym Debem, na polnocy Lysa Gora z kregiem ognisk. Jedna droga laczy oboz z gora, boczne sciezki prowadza do kregu, debu i chaty.
+   Kafle: 60 bor, 61 droga, 62 laka, 63 pole kamieni, 64 brod (wolniej), 65 bagno (wolniej), 66 grobla, 67 udeptana ziemia, 43 deski. */
+const CZB=(x,z)=>x<6.5+(kitSzum(z*.21,3)-.5)*4||x>97.5+(kitSzum(z*.19,8)-.5)*4||z<5.5+(kitSzum(x*.23,5)-.5)*3||z>87.5+(kitSzum(x*.2,11)-.5)*1.6,
+ CZ_RZEKA=x=>61.4+2.2*Math.sin(x*.105+.8)+1.1*Math.sin(x*.041),CZ_OBOZ=(x,z)=>x>33&&x<71.5&&z>69,
+ CZ_REGION=(x,z)=>CZ_OBOZ(x,z)?'camp':z>=56?'meadows':z>=40?'stones':z<18&&x>31&&x<74?'hill':x<46?'marsh':'forest',CZ_DRZEWA=new Set('swierk jarzab glog brzoza_naga drzewo_bagno1 drzewo_bagno2 drzewo_bagno3 dab_spalony'.split(' '));
+function genCzarnobor925(){const M=mapaNowa(60);
+ M.rect(0,55,MW,MH,62);M.rect(0,40,MW,55,63);M.kolo(8,58,14,4,62,.5);M.kolo(56,56,16,3,62,.5);M.kolo(90,42,14,4,60,.5);M.kolo(16,41,12,3,60,.5);
+ M.kolo(52,10.5,21,8.6,63,.2);M.kolo(52,10.6,9.6,4.8,67,.15);
+ // rzeka: cala do przejscia w brod, ale spowalnia; droga idzie kladka
+ for(let x=0;x<MW;x++){const c=CZ_RZEKA(x+.5);for(let z=Math.floor(c-2.1);z<=c+1.7;z++)M.set(x,z,64)}
+ // bagno: rozlewiska z krzywym brzegiem
+ for(const [x,z,a,b] of [[13,13,6,3.6],[26,13.4,5.4,3],[11,28.6,5,4.4],[24.4,31.4,6.4,3.4],[36.6,33.4,4.2,2.6],[37.6,20,3.4,2.1],[18,36.6,3.2,1.8]])M.kolo(x,z,a,b,65,.5,[60]);
+ M.rect(35,71,70,87,67);M.rect(0,87,MW,MH,60);
+ // drogi
+ M.droga([[52,88],[52,69],[50.6,65],[50.4,58],[47.6,53],[50.6,45],[55.4,38.6],[53.4,31],[50.4,24],[52,17]],3.4,61);
+ M.droga([[53,34.6],[64,33.4],[74,30.6],[83,30.6]],2.8,61);M.droga([[49,49.4],[62,48.4],[74,49.4]],2.8,61);
+ M.droga([[51,26.4],[42,26],[33,22.6],[24,21.6],[16.4,21.4]],3,66);
+ M.kolo(83,28.4,7.4,4.4,67,.25);M.kolo(80.6,49.4,8.4,5.6,63,.2);M.kolo(80.6,49.6,4.6,2.8,66,.2);M.kolo(15.4,21.4,4.4,2.6,66,.25);
+ M.most(48,58,53,65,43,1);for(let z=58;z<65;z++){M.kol(47,z);M.kol(53,z)}
+ // --- oboz uciekinierow
+ M.palisada([35,70.4,48.6,70.4],[55.4,70.4,70,70.4],[35,70.4,35,87],[70,70.4,70,87]);M.brama(52,70.4,6);
+ M.r('krag_ognia',52,78.2,{s:1.15,ogien:2,kol:[[0,0],[-1,0]]});M.r('lawa_stara',48,78.8).r('lawa_stara',56.2,79,{f:1}).kosz(48.2,72.4).kosz(55.8,72.4,1);
+ M.r('woz_plotno',41,75.4).r('woz_plotno',64.6,84,{f:1}).r('szalas',45.4,75).r('szalas',38.6,80.6,{f:1}).r('szalas',60,75.2,{f:1}).r('namiot',66.4,75.6,{f:1}).r('drewutnia',45.6,84.4).r('skory',57.8,84.8).r('pniak_siekiera',47.4,82.2);
+ M.r('mogila',66,87).r('mogila',68.2,85.8,{f:1});
+ for(const [x,z,f] of [[65.6,79.4],[67.2,80.2,1],[68.4,79]])M.r('ul',x,z,{f:!!f});M.latarnia(44,72.4).latarnia(60,72.4,1);
+ M.r('pal_czaszki',48,68.8,{s:.95}).r('pal_czaszki',56,68.8,{f:1,s:.95});
+ // --- laki i rzeka
+ M.r('szubienica_las',57.6,57.2).r('strach',28.6,67.4).r('owczarnia',80,69.4).r('lodz_wrak',26,60.6).r('kapliczka_las',45.6,66.6).r('drogowskaz',47,49.4);
+ M.zagroda(75.6,71.4,12.4,6.6,{co:'wybieg',wej:'w',ziarno:9});
+ // --- pole kurhanow i kamienny krag
+ M.barrows=[];for(const [x,z,f] of [[12.6,46.4],[23.6,44.2,1],[33.4,50.4],[37.8,43.2,1],[62,42.6],[66.6,54.6,1],[92.6,47.4],[25,53.6]]){M.kolo(x,z-.4,3,1.7,66,.3,[63,62,60]);M.r('kurhan',x,z,{f:!!f,s:.96});M.barrows.push({x:x*TS,y:z*TS+14})}
+ [[80.6,44.6,'kamien_runiczny'],[86.2,48,'menhir_runy'],[84.4,53.8,'kamien_runiczny'],[77,54,'menhir_runy'],[75,48,'kamien_runiczny']].forEach(([x,z,k],i)=>M.kamien(i,k,x,z,{s:1.25,f:i%2}));M.r('ofiara',80.6,50);
+ for(const [k,x,z,s,f] of [['kamien1',72,43.4,.9],['kamien3',89.6,44,.8],['kamien2',16.4,51.4,.85]])M.r(k,x,z,{s,f:!!f});
+ M.r('kosci_zwierz',19.6,48.6,{f:1});
+ // --- bagno: chata na palach na koncu grobli
+ M.r('chata_pale',14.6,19.8);M.r('ambona',22.6,18.4).r('lodz_wrak',10.6,24.2,{f:1}).r('kloda_mech',29,27.2).r('pomost_stary',19.4,15.6).r('leze',9.4,35.2);
+ M.latarnia(18.8,20.2).latarnia(27.4,20.2,1);
+ M.wisps=[[12,12.4],[16,14.4],[25,12.6],[28.6,14.4],[10.4,28],[13,31],[23,31],[27.4,32.4],[37,33.4]].map(([x,z])=>({x,z}));
+ // --- Lysa Gora: krag ognisk i bozek
+ for(const [x,z] of [[45.2,8.6],[45.4,13],[50,14.6],[55.4,14.4],[59,12.6],[58.8,8.4]])M.r('stos',x,z,{s:.72,ogien:1});
+ M.r('bozek',52,9.6,{s:1.75,kol:[[0,0],[-1,0]]}).r('kopiec_swiece',49.6,10.4).r('kopiec_swiece',54.6,10.4,{f:1}).r('pal_czaszki',47.6,17.2).r('pal_czaszki',56.4,17.2,{f:1}).r('kamien3',66.6,10.4,{s:.8});
+ // --- Swiety Dab
+ M.r('dab_swiety',83,25.8,{kol:[[-1,0],[0,0],[1,0],[0,-1]]}).r('ofiara',79.8,27.6).r('kopiec_swiece',86.4,27.4).r('kapliczka_las',89.4,29);
+ M.r('leze',93,14.6).r('kloda_mech',75,36.6);
+ M.kociolek(30.6,57.2).kociolek(72.4,57.3).kociolek(31.6,25.3);
+ // --- las: gesty brzeg doliny, bor na wschodzie, kepy na lakach, martwe drzewa na bagnie
+ M.zamknij((x,z)=>CZB(x,z));const BOR=[['swierk',7,1.25],['swierk',4,1],['jarzab',1.1,1],['brzoza_naga',1.2,1]],pole=(x,z)=>M.get(Math.floor(x),Math.floor(z));
+ M.las({ziarno:4001,gat:BOR,krok:[2.5,2.3],blok:0,z1:84,gdzie:(x,z)=>CZB(x,z)?.92:0});M.las({ziarno:4002,gat:[['glog',2,.8],['kikut',3,.9],['swierk',2,.72]],krok:[3.4,2.6],blok:0,z0:84,gdzie:(x,z)=>!CZB(x,z)||Math.abs(x-52)<4?0:x<34||x>71?.8:z>90?.5:.16});
+ M.las({ziarno:4003,gat:BOR,krok:[3.5,3.2],x0:60,x1:98,z0:6,z1:40,gdzie:(x,z)=>pole(x,z)===60&&M.wolne(x,z,1.5,[31,61,67,66])&&!CZB(x,z)&&Math.hypot((x-83)/9,(z-28)/7)>1&&!(z>30&&z<33&&x>76&&x<90)?.8:0});
+ M.las({ziarno:4004,gat:[['drzewo_bagno1',3],['drzewo_bagno2',3],['drzewo_bagno3',3],['brzoza_naga',2]],krok:[4.6,4.2],x0:7,x1:47,z0:7,z1:41,gdzie:(x,z)=>(pole(x,z)===60||pole(x,z)===65)&&M.wolne(x,z,1.6,[31,61,67,66])&&!CZB(x,z)?.66:0});
+ M.las({ziarno:4005,gat:[['swierk',3,1.05],['jarzab',3,.95],['brzoza_naga',2],['glog',2,.85]],krok:[4.8,4.4],x0:7,x1:97,z0:40,z1:86,gdzie:(x,z)=>[60,62,63].includes(pole(x,z))&&M.wolne(x,z,1.8,[31,61,64,43,66])&&!CZB(x,z)&&!CZ_OBOZ(x,z)&&Math.hypot((x-80.6)/10,(z-49.4)/8)>1&&!(z>66&&Math.abs(x-52)<8)?(pole(x,z)===62?.6:.24):0});
+ M.treeP=M.plan.rek.filter(([k,x,z])=>CZ_DRZEWA.has(k)&&!CZB(x,z)).map(([k,x,z])=>({x:x*TS,y:z*TS}));
+ // --- poszycie
+ M.ziele({ziarno:41,na:[60],gat:[['paproc',5],['kepa',3],['glaz',.7,.8],['pniak',.5,.8]],gestosc:.075,brzegi:.16,zakres:[2,3,102,89]});M.ziele({ziarno:42,na:[62],gat:[['kepa',6],['wrzos',2.4,.85],['paproc',.8]],gestosc:.09,brzegi:.16,zakres:[2,40,102,89]});
+ M.ziele({ziarno:44,na:[67],gat:[['kepa',5,.8],['kepa',2,.6]],gestosc:.035,brzegi:.2,zakres:[34,70,71,88]});M.ziele({ziarno:43,na:[63],gat:[['kepa',3],['wrzos',3,.8],['glaz',1.2,.7]],gestosc:.05,brzegi:.08,zakres:[2,3,102,56]});
+ {const R=rng(4401);for(let z=4;z<68;z++)for(let x=4;x<100;x++){const t=M.get(x,z);if((t===65||t===64)&&R()<(t===65?.26:.1)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>[60,62,63].includes(M.get(x+a,z+b))))M.r('trzcina',x+.2+R()*.6,z+.3+R()*.6,{s:.75+R()*.45,f:R()<.5,kol:0})}}
+ M.start0(52,82.6);M.region=CZ_REGION;M.idle=[52,62,14,8];
+ M.npc('wierz',EN?'Wierzchoslava, the Whisperer':'Wierzchosława, szeptucha',49.4,80.6,WIERZ_LINES).npc('bartosz',EN?'Bart the Scout':'Bartosz Tropiciel',46.4,56.2,BARTOSZ_LINES).npc('wolch',EN?'Volch, Pagan Priest':'Żerca Wołch',83.4,30.6,WOLCH_LINES)
+  .npc('dobromir',EN?'Dobromir, Keeper of Empty Hives':'Dobromir, Pszczelarz Pustych Uli',64,81.2,DOBROMIR_LINES).npc('chojrak',CHOJRAK_NM(),57.4,81.4).npc('boginka','',90.6,13.4,[],{lure:true,art:'boginka_lure'});
+ M.altar={col:0x7fd0ff,pc:'#7fd0ff',one:n=>EN?`The stone flares blue. Stones awakened: ${n} of 5.`:`Kamień rozbłyska błękitem. Obudzone kamienie: ${n} z 5.`,all:EN?'The circle closes. An old power heals your wounds and casts 30 coins from the earth.':'Krąg się zamyka. Stara moc leczy twoje rany i wyrzuca z ziemi 30 monet.'};
+ return M}
+// swiatlo: zmierzch w borze, zielonkawy ksiezyc, cieple ogniska obozu
+ATM[4]={amb:0x8c9c9a,ai:1.26,hs:0xa4bcb8,hg:0x3c4436,hi:.82,fog:0x1f2e2e,fd:.0066,clear:0x141f20,mi:.5,mc:0xc0dcdc,cold:0xdcf0ee,warm:0xffe6c4};
+DEPTH_CH[4]=[.95,.95,1.35,1.25,1,1.1,0x18211f];GRADE[4]=[[.94,1.01,1.0],[1.04,1.03,.95],1.05,1.08];ART_LIGHT[4]=[0xffe8c8,1.12,9.5];GRID[4]=[104,91];
+function buildCzarnobor(I){const kaf=t=>{const L=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const i=z*MW+x;if((W.map[i]===31?W.under[i]:W.map[i])===t)L.push([x,z])}return L},
+  las={img:I.kt_mech,u:4.6,kol:0xc8ccb4,jas:2.1},laka={img:I.kt_trawa,u:4.4,kol:0x929a78},glina={img:I.kt_ziemia,u:4.6,kol:0xa8a290},droga={img:I.kt_droga,u:4.4,kol:0xb4a898},torf={img:I.kt_grobla,u:4.2,kol:0xb8ac9c,jas:1.25};
+ mapaBuduj(I,{palisada:'sosna',obrzeze:{img:I.kt_mech,u:4.6,kol:0xc8ccb4,jas:1.9},
+  podloze:{domyslny:60,brzeg:[60,62,63],woda:[64,65],glebia:.26,typy:{60:las,61:droga,62:laka,63:glina,64:{img:I.kt_ziemia,u:4.6,kol:0x5c6660},65:{img:I.kt_bloto,u:4,kol:0x9aa48c,jas:1.3},66:torf,67:{img:I.kt_grobla,u:4.6,kol:0xb4aa94,jas:1.3},43:{img:I.kt_deski,u:2.7,kol:0xc4b6a6,jas:1.35,twarda:1,obrot:0},dno:{img:I.kt_ziemia,u:4,kol:0x7c7a68}},
+   nakladki:[Object.assign({kafle:[62],zasieg:1.5,na:[60,63,64]},laka),Object.assign({kafle:[60],zasieg:1.2,na:[63,65]},las),{kafle:[63],img:I.kt_skala,u:5,kol:0x8c8a86,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.3,.44,n))*.85},{kafle:[62],img:I.kt_ziemia,u:4.6,kol:0x9c9684,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.26,.38,n))*.8},{kafle:[60],img:I.kt_ziemia,u:4.6,kol:0x8a8874,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.54,.7,n)*.8},
+    Object.assign({kafle:[66],zasieg:1.1,na:[60,62,63]},torf),{kafle:[67],img:I.kt_grobla,u:4.6,kol:0xb4aa94,jas:1.3,zasieg:1.4,na:[60,62,63]},{kafle:[67],img:I.kt_trawa,u:4.4,kol:0x8c8c70,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.34,.47,n))*.9},{kafle:[67],img:I.kt_ziemia,u:4.6,kol:0xb8a890,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.54,.68,n)*.9},Object.assign({kafle:[61],zasieg:1,na:[60,62,63,66,67]},droga)]},
+  wiecej:()=>{waterHD(I.water_shallow||I.cc0_water,kaf(64),-.08,5.2,0x5a6a6a,false);waterHD(I.cc0_water,kaf(65),-.081,5.6,0x5a6a52,true);
+   for(const q of W.wisps)Object.assign(q,{col:0x7fffd0,base:.8,dist:3.5,y:.8,kind:'rune',ph:q.x}),W.LSRC.push(q);
+   W.LSRC.push({col:0xffb862,base:1.05,dist:6,x:83,y:.9,z:27,kind:'fire',ph:1},{col:0xa8e888,base:.8,dist:10,x:83,y:4.2,z:24.8,kind:'rune',ph:2})}})}
+MAPY[4]={gen:genCzarnobor925,buduj:buildCzarnobor};
+// ===== ROZDZIAL VI: CYTADELA WIERZYCIELI (925): twierdza ulozona od nowa z zestawu
+/* Os: brama, dziedziniec, sala sadu z czerwonym chodnikiem, sala tronowa. Zachod: kancelaria, nad nia lochy. Wschod: skarbiec, nad nim krypta relikwii.
+   Kazda sala ma co najmniej dwa wyjscia, wiec wszedzie da sie krazyc. Meble stoja przy scianach, srodki sal sa puste; ksiazek na posadzce nie ma (decyzja autora).
+   Kafle: 70 dziedziniec, 71 czarny marmur, 72 kancelaria, 73 chodnik, 74 skarbiec, 75 lochy i droga przez dziedziniec, 76 sala tronowa, 77 atrament, 21 mur. */
+const CYT_REGION=(x,z)=>z>=68?'dziedziniec':z>=35?(x<32?'kancelaria':x>=72?'skarbiec':'sala'):x>=36&&x<68?'tron':'krypta';
+function genCytadela925(){const M=mapaNowa(21);
+ M.rect(6,70,98,87,70);M.rect(50,70,54,87,75);M.rect(34,40,70,66,71);M.rect(6,36,30,66,72);M.rect(74,36,98,66,74);M.rect(6,8,34,30,75);M.rect(70,8,98,30,75);M.rect(38,6,66,34,76);
+ // przejscia
+ M.rect(47,66,57,70,71);M.rect(15,66,21,70,72);M.rect(83,66,89,70,74);M.rect(47,34,57,40,71);M.rect(15,30,21,36,75);M.rect(83,30,89,36,75);
+ for(const z of [44,57]){M.rect(30,z,34,z+5,71);M.rect(70,z,74,z+5,71)}M.rect(34,18,38,24,75);M.rect(66,18,70,24,75);
+ // chodniki i plamy atramentu
+ M.rect(49,12,55,68,73);M.rect(16,41,20,63,73);for(const [x,z,a,b] of [[25,45,2.4,1.5],[10,59,1.8,1.2],[28.4,24.6,2.4,1.4],[90,20,2.2,1.4]])M.kolo(x,z,a,b,77,.35,[72,75]);
+ // cele w lochach: niskie scianki
+ M.rect(13,8,14,14,21);M.rect(22,8,23,14,21);
+ // --- dziedziniec
+ M.brama(52,86.6,6.4);
+ for(const [x,z,f] of [[44.6,72.2],[59.4,72.2,1]])M.r('posag_b',x,z,{s:1.35,f:!!f});
+ for(const [x,z,f] of [[46,70.9],[58,70.9,1],[14,70.9],[22,70.9,1],[82,70.9],[90,70.9,1],[47.4,85],[56.6,85,1]])M.kosz(x,z,f);
+ for(const [x,f] of [[38,0],[66,1]])M.r('choragiew',x,71.3,{f});
+ M.r('szubienica',29,77.6).r('dyby',34.4,82.4).r('klatka_c',19.4,75);
+ M.r('woz_plotno',92,80.6).r('studnia',76,77.6);
+ for(const [x,z,f] of [[30,72.4],[74,72.4,1],[44,80.6],[60,80.6,1]])M.latarnia(x,z,f);
+ // --- sala sadu
+ const F=(x,z,o={})=>M.filar(x,z,o);for(const z of [45.5,51.5,57.5,63.5])for(const x of [42.5,61.5])F(x,z,{h:4.4,r:.46});
+ M.r('waga',44.4,42,{s:1.5}).r('waga',59.6,42,{s:1.5,f:1}).r('posag_b',38.4,41.6,{s:1.1}).r('posag_b',65.6,41.6,{s:1.1,f:1});
+ for(const z of [47.4,51,60.6])M.r('lawa_c',36.8,z,{kol:[[-1,0],[0,0]]}).r('lawa_c',67.2,z,{f:1,kol:[[-1,0],[0,0]]});for(const [x,z] of [[46.4,48.6],[57.6,48.6],[46.4,60.6],[57.6,60.6]])M.r('kandelabr',x,z,{sw:[0xffc070,.9,5,1.5]});
+ for(const x of [35.4,68.6])M.kosz(x,55.4,x>50);
+ // --- kancelaria
+ for(const [x,k] of [[7.6,'regal'],[9.9,'regal_zwoje'],[12.2,'regal'],[23.6,'regal_zwoje'],[25.9,'regal'],[28.2,'regal_zwoje']])M.r(k,x,37.3);
+ for(const z of [43.4,52])M.r('biurko',8.6,z).r('kandelabr',11,z-.4,{s:.9,sw:[0xffc070,.7,4,1.3]});M.r('biurko',27,56.4,{f:1});M.r('kandelabr',24.6,55.8,{s:.9,sw:[0xffc070,.7,4,1.3]}).r('pulpit',24.4,38.8);
+ // --- skarbiec
+ for(const x of [77.4,81])M.r('skarbiec',x,37.4);for(const x of [91.4,95])M.r('skarbiec',x,37.4,{f:1});
+ for(const [x,z,f] of [[76,43],[96,42.6,1],[76.2,63.8],[95.6,63.4,1]])M.r('kufer_zloto',x,z,{f:!!f});for(const [x,z,f] of [[78.2,43.6],[94,43.6,1],[78.6,64.4]])M.r('zloto_kopiec',x,z,{f:!!f});
+ for(const [x,z] of [[80.6,44.6],[91.4,44.6],[80.6,58],[91.4,58]])M.r('slup_klodka',x,z);M.r('waga',86,49.4,{s:1.25}).r('zbroja',84,38).r('zbroja',88.2,38,{f:1});
+ for(const [x,z] of [[79,40],[93,40],[84,51],[88,51]])M.r('kandelabr',x,z,{sw:[0xffc870,.9,5,1.5]});
+ // --- lochy
+ M.r('loze',9,10).r('kajdany',11.4,9.6,{f:1}).r('loze',16.6,10).r('kajdany',19.6,9.6).r('kajdany',28,9.6).r('klatka_c',31.4,11,{f:1}).r('klatka_c',8,18.4).r('dyby',26.4,20.6);
+ for(const [x,z,f] of [[13.5,16.4],[22.5,16.4,1],[32.6,16.4],[10,24.6],[27.4,26.6,1]])M.kosz(x,z,f);
+ // --- krypta relikwii
+ for(const [x,z,f] of [[74.6,12],[79.6,12],[92.4,12,1],[96,16.4,1],[74.4,27],[95.2,27,1]])M.r('sarkofag',x,z,{f:!!f});for(const [x,z,f] of [[84.2,10.2],[87.8,10.2,1]])M.r('relikwiarz_c',x,z,{f:!!f});for(const [x,z,f] of [[82,9.4],[90,9.4,1]])M.r('posag_a',x,z,{f:!!f,kol:[[0,0]]});
+ for(const [x,z] of [[82,13],[90,13],[78,26],[92,26.4]])M.r('kandelabr',x,z,{sw:[0xffc070,.85,4.6,1.4]});
+ // --- sala tronowa
+ for(const z of [13.5,20.5,27.5])for(const x of [43.5,60.5])F(x,z,{h:4.6,r:.48});
+ M.r('tron',52,9.8,{s:1.75,kol:[[-2,0],[-1,0],[0,0],[1,0],[-1,-1],[0,-1]]}).r('posag_b',46.2,9,{s:1.35}).r('posag_b',57.8,9,{s:1.35,f:1}).r('choragiew',41,8.2).r('choragiew',63,8.2,{f:1}).r('zloto_kopiec',55.8,9.6).r('zloto_kopiec',48,10,{f:1});
+ for(const z of [14,21,28])M.r('kandelabr',47.4,z,{sw:[0xffb870,.9,5,1.5]}).r('kandelabr',56.6,z,{f:1,sw:[0xffb870,.9,5,1.5]});for(const [x,z,f] of [[39.4,14],[64.6,14,1],[39.4,30.6],[64.6,30.6,1]])M.kosz(x,z,f);
+ // zaniedbany dziedziniec: trawa przy murach, dwa nagie drzewa
+ M.r('brzoza_naga',9.6,76).r('brzoza_naga',95,84,{f:1});M.ziele({ziarno:91,na:[70],gat:[['kepa',5,.8],['wrzos',1.4,.7]],gestosc:.012,brzegi:.3,zakres:[6,70,98,87]});
+ M.kociolek(82,82.3).kociolek(25.4,49.4).kociolek(86,24.4);
+ M.start0(52,82.6);M.region=CYT_REGION;M.idle=[52,76,22,6];
+ M.npc('skryba',EN?'Condemned Scribe':'Skazany Skryba',18,12.4,SKRYBA_LINES).npc('straznik',EN?'The Guard Who Fled':'Strażnik, który uciekł',38,76.4,STRAZNIK_LINES).npc('pieczetnik',EN?'The Senior Bookkeeper':'Starszy Księgowy',11.6,48.8,PIECZETNIK_LINES).npc('lucjan',EN?'Lucjan, the Eraser':'Lucjan, Wymazywacz',25.6,39.8,LUCJAN_LINES).npc('chojrak',CHOJRAK_NM(),57.6,80);
+ return M}
+// swiatlo: zimny kamien, cieple swiece, fiolet przy tronie
+ATM[5]={amb:0x9a99a8,ai:1.28,hs:0xa8aabe,hg:0x3c3236,hi:.76,fog:0x17161e,fd:.0078,clear:0x0b0a0f,mi:.34,mc:0xc6c8de,cold:0xe2e4f4,warm:0xffe4c8};
+DEPTH_CH[5]=[.95,.95,1.35,1.25,1,1.1,0x1b1a21];GRADE[5]=[[.97,.98,1.04],[1.07,1.01,.93],1.03,1.09];ART_LIGHT[5]=[0xffecd4,1.12,9.5];GRID[5]=[104,91];
+function buildCytadela925(I){const bordo=KIT_KOL('bordo',0x5c1a22),wew={m:kitMatI('wl_c5_mur',3.4,0xb4b2ba),c:kitMat('ciosy',0x9c98a0),pas:bordo,pil:6},zew={m:kitMatI('wl_c5_mur',3.4,0xc4c2c8),c:kitMat('ciosy',0xb0acb2),pil:7,blanki:1},loch={m:kitMatI('cc0_c5_loch',3.2,0x9c9a9e),c:kitMat('ciosy',0x86828a)};
+ mapaBuduj(I,{mur:0xb0acb2,filar:{m:kitMat('granit',0x9a98a2),c:kitMat('ciosy',0xb0acb4),pas:bordo},sciany:{skala:{k:'cc0_c5_loch',u:5.2,kol:0x8e8c94,gladka:1},styl:(x,z)=>z>=70?zew:x<34&&z<30||x>=70&&z<30?loch:wew,wysoko:4.6},
+  podloze:{domyslny:70,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,70:{img:I.cc0_c5_dziedziniec,u:4.8,kol:0xb8b8c0},71:{img:I.cc0_c5_marmur,u:5,kol:0xd8d4dc,jas:1.5},72:{img:I.cc0_c5_archiwum,u:4,kol:0xb4b0b4},73:{img:I.cc0_c5_dywan,u:4,kol:0xf0d8d4,jas:1.35,twarda:1},74:{img:I.cc0_c5_skarbiec,u:4,kol:0xf0e0cc,jas:1.45,twarda:1},75:{img:I.cc0_c5_loch,u:4.6,kol:0xa8a6ac},76:{img:I.cc0_c5_pieczec,u:4,kol:0xf0e4e8,jas:1.6,twarda:1},77:{img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4}},
+   nakladki:[{kafle:[77],img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4,zasieg:.8,na:[72,75]},{kafle:[70],img:I.kt_ziemia,u:4.6,kol:0x8c867e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.26,.4,n))*.62},{kafle:[75],img:I.kt_ziemia,u:4.6,kol:0x5c5854,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.56,.72,n)*.55}]},
+  wiecej:()=>{W.LSRC.push({col:0x9a6aff,base:1.4,dist:9,x:52,y:1.6,z:11.4,kind:'rune',ph:1},{col:0xffcf70,base:1.1,dist:10,x:86,y:1.8,z:50.6,kind:'fire',ph:2})}})}
+MAPY[5]={gen:genCytadela925,buduj:buildCytadela925};
 // lights: many sources per chapter, only the 10 closest to the camera feed a fixed pool of point lights
 const LPOOL=[];for(let i=0;i<10;i++){const l=new THREE.PointLight(0xffffff,0,8,2);scene.add(l);LPOOL.push(l)}
 const plLight=new THREE.PointLight(0xffd2a0,2.1,13,2);plLight.castShadow=true;plLight.shadow.mapSize.set(1024,1024);plLight.shadow.camera.near=.2;plLight.shadow.camera.far=16;plLight.shadow.bias=-.002;plLight.shadow.radius=2;scene.add(plLight);
@@ -8395,7 +8544,7 @@ function nb3dLayer(y,order,frag,blend){const g=new THREE.PlaneGeometry(70,56);g.
 const NB3D_FOG=[nb3dLayer(.32,5,'vec2 p=vW.xz*.11+vec2(uT*.045,uT*.016);float n=fbm(p);gl_FragColor=vec4(uC,smoothstep(.34,.8,n)*uA*edge);'),
  nb3dLayer(.85,5,'vec2 p=vW.xz*.07+vec2(-uT*.03,uT*.021);float n=fbm(p+3.7);gl_FragColor=vec4(uC,smoothstep(.48,.9,n)*uA*.75*edge);')];
 const NB3D_CLOUD=nb3dLayer(.042,1,'vec2 p=vW.xz*.035+vec2(uT*.012,uT*.006);float n=fbm(p);gl_FragColor=vec4(.01,.012,.02,smoothstep(.4,.7,n)*uA*edge);');
-const NB3D_FOGK={1:.4,2:.14,3:.24,4:.5,5:.2,6:.4,9:.26},NB3D_CLOUDK={1:.55,3:.4,4:.58,6:.55};
+const NB3D_FOGK={1:.4,2:.14,3:.24,4:.34,5:.2,6:.4,9:.26},NB3D_CLOUDK={1:.55,3:.4,4:.58,6:.55};
 // --- odbicia swiatel: smuga od zrodla w strone kamery, drga jak fala; tylko na mapach z deszczem (mokra ziemia) i nad woda portu
 const NB3D_REFL=(()=>{const g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);g.rotateX(Math.PI/2);
  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uT:{value:0},uI:{value:.5}},
@@ -14861,16 +15010,16 @@ const AZYL_PLAN={
   // gospoda, kantor, kaplica
   ['donica_drewniana',38.7,46.9,{}],['stol',35.4,46.9,{kol:[[-1,0],[0,0]]}],['zydel',36.8,47.4,{}],['zydel',34.1,47.3,{f:1}],['donica_beczulka',43.1,46.8,{kol:[[0,0]]}],
   ['donica_kamienna',49.0,46.2,{kol:[[0,0]]}],['donica_kamienna',54.0,46.2,{f:1,kol:[[0,0]]}],['kosz_ogniowy',47.1,46.6,{kol:[[0,0]],ogien:1}],['kosz_ogniowy',55.9,46.6,{f:1,kol:[[0,0]],ogien:1}],
-  ['donica_drewniana',62.6,46.7,{}],['donica_drewniana',68.4,46.7,{f:1}],['lawka_oparcie',70.9,46.4,{f:1,kol:[[-1,0],[0,0]]}],
+  ['lawka_oparcie',70.9,46.4,{f:1,kol:[[-1,0],[0,0]]}],
   // nabrzeze i pomost
-  ['skrzynia',41.9,35.4,{kol:[[0,0]]}],['skrzynia',43.1,34.7,{f:1,s:.9,kol:[[0,0]]}],['ceber',44.3,35.5,{}],['wiata',63.6,35.6,{f:1,kol:[[-2,0],[1,0]]}],['kosz_polan',46.4,35.2,{kol:[[0,0]]}],
+  ['skrzynia',41.9,35.4,{kol:[[0,0]]}],['wiata',63.6,35.6,{f:1,kol:[[-2,0],[1,0]]}],
   // kuznia i plac cwiczen
-  ['pniak_siekiera',71.4,50.4,{kol:[[0,0]]}],['drewno',78.9,48.6,{kol:[[0,0]]}],['stojak',72.4,52.8,{kol:[[0,0]]}],['stojak',77.4,52.8,{f:1,kol:[[0,0]]}],['ceber',78.8,50.4,{}],
+  ['pniak_siekiera',71.4,50.4,{kol:[[0,0]]}],['stojak',72.4,52.8,{kol:[[0,0]]}],['stojak',77.4,52.8,{f:1,kol:[[0,0]]}],
   // brama i trakt
   ['drogowskaz',47.4,69.9,{}],['kapliczka',56.2,69.8,{f:1}],['glazy',43.8,69.6,{kol:[[0,0]]}],
   // boki
-  ['drewno',28.2,49.4,{kol:[[0,0]]}],['ul',26.3,52.4,{kol:[[0,0]]}],['ul',27.8,53.3,{f:1,kol:[[0,0]]}],['ul',25.4,54.1,{kol:[[0,0]]}],['bozek',79.6,58.2,{f:1,kol:[[0,0]]}],['glaz',33.4,61.4,{kol:[[0,0]]}],['glaz',74.2,62.2,{f:1,kol:[[0,0]]}],['glazy',26.8,36.2,{kol:[[0,0]]}],['glazy',81.4,37.2,{f:1,kol:[[0,0]]}]],
- mur:[[24,67.6,48.6,67.6],[54.4,67.6,82,67.6]],brama:[51.5,67.6,5],plot:[[70,54.2,80,54.2],[70,49.5,70,54.2],[80,49.5,80,54.2]],plotBrama:[]};
+  ['drewno',28.2,49.4,{kol:[[0,0]]}],['ul',26.3,52.4,{kol:[[0,0]]}],['ul',27.8,53.3,{f:1,kol:[[0,0]]}],['ul',25.4,54.1,{kol:[[0,0]]}],['glaz',74.2,62.2,{f:1,kol:[[0,0]]}],['glazy',26.8,36.2,{kol:[[0,0]]}],['glazy',81.4,37.2,{f:1,kol:[[0,0]]}]],
+ mur:[[24,67.6,48.6,67.6],[54.4,67.6,82,67.6]],brama:[51.5,67.6,5],/* pasieka z wrzosem i plac cwiczen */plot:[[24.2,50.8,30.4,50.8],[24.2,50.8,24.2,56.6],[24.2,56.6,30.4,56.6],[30.4,50.8,30.4,52.2],[30.4,55.2,30.4,56.6],[70,54.2,80,54.2],[70,49.5,70,54.2],[80,49.5,80,54.2]],plotBrama:[]};
 const azylBrzeg=x=>{const d=Math.abs(x-52.5),k=kitGlad(17,33,d);return 31-15*k+(d>14.5?(kitSzum(x*.42,3.1)-.5)*2.4*Math.min(1,(d-14.5)/3):0)};
 function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array(MW*MH),PROPS=[],P=AZYL_PLAN,set=(x,z,t)=>{if(x>=0&&z>=0&&x<MW&&z<MH)map[z*MW+x]=t},get=(x,z)=>map[z*MW+x];
  const rect=(x0,z0,x1,z1,t)=>{for(let z=z0;z<z1;z++)for(let x=x0;x<x1;x++)set(x,z,t)},[ox,oz]=P.srodek;
@@ -14901,6 +15050,7 @@ function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array
  const zi=[];for(let z=36;z<73;z+=1)for(let x=22;x<86;x+=1){const r=R(),r2=R(),r3=R(),f=R()<.5;if(get(x,z)!==42)continue;const n=kitFbm(x*.8,z*.8,4),brz=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>[40,41,48].includes(get(x+a,z+b))),p=(brz?.3:.1)+(n>.56?.2:0);if(r>p)continue;
   zi.push([r3<.38?'kepa':r3<.68?'wrzos':'paproc',x+.2+r2*.6,z+.3+r*2,.75+R()*.35,f])}
  for(let x=22;x<84;x+=1.7){const b=azylBrzeg(x);if(Math.abs(x-52.5)>16.5&&R()<.7)zi.push(['trzcina',x+R(),b+.25+R()*.5,.8+R()*.3,R()<.5])}
+ for(let z=51.9;z<56.3;z+=.95)for(let x=25;x<30;x+=.9)if(!P.rekwizyty.some(r=>r[0]==='ul'&&Math.hypot(r[1]-x,r[2]-z)<.9)&&R()<.8)zi.push(['wrzos',x+(R()-.5)*.3,z+(R()-.5)*.2,.6+R()*.2,R()<.5]);
  return{map,under,PROPS,clearways:new Set(),roofs:[],start:{x:51.5*TS,y:57*TS},shrines:[],region:()=>'azyl',idle:[],drz,zi,
   npcs:[{id:'chojrak',art:'chojrak',name:EN?'Chojrak, Lapsed Paladin':'Chojrak, paladyn bez Zakonu',x:58.9*TS,y:23.4*TS,lines:[]},
    {id:'marga',art:'marga',name:EN?'Marga':'Marga',x:44.4*TS,y:47.9*TS,lines:[]},

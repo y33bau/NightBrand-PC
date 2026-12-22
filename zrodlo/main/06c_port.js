@@ -27,19 +27,20 @@ function genPort925(){const M=mapaNowa(45),NPC=Object.fromEntries(PORT_LUDZIE.ma
  M.dom({typ:'szopa',x:8,z:29,w:9,d:8,swiatlo:0,s:{sciana:'deski',dach:'gont_ciemny'}});M.dom({typ:'szopa',x:20,z:30,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont'}});M.dom({typ:'chata',x:8,z:51,w:8,d:6,swiatlo:.5,s:{dach:'gont_ciemny'}});M.dom({typ:'kamienica',x:21,z:49,w:6,d:8,swiatlo:.6,s:st(0xa8a094,'lupek')});
  M.dom({typ:'szopa',x:76,z:29,w:9,d:8,swiatlo:0,s:{sciana:'deski',dach:'gont'}});M.dom({typ:'kamienica',x:76,z:49,w:6,d:8,swiatlo:.5,s:st(0xb89a8a,'dachowka_ciemna')});M.dom({typ:'szopa',x:86,z:51,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});
  // --- przeprawa: kolowroty, zurawie, polery
- M.r('kolowrot',18.5,18.2).r('kolowrot',85.5,18.2,{f:1}).r('dzwig',27.4,28.4).r('dzwig',74.8,28.2,{f:1}).r('wiecierz',15.8,22.6).r('siec',20.8,23.4).r('beczka_ryby',82.9,23.2).r('siec',87.8,22.4,{f:1}).r('pacholek',49.6,22.6).r('pacholek',55.4,22.6,{f:1}).r('ladunek',46.2,5.4).r('worki',59.4,5.2,{f:1});
- for(const [x,z] of [[6,27.4],[30.4,32],[36.7,26],[67.3,26],[73.6,33],[98,30],[30.4,60],[36.7,58],[67.3,58],[73.6,60]])M.r('pale_lina',x,z,{f:x>50,kol:[[0,0]]});
+ M.r('kolowrot',18.5,18.2).r('kolowrot',85.5,18.2,{f:1}).r('dzwig',27.4,28.4).r('dzwig',74.8,28.2,{f:1}).r('siec',20.8,23.4).r('siec',87.8,22.4,{f:1}).r('pacholek',49.6,22.6).r('pacholek',55.4,22.6,{f:1}).r('ladunek',46.2,5.4).r('worki',59.4,5.2,{f:1});
+ for(const [x,z] of [[30.4,32],[36.7,26],[67.3,26],[73.6,33],[36.7,58],[67.3,58]])M.r('pale_lina',x,z,{f:x>50,kol:[[0,0]]});
  // --- zachod: sol
- for(const [x,z,f] of [[9.6,41.4],[12.6,41],[15.8,41.4,1],[9.8,47.4,1],[13.2,47.8],[27.8,38.6]])M.r('worki',x,z,{f:!!f});M.r('ladunek',18.6,38.8).r('beczka',6.4,38.4).r('beczka',29,46.6).r('kotwica',7,48.8).r('ladunek',17.8,56.6,{f:1}).r('kosz_polan',17.4,52.6).r('wiecierz',28.9,56.4).r('lawka_prosta',12,58.8).r('kufer_stary',29,64.6);
+ for(const [x,z,f] of [[9.6,41.4],[12.6,41],[27.8,38.6]])M.r('worki',x,z,{f:!!f});M.r('lawka_prosta',12,58.8);
  // --- srodek: blokada Zakonu na placu
- M.r('choragiew',48.6,38.6).r('choragiew',56.6,38.6,{f:1}).r('szubienica',62.4,41.4).r('zwloki',63.4,46.6).r('woz',42.4,46.6).r('dyby',61,57.9).r('kruk',66,46.4,{f:1}).r('skrzynia',48.6,30).r('ladunek',65.4,33.6).r('ladunek',57,30.4,{f:1,kol:0}).r('beczka',46.3,56).r('lawka_prosta',41,58.2).r('beczka_ryby',48.2,51.4).r('studnia',47.4,61.6).r('worki',65.8,54.6);
- M.plan.rek=M.plan.rek.filter(r=>!(r[0]==='ladunek'&&r[1]===57));
+ M.r('choragiew',48.6,38.6).r('choragiew',56.6,38.6,{f:1}).r('szubienica',62.4,41.4).r('lawka_prosta',41,58.2).r('studnia',47.4,61.6);
+ M.rect(17,51,21,57,42);M.zagroda(17,51.4,3.5,5.4,{ziarno:5});
  // --- wschod: rybacy
- M.r('lodz_stara',92,38.8).r('wrak',96.6,45.2,{f:1}).r('siec',89.4,37.4).r('wiecierz',88,39.2,{f:1}).r('deski_stare',94,42.6).r('beczka_ryby',86.4,46.4).r('kufer_stary',96,33.4,{f:1}).r('ladunek',90.8,31.4).r('kotwica',84.2,58.6,{f:1}).r('kosz_polan',95.4,57.4).r('beczka',74.8,56.6).r('pale_stare',90.6,48.4).r('trzcina',98.4,38).r('trzcina',97.8,48.6,{f:1});
+ M.r('lodz_stara',92,38.8).r('wrak',96.6,45.2,{f:1}).r('siec',89.4,37.4).r('pale_stare',90.6,48.4).r('trzcina',98.4,38).r('trzcina',97.8,48.6,{f:1});
  // --- nabrzeze pod skarpa: wozy, stragan, blokada
- M.r('wiata',17,66.6).r('ladunek',12.4,66.2).r('worki',21.8,66.4,{f:1}).r('woz',33.4,76.2).r('kon',28.4,77.4,{f:1}).r('siano',12,77.6).r('beczka',8.4,74.2).r('kolo',38.4,78).r('ladunek',63.4,75.6,{f:1}).r('worki',67.8,76.4).r('wrak',88.6,77).r('zwloki',76.4,72.6).r('zwloki',41,72.8).r('choragiew',46.6,76.4).r('choragiew',57.4,76.4,{f:1}).r('kruk',84,64.8).r('czerep',47.8,66.8).r('czerep',56.6,66.8,{f:1}).r('kotwica',95,73.4,{f:1}).r('glazy',6.6,80.8).r('glaz',71.4,80.6);
- for(const [x,z,f] of [[48.6,26.6],[56.4,26.6,1],[18.8,40.2],[59,47.2,1],[46.6,72.6],[57.6,72.6,1],[87.6,41.4,1],[25,59.4],[80,59.6,1]])M.kosz(x,z,f);
+ M.r('wiata',17,66.6).r('worki',21.8,66.4,{f:1}).r('woz',33.4,76.2).r('kon',28.4,77.4,{f:1}).r('ladunek',63.4,75.6,{f:1}).r('choragiew',46.6,76.4).r('choragiew',57.4,76.4,{f:1}).r('czerep',47.8,66.8).r('czerep',56.6,66.8,{f:1}).r('glazy',6.6,80.8).r('glaz',71.4,80.6);
+ for(const [x,z,f] of [[48.6,26.6],[56.4,26.6,1],[18.8,40.2],[46.6,72.6],[57.6,72.6,1],[87.6,41.4,1],[25,59.4],[80,59.6,1]])M.kosz(x,z,f);
  for(const [x,z,f] of [[29.6,41],[37.4,41,1],[66.6,41],[74.4,41,1],[16,25.4],[88,25.4,1],[23.4,67.2],[36.8,66.6],[67.4,66.6,1],[81,67.2],[93.4,67.2,1],[49.4,20],[55.6,14,1]])M.latarnia(x,z,f);
+ M.ziele({ziarno:661,na:[42],gat:[['kepa',5],['wrzos',2,.8],['paproc',1.5]],gestosc:.16,brzegi:.3});M.ziele({ziarno:662,na:[40],gat:[['kepa',5,.8],['wrzos',1,.7]],gestosc:.012,brzegi:.05,zakres:[5,24,99,82]});{const R=rng(663);for(let z=34;z<52;z++)for(let x=87;x<100;x++)if(M.get(x,z)===42&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M.get(x+a,z+b)===45)&&R()<.55)M.r('trzcina',x+.2+R()*.6,z+.3+R()*.5,{s:.8+R()*.4,f:R()<.5})}
  M.brama(52,81,5.6);
  M.kociolek(25.4,42).kociolek(80.4,42);
  M.start0(52,78.6);M.region=()=>'port';M.idle=[52,44,13,8];

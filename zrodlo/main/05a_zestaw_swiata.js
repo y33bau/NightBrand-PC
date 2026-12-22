@@ -312,24 +312,27 @@ function kitGlad(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(
 function kitOdl(X,Z,r,jest){let d=r+1;for(let z=Math.floor(Z)-r-1;z<=Z+r;z++)for(let x=Math.floor(X)-r-1;x<=X+r;x++){if(!jest(x,z))continue;const dx=Math.max(x-X,0,X-x-1),dz=Math.max(z-Z,0,Z-z-1),q=Math.hypot(dx,dz);if(q<d)d=q}return d}
 function kitSzum(x,y){const h=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=h(ix,iy),b=h(ix+1,iy),c=h(ix,iy+1),d=h(ix+1,iy+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
 const kitFbm=(x,y,s)=>.62*kitSzum(x*.3+s,y*.3)+.38*kitSzum(x*.85+s*3,y*.85+7);
-function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,sciany=[48],domyslny,zakres}){const map=W.map,NB4=4,[X0,Z0,X1,Z1]=zakres||[0,0,MW,MH],
+function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,glebia=.62,sciany=[48],domyslny,zakres}){const map=W.map,NB4=4,plytko=Array.isArray(woda),/* woda [kody] + mala glebia = brod: da sie przez niego przejsc */toWoda=t=>plytko?woda.includes(t):t===woda,[X0,Z0,X1,Z1]=zakres||[0,0,MW,MH],
  kaf=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return -1;let t=map[y*MW+x];if(t===31||t===27)t=W.under[y*MW+x]||domyslny;if(sciany.includes(t))t=W.under[y*MW+x]||domyslny;return t},
- mokro=(x,z)=>kaf(x,z)===woda,mur=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH&&sciany.includes(map[z*MW+x]),brz=new Set(brzeg),ladN=(x,z)=>brz.has(kaf(x,z)),tone=new THREE.Color();
+ mokro=(x,z)=>toWoda(kaf(x,z)),mur=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH&&sciany.includes(map[z*MW+x]),brz=new Set(brzeg),ladN=(x,z)=>brz.has(kaf(x,z)),tone=new THREE.Color();
  // odcien w punkcie: lagodna zmiennosc, wilgoc przy wodzie, cien pod sciana
  const ton=(X,Z,kol,blisko,jas)=>{const sh=.93+.05*Math.sin(X*.31+Z*.17)+.04*Math.cos(Z*.53-X*.12)+(kitSzum(X*.21+5,Z*.21)-.5)*.14,n=Math.sin(X*1.37+Z*.71)*.5+Math.cos(Z*1.13-X*.59)*.5;
   const wet=blisko&1?1-kitGlad(0,2.6,kitOdl(X,Z,3,mokro)+n*.45):0,wal=blisko&2?1-kitGlad(0,1.5,kitOdl(X,Z,2,mur)+n*.25):0;
   tone.setHex(kol).multiplyScalar(sh*(1-.34*wet)*(1-.4*wal)*(jas||1));tone.r*=1-.06*wet;tone.b*=1+.04*wet;return tone};
  const flagi=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let f=0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){if(mokro(x+a,y+b))f|=1;if(mur(x+a,y+b))f|=2;if(ladN(x+a,y+b)&&Math.abs(a)<=2&&Math.abs(b)<=2)f|=4}flagi[y*MW+x]=f}
  // wysokosc: przy naturalnym brzegu grunt schodzi pod lustro wody, wiec linia brzegu sama wychodzi nieregularna
- const wys=(X,Z)=>{const dW=kitOdl(X,Z,2,mokro),dL=kitOdl(X,Z,2,(x,z)=>!mokro(x,z)&&kaf(x,z)!==-1),d=(dW>0?dW:-dL)+(kitSzum(X*.9,Z*.9)-.5)*.9;return -.62*(1-kitGlad(-1.1,.62,d))};
+ // linia brzegu z usrednionej okolicy (promien 1.8 pola), wiec schodki siatki zamieniaja sie w lagodny luk
+ const PROB=[];for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)if(i*i+j*j<=17)PROB.push([i*.44,j*.44,1.25-Math.hypot(i,j)/4.6]);const PSUM=PROB.reduce((a,p)=>a+p[2],0);
+ const wys=(X,Z)=>{let s=0;for(const [a,b,w] of PROB)if(mokro(Math.floor(X+a),Math.floor(Z+b)))s+=w;const d=(.5-s/PSUM)*2.7+(kitSzum(X*.9,Z*.9)-.5)*.7;return -glebia*(1-kitGlad(-1.1,.62,d))};
+ W.kitBrzeg=(X,Z)=>{for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const x=Math.floor(X+a*.9),z=Math.floor(Z+b*.9),t=kaf(x,z);if(t!==-1&&!toWoda(t)&&!brz.has(t))return -9}return wys(X,Z)};/* przy pomoscie i nabrzezu woda dochodzi do krawedzi */
  const siatki=new Map(),dodaj=(klucz,f,x,y,n,h,alfa,jest)=>{let s=siatki.get(klucz);if(!s)siatki.set(klucz,s={f,pos:[],uv:[],col:[],idx:[]});const b=s.pos.length/3;
   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){let X=x+i/n,Z=y+j/n;/* nakladka zachodzi na wlasna nawierzchnie, zeby na styku nie bylo ciemnej kreski */if(jest){if(!i&&jest(x-1,y))X-=.06;if(i===n&&jest(x+1,y))X+=.06;if(!j&&jest(x,y-1))Z-=.06;if(j===n&&jest(x,y+1))Z+=.06}const c=ton(X,Z,f.kol,flagi[y*MW+x],f.jas);s.pos.push(X,h?h(X,Z)+(f.y||0):f.y||0,Z);s.uv.push((f.obrot?Z:X)/f.u,-(f.obrot?X:Z)/f.u);s.col.push(c.r,c.g,c.b);if(alfa)s.col.push(alfa(X,Z))}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i,c=a+n+1;if(alfa){const C=s.col,q=k=>C[k*4+3];if(q(a)+q(a+1)+q(c)+q(c+1)===0)continue}s.idx.push(a,c,c+1,a,c+1,a+1)}};
  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y),fl=flagi[y*MW+x],nat=(fl&1)&&(fl&4);
-  if(t===woda){if(nat)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
+  if(toWoda(t)){if(nat||plytko)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
   if(typy[t]===null)continue;const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
  nakladki.forEach((f,ni)=>{const S0=new Set(f.kafle),jest=(x,z)=>S0.has(kaf(x,z)),R=Math.ceil(f.zasieg)+2;f.y=.004+ni*.003;
-  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||t===woda||!typy[t]||typy[t].twarda)continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=brz.has(t)&&(flagi[y*MW+x]&5)===5;
+  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||toWoda(t)&&!(f.na&&f.na.includes(t)&&flagi[y*MW+x]&4)||!toWoda(t)&&(!typy[t]||typy[t].twarda))continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=(brz.has(t)||toWoda(t))&&(flagi[y*MW+x]&5)===5;
    dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))},self?null:jest)}});
  for(const [k,s] of siatki){const g=new THREE.BufferGeometry(),nak=k[0]==='n';g.setAttribute('position',new THREE.Float32BufferAttribute(s.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(s.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(s.col,nak?4:3));g.setIndex(s.idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,phong({map:kitTex(s.f.img,true),vertexColors:true,shininess:4,specular:0x07090a,...(nak?{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1-+k.slice(1),polygonOffsetUnits:-1-+k.slice(1)}:{})}));

@@ -20,26 +20,26 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
  for(const [x,z] of [[14.5,17.5],[24.5,17.5],[41.5,17.5],[50.5,17.5]])M.filar(x,z,{h:3.4,r:.34});
  M.r('filar_zwalony',36.6,49.4);
  // --- krypta przodkow: sarkofagi w dwoch rzedach, posagi krolow przy wejsciach
- for(const x of [10.5,14.5,19.5,24.5,28.5])M.r('sarkofag',x,13.6,{f:x>19});for(const x of [10.5,19.5,28.5])M.r('sarkofag',x,20.4,{f:x>19});
- M.r('posag',19.5,29.4,{f:1}).r('posag',12.6,29.4).r('posag',42.6,29.4).r('posag',49.6,29.4,{f:1}).r('posag',7.8,34).r('posag',7.8,46.4).r('posag',55,33.4,{f:1}).r('posag',55,47.4,{f:1});
+ for(const x of [10.5,14.5,19.5,24.5,28.5])M.r('sarkofag',x,13.6,{f:x>19});
+ M.r('posag',19.5,29.4,{f:1}).r('posag',12.6,29.4).r('posag',42.6,29.4).r('posag',49.6,29.4,{f:1});
  // --- zbrojownia
- for(const x of [38,41.4,45.4,49])M.r('kilofy',x,12.8,{f:x>44});for(const x of [37.4,54.4])M.r('stojak',x,15.6,{f:x>44});M.r('skrzynia',52.2,12.9).r('skrzynia',53.6,13.2,{f:1}).r('sztandar_klanu',43.4,12.4).r('sztandar_klanu',51,12.4,{f:1}).r('lancuchy',37.6,21).r('wozek',53.4,21.6,{f:1}).r('kosci',45.6,18.6);
- for(const x of [16,30,37,51])M.r('sztandar_klanu',x,28.9,{f:x>32});for(const x of [9.6,23,30])M.r('kilofy',x,50.2,{f:x>20});M.r('kosci',22.4,45.8).r('kosci',50.6,34.8,{f:1}).r('lancuchy',52.4,50.2);
+ for(const x of [39.4,47.6])M.r('kilofy',x,12.8,{f:x>44});for(const x of [37.4,54.4])M.r('stojak',x,15.6,{f:x>44});M.r('skrzynia',52.2,12.9).r('sztandar_klanu',43.4,12.4).r('sztandar_klanu',51,12.4,{f:1});
+ for(const x of [16,30,37,51])M.r('sztandar_klanu',x,28.9,{f:x>32});M.r('kosci',22.4,45.8);
  for(const [x,z] of [[16,34.6],[16,44.6],[30,34.6],[30,44.6],[44,34.6],[44,44.6],[55,37],[55,42.9]])M.kosz(x,z,++i%2);for(const [x,z] of [[17,14],[22,20.8],[47.4,14.4],[40,21]])M.kosz(x,z,++i%2);
  // --- domy w jaskini: kamien po dach, lupek
  const kam={tynk:'mur',tc:0xc4beb8,podm:'granit',pc:0xb8b4b4,dach:'lupek',dc:0xa8a6a6};
  M.dom({typ:'kamienica',x:18,z:56,w:6,d:7,swiatlo:.7,s:kam});M.dom({typ:'kantor',x:26,z:56,w:8,d:7,swiatlo:.6,szyld:'mlot',s:Object.assign({bezWiezy:1},kam)});M.dom({typ:'kamienica',x:36,z:56,w:6,d:7,swiatlo:.3,s:kam});M.dom({typ:'chata',x:50,z:57,w:6,d:6,swiatlo:.5,s:Object.assign({r:.9},kam)});
  M.dom({typ:'kamienica',x:8,z:70,w:6,d:7,swiatlo:.4,s:kam});M.dom({typ:'szopa',x:17,z:70,w:7,d:6,swiatlo:0,s:Object.assign({sciana:'bale'},kam)});M.dom({typ:'kamienica',x:37,z:69,w:6,d:8,swiatlo:.6,s:kam});M.dom({typ:'chata',x:46,z:70,w:7,d:6,swiatlo:.2,s:Object.assign({r:.9},kam)});
- M.latarnia(17,64.4).latarnia(34.8,63.6,1).latarnia(43.2,68.6).latarnia(26,77.6,1).latarnia(53.8,74.8,1);M.r('studnia',29,72.8).r('lawka_prosta',25.6,63.8).r('beczka',25.2,64.8,{kol:0}).r('beczka',48.8,63.9).r('skrzynia',44.6,76.6).r('wozek',26.8,68.6).r('kosz_polan',24.8,76.4).r('ceber',30.8,72.9).r('kosci',38.6,79.8).r('zwloki',21,79.6).r('glazy',55,70).r('glaz',9.4,62.4).r('glazy',30.4,82).r('wozek',47.4,81.4,{f:1});
+ M.latarnia(17,64.4).latarnia(34.8,63.6,1).latarnia(43.2,68.6).latarnia(26,77.6,1).latarnia(53.8,74.8,1);M.r('studnia',29,72.8).r('lawka_prosta',25.6,63.8).r('glazy',55,70).r('glazy',30.4,82);
  // --- kuznia: piece przy scianie, w srodku wrota na powierzchnie
- M.r('piec',72.5,13.4).r('piec',94,13.4,{f:1}).r('miechy',76.4,13.8).r('miechy',90,13.8,{f:1}).r('sztandar_klanu',79,13.2).r('sztandar_klanu',87.4,13.2,{f:1}).r('sztandar_klanu',67,13.2).r('sztandar_klanu',99.4,13.2,{f:1});M.wrota(83,12);
- for(const [x,z] of [[73,20.6],[92,20.6],[73,51.4],[92,51.4],[76.5,34.6],[90,34.6]])M.r('kowadlo',x,z,{f:x>83});M.r('kilofy',99.2,22.6).r('kilofy',99.2,33.4).r('kilofy',67,46.4).r('wozek',98.8,28.2,{f:1}).r('wozek',98.6,40,{f:1}).r('lancuchy',67,18.8).r('lancuchy',67,61.6).r('kosci',78,39.8).r('kosci',89,60.2,{f:1}).r('drewno',67.2,24.4).r('ceber',74.8,21.4).r('stojak',67.2,34.2);
+ M.r('piec',72.5,13.4).r('piec',94,13.4,{f:1}).r('miechy',76.4,13.8).r('miechy',90,13.8,{f:1}).r('sztandar_klanu',79,13.2).r('sztandar_klanu',87.4,13.2,{f:1});M.wrota(83,12);
+ for(const [x,z] of [[73,20.6],[92,20.6],[73,51.4],[92,51.4]])M.r('kowadlo',x,z,{f:x>83});M.r('kilofy',99.2,33.4).r('wozek',98.8,28.2,{f:1});
  for(const [x,z] of [[69.5,17.6],[96.6,17.6],[79.6,33.8],[86.6,33.8],[79.6,45.6],[86.6,45.6],[69,41],[97.4,46.6],[72,61.4],[94.4,61.4]])M.kosz(x,z,++i%2);
  for(const [x,z] of [[69.4,29.4],[96.6,30.6],[96.8,49],[68.6,57.8],[98.6,19.4]])M.r('beczki',x,z,{prop:{osobno:1}});
  for(const w of [[95.8,74.6],[93.2,83.6]])M.r('beczki',...w,{prop:{osobno:1}});for(const p of M.PROPS)if(p.k==='beczki')p.k='black_powder';
  // --- kopalnia: tory, stemple, wozki, zyly
  M.tory([89.5,63.4,89.5,78.4],[67,78.8,99,78.8]);M.brama(89.5,66.2,6.2).brama(89.5,70.4,6.2);
- M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('kilofy',82,72.4).r('beczki',97.6,82.2,{f:1}).r('kosci',84.6,83.4).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('drewno',86.2,75.4).r('filar_zwalony',78.4,84.4).r('zwloki',91.8,75.4);
+ M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('filar_zwalony',78.4,84.4);
  for(const [x,z] of [[78.6,75.4],[95.4,81.4],[69.2,75.8]])M.kosz(x,z);
  // cztery runiczne latarnie i ogniska mocy
  M.kamien(0,'runa',29.6,20.6).kamien(1,'runa',99,25.6).kamien(2,'runa',9.2,79.2).kamien(3,'runa',98.6,62.6);

@@ -29,7 +29,7 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
   if(o.ogien)M.ogien(x,z,o.ogien,k==='stos'?{stos:o.s||1}:o);if(o.prop)PROPS.push(o.wpis=Object.assign({k,x,y:z},o.prop));return M};/* prop z polem osobno: 1 dostaje wlasna siatke (znika albo zmienia sie w grze) */
  // filar: podstawa zajmuje jedno pole; most: kafle 25 nad przepascia; tory: szyny bez kolizji; wrota: brama konca rozdzialu
  M.filar=(x,z,o={})=>{plan.filary.push([x,z,o]);kol(Math.floor(x),Math.floor(z));return M};
- M.most=(x0,z0,x1,z1,t=25)=>{M.rect(x0,z0,x1,z1,t);plan.mosty.push([x0,z0,x1,z1,t]);return M};M.tory=(...L)=>{plan.tory.push(...L);return M};
+ M.most=(x0,z0,x1,z1,t=25,wzdluz)=>{M.rect(x0,z0,x1,z1,t);plan.mosty.push([x0,z0,x1,z1,t,wzdluz]);return M};M.tory=(...L)=>{plan.tory.push(...L);return M};
  M.wrota=(x,z)=>{plan.wrota.push([x,z]);return M};
  // plomien na rekwizycie (y) albo na ziemi; wpis PROPS.fire czyta minimapa, iskry i ostrzezenia
  M.ogien=(x,z,n,o={})=>{plan.plomien.push({x,z,n,y:o.py,stos:o.stos});PROPS.push({k:'ogien',x,y:z,fire:true,big:n>1})};
@@ -54,6 +54,14 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
  M.ziele=({ziarno,na=[42],gat,gestosc=.12,brzegi=.3,zakres=[0,0,MW,MH],krok=1})=>{const R=rng(ziarno),suma=gat.reduce((a,g)=>a+g[1],0);for(let z=zakres[1];z<zakres[3];z+=krok)for(let x=zakres[0];x<zakres[2];x+=krok){const r=R(),dx=R(),dz=R(),q=R()*suma,sk=R(),f=R()<.5;if(!na.includes(get(x,z)))continue;
    const n=kitFbm(x*.8,z*.8,4),br=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const t=get(x+a,z+b);return t!==get(x,z)&&t!==31&&t!==45}),p=(br?brzegi:gestosc)+(n>.56?gestosc*1.6:0);if(r>p)continue;
    let m=q,g=gat[0];for(const e of gat){if(m<e[1]){g=e;break}m-=e[1]}plan.rek.push([g[0],x+.2+dx*.6,z+.3+dz*.6,{s:(g[2]||1)*(.75+sk*.4),f}])}return M};
+ /* zagroda przy budynku: plot z wejsciem (strona s/w/e/n, srodek g) i to, co w niej rosnie: 'ogrod' rzedy ziela, 'sad' drzewka, 'wybieg' trawa i siano */
+ M.zagroda=(x,z,w,d,{wej='s',co='ogrod',g,drzewa=['jarzab','glog'],ziarno=1}={})=>{const X=x+w,Z=z+d,q=1.35,c=g===undefined?(wej==='s'||wej==='n'?x+w/2:z+d/2):g,L=[];
+  for(const [s,x1,z1,x2,z2] of [['n',x,z,X,z],['s',x,Z,X,Z],['w',x,z,x,Z],['e',X,z,X,Z]]){if(s!==wej){L.push([x1,z1,x2,z2]);continue}if(s==='n'||s==='s'){if(c-q>x+.4)L.push([x,z1,c-q,z1]);if(c+q<X-.4)L.push([c+q,z1,X,z1])}else{if(c-q>z+.4)L.push([x1,z,x1,c-q]);if(c+q<Z-.4)L.push([x1,c+q,x1,Z])}}
+  M.plot(...L);const R=rng(ziarno*977+Math.round(x*31+z));
+  if(co==='ogrod'){let n=0;for(let b=z+.9;b<Z-.5;b+=1.05,n++)for(let a=x+.7;a<X-.45;a+=.82)if(R()<.86)M.r(['kepa','paproc','wrzos'][n%3],a+(R()-.5)*.16,b+(R()-.5)*.1,{s:n%3?.5+R()*.12:.68+R()*.16,f:R()<.5,kol:0})}
+  else if(co==='sad'){for(let b=z+2;b<Z-.6;b+=3)for(let a=x+1.8;a<X-1;a+=3.2)M.r(drzewa[(R()*drzewa.length)|0],a+(R()-.5)*.4,b+(R()-.5)*.3,{s:.62+R()*.14,f:R()<.5,kol:[[0,0]]});for(let i=0;i<w*d*.22;i++)M.r(R()<.6?'kepa':'wrzos',x+.6+R()*(w-1.2),z+.8+R()*(d-1.2),{s:.6+R()*.3,f:R()<.5,kol:0})}
+  else{M.r('siano',x+w*.32,z+1.9,{s:.9});for(let i=0;i<w*d*.3;i++)M.r('kepa',x+.6+R()*(w-1.2),z+1+R()*(d-1.4),{s:.6+R()*.35,f:R()<.5,kol:0})}
+  return M};
  // ognisko mocy (kociolek): stoi pole za miejscem, w ktorym leczy
  M.kociolek=(x,z)=>{M.shrines.push({x:x*TS,y:z*TS});plan.kociolki.push([x,z-.55]);kol(Math.floor(x),Math.floor(z-.6));return M};
  M.kamien=(i,k,x,z,o={})=>M.r(k,x,z,Object.assign({prop:{stone:i}},o));
@@ -89,9 +97,9 @@ function mapaBuduj(I,o){const P=W.plan,pd=Object.assign({domyslny:42,brzeg:[42],
 // ognisko mocy: obrazek kociolka ustawia preparePowerFires (część 11)
 function kitKociolki(L){L.forEach(([x,z],i)=>{const m=new THREE.Mesh(geo32,new THREE.MeshBasicMaterial({visible:false}));m.position.set(x,0,z);m.scale.y=SQ;ROOT.add(m);W.propObjs.push({mesh:m,frames:[],fps:0,ph:0,kind:'shrine',si:i})});if(L.length)preparePowerFires(W)}
 // ziemia za krawedzia mapy: ten sam obraz, ciemniejszy, wiec mapa nie konczy sie uskokiem
-function kitObrzeze({img,u,kol}){const t=kitTex(img,true),A=[[-40,-40,MW+40,0],[-40,MH,MW+40,MH+40],[-40,0,0,MH],[MW,0,MW+40,MH]],pos=[],uv=[],idx=[];
+function kitObrzeze({img,u,kol,jas=1}){const t=kitTex(img,true),A=[[-40,-40,MW+40,0],[-40,MH,MW+40,MH+40],[-40,0,0,MH],[MW,0,MW+40,MH]],pos=[],uv=[],idx=[];
  for(const [x0,z0,x1,z1] of A){const b=pos.length/3;for(const [x,z] of [[x0,z0],[x1,z0],[x1,z1],[x0,z1]]){pos.push(x,-.004,z);uv.push(x/u,-z/u)}idx.push(b,b+3,b+2,b,b+2,b+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,phong({map:t,color:kol,shininess:3,specular:0x050505}));m.name='obrzeze';ROOT.add(m)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,phong({map:t,color:kol,shininess:3,specular:0x050505}));m.material.color.multiplyScalar(jas);m.name='obrzeze';ROOT.add(m)}
 /* ---- 4. zgliszcza: kamienna podmurowka, resztki zrebu, osmalone slupy, zawalone krokwie i komin, ktory przetrwal ogien; o: {x,z,w,d,f} */
 function kitRuina(o){const {x:X,z:Z,w,d}=o,cx=X+w/2,cz=Z+d/2,g=kitKawal(cx,cz),los=k=>kitLos(X*1.3+k,Z*2.1),mur=kitMat('mur',0xbcb4aa),ciosy=kitMat('ciosy'),zr=kitMat('bale_spalone',0xc8bcb0),bel=kitBelkaMat(true);let n=0;
  const add=(geo,m,x,y,z,rx,ry,rz)=>{const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);q.rotation.set(rx||0,ry||0,rz||0);q.castShadow=q.receiveShadow=true;g.add(q);return q},
@@ -148,8 +156,8 @@ function kitSciany(o){const M=W.map,SC=new Set(o.kafle||[21]),wys=o.wysoko||3.3,
   put(g,new THREE.BoxGeometry(1.001,.2,1.16),s.c,x+.5,h+.1,z+.5);if(pd){put(g,new THREE.BoxGeometry(1.001,.36,.2),s.c,x+.5,.18,z+1.06);if(s.pas&&h>2.6)put(g,new THREE.BoxGeometry(1.001,.12,.1),s.pas,x+.5,h-.62,z+1.03)}if(s.blanki&&(x+z)%2===0)put(g,new THREE.BoxGeometry(.98,.6,.7),s.m,x+.5,h+.48,z+.5);
    if(pd&&s.pil&&h>2.6&&x%s.pil===0){put(g,new THREE.BoxGeometry(.74,h+.42,.4),s.m,x+.5,(h+.42)/2,z+1.12);put(g,new THREE.BoxGeometry(.96,.3,.62),s.c,x+.5,h+.4,z+1.14);put(g,new THREE.BoxGeometry(.98,.5,.6),s.c,x+.5,.25,z+1.14);if(s.pas)put(g,new THREE.BoxGeometry(.8,.12,.46),s.pas,x+.5,h-.62,z+1.12)}}
  // skala
- const S1=o.skala,pos=[],col=[],idx=[],hv=(x,z)=>{let s=0;for(const [a,b] of [[0,0],[-1,0],[0,-1],[-1,-1]])s+=H(x+a,z+b);return s/4*(.92+kitSzum(x*.6,z*.6)*.5)+.02};
- for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const d=od[z*MW+x];if(d<1||d===1&&!glaz1[z*MW+x]||d>ZA)continue;const b=pos.length/3,c0=(X,Z)=>{let m=0;for(const [a,e] of [[0,0],[-1,0],[0,-1],[-1,-1]]){const i=Math.max(0,Math.min(MH-1,Z+e))*MW+Math.max(0,Math.min(MW-1,X+a));m+=Math.min(ZA,od[i])}return Math.max(0,1-(m/4-1)/(ZA-1.5))**1.25};
+ const S1=o.skala,pos=[],col=[],idx=[],hv=(x,z)=>{let s=0;for(const [a,b] of [[0,0],[-1,0],[0,-1],[-1,-1]])s+=H(x+a,z+b);return S1.gladka?s/4+.06:s/4*(.92+kitSzum(x*.6,z*.6)*.5)+.02};/* gladka: kamienny dach murow zamiast skaly */
+ for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){const d=od[z*MW+x];if(d<1||d===1&&!glaz1[z*MW+x]||d>ZA)continue;const b=pos.length/3,c0=(X,Z)=>{let m=0;for(const [a,e] of [[0,0],[-1,0],[0,-1],[-1,-1]]){const i=Math.max(0,Math.min(MH-1,Z+e))*MW+Math.max(0,Math.min(MW-1,X+a));m+=Math.min(ZA,od[i])}return Math.max(0,1-(m/4-1)/(ZA-1.5))**(S1.gladka?.8:1.25)};
   for(const [a,e] of [[0,0],[1,0],[0,1],[1,1]]){pos.push(x+a,hv(x+a,z+e),z+e);const k=c0(x+a,z+e);col.push(k,k,k)}idx.push(b,b+2,b+1,b+1,b+2,b+3)}
  if(idx.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,kitMatI(S1.k,S1.u,S1.kol,{vertexColors:true}));m.receiveShadow=true;m.frustumCulled=false;m.name='skala';ROOT.add(m)}}
 // filary: kwadratowa baza, osmiokatny trzon, glowica; o.zlamany = kikut
@@ -166,7 +174,8 @@ function kitOtchlan(o,I){const M=W.map,P=W.plan,G=o.gleboko||7,nad=(x,z)=>P.most
  const K=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){if(pu(x,z)||[21].includes(M[z*MW+x]))continue;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(pu(x+a,z+b)&&!nad(x+a,z+b))K.push([x+.5+a*.4,z+.5+b*.4,a])}
  const c=o.c||kitMat('ciosy');kitMosty(P.mosty,c,o.m||kitMat('mur'));if(K.length)instanced(new THREE.BoxGeometry(1.01,.3,.36),c,K,([x,z,a])=>{M4.makeRotationY(a?Math.PI/2:0);M4.setPosition(x,.06,z);return M4})}
 function kitMosty(L,c,mur){const put=(q,geo,mt,x,y,z,rx,rz)=>{const e=new THREE.Mesh(geo,mt);e.position.set(x,y,z);e.rotation.set(rx||0,0,rz||0);e.castShadow=e.receiveShadow=true;q.add(e)};
- for(const [x0,z0,x1,z1,t] of L){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
+ for(const [x0,z0,x1,z1,t,wzdluz] of L){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
+    /* kladka polnoc-poludnie: porecze po bokach, wejscia otwarte */if(wzdluz){for(const x of [x0-.12,x1+.12]){put(q,new THREE.BoxGeometry(.3,.36,d+.4),dab,x,-.14,cz);put(q,new THREE.BoxGeometry(.13,.12,d+.3),dab,x,.86,cz);put(q,new THREE.BoxGeometry(.1,.1,d+.2),dab,x,.48,cz);for(let i=0,n=Math.max(2,Math.round(d/1.8));i<=n;i++)put(q,new THREE.BoxGeometry(.2,1.08+kitLos(i,x)*.12,.2),dab,x,.42,z0+.1+(d-.2)*i/n)}continue}
     for(const z of [z0+.2,z1-.2]){put(q,new THREE.BoxGeometry(w+.8,.36,.3),dab,cx,-.2,z);put(q,new THREE.BoxGeometry(w+.6,.12,.12),dab,cx,.86,z);for(let x=x0;x<=x1;x+=w/4)put(q,new THREE.BoxGeometry(.2,1.05,.2),dab,x,.42,z)}continue}
   put(q,new THREE.BoxGeometry(w+.4,.5,d),mur,cx,-.27,cz);// luk: lamana podpora z klincow
   for(const z of [z0+.5,cz,z1-.5])for(let i=0;i<7;i++){const a=(i+.5)/7*Math.PI,r=w/2+.2;put(q,new THREE.BoxGeometry(w*.25,.5,.9),c,cx+Math.cos(a)*r*.94,-2.4+Math.sin(a)*1.75,z,0,Math.atan2(Math.cos(a)*1.75,-Math.sin(a)*r*.94)+Math.PI)}

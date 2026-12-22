@@ -5,7 +5,7 @@
 const OSADA_BRZEG=(x,z)=>x<9.5+(kitSzum(z*.23,2)-.5)*4||x>94.5+(kitSzum(z*.23,7)-.5)*4||z<11+(kitSzum(x*.21,4)-.5)*3||z>82.5+(kitSzum(x*.21,9)-.5)*3;
 function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  // staw i strumien, potem drogi: rynek (40), ulice (41), cmentarz (46)
- M.kolo(84,70.5,9.2,5.6,45,.35);M.rect(80,60,82,75,42);
+ M.kolo(84,70.5,9.2,5.6,45,.35);M.rect(80,60,82,66,42);M.rect(80,66,81,74,45);
  M.rect(62,12,87,24,46);
  M.droga([[51.5,96],[51.6,78],[50.6,66],[51.2,52]],4.4,41);M.droga([[-4,48.6],[16,46.8],[34,47.6],[51,48.6],[70,47],[88,46.6],[108,48.8]],4.2,41);
  M.droga([[12,25.6],[30,26.4],[52,25.4],[66,25.8],[84,25.6]],3.3,41);M.droga([[54.8,46],[54.6,34],[53.6,26]],3,41);M.droga([[25.4,46],[24.6,34],[25,27]],2.6,41);
@@ -31,24 +31,23 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  for(const x of [80.1,82.05,84,85.95])M.r('polki',x,34.9,{s:.95,kol:[[-1,0],[0,0]]});M.r('stol',81.4,37.9,{kol:[[-1,0],[0,0]]}).r('stol',84.8,37.9,{f:1,kol:[[-1,0],[0,0],[-2,0]]}).r('skrzynia',86.2,38.8,{kol:[[0,0]]}).r('beczka',79.8,38.9,{s:.8,kol:[[0,0]]});
  // --- cmentarz: murek, brama, rzedy grobow
  M.mur([62,11.8,87,11.8],[62,11.8,62,24],[87,11.8,87,24],[62,24,69,24],[73.2,24,87,24]);
- for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[67,18.4,'krzyz'],[80,18.8,'krzyz'],[82.6,18.4,'nagrobek'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[67.3,22.2,'nagrobek'],[80.4,22.2,'nagrobek'],[83.1,22,'krzyz']])M.r(k,x,z,{f:(x*7|0)%2});
+ for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[80,18.8,'krzyz'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[80.4,22.2,'nagrobek'],[83.1,22,'nagrobek']])M.r(k,x,z,{f:(x*7|0)%2});
  M.r('dab_spalony',77.4,21.6).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
  // --- rynek i ulice
- M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('woz',40.6,52.4,{f:1}).r('drogowskaz',54.4,53.6).r('kolo',38,51.2).r('beczka',58,43.2).r('zwloki',45.6,53,{prop:{ambush:1}});
- M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).r('beczka',89.4,43).r('skrzynia',77,43.6).r('kosz_polan',89.6,41.4).latarnia(76.9,45);
- M.r('kon',33.6,49.8).r('czerep',47.8,57.5).r('czerep',54.8,60.6,{f:1}).r('czerep',47.6,63.6).r('czerep',54.9,70,{f:1}).r('kruk',57.6,65);
- M.r('zwloki',20.4,49.6).r('kolo',19,45).r('siano',11.6,44.4).r('beczka',36,44.6).r('zwloki',66,49.4,{prop:{ambush:1}}).r('kruk',65.6,45.2,{f:1});
- M.r('beczka',35.6,22.6).r('kolo',45,23.4).r('zwloki',57.6,27.6,{prop:{ambush:1}}).r('drewno',23.4,22.4).r('pniak',12.8,24).r('kon',46.6,28.2,{f:1}).r('siano',56.8,20.4);
- M.latarnia(23.2,24).r('ceber',22.8,22.9);
+ M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('drogowskaz',54.4,53.6).r('zwloki',45.6,53,{prop:{ambush:1}});
+ M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).latarnia(76.9,45);
+ M.r('kon',33.6,49.8).r('czerep',54.8,60.6,{f:1}).r('czerep',47.6,63.6);
+ M.r('siano',11.6,44.4).r('zwloki',66,49.4,{prop:{ambush:1}});
+ M.r('zwloki',57.6,27.6,{prop:{ambush:1}});
+ M.latarnia(23.2,24);
  // --- oboz Zakonu: resztki palisady, namioty, stos, choragwie
  M.palisada([14,71,14,81],[14,71,23.6,71],[27.8,71,37,71],[37,71,37,77.6]);M.brama(25.7,71,4.2);
- M.r('namiot',18,75.4).r('namiot',33,75.2,{f:1}).r('namiot',18.4,80.6,{s:.92}).r('stos',25.8,77.4,{ogien:2}).r('choragiew',22.4,74).r('choragiew',29.6,74,{f:1}).r('skrzynia',30.4,79.6).r('stojak',21.8,78.6).r('czerep',23.4,69.8).r('czerep',28.2,69.8,{f:1}).r('beczka',35,79.8);
+ M.r('namiot',18,75.4).r('namiot',33,75.2,{f:1}).r('namiot',18.4,80.6,{s:.92}).r('stos',25.8,77.4,{ogien:2}).r('choragiew',22.4,74).r('choragiew',29.6,74,{f:1}).r('stojak',21.8,78.6).r('czerep',23.4,69.8).r('czerep',28.2,69.8,{f:1});
  // --- staw
- M.r('lodz_wrak',86.6,64.6,{f:1}).r('kosz_polan',79.7,62.4).r('ceber',80.2,63.6).r('glazy',93.2,66.4).r('glaz',75,73.4);
+ M.r('lodz_wrak',86.6,64.6,{f:1}).r('glazy',93.2,66.4);
  // --- plac przy bramie poludniowej: tu zaczyna sie noc
- M.kosz(48,80.4).kosz(55.2,80.4,1);M.r('beczka',57.4,78.6).r('siano',62.4,76.4).r('zwloki',58.6,72.6);
- M.plot([6,82.6,48.2,82.6],[54.8,82.6,97,82.6],[57,74,66,74],[66,74,66,79]);M.brama(51.5,82.6,6.4);
- M.plot([38,29.8,38,34.4],[31,34.4,38,34.4],[21,30,21,34.6],[10.6,34.6,21,34.6],[57,30.2,66,30.2],[66,30.2,66,33.8],[38.6,63.4,40.4,63.4],[57.2,52.8,57.2,53.6]);
+ M.kosz(48,80.4).kosz(55.2,80.4,1);
+ M.plot([6,82.6,48.2,82.6],[54.8,82.6,97,82.6]); /* domy: przy kazdym zagroda albo ogrod, dalej juz tylko trawa */M.zagroda(19.8,36.4,3.8,5.8,{ziarno:1}).zagroda(55.2,55.4,3.4,5.8,{ziarno:2}).zagroda(37.8,54.6,3.6,6.6,{co:'wybieg',ziarno:3}).zagroda(58.6,72.4,11,8,{co:'sad',wej:'w',drzewa:['brzoza_naga','dab_spalony'],ziarno:4});M.r('drewno',23.2,21);M.brama(51.5,82.6,6.4);
  // cztery groby spalonych na krancach osady
  M.kamien(0,'nagrobek',12.6,28.6).kamien(1,'nagrobek',91.2,29.2).kamien(2,'nagrobek',11.8,66.4).kamien(3,'nagrobek',73,79.6);
  M.kociolek(32.5,30.4).kociolek(86,58.4);
@@ -58,7 +57,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  M.las({ziarno:92511,gat:GAT,krok:[2.55,2.35],blok:0,gdzie:(x,z)=>{if(!OSADA_BRZEG(x,z)||droga(x)&&z>78||Math.abs(z-47.8)<3.2&&(x<12||x>92))return 0;return z>84?.5:.86}});
  // pojedyncze drzewa w srodku: przy plotach i za domami, nigdy na ulicy ani przed frontem
  M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)?.62:0});
- M.ziele({ziarno:92513,na:[42,46],gat:[['kepa',6],['wrzos',1,.75]],gestosc:.055,brzegi:.17,zakres:[2,6,102,88]});
+ M.ziele({ziarno:92513,na:[42,46],gat:[['kepa',6],['wrzos',1,.75]],gestosc:.085,brzegi:.22,zakres:[2,6,102,88]});
  M.ziele({ziarno:92514,na:[42],gat:[['glaz',2,.7],['pniak',1,.7]],gestosc:.006,brzegi:.004,zakres:[10,12,94,82]});
  {const R=rng(92515);for(let i=0;i<34;i++){const a=i/34*6.283,x=84+Math.cos(a)*(9.6+R()*.8),z=70.5+Math.sin(a)*(6+R()*.6);if(M.get(Math.floor(x),Math.floor(z))===42&&R()<.7)M.r('trzcina',x,z,{s:.8+R()*.4,f:R()<.5})}}
  M.start0(51.5,78.6);M.region=()=>'village';

@@ -19,16 +19,16 @@ const AZYL_PLAN={
   // gospoda, kantor, kaplica
   ['donica_drewniana',38.7,46.9,{}],['stol',35.4,46.9,{kol:[[-1,0],[0,0]]}],['zydel',36.8,47.4,{}],['zydel',34.1,47.3,{f:1}],['donica_beczulka',43.1,46.8,{kol:[[0,0]]}],
   ['donica_kamienna',49.0,46.2,{kol:[[0,0]]}],['donica_kamienna',54.0,46.2,{f:1,kol:[[0,0]]}],['kosz_ogniowy',47.1,46.6,{kol:[[0,0]],ogien:1}],['kosz_ogniowy',55.9,46.6,{f:1,kol:[[0,0]],ogien:1}],
-  ['donica_drewniana',62.6,46.7,{}],['donica_drewniana',68.4,46.7,{f:1}],['lawka_oparcie',70.9,46.4,{f:1,kol:[[-1,0],[0,0]]}],
+  ['lawka_oparcie',70.9,46.4,{f:1,kol:[[-1,0],[0,0]]}],
   // nabrzeze i pomost
-  ['skrzynia',41.9,35.4,{kol:[[0,0]]}],['skrzynia',43.1,34.7,{f:1,s:.9,kol:[[0,0]]}],['ceber',44.3,35.5,{}],['wiata',63.6,35.6,{f:1,kol:[[-2,0],[1,0]]}],['kosz_polan',46.4,35.2,{kol:[[0,0]]}],
+  ['skrzynia',41.9,35.4,{kol:[[0,0]]}],['wiata',63.6,35.6,{f:1,kol:[[-2,0],[1,0]]}],
   // kuznia i plac cwiczen
-  ['pniak_siekiera',71.4,50.4,{kol:[[0,0]]}],['drewno',78.9,48.6,{kol:[[0,0]]}],['stojak',72.4,52.8,{kol:[[0,0]]}],['stojak',77.4,52.8,{f:1,kol:[[0,0]]}],['ceber',78.8,50.4,{}],
+  ['pniak_siekiera',71.4,50.4,{kol:[[0,0]]}],['stojak',72.4,52.8,{kol:[[0,0]]}],['stojak',77.4,52.8,{f:1,kol:[[0,0]]}],
   // brama i trakt
   ['drogowskaz',47.4,69.9,{}],['kapliczka',56.2,69.8,{f:1}],['glazy',43.8,69.6,{kol:[[0,0]]}],
   // boki
-  ['drewno',28.2,49.4,{kol:[[0,0]]}],['ul',26.3,52.4,{kol:[[0,0]]}],['ul',27.8,53.3,{f:1,kol:[[0,0]]}],['ul',25.4,54.1,{kol:[[0,0]]}],['bozek',79.6,58.2,{f:1,kol:[[0,0]]}],['glaz',33.4,61.4,{kol:[[0,0]]}],['glaz',74.2,62.2,{f:1,kol:[[0,0]]}],['glazy',26.8,36.2,{kol:[[0,0]]}],['glazy',81.4,37.2,{f:1,kol:[[0,0]]}]],
- mur:[[24,67.6,48.6,67.6],[54.4,67.6,82,67.6]],brama:[51.5,67.6,5],plot:[[70,54.2,80,54.2],[70,49.5,70,54.2],[80,49.5,80,54.2]],plotBrama:[]};
+  ['drewno',28.2,49.4,{kol:[[0,0]]}],['ul',26.3,52.4,{kol:[[0,0]]}],['ul',27.8,53.3,{f:1,kol:[[0,0]]}],['ul',25.4,54.1,{kol:[[0,0]]}],['glaz',74.2,62.2,{f:1,kol:[[0,0]]}],['glazy',26.8,36.2,{kol:[[0,0]]}],['glazy',81.4,37.2,{f:1,kol:[[0,0]]}]],
+ mur:[[24,67.6,48.6,67.6],[54.4,67.6,82,67.6]],brama:[51.5,67.6,5],/* pasieka z wrzosem i plac cwiczen */plot:[[24.2,50.8,30.4,50.8],[24.2,50.8,24.2,56.6],[24.2,56.6,30.4,56.6],[30.4,50.8,30.4,52.2],[30.4,55.2,30.4,56.6],[70,54.2,80,54.2],[70,49.5,70,54.2],[80,49.5,80,54.2]],plotBrama:[]};
 const azylBrzeg=x=>{const d=Math.abs(x-52.5),k=kitGlad(17,33,d);return 31-15*k+(d>14.5?(kitSzum(x*.42,3.1)-.5)*2.4*Math.min(1,(d-14.5)/3):0)};
 function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array(MW*MH),PROPS=[],P=AZYL_PLAN,set=(x,z,t)=>{if(x>=0&&z>=0&&x<MW&&z<MH)map[z*MW+x]=t},get=(x,z)=>map[z*MW+x];
  const rect=(x0,z0,x1,z1,t)=>{for(let z=z0;z<z1;z++)for(let x=x0;x<x1;x++)set(x,z,t)},[ox,oz]=P.srodek;
@@ -59,6 +59,7 @@ function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array
  const zi=[];for(let z=36;z<73;z+=1)for(let x=22;x<86;x+=1){const r=R(),r2=R(),r3=R(),f=R()<.5;if(get(x,z)!==42)continue;const n=kitFbm(x*.8,z*.8,4),brz=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>[40,41,48].includes(get(x+a,z+b))),p=(brz?.3:.1)+(n>.56?.2:0);if(r>p)continue;
   zi.push([r3<.38?'kepa':r3<.68?'wrzos':'paproc',x+.2+r2*.6,z+.3+r*2,.75+R()*.35,f])}
  for(let x=22;x<84;x+=1.7){const b=azylBrzeg(x);if(Math.abs(x-52.5)>16.5&&R()<.7)zi.push(['trzcina',x+R(),b+.25+R()*.5,.8+R()*.3,R()<.5])}
+ for(let z=51.9;z<56.3;z+=.95)for(let x=25;x<30;x+=.9)if(!P.rekwizyty.some(r=>r[0]==='ul'&&Math.hypot(r[1]-x,r[2]-z)<.9)&&R()<.8)zi.push(['wrzos',x+(R()-.5)*.3,z+(R()-.5)*.2,.6+R()*.2,R()<.5]);
  return{map,under,PROPS,clearways:new Set(),roofs:[],start:{x:51.5*TS,y:57*TS},shrines:[],region:()=>'azyl',idle:[],drz,zi,
   npcs:[{id:'chojrak',art:'chojrak',name:EN?'Chojrak, Lapsed Paladin':'Chojrak, paladyn bez Zakonu',x:58.9*TS,y:23.4*TS,lines:[]},
    {id:'marga',art:'marga',name:EN?'Marga':'Marga',x:44.4*TS,y:47.9*TS,lines:[]},
