@@ -685,6 +685,17 @@ const HERO_ARK={
  mil_sk:'assets/bohaterowie/d3022ba7318086614944ce8d682435962961752e7d559931715b86aecd88e714.webp',
  mil_smuga_db:'assets/bohaterowie/f1e3bd520f5d99e72196fada557648f71596b90d152c4db9344b9fb7c3be842b.webp',
  mil_smuga_dc:'assets/bohaterowie/67e0ee6b6492a9b69111d8b3d9936a57edcbab93429ff6646d748a9e7c54fa9d.webp',
+ /* Rectulus: ostatnia przyjeta wersja (wygladzona filtrem); lunge = Taran, whirl = okrzyk, echo = przywolanie wloczni */
+ rec_d:'assets/bohaterowie/601564b553df0163603dc46168b0aec45943526263be097e0078a7c32d6bd318.webp',
+ rec_db:'assets/bohaterowie/021677a36c703aebcb4df794e989c8b7d59ad2007a2ea8ee656ea316851f7818.webp',
+ rec_dc:'assets/bohaterowie/4768a330a816f3b3a8c2e4010afa8d9e8feba760d753d86ff0a816de41b688c7.webp',
+ rec_dd:'assets/bohaterowie/0ff29d53b13f3c0666dd6abbc36c20612cce364819f042eb0c6601b9f41b5c34.webp',
+ rec_def:'assets/bohaterowie/e43f4b18116a9893a9a0f3f09ecd9cff9f64977cb3ada296b72478142fd9789f.webp',
+ rec_death:'assets/bohaterowie/eef3c0aa9da7fd191abf2a03926fc41aead9da9ed58416cc6483aecfa4f0974d.webp',
+ rec_lunge:'assets/bohaterowie/aea2ebe332f7a5175d3aac0f142f62ab1e0e17cbff516debdb0d53c70f3adec9.webp',
+ rec_whirl:'assets/bohaterowie/971fa7fa4d0057672b62cfbfe65dc781e264946d8ed98e30922cbefca1bf3345.webp',
+ rec_echo:'assets/bohaterowie/12b404962f2499bc529d9963716dfd7f69c34cda955d3db137fa1e3c7c27432c.webp',
+ rec_spear:'assets/efekty/5c1b20fc8d6e4399bebe3e825a932c304aa2ed9f39bd5dac3c803996a0480af5.webp',
  zab_atk45:'assets/bohaterowie/4c4636c96d74ba45ceb118b1934b06c72bbfd2fa0e5876ea4311d3d183a7cef1.webp',
  zab_d:'assets/bohaterowie/55ab407d238e3051fe1f7cf9fccba814bc7535c8334145223e471c3ce53c0a26.webp',
  zab_db:'assets/bohaterowie/a273c503a608321771b009e16b29fab7b619859bcc06c524172dd3e2f19233c3.webp',
@@ -699,7 +710,10 @@ const HERO_ARK={
  zab_smuga_dc:'assets/bohaterowie/92b77aaa620fef58a1a9df085dd3d582c477665f320da5fee0012a150cd80594.webp',
  zab_whirl:'assets/bohaterowie/93c7e90d343f87662e5c06d1093476ece32fb9d137d4e3a78ba9a85584221d7e.webp'};
 if(!((location.protocol==='file:'||/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))&&/[?&]bohaterowie=starzy(&|$)/.test(location.search)))
- for(const k in HERO_ARK){SPRITE_DATA[k]=HERO_ARK[k];SPRITE_GROUPS[k]=['core'];SPRITE_RES[k]=8}
+ for(const k in HERO_ARK){SPRITE_DATA[k]=HERO_ARK[k];SPRITE_RES[k]=8}
+// 925: arkusze bohaterow w osobnych paczkach (h_r, h_k, h_z, h_d, h_m, h_x): na starcie wczytuje sie tylko wybrany bohater, reszta w tle
+const HERO_PRE={r:'knight_',k:'kat_',z:'zab_',d:'dzw_',m:'mil_',x:'rec_'},HERO_KEY=/^(knight|kat|zab|dzw|mil|rec)_/;
+for(const k in SPRITE_DATA)for(const c in HERO_PRE)if(k.startsWith(HERO_PRE[c])&&!/_fallback$/.test(k))SPRITE_GROUPS[k]=['h_'+c];
 
 // Efekty ataków HD (15.11.2026): 3 atlasy, komórki 320 px, 8 kolumn; spis klatek w SKM_HD (11_dwoch_graczy_gracz.js)
 SPRITE_DATA.fxhd_0='assets/efekty/f86141e6be400f946b0ac1228df014b642838f615a1553b7b82bce44520078ba.webp';SPRITE_GROUPS.fxhd_0=['core'];SPRITE_DATA.fxhd_1='assets/efekty/b3ff692e2e82fbcef6a4532e54adea9eda780565db1a2ae91590ab212a55a0cc.webp';SPRITE_GROUPS.fxhd_1=['core'];SPRITE_DATA.fxhd_2='assets/efekty/48da6a443c84a91ce4ce4bc62216de2e31b42478eefa64d7230c47379b6b7819.webp';SPRITE_GROUPS.fxhd_2=['core'];

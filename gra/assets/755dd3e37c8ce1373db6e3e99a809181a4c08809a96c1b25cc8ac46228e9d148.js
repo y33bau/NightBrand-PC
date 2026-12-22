@@ -685,6 +685,17 @@ const HERO_ARK={
  mil_sk:'assets/bohaterowie/d3022ba7318086614944ce8d682435962961752e7d559931715b86aecd88e714.webp',
  mil_smuga_db:'assets/bohaterowie/f1e3bd520f5d99e72196fada557648f71596b90d152c4db9344b9fb7c3be842b.webp',
  mil_smuga_dc:'assets/bohaterowie/67e0ee6b6492a9b69111d8b3d9936a57edcbab93429ff6646d748a9e7c54fa9d.webp',
+ /* Rectulus: ostatnia przyjeta wersja (wygladzona filtrem); lunge = Taran, whirl = okrzyk, echo = przywolanie wloczni */
+ rec_d:'assets/bohaterowie/601564b553df0163603dc46168b0aec45943526263be097e0078a7c32d6bd318.webp',
+ rec_db:'assets/bohaterowie/021677a36c703aebcb4df794e989c8b7d59ad2007a2ea8ee656ea316851f7818.webp',
+ rec_dc:'assets/bohaterowie/4768a330a816f3b3a8c2e4010afa8d9e8feba760d753d86ff0a816de41b688c7.webp',
+ rec_dd:'assets/bohaterowie/0ff29d53b13f3c0666dd6abbc36c20612cce364819f042eb0c6601b9f41b5c34.webp',
+ rec_def:'assets/bohaterowie/e43f4b18116a9893a9a0f3f09ecd9cff9f64977cb3ada296b72478142fd9789f.webp',
+ rec_death:'assets/bohaterowie/eef3c0aa9da7fd191abf2a03926fc41aead9da9ed58416cc6483aecfa4f0974d.webp',
+ rec_lunge:'assets/bohaterowie/aea2ebe332f7a5175d3aac0f142f62ab1e0e17cbff516debdb0d53c70f3adec9.webp',
+ rec_whirl:'assets/bohaterowie/971fa7fa4d0057672b62cfbfe65dc781e264946d8ed98e30922cbefca1bf3345.webp',
+ rec_echo:'assets/bohaterowie/12b404962f2499bc529d9963716dfd7f69c34cda955d3db137fa1e3c7c27432c.webp',
+ rec_spear:'assets/efekty/5c1b20fc8d6e4399bebe3e825a932c304aa2ed9f39bd5dac3c803996a0480af5.webp',
  zab_atk45:'assets/bohaterowie/4c4636c96d74ba45ceb118b1934b06c72bbfd2fa0e5876ea4311d3d183a7cef1.webp',
  zab_d:'assets/bohaterowie/55ab407d238e3051fe1f7cf9fccba814bc7535c8334145223e471c3ce53c0a26.webp',
  zab_db:'assets/bohaterowie/a273c503a608321771b009e16b29fab7b619859bcc06c524172dd3e2f19233c3.webp',
@@ -699,7 +710,10 @@ const HERO_ARK={
  zab_smuga_dc:'assets/bohaterowie/92b77aaa620fef58a1a9df085dd3d582c477665f320da5fee0012a150cd80594.webp',
  zab_whirl:'assets/bohaterowie/93c7e90d343f87662e5c06d1093476ece32fb9d137d4e3a78ba9a85584221d7e.webp'};
 if(!((location.protocol==='file:'||/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname))&&/[?&]bohaterowie=starzy(&|$)/.test(location.search)))
- for(const k in HERO_ARK){SPRITE_DATA[k]=HERO_ARK[k];SPRITE_GROUPS[k]=['core'];SPRITE_RES[k]=8}
+ for(const k in HERO_ARK){SPRITE_DATA[k]=HERO_ARK[k];SPRITE_RES[k]=8}
+// 925: arkusze bohaterow w osobnych paczkach (h_r, h_k, h_z, h_d, h_m, h_x): na starcie wczytuje sie tylko wybrany bohater, reszta w tle
+const HERO_PRE={r:'knight_',k:'kat_',z:'zab_',d:'dzw_',m:'mil_',x:'rec_'},HERO_KEY=/^(knight|kat|zab|dzw|mil|rec)_/;
+for(const k in SPRITE_DATA)for(const c in HERO_PRE)if(k.startsWith(HERO_PRE[c])&&!/_fallback$/.test(k))SPRITE_GROUPS[k]=['h_'+c];
 
 // Efekty ataków HD (15.11.2026): 3 atlasy, komórki 320 px, 8 kolumn; spis klatek w SKM_HD (11_dwoch_graczy_gracz.js)
 SPRITE_DATA.fxhd_0='assets/efekty/f86141e6be400f946b0ac1228df014b642838f615a1553b7b82bce44520078ba.webp';SPRITE_GROUPS.fxhd_0=['core'];SPRITE_DATA.fxhd_1='assets/efekty/b3ff692e2e82fbcef6a4532e54adea9eda780565db1a2ae91590ab212a55a0cc.webp';SPRITE_GROUPS.fxhd_1=['core'];SPRITE_DATA.fxhd_2='assets/efekty/48da6a443c84a91ce4ce4bc62216de2e31b42478eefa64d7230c47379b6b7819.webp';SPRITE_GROUPS.fxhd_2=['core'];
@@ -4175,7 +4189,7 @@ function initWorld(ch){setGrid(ch);/* 22.11.2026 (autor): staly uklad zamiast lo
   w.zoneLight=lsrc(0xff6a1a,0,7,0,1,0,'zone');w.merchantLight=lsrc(0xffb060,1.4,6,0,1.1,0,'merchant');
   WORLDS[ch]=w;
 }
-function ensureWorld(ch){if(!groupReady(ch))return loadGroup(ch).then(()=>ensureWorld(ch));if(WORLDS[ch])return;if(ch===4&&!IMGS.cz_ground||ch===5&&!IMGS.cy_ground||ch===PORT&&!IMGS.port_atlas)throw Error((EN?'Missing graphics for act ':'Brak grafik rozdziału ')+ch);initWorld(ch);useWorld(ch);ROOT=W.group;try{[null,buildBrzeznica,buildDolne,buildStolica,buildCzarnobor,buildCytadela,buildSolneNabrzeze][ch](IMGS);fitWorldProps(W,ch);finishWorldArt(W);try{chunkWorld(W)}catch(e){quietErr('chunkWorld',e)}for(const n of W.npcs){const fr=A[n.art],m=new THREE.Mesh(geo32,fr[0].n);if(fr[0].d){m.customDistanceMaterial=fr[0].d;m.castShadow=true}ROOT.add(m);W.npcMeshes[n.id]=m}try{wallShade()}catch(e){quietErr('wallShade',e)}buildMini()}finally{ROOT=scene}}
+function ensureWorld(ch){if(!chapterReady(ch))return loadGroup(groupFor(ch)).then(()=>ensureWorld(ch));if(WORLDS[ch])return;if(ch===4&&!IMGS.cz_ground||ch===5&&!IMGS.cy_ground||ch===PORT&&!IMGS.port_atlas)throw Error((EN?'Missing graphics for act ':'Brak grafik rozdziału ')+ch);initWorld(ch);useWorld(ch);ROOT=W.group;try{[null,buildBrzeznica,buildDolne,buildStolica,buildCzarnobor,buildCytadela,buildSolneNabrzeze][ch](IMGS);fitWorldProps(W,ch);finishWorldArt(W);try{chunkWorld(W)}catch(e){quietErr('chunkWorld',e)}for(const n of W.npcs){const fr=A[n.art],m=new THREE.Mesh(geo32,fr[0].n);if(fr[0].d){m.customDistanceMaterial=fr[0].d;m.castShadow=true}ROOT.add(m);W.npcMeshes[n.id]=m}try{wallShade()}catch(e){quietErr('wallShade',e)}buildMini()}finally{ROOT=scene}}
 function useWorld(ch){CH=ch;W=WORLDS[ch];setGrid(ch);if(A&&A.collectorC5){if(!A.collectorC0)A.collectorC0=A.collector;A.collector=ch===5?A.collectorC5:A.collectorC0}
   if(A&&A.bossC5){if(!A.boss0)A.boss0=A.boss;A.boss=ch===5?A.bossC5:A.boss0}
   ({map,PROPS,LSRC,propObjs,walls,cliffs,pillars,lavas,braziers,waters,region}=W);START=W.start;SHRINES=W.shrines;
@@ -4218,13 +4232,13 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   const c=canvas(w,h),g=c.getContext('2d');g.drawImage(img,x,y,w,h-lift,0,0,w,h-lift);
   // 15.11.2026: mocniejsze kolory wszystkich wrogow i NPC (nasycenie i kontrast w polcieniach), raz przy wczytaniu klatki.
   // Takze Dzwonnik i Woskownica (stare arkusze). Bez Rycerza, Zabojczyni i Kata (nowe arkusze, juz nasycone) i bez zalogi portu.
-  if((kind===undefined||kind===null||kind==='boss'||kind==='npc'||kind==='thin'||kind==='propc'||kind==='ghost')&&!(kind==='npc'&&density>=8)&&!/^(hero_|zab_|knight_|kat_|dzw_|mil_)/.test(key||'')){const idc=g.getImageData(0,0,w,h),q=idc.data;
+  if((kind===undefined||kind===null||kind==='boss'||kind==='npc'||kind==='thin'||kind==='propc'||kind==='ghost')&&!(kind==='npc'&&density>=8)&&!/^(hero_|zab_|knight_|kat_|dzw_|mil_|rec_)/.test(key||'')){const idc=g.getImageData(0,0,w,h),q=idc.data;
     for(let i=0;i<q.length;i+=4){if(!q[i+3])continue;const l=.299*q[i]+.587*q[i+1]+.114*q[i+2],k=Math.pow(Math.max(l,1)/255,.12);for(let j=0;j<3;j++)q[i+j]=Math.max(0,Math.min(255,(l+(q[i+j]-l)*1.6)*k))}
     g.putImageData(idc,0,0)}
   // nowy styl bohaterow (malowane HD, 15.11.2026): bez rozjasnianej krawedzi w teksturze i z cienszym konturem
-  const hdHero=/^(knight_|zab_|kat_|dzw_|mil_)/.test(key||''),npcHD=kind==='npc'&&density>=8;/* 925: malowane postacie (arkusze 512 px): bez doklejanego konturu, gladkie pomniejszanie, wlasne barwy */ /* 15.11.2026: + Dzwonnik i Woskownica w nowym stylu */
+  const hdHero=/^(knight_|zab_|kat_|dzw_|mil_|rec_)/.test(key||''),npcHD=kind==='npc'&&density>=8;/* 925: malowane postacie (arkusze 512 px): bez doklejanego konturu, gladkie pomniejszanie, wlasne barwy */ /* 15.11.2026: + Dzwonnik i Woskownica w nowym stylu */
   if(density>=2&&(kind===undefined||kind==='boss')&&!hdHero){const id0=g.getImageData(0,0,w,h),p=id0.data,w0=density,w1=Math.round(density*2.5),A=new Uint8Array(w*h);
-    if(!/^(hero_|kat_|zab_|knight_|dzw_|mil_)/.test(img.nbKey||'')){const nm=sheetNorm(img);if(Math.abs(nm.gl-1)>.01||Math.abs(nm.gs-1)>.01)for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=Math.max(0,Math.min(255,(l+(p[i]-l)*nm.gs)*nm.gl));p[i+1]=Math.max(0,Math.min(255,(l+(p[i+1]-l)*nm.gs)*nm.gl));p[i+2]=Math.max(0,Math.min(255,(l+(p[i+2]-l)*nm.gs)*nm.gl))}}for(let i=0;i<w*h;i++)A[i]=p[i*4+3]>127?1:0;
+    if(!/^(hero_|kat_|zab_|knight_|dzw_|mil_|rec_)/.test(img.nbKey||'')){const nm=sheetNorm(img);if(Math.abs(nm.gl-1)>.01||Math.abs(nm.gs-1)>.01)for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=Math.max(0,Math.min(255,(l+(p[i]-l)*nm.gs)*nm.gl));p[i+1]=Math.max(0,Math.min(255,(l+(p[i+1]-l)*nm.gs)*nm.gl));p[i+2]=Math.max(0,Math.min(255,(l+(p[i+2]-l)*nm.gs)*nm.gl))}}for(let i=0;i<w*h;i++)A[i]=p[i*4+3]>127?1:0;
     for(let yy=w1;yy<h;yy++)for(let xx=w1;xx<w;xx++){const i=yy*w+xx;if(!A[i]||!A[i-w0*w-w0]||A[i-w1*w-w1])continue;const j=i*4;p[j]=Math.min(255,p[j]*1.3+19);p[j+1]=Math.min(255,p[j+1]*1.3+24);p[j+2]=Math.min(255,p[j+2]*1.3+38)}
     g.putImageData(id0,0,0)}
   const tex=texFrom(c);
@@ -4240,7 +4254,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   }
   // outline: every empty pixel touching the figure gets a rim colour that also glows a little, so figures read against any floor
   // 'thin': ragged bosses full of loose pixels (crows, rags) get a single-pixel rim
-  const ol=(hdHero||npcHD)&&kind!=='fx'?null:kind==='npc'?OUTLINE.npc:(kind===undefined||kind===null||kind==='propc'||kind==='thin')?(/^(kat|zab|knight|dzw|mil)_/.test(key||'')?OUTLINE.kat:OUTLINE.char):null;
+  const ol=(hdHero||npcHD)&&kind!=='fx'?null:kind==='npc'?OUTLINE.npc:(kind===undefined||kind===null||kind==='propc'||kind==='thin')?(/^(kat|zab|knight|dzw|mil|rec)_/.test(key||'')?OUTLINE.kat:OUTLINE.char):null;
   // 64 px frames get a 2 px rim so it looks as thick on screen as the 1 px rim of the 32 px frames
   // same result as growing the rim one pixel per pass (4-neighbour), computed in two sweeps: pixels within N steps of the figure
   if(ol){const N=Math.ceil((hdHero?.75:logicalW>=64&&kind!=='thin'&&kind!=='npc'?OUTLINE_W64:1)*density),D=new Int32Array(w*h),d0=d.slice();
@@ -5432,7 +5446,7 @@ Object.assign(SK,{
 LEVEL_SK.push(...NEW_SWORD_SK);
 function chosenElements(){return [...new Set(Object.keys(ELEMENT_OF).filter(k=>sk(k)).map(k=>ELEMENT_OF[k]))]}
 function elementConflict(a,b){return a==='fire'&&b==='ice'||a==='ice'&&b==='fire'}
-function canLearnSkill(k){if(!SK[k])return false;if(SK[k].who&&SK[k].who!==(S.kat?'k':S.zab?'z':S.dzw?'d':S.mil?'m':'r'))return false;if(k==='whirl'&&S.zab)return false;const have=sk(k),max=ENCH.includes(k)&&S.mainEnchant&&S.mainEnchant!==k?3:SK[k].max||5;if(have>=max)return false;if(have)return true;const el=ELEMENT_OF[k];if(!el)return true;const own=chosenElements();if(own.some(v=>elementConflict(v,el)))return false;if(!own.includes(el)&&own.length>=2)return false;if(ENCH.includes(k)&&ENCH.filter(v=>sk(v)).length>=2)return false;return true}
+function canLearnSkill(k){if(!SK[k])return false;if(SK[k].who&&SK[k].who!==(S.kat?'k':S.zab?'z':S.dzw?'d':S.mil?'m':S.rec?'x':'r'))return false;if(k==='whirl'&&(S.zab||S.rec))return false;const have=sk(k),max=ENCH.includes(k)&&S.mainEnchant&&S.mainEnchant!==k?3:SK[k].max||5;if(have>=max)return false;if(have)return true;const el=ELEMENT_OF[k];if(!el)return true;const own=chosenElements();if(own.some(v=>elementConflict(v,el)))return false;if(!own.includes(el)&&own.length>=2)return false;if(ENCH.includes(k)&&ENCH.filter(v=>sk(v)).length>=2)return false;return true}
 function learnElement(k){if(!ELEMENT_OF[k])return;if(ENCH.includes(k)&&!S.mainEnchant)S.mainEnchant=k;const main=S.mainEnchant?ELEMENT_OF[S.mainEnchant]:null;const own=chosenElements();S.elementMain=main;S.elementSupport=own.find(e=>e!==main)||null}
 function elementalSummary(){const main=S.mainEnchant?SK[S.mainEnchant].name:(EN?'none chosen':'nie wybrano');const own=chosenElements(),support=own.filter(e=>e!==S.elementMain).map(e=>ELEMENT_NAME[e]).join(', ')||'wolne';return (EN?`Blade: ${main} · support: ${support}. Fire excludes ice (blade spells only).`:`Ostrze: ${main} · wsparcie: ${support}. Ogień wyklucza lód (dotyczy zaklęć ostrza).`)}
 function supportEnchant(e,a,crit){const k=ENCH.find(k=>sk(k)&&k!==encLevel()[0]);if(!k||e.dead)return;const L=Math.min(3,sk(k));if(!crit&&Math.random()>=encChance(L)*.5*(a.kind==='h'?1.5:1))return;
@@ -8017,15 +8031,24 @@ const PERKS=[
  {id:'m_przewrot',who:'m',lv:6,n:(EN?'Waxen Roll':'Woskowy Przewrót'),pl:(EN?'the roll costs 20% less stamina':'przewrót kosztuje o 20% mniej staminy'),mi:(EN?'blocking costs 20% more stamina':'blok kosztuje o 20% więcej staminy'),fx:k=>{k.rollCost*=.8;k.blockSta*=1.2}},
  {id:'m_piec',who:'m',lv:7,n:(EN?'Five Wicks':'Pięć Knotów'),pl:(EN?'the wax strip created by spending all 5 charges deals 40% more damage':'pas wosku utworzony przy zużyciu wszystkich 5 ładunków zadaje o 40% więcej obrażeń'),mi:(EN?'−15% maximum stamina':'−15% maksymalnej staminy'),fx:k=>{k.mFive=1.4;pl.staMax=Math.round((pl.staMax||100)*.85)}},
  {id:'m_plomien',who:'m',lv:8,n:(EN?'Steady Flame':'Niewzruszony Płomień'),pl:(EN?'while you hold Guttering you take 25% less damage':'podczas podtrzymywania Dogasania otrzymujesz o 25% mniej obrażeń'),mi:(EN?'−15% maximum mana':'−15% maksymalnej many'),fx:k=>{k.mFlame=.75;pl.manaMax=Math.round((pl.manaMax||SL.mana.max)*.85);pl.mana=Math.min(pl.mana||0,pl.manaMax)}},
+ {id:'x_tarcza',who:'x',lv:1,n:(EN?'Shield of the Cohort':'Tarcza kohorty'),pl:(EN?'blocking costs 20% less stamina':'blok zużywa o 20% mniej staminy'),mi:(EN?'−10% movement speed':'−10% prędkości ruchu'),fx:k=>{k.blockSta*=.8;k.spd*=.9}},
+ {id:'x_sztych',who:'x',lv:2,n:(EN?'Short Sword':'Krótki miecz'),pl:(EN?'+20% light attack damage':'+20% obrażeń szybkiego ataku'),mi:(EN?'heavy attack deals 15% less damage':'silny atak zadaje o 15% mniej obrażeń'),fx:k=>{k.light*=1.2;k.heavyDmg*=.85}},
+ {id:'x_zywy',who:'x',lv:3,n:(EN?'Between Two Worlds':'Między światami'),pl:(EN?'the Human–Corpse bar moves 40% faster':'pasek Człowiek–Trup przesuwa się o 40% szybciej'),mi:(EN?'−10% maximum stamina':'−10% maksymalnej staminy'),fx:k=>{k.xRm=1.4;pl.staMax=Math.round((pl.staMax||100)*.9)}},
+ {id:'x_weteran',who:'x',lv:4,n:(EN?'Veteran':'Weteran'),pl:(EN?'+20% maximum health':'+20% maksymalnego zdrowia'),mi:(EN?'stamina regenerates 15% slower':'stamina odnawia się o 15% wolniej'),fx:k=>{pl.max=Math.round(pl.max*1.2);k.staRegen*=.85}},
+ {id:'x_wyrok',who:'x',lv:5,n:(EN?'Decimation':'Prawo dziesiątkowania'),pl:(EN?'+25% heavy attack damage':'+25% obrażeń silnego ataku'),mi:(EN?'heavy attack costs 20% more stamina':'silny atak kosztuje o 20% więcej staminy'),fx:k=>{k.heavyDmg*=1.25;k.heavyCost=1.2}},
+ {id:'x_krok',who:'x',lv:6,n:(EN?'In Step':'Równy krok'),pl:(EN?'the March comes after 2 good beats instead of 3':'Marsz po 2 udanych taktach zamiast 3'),mi:(EN?'parry window 15% shorter':'okno parowania krótsze o 15%'),fx:k=>{k.xNeed=1;k.parryWin*=.85}},
+ {id:'x_sztandar',who:'x',lv:7,n:(EN?'The Last Standard':'Ostatni sztandar'),pl:(EN?'Not One Step Back lasts 4 s longer':'Ani kroku wstecz działa o 4 s dłużej'),mi:(EN?'its cooldown is 25% longer':'jego odnowienie dłuższe o 25%'),fx:k=>{k.xStand=4;k.xStandCd=1.25}},
+ {id:'x_grob',who:'x',lv:8,n:(EN?'Back from the Grave':'Powrót z grobu'),pl:(EN?'as a Corpse your blows heal you twice as much':'jako Trup leczysz się ciosami dwa razy mocniej'),mi:(EN?'as a Human you get no protection from damage':'jako Człowiek nie dostajesz osłony przed obrażeniami'),fx:k=>{k.xLeech=2;k.xHum=0}},
 ];
-PERKS.sort((a,b)=>'rkzdm'.indexOf(a.who||'r')-'rkzdm'.indexOf(b.who||'r')||a.lv-b.lv);
+PERKS.sort((a,b)=>'rkzdmx'.indexOf(a.who||'r')-'rkzdmx'.indexOf(b.who||'r')||a.lv-b.lv);
 const charId=()=>{try{return prog().char||'r'}catch(e){return 'r'}};
 const katOn=()=>charId()==='k';
 const zabOn=()=>charId()==='z';
 const dzwOn=()=>charId()==='d';
 const milOn=()=>charId()==='m';
-// Wspólne dane bohaterów (12.11.2026): jedno źródło imienia, przydomka i klasy dla całego interfejsu. ID techniczne (r,k,z,d,m) bez zmian.
-const HEROES={r:{n:'Hadræn',ep:EN?'the Crestless':'Bez Herbu',cls:EN?'Knight':'Rycerz',art:'rycerz',mot:(EN?'“I have stood at more than one gate for another man\'s gold. I came too late to this one. I will at least check whether anyone was left behind the doors.”':'„Za cudze złoto stałem już przy niejednej bramie. Do tej przyszedłem za późno. Sprawdzę choć, czy ktoś został za drzwiami.”')},k:{n:'Goran',ep:EN?'the Neckbreaker':'Łamacz Karków',cls:EN?'Executioner':'Kat',art:'kat',mot:(EN?'“All my life I waited for someone to read out the sentence. I want to look once into the eyes of the one who signed it.”':'„Całe życie czekałem, aż ktoś przeczyta wyrok. Chcę raz spojrzeć w oczy temu, kto go podpisał.”')},z:{n:'Mira',ep:EN?'the Ash Dancer':'Tancerka Popiołów',cls:EN?'Ash Dancer':'Tancerka Popiołu',art:'zabojczyni',mot:(EN?'“I went around their posts. I will slip away on my own. But what do I tell those inside if they ask the way?”':'„Obeszłam ich posterunki. Sama się wymknę. Tylko co powiem tym w środku, jeśli spytają o drogę?”')},d:{n:'Iwo',ep:EN?'the Herald of Silence':'Zwiastun Ciszy',cls:EN?'Bellringer':'Dzwonnik',art:'dzwonnik',mot:(EN?'“I tolled for the dead. Now they follow me. I will stay until one of them can finally rest.”':'„Dzwoniłem za zmarłych. Teraz idą za mną. Zostanę, aż któryś wreszcie będzie mógł odpocząć.”')},m:{n:'Milena',ep:EN?'the Unquenched':'Niedogasła',cls:EN?'Candlebound':'Woskownica',art:'woskownica',mot:(EN?'“I carried light to the granary. Too late. I still have a wick left. It will be of use underground.”':'„Niosłam światło do spichlerza. Za późno. Został mi jeszcze knot. Przyda się pod ziemią.”')}};
+const rektOn=()=>charId()==='x';
+// Wspólne dane bohaterów (12.11.2026): jedno źródło imienia, przydomka i klasy dla całego interfejsu. ID techniczne: r,k,z,d,m,x.
+const HEROES={r:{n:'Hadræn',ep:EN?'the Crestless':'Bez Herbu',cls:EN?'Knight':'Rycerz',art:'rycerz',mot:(EN?'“I have stood at more than one gate for another man\'s gold. I came too late to this one. I will at least check whether anyone was left behind the doors.”':'„Za cudze złoto stałem już przy niejednej bramie. Do tej przyszedłem za późno. Sprawdzę choć, czy ktoś został za drzwiami.”')},k:{n:'Goran',ep:EN?'the Neckbreaker':'Łamacz Karków',cls:EN?'Executioner':'Kat',art:'kat',mot:(EN?'“All my life I waited for someone to read out the sentence. I want to look once into the eyes of the one who signed it.”':'„Całe życie czekałem, aż ktoś przeczyta wyrok. Chcę raz spojrzeć w oczy temu, kto go podpisał.”')},z:{n:'Mira',ep:EN?'the Ash Dancer':'Tancerka Popiołów',cls:EN?'Ash Dancer':'Tancerka Popiołu',art:'zabojczyni',mot:(EN?'“I went around their posts. I will slip away on my own. But what do I tell those inside if they ask the way?”':'„Obeszłam ich posterunki. Sama się wymknę. Tylko co powiem tym w środku, jeśli spytają o drogę?”')},d:{n:'Iwo',ep:EN?'the Herald of Silence':'Zwiastun Ciszy',cls:EN?'Bellringer':'Dzwonnik',art:'dzwonnik',mot:(EN?'“I tolled for the dead. Now they follow me. I will stay until one of them can finally rest.”':'„Dzwoniłem za zmarłych. Teraz idą za mną. Zostanę, aż któryś wreszcie będzie mógł odpocząć.”')},m:{n:'Milena',ep:EN?'the Unquenched':'Niedogasła',cls:EN?'Candlebound':'Woskownica',art:'woskownica',mot:(EN?'“I carried light to the granary. Too late. I still have a wick left. It will be of use underground.”':'„Niosłam światło do spichlerza. Za późno. Został mi jeszcze knot. Przyda się pod ziemią.”')},x:{n:'Rectulus',ep:EN?'the Raised Legionary':'Wskrzeszony Legionista',cls:EN?'Legionary':'Legionista',art:'legionista',mot:(EN?'“My service ended when I died. Someone woke me and gave no orders. I will find him and ask why.”':'„Moja służba skończyła się wraz ze śmiercią. Ktoś mnie obudził i nie wydał rozkazu. Znajdę go i spytam, po co.”')}};
 // przydomek z Kaplicy zastępuje stały przydomek bohatera (getter: EMB może jeszcze nie istnieć przy starcie)
 for(const c in HEROES){const base=HEROES[c].ep;Object.defineProperty(HEROES[c],'ep',{get(){try{return titleOn()||base}catch(e){return base}},enumerable:true,configurable:true})}
 const heroName=(c,full)=>{const h=HEROES[c]||HEROES.r;return full?h.n+', '+h.ep:h.n};
@@ -8033,7 +8056,7 @@ const heroName=(c,full)=>{const h=HEROES[c]||HEROES.r;return full?h.n+', '+h.ep:
 const perkCls=()=>charId();
 const perkOk=(d,q)=>d.lv<=q.lv&&(d.who||'r')===perkCls();
 const SL0={light:JSON.parse(JSON.stringify(SL.light)),heavy:JSON.parse(JSON.stringify(SL.heavy)),roll:SL.roll};
-function applyChar(k){const kat=katOn();S.kat=kat;S.zab=zabOn();S.dzw=dzwOn();S.mil=milOn();S.kn=charId()==='r';if(typeof dzwClear==='function')dzwClear();if(typeof milClear==='function')milClear();Object.assign(SL.light,JSON.parse(JSON.stringify(SL0.light)));Object.assign(SL.heavy,JSON.parse(JSON.stringify(SL0.heavy)));SL.roll=SL0.roll;
+function applyChar(k){const kat=katOn();S.kat=kat;S.zab=zabOn();S.dzw=dzwOn();S.mil=milOn();S.rec=rektOn();S.kn=charId()==='r'||S.rec;if(typeof dzwClear==='function')dzwClear();if(typeof milClear==='function')milClear();Object.assign(SL.light,JSON.parse(JSON.stringify(SL0.light)));Object.assign(SL.heavy,JSON.parse(JSON.stringify(SL0.heavy)));SL.roll=SL0.roll;
   if(S.zab){Object.assign(SL.light,{dmg:[14,15,14,15,26],stun:[.15,.15,.15,.15,.3],lunge:[24,24,24,24,45],arc:.78});Object.assign(SL.heavy,{cost:44,dmg:42,charge:.5,wind:.75,act:.6,rec:.3,range:38,arc:Math.PI,stun:.9,lunge:0});
     pl.max=Math.round(pl.max*.8);pl.staMax=Math.round((pl.staMax||100)*1.35);pl.sta=pl.staMax;k.hurt*=1.05;k.staRegen*=1.18;k.spd*=1.18;k.rollCost*=.9;k.zAspd=1.3;return}
   if(S.mil){Object.assign(SL.light,{cost:15,dmg:[17,18,28],wind:.14,rec:.3,range:40,arc:.8,lunge:[28,22,56]});Object.assign(SL.heavy,{cost:38,dmg:52,charge:.5,wind:.62,act:.14,rec:.5,range:46,arc:1.9,stun:.8,lunge:50});SL.roll=26;S.wick=0;S.milStrips=[];return}
@@ -8098,15 +8121,26 @@ const CHALS_M=[
  {id:'m_warta',who:'m',n:(EN?'Elite Vigil':'Warta nad Elitą'),d:(EN?'Finish a crimson elite with a heavy attack that spends all 5 charges.':'Dobij bordową elitę ciężkim atakiem zużywającym wszystkie 5 ładunków.'),ash:50,coins:40,v:()=>(S.mEliteK||0)>=1,pr:()=>Math.min(1,S.mEliteK||0)+'/1'},
  {id:'m_oddech',who:'m',n:(EN?'Unbroken Breath':'Nieprzerwany Oddech'),d:(EN?'Complete the night without your stamina ever reaching zero.':'Ukończ noc, ani razu nie doprowadzając staminy do zera.'),ash:50,coins:40,end:true,v:()=>!S.staZero,pr:()=>S.staZero?(EN?'failed':'nieudane'):(EN?'holding':'trzymasz')},
  {id:'m_noc',who:'m',n:(EN?'Ivory Night':'Noc Kości Słoniowej'),d:(EN?'Kill 350 enemies.':'Zabij 350 przeciwników.'),ash:35,coins:30,v:()=>S.kills>=350,pr:()=>Math.min(350,S.kills)+'/350'}];
-const CHALS=[...CHALS_R,...CHALS_K,...CHALS_Z,...CHALS_D,...CHALS_M];
+const CHALS_X=[
+ {id:'x_zniwo',who:'x',n:(EN?'Roll Call of the Fallen':'Apel poległych'),d:(EN?'Kill at least 400 enemies in one night.':'Zabij co najmniej 400 wrogów w trakcie jednej nocy.'),ash:35,coins:30,v:()=>S.kills>=400,pr:()=>Math.min(400,S.kills)+'/400'},
+ {id:'x_mur',who:'x',n:(EN?'Wall of Shields':'Mur tarcz'),d:(EN?'Perform at least 25 perfect parries.':'Wykonaj co najmniej 25 idealnych parowań.'),ash:35,coins:30,v:()=>(S.parries||0)>=25,pr:()=>Math.min(25,Math.floor(S.parries||0))+'/25'},
+ {id:'x_marsz',who:'x',n:(EN?'In Lockstep':'Równym krokiem'),d:(EN?'Perform the March 20 times (three blows in rhythm in a row).':'Wykonaj Marsz 20 razy (trzy ciosy w takt z rzędu).'),ash:35,coins:30,v:()=>(S.xMarch||0)>=20,pr:()=>Math.min(20,Math.floor(S.xMarch||0))+'/20'},
+ {id:'x_taran',who:'x',n:(EN?'Breaking the Line':'Przełamanie szyku'),d:(EN?'Hit a total of 60 enemies with the Ram.':'Traf Taranem łącznie 60 wrogów.'),ash:35,coins:30,v:()=>(S.xRam||0)>=60,pr:()=>Math.min(60,Math.floor(S.xRam||0))+'/60'},
+ {id:'x_szereg',who:'x',n:(EN?'Five at Once':'Pięciu naraz'),d:(EN?'Hit 5 enemies with a single Ram.':'Traf jednym Taranem 5 wrogów.'),ash:20,coins:20,v:()=>(S.xRow||0)>=5,pr:()=>Math.min(5,Math.floor(S.xRow||0))+'/5'},
+ {id:'x_wlocznie',who:'x',n:(EN?'Rain of Spears':'Deszcz włóczni'),d:(EN?'Kill 40 enemies with the Echo of the Legion.':'Zabij 40 wrogów Echem Legionu.'),ash:35,coins:30,v:()=>(S.xLegK||0)>=40,pr:()=>Math.min(40,Math.floor(S.xLegK||0))+'/40'},
+ {id:'x_sztandar',who:'x',n:(EN?'Under the Standard':'Pod sztandarem'),d:(EN?'Kill 60 enemies while “Not One Step Back” lasts.':'Zabij 60 wrogów w czasie działania „Ani kroku wstecz”.'),ash:35,coins:30,v:()=>(S.xStandK||0)>=60,pr:()=>Math.min(60,Math.floor(S.xStandK||0))+'/60'},
+ {id:'x_czlowiek',who:'x',n:(EN?'Still Human':'Jeszcze człowiek'),d:(EN?'Spend a total of 3 minutes as a Human.':'Spędź jako Człowiek łącznie 3 minuty.'),ash:50,coins:40,v:()=>(S.xHum||0)>=180,pr:()=>Math.min(180,Math.floor(S.xHum||0))+'/180 s'},
+ {id:'x_trup',who:'x',n:(EN?'Only a Corpse':'Już tylko trup'),d:(EN?'Spend a total of 3 minutes as a Corpse.':'Spędź jako Trup łącznie 3 minuty.'),ash:35,coins:30,v:()=>(S.xCor||0)>=180,pr:()=>Math.min(180,Math.floor(S.xCor||0))+'/180 s'},
+ {id:'x_pancerz',who:'x',n:(EN?'Unbroken Armour':'Nienaruszony pancerz'),d:(EN?'Survive until midnight taking no more than 18 hits.':'Przetrwaj do północy, otrzymując nie więcej niż 18 uderzeń.'),ash:50,coins:40,v:()=>S.t>=BREAK_AT&&(S.hitsT||0)<=18,pr:()=>(EN?'hits ':'trafienia ')+(S.hitsT||0)+'/18'}];
+const CHALS=[...CHALS_R,...CHALS_K,...CHALS_Z,...CHALS_D,...CHALS_M,...CHALS_X];
 const chalList=()=>CHALS.filter(c=>(c.who||'r')===perkCls());
-const PK0=()=>({zAspd:1,dEcho:0,dEcho2:0,dPledge:1,dPledgeCd:1,dTonN:0,dTonR:1,dTonStun:0,dParrySta:0,zCap:.15,zDecay:2,zWinT:.8,noHold:0,vortR:1,heavyCost:1,zFin:0,zInsta:0,zVenom:0,zSurge:0,zLight4:1,zMag:0,parryWin:1,aspd:1,en:1,ehp:1,spd:1,dmg:1,hurt:1,coin:1,xp:1,lvHeal:.1,heavyDmg:1,ripo:1,blockSta:1,roll:1,rollCost:1,leak:0,staRegen:1,manaRegen:1,espd:1,fury:1,zeroCoins:0,heavyKb:1,poise:1,light:1,kExec:0,kBlock:0,kReach:1,kHood:0,mKnot:1,mWaxT:1,mEffCd:1,mGutR:1,mGutCost:1,mFive:1,mFlame:1,hpMul:1,shopMul:1,noShop:0});
+const PK0=()=>({xRm:1,xNeed:0,xStand:0,xStandCd:1,xLeech:1,xHum:1,zAspd:1,dEcho:0,dEcho2:0,dPledge:1,dPledgeCd:1,dTonN:0,dTonR:1,dTonStun:0,dParrySta:0,zCap:.15,zDecay:2,zWinT:.8,noHold:0,vortR:1,heavyCost:1,zFin:0,zInsta:0,zVenom:0,zSurge:0,zLight4:1,zMag:0,parryWin:1,aspd:1,en:1,ehp:1,spd:1,dmg:1,hurt:1,coin:1,xp:1,lvHeal:.1,heavyDmg:1,ripo:1,blockSta:1,roll:1,rollCost:1,leak:0,staRegen:1,manaRegen:1,espd:1,fury:1,zeroCoins:0,heavyKb:1,poise:1,light:1,kExec:0,kBlock:0,kReach:1,kHood:0,mKnot:1,mWaxT:1,mEffCd:1,mGutR:1,mGutCost:1,mFive:1,mFlame:1,hpMul:1,shopMul:1,noShop:0});
 const perkMinus=p=>p.mi;
 const PREP={perks:[],ch:null},PNEED=l=>150+75*(l-1),PMAX=10,PMODE=()=>'s';
 // 15.11.2026: poziom maksymalny (10) daje drugi slot perka
 const perkSlots=q=>q&&q.lv>=PMAX?2:1;
 function perkToggle(q,id){const i=PREP.perks.indexOf(id);if(i>=0)PREP.perks.splice(i,1);else{const n=perkSlots(q);PREP.perks=n>1?[...PREP.perks,id].slice(-n):[id]}q.sel=PREP.perks.slice()}
-function cleanProg(raw){const o={};for(const m of ['s','a']){const q=isRecord(raw)&&isRecord(raw[m])?raw[m]:{};const lv=Math.floor(clampNumber(q.lv,1,PMAX,1));o[m]={lv,xp:lv>=PMAX?0:Math.floor(clampNumber(q.xp,0,PNEED(lv)-1,0)),sel:[...new Set(Array.isArray(q.sel)?q.sel:[])].filter(id=>PERKS.some(p=>p.id===id&&p.lv<=lv)).slice(0,lv>=PMAX?2:1),ch:CHALS.some(c=>c.id===q.ch)?q.ch:null,bank:Math.floor(clampNumber(q.bank,0,999,0)),char:['k','z','d','m'].includes(q.char)?q.char:'r'}}return o}
+function cleanProg(raw){const o={};for(const m of ['s','a']){const q=isRecord(raw)&&isRecord(raw[m])?raw[m]:{};const lv=Math.floor(clampNumber(q.lv,1,PMAX,1));o[m]={lv,xp:lv>=PMAX?0:Math.floor(clampNumber(q.xp,0,PNEED(lv)-1,0)),sel:[...new Set(Array.isArray(q.sel)?q.sel:[])].filter(id=>PERKS.some(p=>p.id===id&&p.lv<=lv)).slice(0,lv>=PMAX?2:1),ch:CHALS.some(c=>c.id===q.ch)?q.ch:null,bank:Math.floor(clampNumber(q.bank,0,999,0)),char:['k','z','d','m','x'].includes(q.char)?q.char:'r'}}return o}
 function loadProg(){try{return cleanProg(JSON.parse(localStorage.getItem('pn_prog')||'{}'))}catch(e){return cleanProg({})}}
 const PROG=loadProg();function saveProg(){try{localStorage.setItem('pn_prog',JSON.stringify(PROG))}catch(e){warnSaveFailure()}}
 const prog=()=>PROG[PMODE()];
@@ -8191,12 +8225,14 @@ function applyEmbers(k){pl.max=Math.round(pl.max*(1+.05*embU('vigor')));k.staReg
 const embCos=id=>!!(embU(id)&&EMB.eq&&EMB.eq[id]);
 const embTrail=()=>{for(const p of [['cos_tr_fire','fire'],['cos_tr_blood','blood'],['cos_tr_rot','poison'],['cos_tr_ice','ice']])if(embCos(p[0]))return p[1];return null};
 let HERO_SKIN='000',HERO_ORIG=null;
-function applyHeroSkin(){if(!IMGS||!A||!A.heroD)return;const pre=katOn()&&IMGS.kat_d?'kat_':zabOn()&&IMGS.zab_d?'zab_':dzwOn()&&IMGS.dzw_d?'dzw_':milOn()&&IMGS.mil_d?'mil_':charId()==='r'&&IMGS.knight_d&&IMGS.knight_dd&&IMGS.knight_def?'knight_':null,kat=!!pre,cls=charId(),arm=kat?armorOn(cls):null,cape=kat?capeOn(cls):null,key=kat?pre.slice(0,3)+(arm?':'+arm:'')+(cape?'/'+cape:''):['cos_armor','cos_cape','cos_blade'].map(k=>embCos(k)?1:0).join('');if(key===HERO_SKIN)return;
+function applyHeroSkin(){if(!IMGS||!A||!A.heroD)return;const pre=katOn()&&IMGS.kat_d?'kat_':zabOn()&&IMGS.zab_d?'zab_':dzwOn()&&IMGS.dzw_d?'dzw_':milOn()&&IMGS.mil_d?'mil_':rektOn()&&IMGS.rec_d?'rec_':charId()==='r'&&IMGS.knight_d&&IMGS.knight_dd&&IMGS.knight_def?'knight_':null,kat=!!pre,cls=charId(),arm=kat&&cls!=='x'?armorOn(cls):null,cape=kat&&cls!=='x'?capeOn(cls):null,key=kat?pre.slice(0,3)+(arm?':'+arm:'')+(cape?'/'+cape:''):['cos_armor','cos_cape','cos_blade'].map(k=>embCos(k)?1:0).join('');if(key===HERO_SKIN)return;
   try{const ks=['hero_d','hero_db','hero_dc','hero_dd','hero_def'];if(!HERO_ORIG){HERO_ORIG={};for(const k of ks)if(IMGS[k])HERO_ORIG[k]=IMGS[k]}
     const o={armor:key[0]==='1',cape:key[1]==='1',blade:key[2]==='1'};for(const k in HERO_ORIG){const src=kat?(IMGS[pre+k.slice(5)]||HERO_ORIG[k]):null;IMGS[k]=kat?((arm||cape)&&src!==HERO_ORIG[k]?skinRecolor(src,cls,arm,cape):src):key==='000'?HERO_ORIG[k]:recolorHero(HERO_ORIG[k],o)}
     // class-only sheets (death, whirl, leap, hook, rend...): originals kept in CLS_ORIG, current class recoloured when an armour is worn
     for(const c in ARM_EXTRA)for(const k of ARM_EXTRA[c]){if(!IMGS[k]&&!CLS_ORIG[k])continue;if(!CLS_ORIG[k])CLS_ORIG[k]=IMGS[k];IMGS[k]=(arm||cape)&&c===cls?skinRecolor(CLS_ORIG[k],cls,arm,cape):CLS_ORIG[k]}
-    const part=buildAnims(IMGS,'hero');if(part.heroD)A.heroD=part.heroD;HERO_SKIN=key}catch(err){console.warn('hero skin',err)}}
+    // 925: do budowy klatek tylko arkusze biezacego bohatera (wczesniej powstawaly klatki specjalne wszystkich, czyli setki zbednych obrazow w pamieci)
+    const V={};for(const k in IMGS)if(!HERO_KEY.test(k)||(pre&&k.startsWith(pre)))V[k]=IMGS[k];if(cls==='x')for(const k of ['death','whirl','lunge'])V['knight_'+k]=IMGS['rec_'+k];
+    const part=buildAnims(V,'hero');if(part.heroD)A.heroD=part.heroD;HERO_SKIN=key}catch(err){console.warn('hero skin',err)}}
 function grantEmbers(won,surv){let g=Math.floor((S.kills||0)/20)+Math.floor(surv/60)+(won?15:0);const ch=S.chal;if(ch&&ch.done)g+=ch.c.ash||0;let first=false;if(won&&!S.dg&&!EMB.cl[CH]){EMB.cl[CH]=1;g+=50;first=true}
   g=Math.round(g*(DIFFK==='e'?.8:DIFFK==='h'?1.3:1)*(S.rebirthUsed?.5:1)*(won?(S.ashMul||1):1+((S.ashMul||1)-1)/2));const sm=Math.floor((S.coins||0)/100)*Math.max(3,5*embU('smelt'));g+=sm;EMB.e+=g;metaAsh(g);saveEmb();
   return (EN?`Ashes: +${g}${first?' (first clear of this act)':''}${sm?' (smelted coins: '+sm+')':''} · total ${EMB.e}`:`Popioły: +${g}${first?' (pierwsze ukończenie rozdziału)':''}${sm?' (przetopione monety: '+sm+')':''} · razem ${EMB.e}`)}
@@ -8262,6 +8298,7 @@ function ravenTick(){let r=$('ravenEye');const el=S&&S.raven&&!pl.dead?S.enemies
 $('kapBtn').addEventListener('click',openKap);$('kapBack').addEventListener('click',closeKap);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('kap').hidden)closeKap()});
 function openPrep(ch){if(!groupReady(ch))return waitChapter(ch,()=>openPrep(ch),$('start'+ch));PREP.ch=ch;const q=prog();PREP.perks=q.sel.filter(id=>PERKS.find(p=>p.id===id&&perkOk(p,q))).slice(0,perkSlots(q));PREP.chal=chalList().some(c=>c.id===q.ch)?q.ch:null;
   $('title').hidden=true;$('end').hidden=true;$('prep').hidden=false;renderPrep();setTimeout(()=>{const f=$('prepGo');f.focus();$('prep').scrollTop=0},30)}
+const HERO_X_OPIS=()=>EN?'Short sword and tower shield: strike in rhythm and the third beat becomes the March. Blocking and parrying makes you more human (tougher), wounds and killing turn you into a corpse (stronger, healed by blows).':'Krótki miecz i wielka tarcza: uderzaj w takt, a trzeci takt zamieni się w Marsz. Bloki i parowania zbliżają go do Człowieka (twardszy), rany i zabójstwa do Trupa (silniejszy, leczą go ciosy).';
 function charIcon(id){const im=document.createElement('img');im.className='premium-class-art';im.alt='';im.src=PREMIUM_ASSETS['portret-'+HEROES[id].art];return im}
 function renderCharPick(q){const g=$('prepPerks').closest('.prepgrid');let pc=$('prepChar');if(!pc){pc=document.createElement('div');pc.id='prepChar';pc.className='prepbox';pc.style.gridColumn='1/-1';g.prepend(pc)}
   const won=true;pc.innerHTML='';const h=document.createElement('h3');h.textContent=EN?'Character':'Postać';pc.appendChild(h);const row=document.createElement('div');row.style.cssText='display:flex;gap:.6em;flex-wrap:wrap';pc.appendChild(row);
@@ -8276,7 +8313,8 @@ function renderCharPick(q){const g=$('prepPerks').closest('.prepgrid');let pc=$(
   mk('k',EN?'Axe: slow and heavy, +25% health, harder hits, longer parry stun, slower movement and attacks, more expensive dodges.':'Topór: wolny i ciężki, +25% życia, mocniejsze ciosy, dłuższe ogłuszenie po parowaniu, wolniejszy ruch i ataki, droższy unik.',!won);
   mk('z',EN?'Twin sabres: lightning-fast combos, quick movement and dodges, −25% health, +10% damage taken, spinning heavy attack.':'Dwie szable: błyskawiczne serie, szybki ruch i uniki, −25% życia, +10% otrzymywanych obrażeń, silny atak obrotowy.');
   mk('d',EN?'Hammer: heavy, deliberate blows, +15% health, cheaper blocking, every third parry releases a stunning toll; slower movement and attacks.':'Młot: ciężkie, świadome ciosy, +15% życia, tańszy blok, co trzecie parowanie uwalnia ogłuszający ton; wolniejszy ruch i ataki.');
-  mk('m',EN?'Candlestick spear: long reach and area control; Living Wick — each parry adds a charge (max 5), the next heavy blow spends them all and leaves a strip of hot wax; somersault dodge. A missed heavy blow leaves you open to a counter.':'Lichtarz-włócznia: duży zasięg i kontrola pola; Żywy Knot — każde parowanie dodaje ładunek (maks. 5), następny silny atak zużywa wszystkie i zostawia pas gorącego wosku; unik przewrotem. Chybiony silny atak naraża na kontrę.')}
+  mk('m',EN?'Candlestick spear: long reach and area control; Living Wick — each parry adds a charge (max 5), the next heavy blow spends them all and leaves a strip of hot wax; somersault dodge. A missed heavy blow leaves you open to a counter.':'Lichtarz-włócznia: duży zasięg i kontrola pola; Żywy Knot — każde parowanie dodaje ładunek (maks. 5), następny silny atak zużywa wszystkie i zostawia pas gorącego wosku; unik przewrotem. Chybiony silny atak naraża na kontrę.');
+  mk('x',HERO_X_OPIS())}
 // 16.11.2026: lista opcji w Przygotowaniu aktualizowana w miejscu (bez ponownego tworzenia przyciskow i obrazkow), zeby banery nie migaly
 function patchKids(parent,kids){const old=[...parent.children];if(old.length!==kids.length||old.some((o,i)=>o.dataset.k!==kids[i].dataset.k)){parent.replaceChildren(...kids);return}
   kids.forEach((n,i)=>{const o=old[i];o.classList.toggle('on',n.classList.contains('on'));if(o.disabled!==n.disabled)o.disabled=n.disabled;if(o.title!==n.title)o.title=n.title;
@@ -8428,9 +8466,9 @@ $('confYes').addEventListener('click',()=>{SETT.save={};saveStore();for(const m 
 // ============ META (8.11.2026): medals, chronicle, bestiary, night of the week, curses ============
 // Own save key pn_meta; never touches pn_prog / pn_embers except granting Ashes (EMB.e).
 function cleanMeta(r){r=isRecord(r)?r:{};const num=(v,mx=1e9)=>Math.floor(clampNumber(v,0,mx,0)),obj=o=>isRecord(o)?o:{};const med={},kr={},kills={},st={},nm={};
-  for(const k in obj(r.med))if(/^[rkzdm][1-5]$/.test(k))med[k]=num(r.med[k],3);for(const k in obj(r.kr))if(/^[\w-]{1,40}$/.test(k)&&r.kr[k])kr[k]=1;
-  for(const k in obj(r.kills))if(/^\w{1,30}$/.test(k))kills[k]=num(r.kills[k]);for(const k in obj(r.nm))if(/^\w{1,30}$/.test(k))nm[k]=num(r.nm[k]);const notes={};for(const k in obj(r.notes))if(/^\w{1,30}$/.test(k)&&r.notes[k])notes[k]=1;const endl={};for(const k in obj(r.endl))if(/^[1-5]$/.test(k))endl[k]=num(r.endl[k]);for(const k of ['kills','nights','wins','chals','parries','ash','winR','winK','winZ','winD','winM','time','nR','nK','nZ','nD','nM','tR','tK','tZ','tD','tM','hits','dmg','deaths'])st[k]=num(obj(r.st)[k]);const sku={};for(const k in obj(r.sku))if(/^[rkz]:\w{1,30}$/.test(k))sku[k]=num(r.sku[k]);
-  const w=obj(r.wk),y=obj(r.dy),ss=v=>typeof v==='string'?v.slice(0,12):'';const sn=isRecord(r.sn)?(()=>{const o={};for(const k in r.sn)if(/^[aben]:[\w-]{1,40}$/.test(k))o[k]=1;return o})():null;return{v:1,sn,med,kr,kills,nm,sku,endl,notes,st,wk:{done:ss(w.done),key:ss(w.key),best:num(w.best)},dy:{done:ss(y.done),key:ss(y.key),best:num(y.best),streak:num(y.streak,9999),top:num(y.top,9999)},bst:(()=>{const o={};for(const k in obj(r.bst))if(/^(?:[1-5]|dg)$/.test(k)){const v=obj(r.bst[k]);o[k]={kills:num(v.kills),streak:num(v.streak),hit:num(v.hit),dmg:num(v.dmg),eli:num(v.eli)}}return o})()}}
+  for(const k in obj(r.med))if(/^[rkzdmx][1-6]$/.test(k))med[k]=num(r.med[k],3);for(const k in obj(r.kr))if(/^[\w-]{1,40}$/.test(k)&&r.kr[k])kr[k]=1;
+  for(const k in obj(r.kills))if(/^\w{1,30}$/.test(k))kills[k]=num(r.kills[k]);for(const k in obj(r.nm))if(/^\w{1,30}$/.test(k))nm[k]=num(r.nm[k]);const notes={};for(const k in obj(r.notes))if(/^\w{1,30}$/.test(k)&&r.notes[k])notes[k]=1;const endl={};for(const k in obj(r.endl))if(/^[1-6]$/.test(k))endl[k]=num(r.endl[k]);for(const k of ['kills','nights','wins','chals','parries','ash','winR','winK','winZ','winD','winM','winX','time','nR','nK','nZ','nD','nM','nX','tR','tK','tZ','tD','tM','tX','hits','dmg','deaths'])st[k]=num(obj(r.st)[k]);const sku={};for(const k in obj(r.sku))if(/^[rkzdmx]:\w{1,30}$/.test(k))sku[k]=num(r.sku[k]);
+  const w=obj(r.wk),y=obj(r.dy),ss=v=>typeof v==='string'?v.slice(0,12):'';const sn=isRecord(r.sn)?(()=>{const o={};for(const k in r.sn)if(/^[aben]:[\w-]{1,40}$/.test(k))o[k]=1;return o})():null;return{v:1,sn,med,kr,kills,nm,sku,endl,notes,st,wk:{done:ss(w.done),key:ss(w.key),best:num(w.best)},dy:{done:ss(y.done),key:ss(y.key),best:num(y.best),streak:num(y.streak,9999),top:num(y.top,9999)},bst:(()=>{const o={};for(const k in obj(r.bst))if(/^(?:[1-6]|dg)$/.test(k)){const v=obj(r.bst[k]);o[k]={kills:num(v.kills),streak:num(v.streak),hit:num(v.hit),dmg:num(v.dmg),eli:num(v.eli)}}return o})()}}
 const META=(()=>{try{return cleanMeta(JSON.parse(localStorage.getItem('pn_meta')||'{}'))}catch(e){return cleanMeta({})}})();
 // 10.11.2026: "new" marks in the Chronicle. META.sn = entries the player has already looked at;
 // on the first run everything unlocked so far counts as seen, so old saves do not light up.
@@ -8475,10 +8513,10 @@ function weekRange(d=new Date()){const a=new Date(d.getFullYear(),d.getMonth(),d
   if(a.getMonth()===b.getMonth())return EN?M[a.getMonth()]+' '+a.getDate()+'–'+b.getDate():a.getDate()+'–'+b.getDate()+' '+M[a.getMonth()];return EN?M[a.getMonth()]+' '+a.getDate()+' – '+M[b.getMonth()]+' '+b.getDate():a.getDate()+' '+M[a.getMonth()]+' – '+b.getDate()+' '+M[b.getMonth()]}
 function dayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dayNight(){const key=dayKey();let h=2166136261;for(const c of 'D'+key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}const R=n=>{h=Math.imul(h^(h>>>15),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;return((h^(h>>>16))>>>0)%n};
-  const chs=CAMPAIGN.filter(c=>!chLocked(c)),ch=chs[R(chs.length)]||1,cls='rkzdm'[R(5)],ru=DAILY[R(DAILY.length)];return{key,ch,cls,rule:ru.id,ruleN:ru.n,ruleD:ru.d}}
+  const chs=CAMPAIGN.filter(c=>!chLocked(c)),ch=chs[R(chs.length)]||1,cls='rkzdmx'[R(6)],ru=DAILY[R(DAILY.length)];return{key,ch,cls,rule:ru.id,ruleN:ru.n,ruleD:ru.d}}
 function startDaily(){const D=dayNight(),q=prog();if(q.char!==D.cls){q.char=D.cls;q.sel=[];saveProg()}openPrep(D.ch);PREP.daily=D.key;PREP.curses=[];renderPrep()}
 function weekNight(){const key=weekKey();let h=2166136261;for(const c of key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}const R=n=>{h=Math.imul(h^(h>>>15),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;return((h^(h>>>16))>>>0)%n};
-  const chs=CAMPAIGN.filter(c=>!chLocked(c)),ch=chs[R(chs.length)]||1,cls='rkzdm'[R(5)],cl=CHALS.filter(c=>(c.who||'r')===cls),chal=cl[R(cl.length)],curse=CURSES[R(CURSES.length)];return{key,ch,cls,chal:chal&&chal.id,chalN:chal&&chal.n,curse:curse.id,curseN:curse.n}}
+  const chs=CAMPAIGN.filter(c=>!chLocked(c)),ch=chs[R(chs.length)]||1,cls='rkzdmx'[R(6)],cl=CHALS.filter(c=>(c.who||'r')===cls),chal=cl[R(cl.length)],curse=CURSES[R(CURSES.length)];return{key,ch,cls,chal:chal&&chal.id,chalN:chal&&chal.n,curse:curse.id,curseN:curse.n}}
 function startWeekly(){const W=weekNight(),q=prog();if(q.char!==W.cls){q.char=W.cls;q.sel=[];saveProg()}q.ch=W.chal;saveProg();openPrep(W.ch);PREP.chal=W.chal;PREP.curses=[W.curse];PREP.weekly=W.key;renderPrep()}
 // called from applyPrep (before PREP.chal is cleared)
 // 9.11.2026: szybki restart: ta sama noc z tymi samymi klątwami (i wyzwaniem dnia / nocą tygodnia, jeśli nadal aktualne), bez ekranu przygotowania
@@ -8506,10 +8544,10 @@ const KRON=[
  ['trudny5',EN?'Iron Debt':'Żelazny dług',EN?'Complete act VI on Hard.':'Ukończ rozdział VI na poziomie Trudnym.',60,x=>x&&x.won&&DIFFK==='h'&&x.C===5],
  ['zloto1',EN?'First Gold':'Pierwsze złoto',EN?'Earn a gold medal.':'Zdobądź złoty medal.',30,()=>Object.values(META.med).some(v=>v>=3)],
  ['medale15',EN?'Decorated':'Odznaczony',EN?'Earn 15 medals of any kind.':'Zdobądź 15 medali dowolnego rodzaju.',50,()=>Object.values(META.med).filter(v=>v>0).length>=15],
- ['zloto_klasa',EN?'Golden Path':'Złota ścieżka',EN?'Gold medal in all 6 acts with one character.':'Złoty medal we wszystkich 6 rozdziałach jedną postacią.',100,()=>[...'rkzdm'].some(c=>CAMPAIGN.every(ch=>medalOf(c,ch)>=3))],
+ ['zloto_klasa',EN?'Golden Path':'Złota ścieżka',EN?'Gold medal in all 6 acts with one character.':'Złoty medal we wszystkich 6 rozdziałach jedną postacią.',100,()=>[...'rkzdmx'].some(c=>CAMPAIGN.every(ch=>medalOf(c,ch)>=3))],
  ['wyzw10',EN?'Taskmaster':'Wyzwań nie brak',EN?'Complete 10 challenges.':'Ukończ 10 wyzwań.',30,()=>META.st.chals>=10],
  ['parry100',EN?'Wall of Steel':'Ściana ze stali',EN?'Perform 100 perfect parries in total.':'Wykonaj łącznie 100 idealnych parowań.',30,()=>META.st.parries>=100],
- ['trzy',EN?'Five Fates':'Pięć losów',EN?'Win a night with each of the five characters.':'Wygraj noc każdą z pięciu postaci.',40,()=>META.st.winR&&META.st.winK&&META.st.winZ&&META.st.winD&&META.st.winM],
+ ['trzy',EN?'Six Fates':'Sześć losów',EN?'Win a night with each of the six characters.':'Wygraj noc każdą z sześciu postaci.',40,()=>META.st.winX&&META.st.winR&&META.st.winK&&META.st.winZ&&META.st.winD&&META.st.winM],
  ['przeklety',EN?'Thrice Cursed':'Trzykroć przeklęty',EN?'Win a night with 3 curses.':'Wygraj noc z trzema przekleństwami.',60,x=>x&&x.won&&(S.curses||[]).length>=3],
  ['tydzien',EN?'Night of the Week':'Noc tygodnia',EN?'Win the Night of the Week.':'Wygraj Noc tygodnia.',30,x=>x&&x.won&&!!S.weekly],
  ['dzien',EN?'Daily Duty':'Codzienna powinność',EN?'Win a daily challenge.':'Wygraj wyzwanie dnia.',20,x=>x&&x.won&&!!S.daily],
@@ -8531,7 +8569,7 @@ function kronCheck(x){const got=[];for(const [id,n,d,ash,v] of KRON){if(META.kr[
   if(got.length){saveMeta();saveEmb()}return got}
 // ---- end of night: medals, stats, weekly, chronicle (called from grantXp) ----
 function metaAfterNight(won,surv){if(!S||S.dg)return '';const C=CH,c=charId(),st=META.st,out=[];if(S.endless){const tt=Math.floor(S.t||0),pr=META.endl[C]||0;if(tt>pr){META.endl[C]=tt;S.endlRec=1}S.endlPrev=pr}st.nights++;st.kills+=S.kills||0;st.parries+=S.parries||0;{const C1=c.toUpperCase(),tt=Math.round(S.t||0);st.time+=tt;st['n'+C1]++;st['t'+C1]+=tt;st.hits+=S.hitsT||0;st.dmg+=Math.round(S.dealt||0);if(!won&&pl&&pl.dead)st.deaths++;for(const k in S.sk||{})if(S.sk[k]>0&&SK[k])META.sku[c+':'+k]=(META.sku[c+':'+k]||0)+1}if(S.chal&&S.chal.done)st.chals++;
-  if(won){st.wins++;st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM'}[c]]++;
+  if(won){st.wins++;st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM',x:'winX'}[c]]++;
     const tier=S.chal&&S.chal.done?((S.hitsT||0)<=10&&DIFFK!=='e'?3:2):1,old=medalOf(c,C);
     if(tier>old){let g=0;for(let t=old+1;t<=tier;t++)g+=MEDAL_ASH[t];META.med[c+C]=tier;EMB.e+=g;out.push((EN?'Medal: ':'Medal: ')+MEDAL_N[tier]+' (+'+g+(EN?' Ashes)':' Popiołów)'))}
     if(S.weekly&&META.wk.done!==S.weekly){META.wk.done=S.weekly;EMB.e+=60;out.push(EN?'Night of the Week: +60 Ashes':'Noc tygodnia: +60 Popiołów')}}
@@ -8587,14 +8625,14 @@ function beastImg(t,size){const k=t+':'+size;if(KRON_IMG[k])return KRON_IMG[k];t
 function openKron(){kronCheck(null);KAPMODE='kron';KRONSEL=0;$('title').hidden=true;$('kap').hidden=false;renderKron();setTimeout(()=>{const f=kapRows()[0];f&&f.focus()},30)}
 
 function hms(t){t=Math.round(t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return h?h+' h '+m+' min':m+' min'}
-function kronRows(){const W=weekNight(),cn={r:HEROES.r.n,k:HEROES.k.n,z:HEROES.z.n,d:HEROES.d.n,m:HEROES.m.n};
+function kronRows(){const W=weekNight(),cn={r:HEROES.r.n,k:HEROES.k.n,z:HEROES.z.n,d:HEROES.d.n,m:HEROES.m.n,x:HEROES.x.n};
   if(KRONTAB===0){const done=META.wk.done===W.key,Dn=dayNight(),dd=META.dy.done===Dn.key;return[{n:EN?'Daily challenge':'Wyzwanie dnia',s:(dd?'✓ ':'')+Dn.ruleN+' · '+cn[Dn.cls],ok:dd,day:Dn},{icon:kronIcon(),n:(EN?'Night of the Week · ':'Noc tygodnia · ')+weekRange(),s:(done?'✓ ':'')+(EN?'Act ':'Rozdz. ')+CHR[W.ch-1]+' · '+cn[W.cls]+' · '+W.curseN,ok:done,week:W}]}
   if(KRONTAB===1)return KRON.map(([id,n,d,ash])=>({icon:kronIcon(),id,n,s:(META.kr[id]?'✓ ':'')+ash+(EN?' Ashes':' Popiołów'),ok:!!META.kr[id],d,ash}));
-  if(KRONTAB===2)return [...'rkzdm'].map(c=>({img:PREMIUM_ASSETS['portret-'+HEROES[c].art]||'',n:cn[c],s:(EN?'Medals ':'Medale ')+CAMPAIGN.filter(ch=>medalOf(c,ch)).length+'/6 · '+(EN?'gold ':'złote ')+CAMPAIGN.filter(ch=>medalOf(c,ch)>=3).length+'/6',ok:true,cls:c}));
+  if(KRONTAB===2)return [...'rkzdmx'].map(c=>({img:PREMIUM_ASSETS['portret-'+HEROES[c].art]||'',n:cn[c],s:(EN?'Medals ':'Medale ')+CAMPAIGN.filter(ch=>medalOf(c,ch)).length+'/6 · '+(EN?'gold ':'złote ')+CAMPAIGN.filter(ch=>medalOf(c,ch)>=3).length+'/6',ok:true,cls:c}));
   if(KRONTAB===5){const nt=META.notes||{},R=CHR;return NOTE_ALL.map(n=>({n:nt[n.id]?n.t:'???',s:(EN?'Act ':'Rozdział ')+R[n.ch-1]+(nt[n.id]?'':(EN?' · not found yet':' · jeszcze nie znaleziona')),ok:!!nt[n.id],note:n}))}
-  if(KRONTAB===4){const st=META.st,cl=[...'rkzdm'],fav=c=>{const e=Object.entries(META.sku).filter(([k])=>k[0]===c).sort((a,b)=>b[1]-a[1])[0];return e&&SK[e[0].slice(2)]?SK[e[0].slice(2)].name:'—'};
+  if(KRONTAB===4){const st=META.st,cl=[...'rkzdmx'],fav=c=>{const e=Object.entries(META.sku).filter(([k])=>k[0]===c).sort((a,b)=>b[1]-a[1])[0];return e&&SK[e[0].slice(2)]?SK[e[0].slice(2)].name:'—'};
     return [{n:EN?'Overall':'Ogółem',s:(EN?'nights ':'noce ')+st.nights+' · '+(EN?'won ':'wygrane ')+st.wins+' · '+hms(st.time),ok:true,stat:'all'},
-      ...cl.map(c=>({img:PREMIUM_ASSETS['portret-'+HEROES[c].art]||'',n:cn[c],s:(EN?'nights ':'noce ')+Math.max(st['n'+c.toUpperCase()],st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM'}[c]])+' · '+(EN?'won ':'wygrane ')+st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM'}[c]]+' · '+fav(c),ok:true,stat:c})),
+      ...cl.map(c=>({img:PREMIUM_ASSETS['portret-'+HEROES[c].art]||'',n:cn[c],s:(EN?'nights ':'noce ')+Math.max(st['n'+c.toUpperCase()],st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM',x:'winX'}[c]])+' · '+(EN?'won ':'wygrane ')+st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM',x:'winX'}[c]]+' · '+fav(c),ok:true,stat:c})),
       {n:EN?'Records by act':'Rekordy rozdziałów',s:(EN?'kills, streak, strongest blow':'zabici, seria, najmocniejszy cios'),ok:true,stat:'rec'}]}
   return Object.keys(ENAME).filter(t=>t!=='glizzard').sort((a,b)=>beastCh(a)-beastCh(b)||(META.kills[b]||0)-(META.kills[a]||0)).map(t=>{const n=META.kills[t]||0;return{ch:beastCh(t),img:beastImg(t,64),n:n?ENAME[t]:'???',s:n?(EN?'killed ':'zabici ')+n+(n>=50?' ✓':' / 50'):(EN?'not met yet':'jeszcze nie spotkany'),ok:n>0,beast:t,kills:n}}).concat(NAMED_ALL.map(r=>({r,n:META.nm[r.id]||0})).sort((a,b)=>(b.n?1:0)-(a.n?1:0)||a.r.ch-b.r.ch).map(({r,n})=>({ch:6,img:n?namedImg(r.type,64):beastImg(r.type,64),n:n?'★ '+r.n:'★ ???',s:n?(EN?'named elite · defeated ':'elita z imieniem · pokonana ')+n:(EN?'named elite · act ':'elita z imieniem · rozdz. ')+CHR[r.ch-1],ok:n>0,named:r,beast:r.type,kills:n})))}
 function renderKron(){$('kapH').textContent=EN?'Chronicle':'Kronika';$('kapE').textContent=EMB.e;
@@ -8610,7 +8648,7 @@ function renderKron(){$('kapH').textContent=EN?'Chronicle':'Kronika';$('kapE').t
     b.classList.add('nbui-kron-row');b.classList.toggle('nbui-has-art',!!r.img);if(KRONTAB===3){b.classList.add('nbk-beast');b.title=r.n+' · '+r.s;const pv=R[i-1];if(!pv||pv.ch!==r.ch){const hd=document.createElement('h4');hd.className='nbk-group';hd.textContent=r.ch===99?(EN?'Named elites':'Elity z imieniem'):(EN?'Act ':'Rozdział ')+CHR[r.ch-1]+' · '+CHN[r.ch-1];L.appendChild(hd)}}
     {const pp=b.querySelector('.m2k-pips');if(pp)pp.remove()}
     b.addEventListener('click',()=>{KRONSEL=i;renderKron();const nb=kapRows()[i];nb&&nb.focus()});L.appendChild(b)});
-  const r=R[KRONSEL],D=$('kapDet'),cn0={r:HEROES.r.n,k:HEROES.k.n,z:HEROES.z.n,d:HEROES.d.n,m:HEROES.m.n};let body='',btn='';
+  const r=R[KRONSEL],D=$('kapDet'),cn0={r:HEROES.r.n,k:HEROES.k.n,z:HEROES.z.n,d:HEROES.d.n,m:HEROES.m.n,x:HEROES.x.n};let body='',btn='';
   if(KRONTAB===0&&r.day){const Dn=r.day,y=META.dy,best=y.key===Dn.key?y.best:0,yd=new Date();yd.setDate(yd.getDate()-1);const streak=y.done===Dn.key||y.done===dayKey(yd)?y.streak:0;
     body=`<p>${EN?'Rule of the day':'Zasada dnia'}: <b>${Dn.ruleN}</b><br><small>${Dn.ruleD}</small></p>
       <p>${EN?'Act':'Rozdział'}: <b>${CHR[Dn.ch-1]} · ${CHN[Dn.ch-1]}</b> · ${EN?'Character':'Postać'}: <b>${cn0[Dn.cls]}</b></p>
@@ -8631,7 +8669,7 @@ function renderKron(){$('kapH').textContent=EN?'Chronicle':'Kronika';$('kapE').t
     if(r.stat==='all')body=tb(tr(EN?'Play time':'Czas gry',hms(st.time))+tr(EN?'Nights played':'Rozegrane noce',f(st.nights))+tr(EN?'Nights won':'Wygrane noce',f(st.wins)+(st.nights?' ('+Math.round(100*st.wins/st.nights)+'%)':''))+tr(EN?'Enemies killed':'Zabici wrogowie',f(st.kills))+tr(EN?'Average per night':'Średnio na noc',f(st.nights?Math.round(st.kills/st.nights):0))+tr(EN?'Damage dealt':'Zadane obrażenia',f(st.dmg))+tr(EN?'Hits taken':'Otrzymane trafienia',f(st.hits))+tr(EN?'Parries':'Parowania',f(st.parries))+tr(EN?'Challenges completed':'Ukończone wyzwania',f(st.chals))+tr(EN?'Named elites':'Elity z imieniem',NAMED_ALL.filter(q=>META.nm[q.id]).length+'/'+NAMED_ALL.length)+tr(EN?'Ashes gathered':'Zebrane Popioły',f(st.ash)))+note;
     else if(r.stat==='rec'){const nm=CHR;body=`<table class="nbk-st nbk-st4"><tr><th></th><th>${EN?'Kills':'Zabici'}</th><th>${EN?'Streak':'Seria'}</th><th>${EN?'Blow':'Cios'}</th><th>${EN?'Endless':'Bez końca'}</th></tr>${CAMPAIGN.map(ch=>{const b=(META.bst||{})[ch]||{};return `<tr><td>${nm[ch-1]}</td><td><b>${b.kills?f(b.kills):'—'}</b></td><td><b>${b.streak?f(b.streak):'—'}</b></td><td><b>${b.hit?f(b.hit):'—'}</b></td><td><b>${META.endl[ch]?Math.floor(META.endl[ch]/60)+':'+String(META.endl[ch]%60).padStart(2,'0'):'—'}</b></td></tr>`}).join('')}</table>`}
     else{const c=r.stat,C1=c.toUpperCase(),top=Object.entries(META.sku).filter(([k])=>k[0]===c&&SK[k.slice(2)]).sort((a,b)=>b[1]-a[1]).slice(0,5);
-      body=tb(tr(EN?'Nights played':'Rozegrane noce',f(Math.max(st['n'+C1],st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM'}[c]])))+tr(EN?'Nights won':'Wygrane noce',f(st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM'}[c]]))+tr(EN?'Play time':'Czas gry',hms(st['t'+C1]))+tr(EN?'Medals':'Medale',CAMPAIGN.filter(ch=>medalOf(c,ch)).length+'/6'))+`<p class="m2k-d"><b>${EN?'Favourite skills':'Ulubione umiejętności'}</b><br>${top.length?top.map(([k,n])=>SK[k.slice(2)].name+' <small>×'+n+'</small>').join('<br>'):(EN?'No data yet.':'Jeszcze brak danych.')}</p>`+note}}
+      body=tb(tr(EN?'Nights played':'Rozegrane noce',f(Math.max(st['n'+C1],st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM',x:'winX'}[c]])))+tr(EN?'Nights won':'Wygrane noce',f(st[{r:'winR',k:'winK',z:'winZ',d:'winD',m:'winM',x:'winX'}[c]]))+tr(EN?'Play time':'Czas gry',hms(st['t'+C1]))+tr(EN?'Medals':'Medale',CAMPAIGN.filter(ch=>medalOf(c,ch)).length+'/6'))+`<p class="m2k-d"><b>${EN?'Favourite skills':'Ulubione umiejętności'}</b><br>${top.length?top.map(([k,n])=>SK[k.slice(2)].name+' <small>×'+n+'</small>').join('<br>'):(EN?'No data yet.':'Jeszcze brak danych.')}</p>`+note}}
   else if(r.named){const q=r.named;body=r.kills?`<p class="m2k-d nbk-lore">${q.d}</p><p class="m2k-d">${EN?'Defeated':'Pokonana'}: <b>${r.kills}</b> · ${ENAME[q.type]}</p><p>${EN?'✓ First defeat: +'+NAMED_ASH+' Ashes earned':'✓ Pierwsze pokonanie: zdobyto '+NAMED_ASH+' Popiołów'}</p>`:`<p class="m2k-d">${EN?'A named elite of act '+CHR[q.ch-1]+'. Sometimes an elite steps out of the dark with a name of its own: defeat it to learn its story.':'Elita z imieniem z rozdziału '+CHR[q.ch-1]+'. Czasem z mroku wychodzi elita z własnym imieniem: pokonaj ją, by poznać jej historię.'}</p><p>${EN?'First defeat':'Pierwsze pokonanie'}: <b>+${NAMED_ASH} ${EN?'Ashes':'Popiołów'}</b></p>`}
   else body=r.kills?`${BEAST_D[r.beast]?'<p class="m2k-d nbk-lore">'+BEAST_D[r.beast]+'</p>':''}<p class="m2k-d">${EN?'Killed so far':'Zabici do tej pory'}: <b>${r.kills}</b></p><p>${r.kills>=50?(EN?'✓ 50 killed: +10 Ashes earned':'✓ 50 zabitych: zdobyto 10 Popiołów'):(EN?'At 50 killed: +10 Ashes':'Przy 50 zabitych: +10 Popiołów')+' ('+r.kills+'/50)'}</p>`:`<p class="m2k-d">${EN?'You have not met this creature yet. Discover enemies on your journeys: each first kill adds a card here.':'Tej istoty jeszcze nie spotkałeś. Odkrywaj przeciwników podczas wypraw: każde pierwsze zabójstwo dodaje tu kartę.'}</p><p class="m2k-d">${EN?'First appears in act':'Pojawia się od rozdziału'} <b>${chRoman(beastCh(r.beast))}</b></p>`;/* 22.11: wskazowka rozdzialu (EN niezatwierdzone) */
   // 8.11.2026 (UI audit D): action pinned to the bottom of the panel, only the description scrolls
@@ -8677,9 +8715,9 @@ function manPage(id){
    +mBox((EN?'Six acts':'Sześć rozdziałów'),mUl([(EN?'<b>I · The Scorched Settlement.</b> There is a shaft beneath the granary, guarded by the Conjoined. An optional crypt also lies under the cemetery.':'<b>I · Spalona Osada.</b> Pod spichlerzem jest szyb. Zejścia broni Zrost. Pod cmentarzem leży też opcjonalna krypta.'),(EN?'<b>II · The Lower City.</b> At the Great Scales the Collector takes his ore. Cumlin is held by royal seals.':'<b>II · Dolne Miasto.</b> U Wielkiej Wagi Poborca odbiera kruszec. Cumlina trzymają królewskie pieczęcie.'),(EN?'<b>III · Salt Quay.</b> Release the two chains and defeat the Harbour Master. When the ferry is free, board her.':'<b>III · Solne Nabrzeże.</b> Zwolnij dwa łańcuchy i pokonaj Bosmana. Kiedy prom będzie wolny, wejdź na pokład.'),(EN?'<b>IV · Fallen Goldheim.</b> Look for Morhad by the basilica. The pledge of blood lies in the city\'s foundations.':'<b>IV · Upadły Złotogród.</b> Przy bazylice szukaj Morhada. W fundamentach miasta tkwi zastaw krwi.'),(EN?'<b>V · Blackwood.</b> Follow Leshy\'s paths to the barrows of Mother Striga. Straying toward the sound of a child crying risks an ambush by the Lady of the Forest.':'<b>V · Czarnobór.</b> Przejdź przez ścieżki Leszego do kurhanów Strzygi Matki. Zboczenie w stronę płaczu dziecka grozi zasadzką Pani Lasu.'),(EN?'<b>VI · The Creditors\' Citadel.</b> Beyond the Arch-Judge and the Creditor lies the First Entry. Destroying it ends the Pact.':'<b>VI · Cytadela Wierzycieli.</b> Za Arcysędzią i Wierzycielem leży Pierwszy Wpis. Jego zniszczenie kończy Pakt.'),(EN?'In Story mode, victory opens the next act. In Arcade all of them are available from the start. The port ends with the ferry\'s departure. The crypt has its own reward and returns you to the night in progress. Each act has its own time record.':'W trybie Fabularnym zwycięstwo otwiera kolejny rozdział. W Arcade wszystkie są dostępne od początku. Port kończy się odpłynięciem. Krypta ma osobną nagrodę i powrót do trwającej nocy. Każdy rozdział ma własny rekord czasu.')]))
    +mBox(T2('Życie, stamina, mana','Health, stamina, mana'),mUl([T2('<b>Życie</b> pokazuje, ile jeszcze wytrzymasz.','<b>Health</b> shows how much more you can take.'),T2('<b>Stamina</b> zasila ciosy, blok i unik. Odnawia się, gdy nic nie robisz.','<b>Stamina</b> pays for attacks, blocking and dodging. It recovers when you do nothing.'),T2('<b>Mana</b> zasila magiczne umiejętności ze slotów.','<b>Mana</b> pays for the magic skills in your slots.'),T2('<b>Unik</b> ('+mKb('roll')+' / '+mK('Shift')+') daje chwilę nietykalności i pozwala przejść przez wroga, ale kosztuje staminę.','<b>Dodge</b> ('+mKb('roll')+' / '+mK('Shift')+') gives a moment of invulnerability and lets you pass through an enemy, but costs stamina.'),T2('Jeśli nie wiesz, co robić: <b>ruszaj się</b>, nie stój w miejscu.','If you don\'t know what to do: <b>keep moving</b>, don\'t stand still.')]));
   // 16.11.2026: nowa zakladka: bohaterowie, kolejnosc ekranow, poziom postaci, perki, wyzwania (dawna 'prog'), klatwy, ofiary, trudnosc, Kronika
-  if(id==='char'){const OP={r:T2('miecz: szybki i zwrotny, wyważony styl walki.','sword: quick and agile, the balanced way to fight.'),k:T2('topór: wolny i ciężki. +25% życia, mocniejsze ciosy i dłuższe ogłuszenie po parowaniu.','axe: slow and heavy. +25% health, harder hits and a longer stun after a parry.'),z:T2('dwie szable: błyskawiczne serie, szybki ruch i uniki. −25% życia.','twin sabres: lightning-fast combos, quick movement and dodges. −25% health.'),d:T2('młot: ciężkie, świadome ciosy, +15% życia. Co trzecie parowanie uwalnia ogłuszający ton.','hammer: heavy, deliberate blows, +15% health. Every third parry releases a stunning toll.'),m:T2('lichtarz-włócznia: duży zasięg i kontrola pola. Parowania ładują Żywy Knot, silny atak zostawia pas gorącego wosku.','candlestick spear: long reach and area control. Parries charge the Living Wick; a heavy blow leaves a strip of hot wax.')};
+  if(id==='char'){const OP={r:T2('miecz: szybki i zwrotny, wyważony styl walki.','sword: quick and agile, the balanced way to fight.'),k:T2('topór: wolny i ciężki. +25% życia, mocniejsze ciosy i dłuższe ogłuszenie po parowaniu.','axe: slow and heavy. +25% health, harder hits and a longer stun after a parry.'),z:T2('dwie szable: błyskawiczne serie, szybki ruch i uniki. −25% życia.','twin sabres: lightning-fast combos, quick movement and dodges. −25% health.'),d:T2('młot: ciężkie, świadome ciosy, +15% życia. Co trzecie parowanie uwalnia ogłuszający ton.','hammer: heavy, deliberate blows, +15% health. Every third parry releases a stunning toll.'),m:T2('lichtarz-włócznia: duży zasięg i kontrola pola. Parowania ładują Żywy Knot, silny atak zostawia pas gorącego wosku.','candlestick spear: long reach and area control. Parries charge the Living Wick; a heavy blow leaves a strip of hot wax.'),x:HERO_X_OPIS()};
     const tab=rows=>'<div class="mtab">'+rows.map(([n,sm,d])=>`<div class="mrow"><div class="mn"><b>${n}</b>${sm?`<small>${sm}</small>`:''}</div><span>${d}</span></div>`).join('')+'</div>';
-    let h=mBox(T2('Pięciu bohaterów','Five heroes'),mP(T2('Bohatera wybierasz przy ognisku (przycisk <b>Graj</b>). Każdy walczy inaczej i ma własne perki, wyzwania i techniki.','You choose your hero at the campfire (the <b>Play</b> button). Each fights differently and has their own perks, challenges and techniques.'))+tab(['r','k','z','d','m'].filter(c=>HEROES[c]).map(c=>[HEROES[c].n,HEROES[c].cls,OP[c]])))
+    let h=mBox(T2('Sześciu bohaterów','Six heroes'),mP(T2('Bohatera wybierasz przy ognisku (przycisk <b>Graj</b>). Każdy walczy inaczej i ma własne perki, wyzwania i techniki.','You choose your hero at the campfire (the <b>Play</b> button). Each fights differently and has their own perks, challenges and techniques.'))+tab(['r','k','z','d','m','x'].filter(c=>HEROES[c]).map(c=>[HEROES[c].n,HEROES[c].cls,OP[c]])))
      +mBox(T2('Droga do nocy','The way into the night'),mP(T2('<b>Graj</b> → ognisko (wybór bohatera) → mapa podróży (wybór rozdziału) → <b>Przygotowanie do nocy</b> (perk, wyzwanie, klątwy, trudność, ofiara) → <b>Wyrusz w noc</b>. Wyzwanie dnia i noc tygodnia z Kroniki narzucają bohatera i omijają ognisko.','<b>Play</b> → campfire (choose a hero) → journey map (choose an act) → <b>Prepare for the night</b> (perk, challenge, curses, difficulty, offering) → <b>Set out</b>. The daily challenge and the night of the week from the Chronicle set the hero and skip the campfire.')))
      +manPage('prog')
      +mBox(T2('Klątwy: do trzech','Curses: up to three'),mP(T2('Klątwy są dobrowolne. Każda utrudnia noc i podnosi liczbę zdobytych Popiołów: im cięższa, tym większa premia. Premie się sumują. Przy porażce dostajesz połowę premii.','Curses are optional. Each makes the night harder and raises the Ashes you earn: the harsher, the bigger the bonus. Bonuses add up. After a defeat you get half of the bonus.'))+tab(CURSES.map(c=>[c.n,'+'+c.w+'% '+T2('Popiołów','Ashes'),c.d])))
@@ -9754,7 +9792,10 @@ const windowStyle=el('style','premium-windows-style');windowStyle.textContent=`
 :is(#dialog,#notice) :is(.chain-edge,.chain-side){display:none!important}
 @media(max-height:550px){:is(#pause,#shop,#conf,#end):not([hidden]){padding:8px 14px!important;gap:7px!important}:is(#pause,#shop,#conf,#end) :is(.pbox,.endbox,#pauseKeys),#lvl .level-panel{border-width:10px!important;border-image-width:10px!important;padding:8px!important}#lvl{padding:7px!important}#lvl #cards{gap:6px!important}:is(#lvl,#shop) .card{border-width:8px!important;border-image-width:8px!important;padding:7px!important}:is(#lvl,#shop) .card .cn{font-size:19px!important;gap:4px}:is(#lvl,#shop) .card .cd{font-size:13px!important}:is(#pause,#shop,#conf,#end,#lvl) button.go{font-size:15px!important;min-height:36px!important;padding:9px 17px!important}#shop #shopCards{gap:7px}#msg.on,#dialog,.noticebox{border-width:12px!important;border-image-width:12px 18px!important;padding:7px 12px!important}}
 `;
-Object.assign(PREMIUM_ICONS,{'skille-wypad':'assets/ui/6bb9f71a3d9a0038ed0950e79ea7ec5102f6c839c89866ba6c3aacdff32b3a34.webp','skille-odlew':'assets/ikony/148dbad2e707a9efbdb5aef511a604645e7341b83f2194accb1c65516a732875.webp','skille-dogasanie':'assets/ikony/6391f4266dc0ac2019bc8d0224f01d06fd5a875066d8443a94ba66e6021ce3b2.webp','skille-zalecho':'assets/ikony/c0d65609c3a3e39d85f91394bc538e16b5b389a6f7f2367beecb5b48d9891f9d.webp','skille-zastaw':'assets/ikony/4b7d255e50cd79891dea0b5c6869179ffe234f86791eae7365c82d3c315886f1.webp'});windowStyle.textContent+=`#prep #prepChar .hero-ep{display:block!important;margin:0!important;text-align:center!important;color:#e8d6a8!important;font:600 1.05em Grenze,Georgia,serif!important;letter-spacing:.02em!important;line-height:1.2!important}#prep #prepChar .opt:not(.on) .hero-ep{display:none!important}`;for(const k of ['zalecho','zastaw','odlew','dogasanie'])windowStyle.textContent+=`.ic-${k}{background-image:url('${PREMIUM_ICONS['skille-'+k]}')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}`;
+// 925: Rectulus; perki i wyzwania korzystaja z ikon o tym samym znaczeniu
+for(const [a,b] of Object.entries({tarcza:'k_kamien',sztych:'k_rytm',zywy:'d_oddech',weteran:'pancerz',wyrok:'k_wyrok',krok:'z_taniec',sztandar:'berserk',grob:'d_krag'}))PREMIUM_ICONS['perki-x_'+a]=PREMIUM_ICONS['perki-'+b];
+for(const [a,b] of Object.entries({zniwo:'rzeznik',mur:'stal',marsz:'k_krag',taran:'k_doskok',szereg:'d_ton',wlocznie:'d_echo',sztandar:'d_garda',czlowiek:'d_spiz',trup:'d_krok',pancerz:'pancerz'}))PREMIUM_ICONS['wyzwania-x_'+a]=PREMIUM_ICONS['wyzwania-'+b];
+Object.assign(PREMIUM_ICONS,{'skille-taran':'assets/ikony/4dc8c92ee83c1009504b71f8e67bc3bcaae7ddd7497fea7c748a6be0a91b66dd.webp','skille-wstecz':'assets/ikony/42635c7c2fb8daff35c6a0ceb874e1f3719a6d793ea6105092f3fa8807c8c7e4.webp','skille-legecho':'assets/ikony/1dc282f67b4185e65b4f762971786eebd1731824aaddb842dd66bb36078b69d5.webp','skille-wypad':'assets/ui/6bb9f71a3d9a0038ed0950e79ea7ec5102f6c839c89866ba6c3aacdff32b3a34.webp','skille-odlew':'assets/ikony/148dbad2e707a9efbdb5aef511a604645e7341b83f2194accb1c65516a732875.webp','skille-dogasanie':'assets/ikony/6391f4266dc0ac2019bc8d0224f01d06fd5a875066d8443a94ba66e6021ce3b2.webp','skille-zalecho':'assets/ikony/c0d65609c3a3e39d85f91394bc538e16b5b389a6f7f2367beecb5b48d9891f9d.webp','skille-zastaw':'assets/ikony/4b7d255e50cd79891dea0b5c6869179ffe234f86791eae7365c82d3c315886f1.webp'});windowStyle.textContent+=`#prep #prepChar .hero-ep{display:block!important;margin:0!important;text-align:center!important;color:#e8d6a8!important;font:600 1.05em Grenze,Georgia,serif!important;letter-spacing:.02em!important;line-height:1.2!important}#prep #prepChar .opt:not(.on) .hero-ep{display:none!important}`;for(const k of ['zalecho','zastaw','odlew','dogasanie','taran','wstecz','legecho'])windowStyle.textContent+=`.ic-${k}{background-image:url('${PREMIUM_ICONS['skille-'+k]}')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}`;
 for(const [key,src] of Object.entries(PREMIUM_ICONS)){if(!key.startsWith('skille-'))continue;const k=key.slice(7);windowStyle.textContent+=`:is(#lvl,#pause,#manual) [data-premium-skill="${k}"]{background:url('${src}') center/contain no-repeat!important;width:64px!important;height:64px!important;display:inline-block!important;image-rendering:auto!important;filter:none!important;mask:none!important}:is(#lvl,#pause,#manual) [data-premium-skill="${k}"]:before,:is(#lvl,#pause,#manual) [data-premium-skill="${k}"]:after{content:none!important}@media(max-height:550px){:is(#lvl,#pause,#manual) [data-premium-skill="${k}"]{width:40px!important;height:40px!important}}`}
 windowStyle.textContent=windowStyle.textContent.replace(/:is\(#[^)]*\)|#(?:pause|shop|conf|end|lvl|msg|dialog)\b/g,m=>'#orient#orient#orient#orient#orient#orient#orient#orient#orient '+m);document.head.append(windowStyle);
 // Final sizing corrections requested after reviewing cache 432.
@@ -10237,9 +10278,12 @@ ${Ti} .premium-go{min-height:56px!important;font-size:20px!important;margin-top:
 document.head.append(st);
 })();
 // load sprite sheets, then start the loop
-const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r2','r6','r3','r4','r5'],IMAGE_PENDING=new Set();let imageWorkers=0;
+const imgs={},GROUP_STATE={},GROUP_ORDER=['core','r2','r6','r3','r4','r5','h_r','h_k','h_z','h_d','h_m','h_x'],IMAGE_PENDING=new Set();let imageWorkers=0;
 function groupFor(ch){return ch>=2&&ch<=6?'r'+ch:'core'}
-function groupReady(ch){return GROUP_STATE[groupFor(ch)]?.ready===true}
+function chapterReady(ch){return GROUP_STATE[groupFor(ch)]?.ready===true}
+// 925: rozdzial jest gotowy do gry, gdy wczytane sa jego grafiki i arkusze wybranego bohatera
+function groupReady(ch){return chapterReady(ch)&&GROUP_STATE['h_'+charId()].ready}
+function heroLoad(c){return loadGroup('h_'+c).catch(e=>quietErr('heroLoad',e))}
 function tintAnims(part){const A=part;
   // a dead NPC no longer glows
   for(const k of ['elder','wit','izolda','ottokar'])if(A[k]&&A[k][3])A[k][3].n.emissive.setHex(0x000000);
@@ -10250,9 +10294,9 @@ function tintAnims(part){const A=part;
 }
 function groupProgress(g){const st=GROUP_STATE[g];return st.keys.length?st.keys.filter(k=>imgs[k]).length/st.keys.length:1}
 function refreshGroup(g){const st=GROUP_STATE[g];for(const w of st.watchers)w(st.error?(EN?'Error — click to retry':'Błąd — kliknij, aby ponowić'):'Wczytywanie… '+Math.floor(groupProgress(g)*100)+'%');if(g==='core')window.NB_BOOT?.progress?.(groupProgress(g))}
-function finishGroup(g){const st=GROUP_STATE[g];if(st.ready||st.error||!st.keys.every(k=>imgs[k]))return;if(g!=='core'){const part=buildAnims(imgs,g);tintAnims(part);Object.assign(A,part)}st.ready=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.resolve();if(GROUP_ORDER.every(g=>GROUP_STATE[g].ready))window.NB_GROUPS_READY=true}
+function finishGroup(g){const st=GROUP_STATE[g];if(st.ready||st.error||!st.keys.every(k=>imgs[k]))return;if(g.startsWith('h_')){if(!A)return;if(g==='h_'+charId())applyHeroSkin()}else if(g!=='core'){const part=buildAnims(imgs,g);tintAnims(part);Object.assign(A,part)}st.ready=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.resolve();if(GROUP_ORDER.every(g=>GROUP_STATE[g].ready))window.NB_GROUPS_READY=true}
 function pumpImages(){while(imageWorkers<2){const g=GROUP_ORDER.find(g=>{const s=GROUP_STATE[g];return s.enabled&&!s.ready&&!s.error&&s.keys.some(k=>!imgs[k]&&!IMAGE_PENDING.has(k))});if(!g)break;const st=GROUP_STATE[g],k=st.keys.find(k=>!imgs[k]&&!IMAGE_PENDING.has(k));st.loading.add(k);IMAGE_PENDING.add(k);imageWorkers++;const im=new Image();const x1=(typeof BOH_X1!=='undefined'&&BOH_X1[k]&&nbParam('bohx2')==='0')?BOH_X1[k]:null;im.nbDensity=x1?x1[1]:(SPRITE_RES[k]||1);im.nbKey=k;im.onload=()=>{imgs[k]=im;imageWorkers--;st.loading.delete(k);IMAGE_PENDING.delete(k);for(const h of GROUP_ORDER){refreshGroup(h);if(GROUP_STATE[h].enabled)finishGroup(h)}pumpImages()};im.onerror=()=>{const backup=SPRITE_DATA[k+'_fallback'];if(backup&&!im.nbFallback){im.nbFallback=true;SPRITE_DATA[k]=backup;im.src=backup;return}imageWorkers--;st.loading.delete(k);IMAGE_PENDING.delete(k);st.error=true;refreshGroup(g);for(const w of st.waiters.splice(0))w.reject(Error((EN?'Cannot load image: ':'Nie można wczytać obrazu: ')+k));pumpImages()};im.src=x1?x1[0]:SPRITE_DATA[k]}}
-function loadGroup(ch,watch){const g=typeof ch==='string'?ch:groupFor(ch),st=GROUP_STATE[g];if(st.ready)return Promise.resolve();st.error=false;st.enabled=true;if(watch)st.watchers.add(watch);const p=new Promise((resolve,reject)=>st.waiters.push({resolve,reject}));const i=GROUP_ORDER.indexOf(g);if(g!=='core'){GROUP_ORDER.splice(i,1);GROUP_ORDER.splice(1,0,g)}refreshGroup(g);finishGroup(g);pumpImages();return p.finally(()=>{if(watch)st.watchers.delete(watch)})}
+function loadGroup(ch,watch){if(typeof ch!=='string')return Promise.all([loadGroup(groupFor(ch),watch),loadGroup('h_'+charId(),watch)]);const g=typeof ch==='string'?ch:groupFor(ch),st=GROUP_STATE[g];if(st.ready)return Promise.resolve();st.error=false;st.enabled=true;if(watch)st.watchers.add(watch);const p=new Promise((resolve,reject)=>st.waiters.push({resolve,reject}));const i=GROUP_ORDER.indexOf(g);if(g!=='core'){GROUP_ORDER.splice(i,1);GROUP_ORDER.splice(1,0,g)}refreshGroup(g);finishGroup(g);pumpImages();return p.finally(()=>{if(watch)st.watchers.delete(watch)})}
 function waitChapter(ch,action,button){if(groupReady(ch))return action();const focused=document.activeElement,b=focused?.matches('#againBtn,#nextBtn,#prepGo')?focused:button||$('prepGo');if(b.nbWait)return b.nbWait;const label=b.innerHTML;b.nbWait=loadGroup(ch,t=>{b.textContent=t}).then(()=>{b.innerHTML=label;return action()},()=>{b.textContent=(EN?'Error — click to retry':'Błąd — kliknij, aby ponowić')}).finally(()=>{b.nbWait=null});return b.nbWait}
 for(const g of GROUP_ORDER)GROUP_STATE[g]={keys:Object.keys(SPRITE_DATA).filter(k=>!/_fallback$/.test(k)&&!/^intro[1-6]$/.test(k)&&SPRITE_GROUPS[k].includes(g)&& (g==='core'||!SPRITE_GROUPS[k].includes('core'))),loading:new Set(),watchers:new Set(),waiters:[],ready:false,error:false,enabled:false};
 loadGroup('core').then(()=>{
@@ -10262,7 +10306,8 @@ loadGroup('core').then(()=>{
   heroMesh=new THREE.Mesh(geo32,heroIdleMat());heroMesh.visible=false;scene.add(heroMesh);
   margaMesh=new THREE.Mesh(geo32,A.marga[0].n);margaMesh.customDistanceMaterial=A.marga[0].d;margaMesh.castShadow=true;margaMesh.visible=false;scene.add(margaMesh);
   for(const i of CAMPAIGN){$('start'+i).disabled=false;$('start'+i).innerHTML=(EN?'<small>Act ':'<small>Rozdział ')+CHR[i-1]+'</small>'+CHN[i-1]}renderRecords();window.NB_BOOT?.ready();
-  for(const g of ['r2','r6','r3','r4','r5'])GROUP_STATE[g].enabled=true;for(const g of ['r2','r6','r3','r4','r5'])finishGroup(g);pumpImages();
+  // najpierw wybrany bohater, potem rozdzialy, na koncu pozostali bohaterowie
+  heroLoad(charId());for(const g of GROUP_ORDER)GROUP_STATE[g].enabled=true;for(const g of [...GROUP_ORDER])finishGroup(g);pumpImages();
 }).catch(err=>{console.error(err);window.NB_BOOT?.fail(err);$('start1').textContent=(EN?'Failed to load graphics':'Nie udało się wczytać grafik')});
 // 9.11.2026: author's control diagrams (PL and EN images replace the drawn keyboard / pad).
 // The text lists stay in the DOM for screen readers; fillPauseKeys copies this markup into the pause, so both places change.
@@ -10302,7 +10347,7 @@ ${Z} .nbo-sep{height:1px;background:linear-gradient(90deg,#0000,#b08a4a55,#0000)
  root.classList.toggle('pc-menu',enabled);if(!enabled)return;
  Object.assign(PREMIUM_ASSETS,{'portret-woskownica':'assets/ui/f02195e1fb9431e1610f3b80209762e46e53a9d3cd82b94e357519012df9b20d.webp','portret-rycerz':'assets/ui/5b34b85844e657eca2c40af65c5a8744f7175b81ebe8b37e9614215ef8cda24e.png','portret-kat':'assets/ui/5496889094dbd50b342769c840ab925bcac7c6da2bea4b64307a20dce787cffa.png','portret-zabojczyni':'assets/ui/3a7c4c89940259420bcc50b5647ff9d712a117a9d5f3ea4915a67034db1f5df3.png','portret-dzwonnik':'assets/ui/5857e9efd70536997aa98e905aec4855bc6b8912b04a498e662ff7370327f36f.webp'});
  // 15.11.2026: portrety = popiersia z postaci przy ognisku (aktualny wyglad), wszyscy zwroceni w prawo, Rycerz przodem
- Object.assign(PREMIUM_ASSETS,{'portret-rycerz':'assets/ui/aef912e999626a580d80af49210747424f46e09876e3a1e8ebe84cf9d3b23f8d.webp','portret-kat':'assets/ui/dcb43d3f6bc585dc1cca2eff6fcf1ca9037d368c613e1d3fac4d9443a2b8c22f.webp','portret-zabojczyni':'assets/ui/68d6bfb82537eccbffdf56161470ae53e0d67a1583b43a90dde84f71b91c5364.webp','portret-dzwonnik':'assets/ui/959c01465155f738f9a4113b6c48c80d4683b7628770e49aa0613216c4028e86.webp','portret-woskownica':'assets/ui/311b91b842d0216ccff9593c00a93dd7fb8b8d4858571c4b3f1f1dd2f35f432b.webp'});
+ Object.assign(PREMIUM_ASSETS,{'portret-legionista':'assets/ui/210e9fa7b06f46cc591cf4882bb9d2a87600bec589356aac666177b1f59f2db3.webp','portret-rycerz':'assets/ui/aef912e999626a580d80af49210747424f46e09876e3a1e8ebe84cf9d3b23f8d.webp','portret-kat':'assets/ui/dcb43d3f6bc585dc1cca2eff6fcf1ca9037d368c613e1d3fac4d9443a2b8c22f.webp','portret-zabojczyni':'assets/ui/68d6bfb82537eccbffdf56161470ae53e0d67a1583b43a90dde84f71b91c5364.webp','portret-dzwonnik':'assets/ui/959c01465155f738f9a4113b6c48c80d4683b7628770e49aa0613216c4028e86.webp','portret-woskownica':'assets/ui/311b91b842d0216ccff9593c00a93dd7fb8b8d4858571c4b3f1f1dd2f35f432b.webp'});
  const T=(pl,en)=>EN?en:pl,make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e};
  const home=make('button','pc-home-button',T('Menu główne','Main menu'));home.type='button';
  const nav=title.querySelector('.premium-nav'),journey=nav.querySelector('.premium-journey');nav.append(home);journey.textContent=T('Graj','Play');journey.classList.add('pc-play');
@@ -11757,7 +11802,7 @@ setInterval(()=>{const p=document.getElementById('pause');if(!p||p.hidden||p.off
  root.classList.add('nb2');root.classList.add('nb2-pc');
  const T=(p,e)=>EN?e:p,mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  const title=$('title'),prep=$('prep'),put=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text};
- const CLS=[...'rkzdm'],medalRing=v=>v?MEDAL_C[v]:'rgba(230,214,184,.22)';
+ const CLS=[...'rkzdmx'],medalRing=v=>v?MEDAL_C[v]:'rgba(230,214,184,.22)';
 
  // ---------- Przygotowanie ----------
  // Karta wybranej klasy (portret, przydomek, opis, wspolny poziom) nad stalym rzedem pieciu klas.
@@ -12505,7 +12550,7 @@ ${P}:is(.tab,.stab,.nbp-tab,.pc-prep-tab,.backar,#kapBack,.premium-back,.go.alt,
 ${P}:is(.m2k-row,#prep .opt):is(:hover,:focus-visible,.pf){filter:brightness(1.2) saturate(1.15) drop-shadow(0 0 8px rgba(255,120,40,.5))!important}
 `;document.head.append(st)}catch(e){quietErr('menuStandard',e)}})();
 // 15.11.2026: postacie siedzace przy ognisku (ChatGPT, przyciete do obrysu): menu glowne, ekran wyboru postaci, Przygotowanie
-const NB_KAMIEN={r:'assets/ui/5603fdc363945b6e1f72befd731652697b1d181fec06a9fd799dfde08b5e531b.webp',k:'assets/ui/a16ceac8b2dc89552536e37b6c5d0a96cfc34b444d368e380608757ddf0968ea.webp',z:'assets/ui/49612738b475e737de403938a3407bf4d2bbfddb9027b56a3fe5d0a4c303295b.webp',d:'assets/ui/115b046f2a37f6cac6ac856d7f245b41a20a2fdc9a953b7b06dcf87445b7daf6.webp',m:'assets/ui/13a16ad21e0568ba857a67f77e55f9fd122ccd9bdfde8d50df586045f73ade4d.webp'},NB_KAMIEN_AR={r:.7,k:.849,z:.677,d:.649,m:.677};
+const NB_KAMIEN={r:'assets/ui/5603fdc363945b6e1f72befd731652697b1d181fec06a9fd799dfde08b5e531b.webp',k:'assets/ui/a16ceac8b2dc89552536e37b6c5d0a96cfc34b444d368e380608757ddf0968ea.webp',z:'assets/ui/49612738b475e737de403938a3407bf4d2bbfddb9027b56a3fe5d0a4c303295b.webp',d:'assets/ui/115b046f2a37f6cac6ac856d7f245b41a20a2fdc9a953b7b06dcf87445b7daf6.webp',m:'assets/ui/13a16ad21e0568ba857a67f77e55f9fd122ccd9bdfde8d50df586045f73ade4d.webp',x:'assets/ui/be987120578ce5fe1b77a6762282ff26e9da38909d3dc2abadf48c2b524be8a3.webp'},NB_KAMIEN_AR={r:.7,k:.849,z:.677,d:.649,m:.677,x:.7};
 // 14.11.2026: menu glowne - oboz przy ognisku; przy ogniu siedzi ostatnio wybrana postac (prog().char). Tylko wyglad, bez wplywu na nawigacje.
 (()=>{try{
  const H=NB_KAMIEN,T=document.getElementById('title');if(!T)return;
@@ -12557,15 +12602,16 @@ const NB_KAMIEN={r:'assets/ui/5603fdc363945b6e1f72befd731652697b1d181fec06a9fd79
   IMG={tlo:U+'c36d0b47cc7bd406ab997737de97057d8ea274fd95f49b90117995447fd04c18.webp',ogien:U+'69da6ff24de1c6408c4b15f672aea07db6bb74453ed8ea4625dc930ff290c17f.webp',pal:U+'3e3a4da2d47934c69d63f853e652a96902874c0dafd9b25f93feccc3b334dc70.webp',
    deska:U+'1866b3882ad2b65ecbf08dff6da7240130cacb270a985e7a8d9ee8495a60a112.webp',rama:U+'39a90a0a3c0dbb394918eb030fde7ca5dd7ae13e8d2fbaa161b3b2020a22841b.webp',karta:U+'5a6a99a0140440ac5856623aed2e2ea738c3d6c97dba954373663177fc20f69f.webp',
    urna:U+'bec1edb981cde86153bfc1f97330a541237d7963c2926133284dbc3f9ef457bf.webp',moneta:U+'e2eeee3e0c4a316695cb8aa6c276d73706d760b3079f90021c7c443c9f68a5c0.png',ziarno:U+'7c8deda4dcbd2ff1b4e8381167626c58a6e734b1cd9bdc331a3399749f2b8595.webp',mgla:U+'b5aa0b5f36f083311f26a7dd935871b17ce548e28b3915092de5be30df5207be.webp'},
-  ORDER=['k','m','r','z','d'],POS={k:[13.6,37],m:[31.8,41],r:[50,40.5],z:[68.2,38.5],d:[86.4,41]},
-  FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24]},/* 16.11.2026: Mira, Iwo i Milena: srodek kadru na twarzy (wczesniej wlosy i helm) */
+  ORDER=['k','m','r','x','z','d'],POS={k:[10.4,36],m:[26.2,40],r:[42,39.5],x:[57.8,41.5],z:[73.6,37.5],d:[89.4,40]},
+  FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24],x:[.5,.18]},/* 16.11.2026: Mira, Iwo i Milena: srodek kadru na twarzy (wczesniej wlosy i helm) */
   OPIS={r:T('Miecz: szybki i zwrotny, wyważony styl walki.','Sword: quick and agile, the balanced way to fight.'),
    k:T('Topór: wolny i ciężki. +25% życia, mocniejsze ciosy i dłuższe ogłuszenie po parowaniu.','Axe: slow and heavy. +25% health, harder hits and a longer stun after a parry.'),
    z:T('Dwie szable: błyskawiczne serie, szybki ruch i uniki. −25% życia.','Twin sabres: lightning-fast combos, quick movement and dodges. −25% health.'),
    d:T('Młot: ciężkie, świadome ciosy, +15% życia. Co trzecie parowanie uwalnia ogłuszający ton.','Hammer: heavy, deliberate blows, +15% health. Every third parry releases a stunning toll.'),
-   m:T('Lichtarz-włócznia: duży zasięg i kontrola pola. Parowania ładują Żywy Knot, silny atak zostawia pas gorącego wosku.','Candlestick spear: long reach and area control. Parries charge the Living Wick; a heavy blow leaves a strip of hot wax.')},
-  STYL={r:T('Walka w zwarciu · miecz · garda','Melee · sword · guard'),k:T('Walka w zwarciu · topór · łańcuch','Melee · axe · chain'),z:T('Szybkie serie · dwie szable · uniki','Fast combos · twin sabres · dodges'),d:T('Walka w zwarciu · parowanie · ogłuszenie','Melee · parry · stun'),m:T('Zasięg włóczni · wosk · kontrola pola','Spear reach · wax · area control')},
-  TECH={r:['wypad','whirl'],k:['leap','hook'],z:['rend','fan','ldance'],d:['zalecho','zastaw'],m:['odlew','dogasanie']},
+   m:T('Lichtarz-włócznia: duży zasięg i kontrola pola. Parowania ładują Żywy Knot, silny atak zostawia pas gorącego wosku.','Candlestick spear: long reach and area control. Parries charge the Living Wick; a heavy blow leaves a strip of hot wax.'),
+   x:T('Krótki miecz i wielka tarcza. Ciosy w takt zamieniają się w Marsz. Bloki zbliżają go do Człowieka, rany i zabójstwa do Trupa.','Short sword and tower shield. Blows in rhythm turn into the March. Blocks bring him closer to a Human, wounds and kills to a Corpse.')},
+  STYL={r:T('Walka w zwarciu · miecz · garda','Melee · sword · guard'),k:T('Walka w zwarciu · topór · łańcuch','Melee · axe · chain'),z:T('Szybkie serie · dwie szable · uniki','Fast combos · twin sabres · dodges'),d:T('Walka w zwarciu · parowanie · ogłuszenie','Melee · parry · stun'),m:T('Zasięg włóczni · wosk · kontrola pola','Spear reach · wax · area control'),x:T('Walka w zwarciu · tarcza · rytm ciosów','Melee · shield · rhythm of blows')},
+  TECH={r:['wypad','whirl'],k:['leap','hook'],z:['rend','fan','ldance'],d:['zalecho','zastaw'],m:['odlew','dogasanie'],x:['taran','wstecz','legecho']},
   O='#orient'.repeat(255),mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e},
   esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
   hero=c=>HEROES[c]||HEROES.r,cur=()=>{try{return charId()}catch(e){return 'r'}},
@@ -12771,9 +12817,9 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
   e.addEventListener('click',()=>ustaw(c,true));/* 16.11.2026: klik mysza tylko zaznacza; dalej przyciskiem Wybierz */RZ.append(e);B[c]=e;
   const t=mk('button','nbd nwt');t.type='button';t.style.left=x+'%';t.textContent=hero(c).cls.toUpperCase();t.addEventListener('click',ev=>{if(ev.detail===0&&wyb===c)potwierdz();else ustaw(c)});/* Enter / A na zaznaczonym = Wybierz; mysz tylko zaznacza */t.addEventListener('focus',()=>ustaw(c));TABS.append(t);TB[c]=t}
  let wyb='r',tryb=null,blok=false,anim=0,t0=0,fl=1,flT=1,isk=[];
- function ustaw(c,fokus){if(blok||!B[c])return;const zm=c!==wyb||!B[c].classList.contains('wyb');wyb=c;
+ function ustaw(c,fokus){if(blok||!B[c])return;const zm=c!==wyb||!B[c].classList.contains('wyb');wyb=c;heroLoad(c);
   for(const k of ORDER){B[k].classList.toggle('wyb',k===c);TB[k].classList.toggle('zn',k===c)}
-  const d=(2-ORDER.indexOf(c));W.querySelector('.ntlo').style.setProperty('transform',`translateX(${d*.7}%)`,'important');RZ.style.setProperty('transform',`translateX(${d*.25}%)`,'important');
+  const d=((ORDER.length-1)/2-ORDER.indexOf(c));W.querySelector('.ntlo').style.setProperty('transform',`translateX(${d*.7}%)`,'important');RZ.style.setProperty('transform',`translateX(${d*.25}%)`,'important');
   if(fokus&&document.activeElement!==TB[c])TB[c].focus({preventScroll:true});
   if(!zm)return;PAN.classList.add('zm');clearTimeout(ustaw.t);ustaw.t=setTimeout(()=>{const H=hero(c);
    PAN.querySelector('.kl').textContent=H.cls.toUpperCase();PAN.querySelector('.imi').textContent=H.n+', '+H.ep;PAN.querySelector('.mot').textContent=H.mot||'';PAN.querySelector('.nop').textContent=OPIS[c];PAN.querySelector('.sty').textContent=STYL[c].toUpperCase();
@@ -13277,7 +13323,7 @@ ${O} #manual .nbq-f kbd{font:700 calc(15*var(--u))/1 Cinzel,Georgia,serif!import
  const RAMA="url('assets/ui/39a90a0a3c0dbb394918eb030fde7ca5dd7ae13e8d2fbaa161b3b2020a22841b.webp')",POSAG=TL+'7a06226b13595ae657baf802e50d3a3216056b366b61e3e4cf4db5b2e5142872.webp';
  const ROZ={I:'c8c3968edb367c7be327106c1fafd57e5edf67ba28a6181eda3bb585e73f84ef',II:'7c2d199370c18c4f9538807b7ed4ea2710679c89c412cdfb964d73c229e04c11',III:'d1fa360949a93c4762b2578a14cf8957aaeb8e64bbf3a69445d984fc7aaa7c93',IV:'3dc098a98d1294fe0047673365fdfb738239db093f7bdb89d526acf2c8d4f7ad',V:'b5acdd84a065fd7fbd3dc0d51dda1175fd3a0551641b5bf02964dafd288473a7',VI:'76c4abede7b11dab955422e0b91d11d6a38a1feecdd13c62d91f37a0813a6057'};
  const KTAB=['','','','','','97b8d8b5e7e5da70944aef02ec7e777a3f1e37659ab1be2db2b361380bbd634b'];
- const FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24]};
+ const FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24],x:[.5,.18]};
  const st=document.createElement('style');st.id='nb-kaplica-kronika-makieta';st.textContent=`
 ${O} #kap{--u:calc(min(100vw,177.78vh)/1920)}
 ${O} #kap:not(.pc-chronicle)::before{content:none!important;display:none!important}
@@ -13345,7 +13391,7 @@ ${O} #kap .nbq-f kbd{font:700 calc(15*var(--u))/1 Cinzel,Georgia,serif!important
 `;document.head.append(st);
  const foot=document.createElement('div');foot.className='nbq-f';kap.append(foot);
  const stopka=()=>{const pad=document.body.classList.contains('padnav');foot.innerHTML=pad?`<span><kbd>LB / RB</kbd>${T('Zakładki','Tabs')}</span><span><kbd>A</kbd>${T('Wybierz','Select')}</span><span><kbd>B</kbd>${T('Wróć','Back')}</span>`:`<span><kbd>Q / E</kbd>${T('Zakładki','Tabs')}</span><span><kbd>Enter</kbd>${T('Wybierz','Select')}</span><span><kbd>Esc</kbd>${T('Wróć','Back')}</span>`};
- const heroOf=txt=>{try{for(const c of ['r','k','z','d','m'])if(HEROES[c]&&txt.includes(HEROES[c].n))return c}catch(e){quietErr('menu:heroOf',e)}return null};
+ const heroOf=txt=>{try{for(const c of ['r','k','z','d','m','x'])if(HEROES[c]&&txt.includes(HEROES[c].n))return c}catch(e){quietErr('menu:heroOf',e)}return null};
  function wspolne(){const tb=$('kapTabs');if(!tb)return null;for(const b of tb.querySelectorAll('.tab')){const n=b.firstChild;if(n&&n.nodeType===3&&/^\d+\.\s/.test(n.data))n.data=n.data.replace(/^\d+\.\s/,'')}
   if(!tb.querySelector('.nbq-tb'))for(const [c,t,k] of [['l','LB','Q'],['r','RB','E']]){const s=document.createElement('span');s.className='nbq-tb '+c;s.innerHTML='<i class="nb-kk">'+k+'</i><i class="nb-kp">'+t+'</i>';tb.append(s)}
   const on=tb.querySelector('.tab.on');const L=$('kapList');if(L)L.dataset.nbh=on?on.textContent.replace(/(NOWE|NEW)$/,'').trim():'';stopka();return tb}
@@ -13648,6 +13694,137 @@ const UNIK_MAP=new Map(),
 {const b1=buildAnims;buildAnims=function(imgs){const r=b1.apply(this,arguments);try{const R=r&&r.heroD&&r.heroD.rollDir;if(R){UNIK_MAP.clear();const h=['knight','zab','kat','mil'].find(k=>imgs[k+'_roll']&&nbSame(imgs.hero_dd,imgs[k+'_dd']));const T=h&&UNIK_TAB[h];
   if(T)for(const d of ['side','down','up'])(R[d]||[]).forEach((f,i)=>{const k=(T[d][i]||1)*(UNIK_M[i]||.85);UNIK_MAP.set(f,k)})}}catch(er){quietErr('unik',er)}return r}}
 {const hm0=heroMotion;heroMotion=function(p,mesh){const r=hm0.apply(this,arguments);try{if(p===pl&&p.roll>0&&UNIK_MAP.size&&S&&S.heroHF){const k=UNIK_MAP.get(S.heroHF);if(k&&k<1){mesh.scale.x*=k;mesh.scale.y*=k}}}catch(er){quietErr('unik',er)}return r}}
+// ===== RECTULUS (925): szosty bohater, wskrzeszony legionista (przeniesiony z gry NIGHTBRAND: Wyprawy)
+/* Kod postaci: 'x', znacznik S.rec. Silnik walki traktuje go jak Rycerza (S.kn, statystyki miecza), ta czesc naklada roznice.
+   Rdzen: pasek Czlowiek-Trup (parowania i bloki -> Czlowiek, przyjete ciosy i zabojstwa -> Trup), Rytm Legionu (pchniecie tarcza, sztychy w takt, Marsz), silny atak Wyrok.
+   Techniki: Taran (silnik Wypadu), Ani kroku wstecz (okrzyk), Echo Legionu (widmowe wlocznie). Wszystkie liczby w REC, takie jak w Wyprawach. */
+const REC={
+  hit:{block:8,parry:20,hurt:-15,kill:-8,heavyKill:-16},prog:50,
+  human:{hurt:.85},corpse:{dmg:1.2,leech:.02,leechCd:.6,parry:.65},
+  shove:{dmg:.7,arc:1.3,stun:.34,push:9},thrust:{arc:.5,range:40},march:{dmg:1.6,arc:.24,range:84,lunge:150,poise:40},
+  beat:{dmg:1.3,need:3,late:.2,idle:1.4,open:.68},
+  verdict:{dmg:1.15,arc:.85,range:42,stun:.9,poise:30},
+  ram:{hurt:.5,push:14,poise:45,stun:.8},
+  stand:{cost:35,dur:[8,10,12],cd:18,dmg:1.5,slow:.85,hurt:.85,roar:1},
+  echo:{cost:24,cooldown:[10,9,8],spears:[7,9,11],dmg:.8,r:20,spread:34,range:140,wind:.45,act:.4,gap:.08,fall:.3},
+  roll:.6};
+const recOn=()=>!!(S&&S.rec&&pl);
+// rytm ciosow osobno dla kazdego gracza (kooperacja); pasek Czlowiek-Trup i okrzyk sa wspolne
+const recB=()=>pl.rb&&pl.rb.o===pl?pl.rb:(pl.rb={o:pl,n:0,next:false,last:-9,open:false});
+const recHeavy=e=>!!(e&&(e.mini||BIG.has(e.type)||e.type==='collector'));
+let recSrc=null;
+// ---- techniki
+const recPL=v=>String(v).replace('.',',');
+Object.assign(SK,{
+ taran:{name:EN?'The Ram':'Taran',kind:EN?'Active technique · Legionary':'Technika aktywna · Legionista',ic:'taran',max:3,who:'x',lv:[1,2,3].map(L=>EN?`${LUNGE.cost} stamina, cooldown ${LUNGE.cooldown[L-1]} s. A charge of about 4 tiles behind the shield: up to ${LUNGE.maxT} enemies take ${Math.round(LUNGE.mul[L-1]*100)}% of a quick attack each, ordinary foes are knocked back and stunned for ${REC.ram.stun} s, the guard of big ones breaks sooner. While charging you take half damage.`:`${LUNGE.cost} staminy, odnowienie ${LUNGE.cooldown[L-1]} s. Szarża za tarczą na ok. 4 pola: do ${LUNGE.maxT} wrogów dostaje po ${Math.round(LUNGE.mul[L-1]*100)}% szybkiego ataku, zwykłych odrzuca i ogłusza na ${recPL(REC.ram.stun)} s, wielkim szybciej łamie gardę. W biegu otrzymujesz połowę obrażeń.`)},
+ wstecz:{name:EN?'Not One Step Back':'Ani kroku wstecz',kind:EN?'Active technique · Legionary':'Technika aktywna · Legionista',ic:'wstecz',max:3,who:'x',lv:[1,2,3].map(L=>EN?`${REC.stand.cost} stamina, cooldown ${REC.stand.cd} s. A war cry. For ${REC.stand.dur[L-1]} s: +50% damage, 15% less damage taken and blows cannot push you, but you move and attack 15% slower.`:`${REC.stand.cost} staminy, odnowienie ${REC.stand.cd} s. Okrzyk. Przez ${REC.stand.dur[L-1]} s: +50% obrażeń, o 15% mniej otrzymywanych obrażeń i ciosy cię nie odpychają, ale chodzisz i atakujesz o 15% wolniej.`)},
+ legecho:{name:EN?'Echo of the Legion':'Echo Legionu',kind:EN?'Active technique · Legionary':'Technika aktywna · Legionista',ic:'legecho',max:3,who:'x',lv:[1,2,3].map(L=>EN?`${REC.echo.cost} mana, cooldown ${REC.echo.cooldown[L-1]} s. ${REC.echo.spears[L-1]} ghostly spears of the fallen rain down ahead of you, each for ${Math.round(REC.echo.dmg*100)}% of a quick attack.`:`${REC.echo.cost} many, odnowienie ${REC.echo.cooldown[L-1]} s. ${REC.echo.spears[L-1]} widmowych włóczni poległych spada przed tobą, każda za ${Math.round(REC.echo.dmg*100)}% szybkiego ataku.`)}});
+LEVEL_SK.push('taran','wstecz','legecho');ACTIVE_SK.push('taran','wstecz','legecho');SKATK.push('rroar','rleg');
+Object.assign(ACTIVE_CFG,{taran:{cost:LUNGE.cost,resource:'stamina',cd:'lungeCd',wait:L=>LUNGE.cooldown[Math.min(3,Math.max(1,L))-1]},
+ wstecz:{cost:REC.stand.cost,resource:'stamina',cd:'whirlCd',wait:()=>REC.stand.cd},legecho:{cost:REC.echo.cost,cd:'legCd',wait:L=>REC.echo.cooldown[Math.min(3,Math.max(1,L))-1]}});
+MP_ACTIVE_KEYS.push('legCd');
+// ---- pasek Czlowiek-Trup: -100 (Trup) ... +100 (Czlowiek)
+function recReset(){if(!S)return;S.rm=0;S.rStand=0;if(pl)pl.rb=null;S.rSpears=[];S.rLeech=0;S.rPW=1;S.legCd=0;S.xMarch=S.xRam=S.xRow=S.xLegK=S.xStandK=S.xHum=S.xCor=0;recSrc=null}
+{const ac=applyChar;applyChar=function(){const r=ac.apply(this,arguments);if(S.rec)recReset();return r}}
+const recForm=()=>{const v=(S&&S.rm)||0;return v>=REC.prog?1:v<=-REC.prog?-1:0};
+function recMove(v){if(!recOn()||pl.dead)return;const was=recForm();S.rm=Math.max(-100,Math.min(100,(S.rm||0)+v*(S.pk.xRm||1)));const now=recForm();
+  if(now!==was&&now){ftx(now>0?(EN?'HUMAN':'CZŁOWIEK'):(EN?'CORPSE':'TRUP'),pl.x,pl.y,3,'i');play(now>0?'bless':'poiseBreak',0)}}
+function recParryWin(){if(!S.pk)return;const want=recForm()<0?REC.corpse.parry:1,old=S.rPW||1;if(want!==old){S.pk.parryWin=(S.pk.parryWin||1)/old*want;S.rPW=want}}
+{const op=onParry;onParry=function(){const r=op.apply(this,arguments);if(recOn())recMove(REC.hit.parry);return r}}
+{const hp=hurtPlayer;hurtPlayer=function(dmg){if(!recOn())return hp.apply(this,arguments);
+    const a=pl.atk,args=[...arguments];let m=1;if(recForm()>0)m*=1-(1-REC.human.hurt)*(S.pk.xHum??1);if(a&&a.kind==='wypad'&&a.stage==='dash')m*=REC.ram.hurt;if(S.rStand>0)m*=REC.stand.hurt;args[0]=dmg*m;
+    const px=pl.x,py=pl.y,hp1=pl.hp,g=pl.gHitT||0;pl.gHitT=0;const r=hp.apply(this,args),blocked=pl.gHitT>0;if(S.rStand>0){pl.x=px;pl.y=py}if(!blocked)pl.gHitT=g;
+    if(r===true&&pl.hp<hp1&&!blocked){recMove(REC.hit.hurt);recB().n=0}else if(blocked&&!(pl.broken>0))recMove(REC.hit.block);return r}}
+{const kl=killEnemy;killEnemy=function(e){const was=e&&!e.dead,r=kl.apply(this,arguments);if(was&&recOn()){recMove(recHeavy(e)?REC.hit.heavyKill:REC.hit.kill);if(recSrc==='leg')S.xLegK++;if(S.rStand>0)S.xStandK++}return r}}
+{const de=damageEnemy;damageEnemy=function(e,dmg,nx,ny,kb,src){if(!recOn()||!e||e.dead)return de.apply(this,arguments);
+    const mine=ftMelee||(typeof src==='string'&&src.startsWith('sk:')),corpse=recForm()<0,args=[...arguments];if(mine&&corpse)args[1]=dmg*REC.corpse.dmg;if(S.rStand>0&&(mine||src==='parry'))args[1]*=REC.stand.dmg;
+    const r=de.apply(this,args);if(r&&corpse&&ftMelee&&!pl.dead&&clock>(S.rLeech||0)){S.rLeech=clock+REC.corpse.leechCd;heal(pl.max*REC.corpse.leech*(S.pk.xLeech||1))}return r}}
+// ---- Rytm Legionu: pchniecie tarcza, sztych w takt, po 3 udanych taktach Marsz
+const recNeed=()=>Math.max(1,REC.beat.need-(S.pk.xNeed||0));
+function recBeatWindow(){const a=pl.atk,b=recB();if(a&&a.kind==='l')return a.stage==='rec'&&a.t<=SL.light.rec*REC.beat.open;return !a&&clock-b.last<REC.beat.late}
+function recBeatFlash(){for(let i=0;i<14;i++){const an=i/14*Math.PI*2;S.parts.push({k:'e',x:pl.x+Math.cos(an)*9,y:pl.y+Math.sin(an)*6,z:20,vx:Math.cos(an)*26,vy:Math.sin(an)*14,vz:6,c:i%2?'#fff2c0':'#8fe8d0',life:.18})}}
+function recPush(e,dx,dy,dist){if(e.dead||BIG.has(e.type)||e.type==='collector')return;moveBox(e,dx*dist,dy*dist,e.hw||Math.max(2,e.r-1),3)}
+{const ah=attackHit;attackHit=function(a){if(!recOn())return ah.apply(this,arguments);
+    const L=SL.light,H=SL.heavy,kl={range:L.range,arc:L.arc,dmg:L.dmg,stun:L.stun},kh={range:H.range,arc:H.arc,dmg:H.dmg,stun:H.stun},hp0=new Map(S.enemies.filter(e=>!e.dead).map(e=>[e,e.hp]));
+    if(a.kind==='l'){let m=a.beat?REC.beat.dmg:1;
+      if(a.march){m=REC.march.dmg;L.range=REC.march.range;L.arc=REC.march.arc}else if(a.combo===0){m*=REC.shove.dmg;L.arc=REC.shove.arc;L.stun=[REC.shove.stun,kl.stun[1],kl.stun[2]]}else{L.arc=REC.thrust.arc;L.range=REC.thrust.range}
+      L.dmg=kl.dmg.map(v=>v*m)}
+    else{const V=REC.verdict;H.range=V.range;H.arc=V.arc;H.dmg=kh.dmg*V.dmg;H.stun=V.stun}
+    try{return ah.apply(this,arguments)}finally{Object.assign(L,kl);Object.assign(H,kh);
+      for(const [e,h] of hp0){if(e.hp>=h)continue;const dx=e.x-pl.x,dy=e.y-pl.y,d=Math.hypot(dx,dy)||1;
+        if(a.kind==='l'&&a.combo===0&&!a.march)recPush(e,dx/d,dy/d,REC.shove.push);
+        if(a.march&&!e.dead)breakPoise(e,REC.march.poise);if(a.kind==='h'&&!e.dead&&recHeavy(e))breakPoise(e,REC.verdict.poise)}}}}
+{const su=slashUpdate;slashUpdate=function(dt,p2){if(!recOn())return su.apply(this,arguments);
+    if(!p2){recParryWin();recSpearTick(dt);const f=recForm();if(f>0)S.xHum+=dt;else if(f<0)S.xCor+=dt;
+    if(S.rStand>0){S.rStand=Math.max(0,S.rStand-dt);if(Math.random()<dt*14)S.parts.push({k:'e',x:pl.x+rnd(-9,9),y:pl.y+rnd(-4,4),z:rnd(2,22),vx:0,vy:0,vz:rnd(8,18),c:Math.random()<.5?'#ff9a3a':'#c9402a',life:.4});if(!S.rStand)ftInfo(EN?'The stand ends':'Postawa mija')}}
+    if(pl.atk&&pl.atk.kind==='rroar'){recRoarTick(dt,p2);return}
+    if(pl.atk&&pl.atk.kind==='rleg'){recLegTick(dt,p2);return}
+    const b=recB(),before=pl.atk,held=keys.j||mouseL||tAtk||PAD.atk;
+    if(held&&!pl.atkHeld&&!pl.block&&!(pl.broken>0)){if(recBeatWindow()){b.n++;b.next=true;b.last=-9;play('equip',0);ftInfo((EN?'Beat ':'Takt ')+Math.min(b.n,recNeed())+'/'+recNeed())}else if(before&&before.kind==='l'){b.n=0;b.next=false}}
+    if(!pl.atk&&clock-(b.end||-9)>REC.beat.idle){b.n=0;b.next=false}
+    const march=before&&before.march&&before.stage==='act',lg=SL.light.lunge;if(march)SL.light.lunge=[REC.march.lunge,REC.march.lunge,REC.march.lunge];
+    try{su.apply(this,arguments)}finally{SL.light.lunge=lg}
+    let a=pl.atk;
+    if(before&&before.kind==='l'&&a!==before){b.last=clock;b.end=clock}
+    if(b.next&&!a&&!pl.block&&!(pl.broken>0)&&pl.roll<=0){startAttack('l',0);a=pl.atk}
+    if(a&&a!==before&&a.kind==='l'&&b.next){b.next=false;b.last=-9;a.beat=true;if(b.n>=recNeed()){b.n=0;a.march=true;a.combo=2;S.xMarch++;ftInfo(EN?'THE MARCH':'MARSZ');play('katana',0);shake(.15,.12)}}
+    const open=!!(a&&a.kind==='l')&&recBeatWindow();if(open&&!b.open)recBeatFlash();b.open=open;if(a)b.end=clock}}
+// ---- unik: krotki krok za tarcza; Ani kroku wstecz: wolniejszy chod
+{const up=updPlayer;updPlayer=function(){if(!recOn()||!S.pk)return up.apply(this,arguments);const r=S.pk.roll,v=S.pk.spd;S.pk.roll=r*REC.roll;if(S.rStand>0)S.pk.spd=v*REC.stand.slow;try{return up.apply(this,arguments)}finally{S.pk.roll=r;S.pk.spd=v}}}
+// ---- Taran (silnik Wypadu)
+{const lh=lungeHits;lungeHits=function(a){if(!recOn())return lh.apply(this,arguments);const old=new Set(a.hit),r=lh.apply(this,arguments),R=REC.ram;
+    for(const e of a.hit){if(old.has(e))continue;S.xRam++;if(e.dead)continue;breakPoise(e,R.poise);if(!BIG.has(e.type)&&e.type!=='collector')e.stun=Math.max(e.stun||0,R.stun);recPush(e,a.dx,a.dy,R.push)}S.xRow=Math.max(S.xRow||0,a.hit.size);return r}}
+// ---- Ani kroku wstecz: okrzyk i czasowe wzmocnienie; po okrzyku walka jak zwykle
+function beginStand(L){const T=REC.stand,lv=Math.min(3,Math.max(1,L));payActive('wstecz');S.whirlCd=T.cd*(S.pk.xStandCd||1);S.actions.skill=(S.actions.skill||0)+1;skPrep();
+  S.rStand=T.dur[lv-1]+(S.pk.xStand||0);pl.atk={kind:'rroar',stage:'rec',t:T.roar};pl.fx=0;pl.fy=1;pl.dir=0;pl.s=1;pl.swingT=0;ftInfo(EN?'Not one step back!':'Ani kroku wstecz!');play('poiseBreak',0);shake(.2,.25);
+  for(let i=0;i<22;i++){const an=i/22*Math.PI*2;S.parts.push({k:'d',x:pl.x+Math.cos(an)*8,y:pl.y+Math.sin(an)*6,z:2,vx:Math.cos(an)*70,vy:Math.sin(an)*45,vz:8,c:'#c9b48a',life:.35})}}
+function recRoarTick(dt,p2){const a=pl.atk;manaTick(dt);swordTick(dt,p2);if(pl.dead||pl.broken>0){pl.atk=null;return}skTickCommon(dt);a.t-=dt;if(a.t<=1e-8)pl.atk=null}
+{const ar=atkRate;atkRate=function(){const v=ar.apply(this,arguments);return recOn()&&S.rStand>0?v*REC.stand.slow:v}}
+// ---- Echo Legionu: przywolanie, rozkaz, deszcz widmowych wloczni
+function beginLegEcho(L){const [dx,dy]=skDir();pl.fx=dx;pl.fy=dy;payActive('legecho');S.legCd=ACTIVE_CFG.legecho.wait(L);S.actions.skill=(S.actions.skill||0)+1;skPrep();recLegFrames();
+  pl.atk={kind:'rleg',stage:'wind',t:REC.echo.wind,L:Math.min(3,Math.max(1,L)),dx,dy};play('bless',0)}
+{const as=activateSlot;activateSlot=function(i){const k=S&&S.activeSlots&&S.activeSlots[i];if(k!=='taran'&&k!=='wstecz'&&k!=='legecho')return as.apply(this,arguments);
+    if(!recOn()||!swordCanAct())return false;const L=sk(k),c=ACTIVE_CFG[k];if(!L)return false;if((S[c.cd]||0)>0){play('empty',.2);return false}if(!canPayActive(k)){activeResourceFlash(k);return false}S.combatLock=4;
+    if(k==='taran')beginLunge(L);else if(k==='wstecz')beginStand(L);else beginLegEcho(L);renderActiveHud();return true}}
+{const at0=activeSlotsTick;activeSlotsTick=function(dt){if(S&&S.legCd>0)S.legCd=Math.max(0,S.legCd-dt);return at0.apply(this,arguments)}}
+{const cs=clearSwordTransient;clearSwordTransient=function(){if(S)S.rSpears=[];if(pl&&pl.atk&&(pl.atk.kind==='rroar'||pl.atk.kind==='rleg'))pl.atk=null;return cs.apply(this,arguments)}}
+function recAim(a){const R=REC.echo.range;let b=null,bd=1e9;for(const e of S.enemies){if(e.dead||e.rise>0)continue;const x=e.x-pl.x,y=e.y-pl.y,d=Math.hypot(x,y)||1,f=(x*a.dx+y*a.dy)/d;if(d>R||f<.5||!sightSword(pl.x,pl.y,e.x,e.y))continue;const s=d*(1.8-f);if(s<bd){bd=s;b=e}}return b?[b.x,b.y]:[pl.x+a.dx*70,pl.y+a.dy*70]}
+function recLegTick(dt,p2){const a=pl.atk,E=REC.echo;manaTick(dt);swordTick(dt,p2);if(pl.dead||pl.broken>0){pl.atk=null;return}skTickCommon(dt);a.t-=dt;if(a.t>1e-8)return;
+  if(a.stage==='wind'){a.stage='act';a.t=E.act;const [tx,ty]=recAim(a),n=E.spears[a.L-1];ftInfo(EN?'Loose!':'Włócznie!');play('swing',0);
+    for(let i=0;i<n;i++){const an=i*2.4,rr=i?E.spread*Math.sqrt(i/(n-1)):0;S.rSpears.push({x:tx+Math.cos(an)*rr,y:ty+Math.sin(an)*rr*.75,delay:i*E.gap,t:E.fall,flip:a.dx<-.1?-1:1,f:null})}return}
+  if(a.stage==='act'){a.stage='rec';a.t=.2;return}pl.atk=null}
+const REC_FR={leg:null,spear:null};
+function recCut(img,rows,kind){const out=[];for(let r=0;r<rows;r++){const a=[];for(let c=0;c<4;c++)a.push(procFrame(img,c*64,r*64,64,64,kind,2));out.push(a)}return out}
+function recLegFrames(){if(!REC_FR.leg&&IMGS.rec_echo){const f=recCut(IMGS.rec_echo,6);REC_FR.leg={side:f[0].concat(f[3]),down:f[1].concat(f[4]),up:f[2].concat(f[5])}}return REC_FR.leg}
+function recSpearFrames(){if(!REC_FR.spear&&IMGS.rec_spear){const f=recCut(IMGS.rec_spear,2,'fx');REC_FR.spear={fall:[f[0][0],f[0][1],f[0][0],f[0][1]],hit:f[1]}}return REC_FR.spear}
+function recSpearTick(dt){const L=S.rSpears;if(!L||!L.length)return;const E=REC.echo,F=recSpearFrames();
+  for(let i=L.length-1;i>=0;i--){const p=L[i];if(p.delay>0){p.delay-=dt;continue}
+    if(!p.f&&F){addVfx(F.fall,E.fall+.05,p.x-p.flip*26,p.y,2.4,1.5,'bill',0,p.flip);p.f=S.vfx[S.vfx.length-1]}
+    p.t-=dt;const q=Math.max(0,p.t/E.fall);if(p.f){p.f.x=p.x-p.flip*26*q;p.f.h=.2+2.2*q}
+    if(p.t>0)continue;L.splice(i,1);if(p.f)p.f.t=p.f.dur;if(F)addVfx(F.hit,.4,p.x,p.y,.2,1.4,'bill',0,p.flip);
+    const dmg=SL.light.dmg[0]*E.dmg*lvlMul()*skillMul()*might();recSrc='leg';
+    try{for(const e of [...S.enemies]){if(e.dead||e.rise>0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>E.r+e.r)continue;if(damageEnemy(e,dmg,dx/(d||1),dy/(d||1),.3,'sk:legecho')&&!e.dead){if(BIG.has(e.type)||e.type==='collector')breakPoise(e,10);else slashStagger(e,.3,true)}}}finally{recSrc=null}
+    shake(.07,.08);play('hit',.08)}}
+// ---- klatki: okrzyk bez uderzania mieczem w tarcze (zamach 0-3, ryk 4-6-8, powrot 12-15), unik w dol/gore z klatek Taranu, dluzsze pchniecie tarcza
+const REC_ROAR=[0,1,2,3,4,6,8,6,4,6,8,4,12,13,14,15];
+{const hf=heroFrameV2;heroFrameV2=function(D){if(!S||!S.rec||!pl||!D.kn)return hf.apply(this,arguments);const a=pl.atk,K=D.kn,ix=(F,i)=>F[Math.max(0,Math.min(F.length-1,i|0))];
+  if(pl.roll>0&&K.lunge&&Math.abs(pl.rvy)>Math.abs(pl.rvx)){pl.s=1;return K.lunge[pl.rvy>0?'down':'up'][[0,1,2,4][Math.max(0,Math.min(3,pl.rollT/.3*4|0))]]}
+  if(a&&a.kind==='l'&&!a.visualRiposte&&!(a.combo>0)&&D.light){const P=SL.light,d=pl.swingDir===2?'side':pl.swingDir===0?'down':'up',F=D.light[d]&&D.light[d][0];if(F&&F.length>3)return F[a.stage==='wind'?(a.t>P.wind*.4?0:1):a.stage==='act'?2:a.t>P.rec*.3?2:3]}
+  if(a&&a.kind==='rroar'&&K.whirlWind){const F=K.whirlWind.concat(K.whirlLoop,K.whirlRec);return F[REC_ROAR[Math.max(0,Math.min(REC_ROAR.length-1,(1-a.t/REC.stand.roar)*REC_ROAR.length|0))]]}
+  if(a&&a.kind==='rleg'){const F=recLegFrames();if(F){const d=Math.abs(pl.fx)>Math.abs(pl.fy)?'side':pl.fy>0?'down':'up';return ix(F[d],a.stage==='wind'?Math.min(3,(1-a.t/REC.echo.wind)*4|0):a.stage==='act'?4+Math.min(2,(1-a.t/REC.echo.act)*3|0):7)}}
+  return hf.apply(this,arguments)}}
+// ---- HUD: pasek Czlowiek-Trup nad umiejetnosciami
+{const st=document.createElement('style');st.textContent=`#recPas{position:fixed;left:50%;bottom:calc(clamp(86px,13vh,140px) + 22px);transform:translateX(-50%);z-index:24;pointer-events:none;display:flex;align-items:center;gap:8px;font:600 13px Cinzel,Georgia,serif;color:#cfc3ab;text-shadow:0 1px 3px #000}
+#recPas[hidden]{display:none}#recPas .tr{position:relative;width:clamp(160px,18vw,260px);height:9px;border:1px solid #6d573a;background:linear-gradient(90deg,#2f6f66,#14100f 40%,#14100f 60%,#8a5a2a);box-shadow:0 0 0 1px #000}
+#recPas .tr:before,#recPas .tr:after{content:'';position:absolute;top:-3px;bottom:-3px;width:1px;background:#d9b46a88;left:25%}#recPas .tr:after{left:75%}
+#recPas .mk{position:absolute;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);background:#f1e3c4;border:1px solid #000}
+#recPas .bf{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;font-style:normal;color:#ffb36a}#recPas img{width:30px;height:30px}#recPas span{opacity:.55;min-width:66px}#recPas span.l{text-align:right}#recPas.h span.r{opacity:1;color:#ffd79a}#recPas.c span.l{opacity:1;color:#8fe8d0}`;document.head.append(st)}
+function recHud(){let el=$('recPas');const on=!!(S&&S.rec&&pl&&S.phase==='play'&&!S.paused&&!S.notice&&!S.dialog&&!S.choosing&&!S.shop&&!S.intro&&!pl.dead);
+  if(!on){if(el)el.hidden=true;return}
+  if(!el){el=document.createElement('div');el.id='recPas';el.innerHTML=`<span class="l">${EN?'Corpse':'Trup'}</span><img alt="" src="assets/ikony/a41ef8c2474fe6b8f3bf85b7c4f2270795f4314f51e319d7e509f1154f7b19cb.webp"><div class="tr"><i class="mk"></i></div><span class="r">${EN?'Human':'Człowiek'}</span><em class="bf"></em>`;document.body.append(el)}
+  const f=recForm(),k=`${Math.round(S.rm||0)}|${Math.ceil(S.rStand||0)}`;el.hidden=false;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('h',f>0);el.classList.toggle('c',f<0);el.querySelector('.mk').style.left=(50+(S.rm||0)/2)+'%';
+  el.querySelector('.bf').textContent=S.rStand>0?(EN?'Not one step back · ':'Ani kroku wstecz · ')+Math.ceil(S.rStand)+' s':''}
+{const h0=hud;hud=function(){const r=h0.apply(this,arguments);recHud();return r}}
 // ===== KONIEC: start petli gry
 requestAnimationFrame(frame);
 })();

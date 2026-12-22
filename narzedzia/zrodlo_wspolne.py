@@ -31,6 +31,7 @@ CZESCI=[
  ('26_start_petla.js','// Accessible title presentation'),
  ('27_menu_usprawnienia.js','// ===== Menu PC: usprawnienia 13.11.2026'),
  ('28_bohaterowie.js','// ===== NOWI BOHATEROWIE (925)'),
+ ('29_rectulus.js','// ===== RECTULUS (925): szosty bohater, wskrzeszony legionista (przeniesiony z gry NIGHTBRAND: Wyprawy)'),
  ('99_koniec.js','// ===== KONIEC: start petli gry'),
 ]
 ZNAK='/* ============ WORLDS ============ */'  # po tym rozpoznajemy glowny plik gry

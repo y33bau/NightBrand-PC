@@ -12,7 +12,7 @@
  root.classList.add('nb2');root.classList.add('nb2-pc');
  const T=(p,e)=>EN?e:p,mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  const title=$('title'),prep=$('prep'),put=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text};
- const CLS=[...'rkzdm'],medalRing=v=>v?MEDAL_C[v]:'rgba(230,214,184,.22)';
+ const CLS=[...'rkzdmx'],medalRing=v=>v?MEDAL_C[v]:'rgba(230,214,184,.22)';
 
  // ---------- Przygotowanie ----------
  // Karta wybranej klasy (portret, przydomek, opis, wspolny poziom) nad stalym rzedem pieciu klas.
@@ -760,7 +760,7 @@ ${P}:is(.tab,.stab,.nbp-tab,.pc-prep-tab,.backar,#kapBack,.premium-back,.go.alt,
 ${P}:is(.m2k-row,#prep .opt):is(:hover,:focus-visible,.pf){filter:brightness(1.2) saturate(1.15) drop-shadow(0 0 8px rgba(255,120,40,.5))!important}
 `;document.head.append(st)}catch(e){quietErr('menuStandard',e)}})();
 // 15.11.2026: postacie siedzace przy ognisku (ChatGPT, przyciete do obrysu): menu glowne, ekran wyboru postaci, Przygotowanie
-const NB_KAMIEN={r:'assets/ui/5603fdc363945b6e1f72befd731652697b1d181fec06a9fd799dfde08b5e531b.webp',k:'assets/ui/a16ceac8b2dc89552536e37b6c5d0a96cfc34b444d368e380608757ddf0968ea.webp',z:'assets/ui/49612738b475e737de403938a3407bf4d2bbfddb9027b56a3fe5d0a4c303295b.webp',d:'assets/ui/115b046f2a37f6cac6ac856d7f245b41a20a2fdc9a953b7b06dcf87445b7daf6.webp',m:'assets/ui/13a16ad21e0568ba857a67f77e55f9fd122ccd9bdfde8d50df586045f73ade4d.webp'},NB_KAMIEN_AR={r:.7,k:.849,z:.677,d:.649,m:.677};
+const NB_KAMIEN={r:'assets/ui/5603fdc363945b6e1f72befd731652697b1d181fec06a9fd799dfde08b5e531b.webp',k:'assets/ui/a16ceac8b2dc89552536e37b6c5d0a96cfc34b444d368e380608757ddf0968ea.webp',z:'assets/ui/49612738b475e737de403938a3407bf4d2bbfddb9027b56a3fe5d0a4c303295b.webp',d:'assets/ui/115b046f2a37f6cac6ac856d7f245b41a20a2fdc9a953b7b06dcf87445b7daf6.webp',m:'assets/ui/13a16ad21e0568ba857a67f77e55f9fd122ccd9bdfde8d50df586045f73ade4d.webp',x:'assets/ui/be987120578ce5fe1b77a6762282ff26e9da38909d3dc2abadf48c2b524be8a3.webp'},NB_KAMIEN_AR={r:.7,k:.849,z:.677,d:.649,m:.677,x:.7};
 // 14.11.2026: menu glowne - oboz przy ognisku; przy ogniu siedzi ostatnio wybrana postac (prog().char). Tylko wyglad, bez wplywu na nawigacje.
 (()=>{try{
  const H=NB_KAMIEN,T=document.getElementById('title');if(!T)return;
@@ -812,15 +812,16 @@ const NB_KAMIEN={r:'assets/ui/5603fdc363945b6e1f72befd731652697b1d181fec06a9fd79
   IMG={tlo:U+'c36d0b47cc7bd406ab997737de97057d8ea274fd95f49b90117995447fd04c18.webp',ogien:U+'69da6ff24de1c6408c4b15f672aea07db6bb74453ed8ea4625dc930ff290c17f.webp',pal:U+'3e3a4da2d47934c69d63f853e652a96902874c0dafd9b25f93feccc3b334dc70.webp',
    deska:U+'1866b3882ad2b65ecbf08dff6da7240130cacb270a985e7a8d9ee8495a60a112.webp',rama:U+'39a90a0a3c0dbb394918eb030fde7ca5dd7ae13e8d2fbaa161b3b2020a22841b.webp',karta:U+'5a6a99a0140440ac5856623aed2e2ea738c3d6c97dba954373663177fc20f69f.webp',
    urna:U+'bec1edb981cde86153bfc1f97330a541237d7963c2926133284dbc3f9ef457bf.webp',moneta:U+'e2eeee3e0c4a316695cb8aa6c276d73706d760b3079f90021c7c443c9f68a5c0.png',ziarno:U+'7c8deda4dcbd2ff1b4e8381167626c58a6e734b1cd9bdc331a3399749f2b8595.webp',mgla:U+'b5aa0b5f36f083311f26a7dd935871b17ce548e28b3915092de5be30df5207be.webp'},
-  ORDER=['k','m','r','z','d'],POS={k:[13.6,37],m:[31.8,41],r:[50,40.5],z:[68.2,38.5],d:[86.4,41]},
-  FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24]},/* 16.11.2026: Mira, Iwo i Milena: srodek kadru na twarzy (wczesniej wlosy i helm) */
+  ORDER=['k','m','r','x','z','d'],POS={k:[10.4,36],m:[26.2,40],r:[42,39.5],x:[57.8,41.5],z:[73.6,37.5],d:[89.4,40]},
+  FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24],x:[.5,.18]},/* 16.11.2026: Mira, Iwo i Milena: srodek kadru na twarzy (wczesniej wlosy i helm) */
   OPIS={r:T('Miecz: szybki i zwrotny, wyważony styl walki.','Sword: quick and agile, the balanced way to fight.'),
    k:T('Topór: wolny i ciężki. +25% życia, mocniejsze ciosy i dłuższe ogłuszenie po parowaniu.','Axe: slow and heavy. +25% health, harder hits and a longer stun after a parry.'),
    z:T('Dwie szable: błyskawiczne serie, szybki ruch i uniki. −25% życia.','Twin sabres: lightning-fast combos, quick movement and dodges. −25% health.'),
    d:T('Młot: ciężkie, świadome ciosy, +15% życia. Co trzecie parowanie uwalnia ogłuszający ton.','Hammer: heavy, deliberate blows, +15% health. Every third parry releases a stunning toll.'),
-   m:T('Lichtarz-włócznia: duży zasięg i kontrola pola. Parowania ładują Żywy Knot, silny atak zostawia pas gorącego wosku.','Candlestick spear: long reach and area control. Parries charge the Living Wick; a heavy blow leaves a strip of hot wax.')},
-  STYL={r:T('Walka w zwarciu · miecz · garda','Melee · sword · guard'),k:T('Walka w zwarciu · topór · łańcuch','Melee · axe · chain'),z:T('Szybkie serie · dwie szable · uniki','Fast combos · twin sabres · dodges'),d:T('Walka w zwarciu · parowanie · ogłuszenie','Melee · parry · stun'),m:T('Zasięg włóczni · wosk · kontrola pola','Spear reach · wax · area control')},
-  TECH={r:['wypad','whirl'],k:['leap','hook'],z:['rend','fan','ldance'],d:['zalecho','zastaw'],m:['odlew','dogasanie']},
+   m:T('Lichtarz-włócznia: duży zasięg i kontrola pola. Parowania ładują Żywy Knot, silny atak zostawia pas gorącego wosku.','Candlestick spear: long reach and area control. Parries charge the Living Wick; a heavy blow leaves a strip of hot wax.'),
+   x:T('Krótki miecz i wielka tarcza. Ciosy w takt zamieniają się w Marsz. Bloki zbliżają go do Człowieka, rany i zabójstwa do Trupa.','Short sword and tower shield. Blows in rhythm turn into the March. Blocks bring him closer to a Human, wounds and kills to a Corpse.')},
+  STYL={r:T('Walka w zwarciu · miecz · garda','Melee · sword · guard'),k:T('Walka w zwarciu · topór · łańcuch','Melee · axe · chain'),z:T('Szybkie serie · dwie szable · uniki','Fast combos · twin sabres · dodges'),d:T('Walka w zwarciu · parowanie · ogłuszenie','Melee · parry · stun'),m:T('Zasięg włóczni · wosk · kontrola pola','Spear reach · wax · area control'),x:T('Walka w zwarciu · tarcza · rytm ciosów','Melee · shield · rhythm of blows')},
+  TECH={r:['wypad','whirl'],k:['leap','hook'],z:['rend','fan','ldance'],d:['zalecho','zastaw'],m:['odlew','dogasanie'],x:['taran','wstecz','legecho']},
   O='#orient'.repeat(255),mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e},
   esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
   hero=c=>HEROES[c]||HEROES.r,cur=()=>{try{return charId()}catch(e){return 'r'}},
@@ -1026,9 +1027,9 @@ ${O} #nbW .kl,${O} #nbW .nbt b,${O} #nbP .nbt b,${O} #nbP .wz b,${O} #nbP .npk b
   e.addEventListener('click',()=>ustaw(c,true));/* 16.11.2026: klik mysza tylko zaznacza; dalej przyciskiem Wybierz */RZ.append(e);B[c]=e;
   const t=mk('button','nbd nwt');t.type='button';t.style.left=x+'%';t.textContent=hero(c).cls.toUpperCase();t.addEventListener('click',ev=>{if(ev.detail===0&&wyb===c)potwierdz();else ustaw(c)});/* Enter / A na zaznaczonym = Wybierz; mysz tylko zaznacza */t.addEventListener('focus',()=>ustaw(c));TABS.append(t);TB[c]=t}
  let wyb='r',tryb=null,blok=false,anim=0,t0=0,fl=1,flT=1,isk=[];
- function ustaw(c,fokus){if(blok||!B[c])return;const zm=c!==wyb||!B[c].classList.contains('wyb');wyb=c;
+ function ustaw(c,fokus){if(blok||!B[c])return;const zm=c!==wyb||!B[c].classList.contains('wyb');wyb=c;heroLoad(c);
   for(const k of ORDER){B[k].classList.toggle('wyb',k===c);TB[k].classList.toggle('zn',k===c)}
-  const d=(2-ORDER.indexOf(c));W.querySelector('.ntlo').style.setProperty('transform',`translateX(${d*.7}%)`,'important');RZ.style.setProperty('transform',`translateX(${d*.25}%)`,'important');
+  const d=((ORDER.length-1)/2-ORDER.indexOf(c));W.querySelector('.ntlo').style.setProperty('transform',`translateX(${d*.7}%)`,'important');RZ.style.setProperty('transform',`translateX(${d*.25}%)`,'important');
   if(fokus&&document.activeElement!==TB[c])TB[c].focus({preventScroll:true});
   if(!zm)return;PAN.classList.add('zm');clearTimeout(ustaw.t);ustaw.t=setTimeout(()=>{const H=hero(c);
    PAN.querySelector('.kl').textContent=H.cls.toUpperCase();PAN.querySelector('.imi').textContent=H.n+', '+H.ep;PAN.querySelector('.mot').textContent=H.mot||'';PAN.querySelector('.nop').textContent=OPIS[c];PAN.querySelector('.sty').textContent=STYL[c].toUpperCase();
@@ -1532,7 +1533,7 @@ ${O} #manual .nbq-f kbd{font:700 calc(15*var(--u))/1 Cinzel,Georgia,serif!import
  const RAMA="url('assets/ui/39a90a0a3c0dbb394918eb030fde7ca5dd7ae13e8d2fbaa161b3b2020a22841b.webp')",POSAG=TL+'7a06226b13595ae657baf802e50d3a3216056b366b61e3e4cf4db5b2e5142872.webp';
  const ROZ={I:'c8c3968edb367c7be327106c1fafd57e5edf67ba28a6181eda3bb585e73f84ef',II:'7c2d199370c18c4f9538807b7ed4ea2710679c89c412cdfb964d73c229e04c11',III:'d1fa360949a93c4762b2578a14cf8957aaeb8e64bbf3a69445d984fc7aaa7c93',IV:'3dc098a98d1294fe0047673365fdfb738239db093f7bdb89d526acf2c8d4f7ad',V:'b5acdd84a065fd7fbd3dc0d51dda1175fd3a0551641b5bf02964dafd288473a7',VI:'76c4abede7b11dab955422e0b91d11d6a38a1feecdd13c62d91f37a0813a6057'};
  const KTAB=['','','','','','97b8d8b5e7e5da70944aef02ec7e777a3f1e37659ab1be2db2b361380bbd634b'];
- const FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24]};
+ const FACE={k:[.56,.12],m:[.6,.175],r:[.5,.11],z:[.385,.215],d:[.255,.24],x:[.5,.18]};
  const st=document.createElement('style');st.id='nb-kaplica-kronika-makieta';st.textContent=`
 ${O} #kap{--u:calc(min(100vw,177.78vh)/1920)}
 ${O} #kap:not(.pc-chronicle)::before{content:none!important;display:none!important}
@@ -1600,7 +1601,7 @@ ${O} #kap .nbq-f kbd{font:700 calc(15*var(--u))/1 Cinzel,Georgia,serif!important
 `;document.head.append(st);
  const foot=document.createElement('div');foot.className='nbq-f';kap.append(foot);
  const stopka=()=>{const pad=document.body.classList.contains('padnav');foot.innerHTML=pad?`<span><kbd>LB / RB</kbd>${T('Zakładki','Tabs')}</span><span><kbd>A</kbd>${T('Wybierz','Select')}</span><span><kbd>B</kbd>${T('Wróć','Back')}</span>`:`<span><kbd>Q / E</kbd>${T('Zakładki','Tabs')}</span><span><kbd>Enter</kbd>${T('Wybierz','Select')}</span><span><kbd>Esc</kbd>${T('Wróć','Back')}</span>`};
- const heroOf=txt=>{try{for(const c of ['r','k','z','d','m'])if(HEROES[c]&&txt.includes(HEROES[c].n))return c}catch(e){quietErr('menu:heroOf',e)}return null};
+ const heroOf=txt=>{try{for(const c of ['r','k','z','d','m','x'])if(HEROES[c]&&txt.includes(HEROES[c].n))return c}catch(e){quietErr('menu:heroOf',e)}return null};
  function wspolne(){const tb=$('kapTabs');if(!tb)return null;for(const b of tb.querySelectorAll('.tab')){const n=b.firstChild;if(n&&n.nodeType===3&&/^\d+\.\s/.test(n.data))n.data=n.data.replace(/^\d+\.\s/,'')}
   if(!tb.querySelector('.nbq-tb'))for(const [c,t,k] of [['l','LB','Q'],['r','RB','E']]){const s=document.createElement('span');s.className='nbq-tb '+c;s.innerHTML='<i class="nb-kk">'+k+'</i><i class="nb-kp">'+t+'</i>';tb.append(s)}
   const on=tb.querySelector('.tab.on');const L=$('kapList');if(L)L.dataset.nbh=on?on.textContent.replace(/(NOWE|NEW)$/,'').trim():'';stopka();return tb}
