@@ -145,8 +145,8 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
   const lf=((clock*5)|0)%4;if(CH===2&&!LAVA_HD&&lf!==lavaFrame&&lavaFrames.length){lavaFrame=lf;lavaG.clearRect(0,0,64,64);lavaG.drawImage(lavaFrames[lf],0,0);lavaTex.needsUpdate=true}
   if(CH===3&&W.rotTex){const rf=((clock*2.5)|0)%4;if(rf!==W.rotF){W.rotF=rf;W.rotG.clearRect(0,0,64,64);W.rotG.drawImage(W.rotFrames[rf],0,0);W.rotTex.needsUpdate=true}}
   if(CH===4&&W.water){const f4=((clock*4)|0)%4;for(const o of W.water)if(o.f!==f4){o.f=f4;o.g.clearRect(0,0,64,64);o.g.drawImage(o.frames[f4],0,0);o.tex.needsUpdate=true}
-    const dz=S&&S.t>DZIADY_AT?Math.min(1,(S.t-DZIADY_AT)/8)*(S.opening?0:1):0;scene.fog.density=ATM[4].fd+dz*.009;scene.fog.color.setHex(ATM[4].fog).lerp(TMPC.setHex(0x12261a),dz)}
-  {const kr=!!(S&&S.nev&&S.nev.k==='krew'&&S.nev.t>0&&S.phase==='play');if(kr!==document.body.classList.contains('nb-krew'))document.body.classList.toggle('nb-krew',kr);const ef=S&&S.phase==='play'&&S.evFog||0;if(CH!==4&&ATM[CH]){scene.fog.density=ATM[CH].fd+ef;scene.fog.color.setHex(ATM[CH].fog)}else if(CH===4)scene.fog.density+=ef;if(ef>0)scene.fog.color.lerp(TMPC.setHex(0x59606a),Math.min(.75,ef/.022*.75))}
+    const dz=S&&S.t>DZIADY_AT?Math.min(1,(S.t-DZIADY_AT)/8)*(S.opening?0:1):0;scene.fog.density=(ATM[4].fd+dz*.009)/KAMO;scene.fog.color.setHex(ATM[4].fog).lerp(TMPC.setHex(0x12261a),dz)}
+  {const kr=!!(S&&S.nev&&S.nev.k==='krew'&&S.nev.t>0&&S.phase==='play');if(kr!==document.body.classList.contains('nb-krew'))document.body.classList.toggle('nb-krew',kr);const ef=S&&S.phase==='play'&&S.evFog||0;if(CH!==4&&ATM[CH]){scene.fog.density=(ATM[CH].fd+ef)/KAMO;scene.fog.color.setHex(ATM[CH].fog)}else if(CH===4)scene.fog.density+=ef/KAMO;if(ef>0)scene.fog.color.lerp(TMPC.setHex(0x59606a),Math.min(.75,ef/.022*.75))}
   const wf=((clock*3)|0)%4;if(CH===1&&wf!==waterFrame&&waterFrames.length){waterFrame=wf;waterG.clearRect(0,0,64,64);waterG.drawImage(waterFrames[wf],0,0);waterTex.needsUpdate=true}
   // weather and dawn (chapter I)
   const fl=SETT.flash&&S?S.flash*(PLYN?.45:1):0,/* 26.11 autor: blyski za intensywne */dawn=CH!==2&&S&&S.opening?Math.min(1,(3.4-S.opening)/2.4):0,AT=ATM[CH];
@@ -281,7 +281,7 @@ function ambBuild(){ambClear();AMB.ch=S&&S.dg?9:CH;const cfg=AMB_CFG[AMB.ch];if(
  if(AMB.ch===4&&GFX.fx>0){const c=canvas(128,96),g=c.getContext('2d');g.setTransform(1,0,0,.55,0,21.6);for(let i=0;i<26;i++){const x=rnd(18,110),y=rnd(20,68),r=rnd(12,24),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(200,215,210,.22)');gr.addColorStop(1,'rgba(200,215,210,0)');g.fillStyle=gr;g.fillRect(0,-200,128,600)}g.setTransform(1,0,0,1,0,0);/* 15.11.2026: gradient nie jest juz ucinany prostokatem (ostre poziome linie mgly w IV); wygaszenie przy wszystkich czterech krawedziach */g.globalCompositeOperation='destination-out';for(const [x0,y0,x1,y1] of [[0,0,128,0],[0,0,0,96]]){const e=g.createLinearGradient(x0,y0,x1,y1);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(.22,'rgba(0,0,0,0)');e.addColorStop(.78,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=e;g.fillRect(0,0,128,96)}g.globalCompositeOperation='source-over';
   const tex=new THREE.CanvasTexture(c);for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(12,6.5),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,opacity:.34,fog:false}));m.rotation.x=-Math.PI/2;m.position.set(camTarget.x+rnd(-16,16),.35+i*.08,camTarget.z+rnd(-12,8));m.userData.v=rnd(.15,.35)*(Math.random()<.5?-1:1);m.renderOrder=4;scene.add(m);AMB.fog.push(m)}}}
 function ambTick(dt){const on=!!(S&&S.phase==='play'&&W);if(!on){if(AMB.sys.length)ambClear();AMB.ch=-1;return}const ch=S.dg?9:CH;if(ch!==AMB.ch||AMB.q!==GFX.fx){AMB.q=GFX.fx;ambBuild()}
- const cx=camTarget.x,cz=camTarget.z,t=clock,px=renderer.domElement.height*2.1;
+ const cx=camTarget.x,cz=camTarget.z,t=clock,px=renderer.domElement.height*2.1*KAMO;
  for(const s of AMB.sys){s.pts.material.uniforms.px.value=px;for(let i=0;i<s.n;i++){const p=s.P[i],K=AMB_K[p.k];p.age+=dt;
   if(K.jit){p.x=p.ax+Math.sin(t*7+p.ph)*.35+Math.sin(t*13+p.ph*2)*.15;p.z=p.az+Math.cos(t*9+p.ph)*.3;p.y+=Math.sin(t*11+p.ph)*.01}
   else{p.x+=(p.vx+(K.sw?Math.sin(t*1.3+p.ph)*.45:0)+(K.fl?Math.sin(t*2.3+p.ph)*.12:0))*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(K.pulse||K.tw){p.vx+=rnd(-.3,.3)*dt;p.vz+=rnd(-.3,.3)*dt;p.vx*=.995;p.vz*=.995}}
@@ -306,7 +306,7 @@ function puddleBuild(){for(const m of PUD.list){scene.remove(m.m);if(m.g)scene.r
 // 16.11.2026: kropla deszczu pod dachem portu (xz w obrysie budynku z PORT_BUILDINGS, wspolrzedne wielkiej mapy); deszcz nie pada w srodku skladu
 /* 23.11.2026: w chacie Chojraka i domu Heriego nie pada */
 function roofCovered(x,z){const L=W&&W.shelters;return !!L&&L.some(h=>x>h.x&&x<h.x+h.w&&z>h.y&&z<h.y+h.h)}
-function portCovered(x,z){return PORT_BUILDINGS.some(([bx,by,w,h])=>x>MP(bx)&&x<MP(bx+w)&&z>MP(by)&&z<MP(by+h))}
+function portCovered(x,z){return !!(W&&W.plan)&&W.plan.domy.some(d=>x>d.x&&x<d.x+d.w&&z>d.z&&z<d.z+d.d)}
 function puddleTick(dt){const wet=(CH===1||CH===PORT)&&!S.dg;if(PUD.w!==W||wet!==(PUD.list.length>0)&&!(wet&&PUD.w===W))puddleBuild();const raining=rain.visible&&!S.dg,vis=wet;
  for(const p of PUD.list){p.m.visible=vis;if(p.g){p.g.visible=vis;p.g.material.opacity=p.g.userData.k*(.38+.1*Math.sin(clock*9+p.x)+.06*Math.sin(clock*23+p.y))}}
  if(!vis||!raining||!PUD.list.length){for(const r of PUD.rings)r.m.visible=false;return}

@@ -800,11 +800,38 @@ Object.assign(SPRITE_DATA,{
  kt_skala:'assets/tekstury/376f0fff5717ae13df3094c8395bdce82846c43a77b70a6ce2b298ab7969bed8.webp'
 });
 for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
+// 925: malowane obiekty w jednym stylu (atlasy, opis w 05a KIT_OB)
+for(const [k,h,g] of [['ob_wsp','4ee208bfed12bd4e25382e04caf8c2e4aed68c716e8b51c9b3ca373801f7d1b2',['core']],['ob_drz','ecfaa134ffb216b6db9834f64305f46a42f4526d3dffd438f5c7ee8d484a0dac',['core']],['ob_r2','42c51c356066999df88baceadc3a212b8b1bffe652419f7156fc91017bdc7755',['r2','r9']],['ob_r3','ff0cc316624ea3d1d6e3ae8ba1f2c15863fb7ca4911e6fd3059be3a3c30eb2ce',['r3']],['ob_r4','43cd2448fa1e3258d976420e931dbcd2ee7aec91f5da750bd2d4e0b1b2089ae8',['r4']],['ob_r5','9804404ad7b1da7c22dadd7a5486cf6f4da63437d2bd39876acb902b8e2700d7',['r5','r9']]]){SPRITE_DATA[k]='assets/rekwizyty/'+h+'.webp';SPRITE_GROUPS[k]=g}
+
 const KT_CORE='droga rynek popiol cmentarz deski_spalone dab_spalony sosna_spalona brzoza_naga kikut kurhan namiot palenisko lozko polki lodz_wrak studnia latarnia stol ceber zydel kosz_polan stojak skrzynia drogowskaz kapliczka kosz_ogniowy glaz glazy pniak wrzos kepa paproc trzcina szyld_kufel szyld_moneta szyld_mlot szyld_ziolo bruk deski trawa sciezka ziemia igliwie lawka_prosta donica_beczulka wiata'.split(' '),
  KT_R4='torf grobla mech bloto drzewo_bagno1 drzewo_bagno2 drzewo_bagno3 kamien1 kamien2 kamien3 chata_pale leze owczarnia skala'.split(' ');
-for(const k of KT_CORE)SPRITE_GROUPS['kt_'+k]=['core'];for(const k of KT_R4)SPRITE_GROUPS['kt_'+k]=['r4'];SPRITE_GROUPS.kt_skala=['r2','r4','r9'];
+for(const k of KT_CORE)SPRITE_GROUPS['kt_'+k]=['core'];for(const k of KT_R4)SPRITE_GROUPS['kt_'+k]=['r4'];SPRITE_GROUPS.kt_skala=['r2','r3','r4','r5','r6','r9'];SPRITE_GROUPS.kt_bloto=['r4','r3'];SPRITE_GROUPS.kt_statek=['r7','r6'];SPRITE_GROUPS.kt_lodka=['r7','r6'];
 for(const k of ['zy_bohaterowie','zy_rybaczka','zy_tragarz','zy_latarnik','zy_nosiwoda','zy_sieciarz','zy_mewa','zy_kot','zy_pies'])SPRITE_RES[k]=8;
 for(const k of ['cz_trees','cz_props','cc0_water','npc_wolch','npcp_wolch'])if(!SPRITE_GROUPS[k].includes('core'))SPRITE_GROUPS[k]=[...SPRITE_GROUPS[k],'r7'];
+// 925: postacie fabularne wygladzone do 512 px na klatke (te same rysunki, Real-ESRGAN)
+for(const [k,p] of Object.entries({npc_ambrozy:'assets/npc/286ce45a97f7c56a165ab2a1a87ce41bcc4fa6653a0ebf202e72d6de477fcaaa.webp',
+ npc_aurel:'assets/npc/ef147c1f8c2a2164343ede526f22cdf102521917677176e1a838e909ac72268d.webp',
+ npc_bartosz:'assets/npc/33bc27bc0a2fee89967f42deaca6b47a36dd336005483ff144cd1462da36ab9d.webp',
+ npc_chojrak:'assets/npc/799bb796f94cd1107b1eebad1b59600f537d5a003e5dabb28111b4b579181185.webp',
+ npc_dobromir:'assets/npc/2afc182f0d7c9956656024e6e6a6fabcb7725816590cf07253d04a96c537ce60.webp',
+ npc_elder:'assets/npc/b39abccbdda45e396f0fc53eb4aa87e7db34166cd8d487d170db84d37ff60362.webp',
+ npc_heri:'assets/npc/738426d2e601a5b997c531f6b5b411d31f93f88f8e1ab87293acb3f0d2c5d1b6.webp',
+ npc_izolda:'assets/npc/254f3f9b083cce47cbd2e6c00fe231aa89132362c1df5a3f75b40aadd89d227f.webp',
+ npc_lucjan:'assets/npc/51a90add1783a04b1a18d563c1ec8c1997abab509d92af55112682231659836e.webp',
+ npc_marga:'assets/npc/c42ad4d26e635d92c62086a21da7d9c43dea24c1c0e0e7aaf4a3ed82b8b57a93.webp',
+ npc_mila:'assets/npc/ffce72e89f74c715963d373a22a59de07c565105d8a83ccc5105a905fa188519.webp',
+ npc_nawoj:'assets/npc/847ef430bad3a8c6b6ba8b315fcbc4bc0cb9b6922e0e5d1bdefc67e220e8254f.webp',
+ npc_ottokar:'assets/npc/ced4444a8950aae4e9a1a8004a73da4c17118a3fc668d8fe6fda38ed237a1886.webp',
+ npc_pieczetnik:'assets/npc/6c2b0e2a4350e5494226a3fa084250145e63fdaa6dc9264196329b5461934ffc.webp',
+ npc_rudna:'assets/npc/f2ae3df2ea213089447efffbcf35f3b7669f08fb729835bc9f7b47ea3bad2c55.webp',
+ npc_seweryna:'assets/npc/ecd5f4c3de026418198fb633ba0dfa20febfa346a44e5f4064cd334980f8488f.webp',
+ npc_skryba:'assets/npc/feb009b3c9a618323fe7a1daefbf801c7be3a513b7cd15f71973de1d1e043ffc.webp',
+ npc_straznik:'assets/npc/05f085e9a1fd9d713a2eebc22ac55c7a288bf57b3e3c2a562369650b4b7107db.webp',
+ npc_tharm:'assets/npc/e54b41384e60d12a61e004a62df02bfef75e27492fedb3fac85d1f93a0cde01a.webp',
+ npc_wierz:'assets/npc/f5bb5a01ddd53c12a3f8e4621b9657aa81071bd7d17d943a0682c023e386a6db.webp',
+ npc_wieslawa:'assets/npc/ab7dabc5e5ae3439cd81496f1eb83c8e6886f4cc6f77549f8e8f47341fd6cf9b.webp',
+ npc_wit:'assets/npc/8ca390ae21adee023b7b4d8f0e9989262dc805b8727f0c13ccfac93900234959.webp',
+ npc_wolch:'assets/npc/1a873891cb79994727ae5a4cef1f53e02423265d65ff528e525833172e946e55.webp'})){SPRITE_DATA[k]=p;SPRITE_RES[k]=8}
 // 925: nowe arkusze wrogow (33_moby.js): te same klucze, nowe pliki w wysokiej rozdzielczosci
 Object.assign(SPRITE_DATA,{mob_possessed:'assets/wrogowie/5e7577f953b4d4d17d0ebb18609c8289ce778a4cc8e28edc535a9c8a8b62e2e4.webp',
  mob_ghoul:'assets/wrogowie/24ce0c9898d4ac9e9d9cf0a3d5c2e01322c451493cef5ef4e9cf325436b3abb7.webp',
@@ -824,3 +851,49 @@ Object.assign(SPRITE_DATA,{mob_possessed:'assets/wrogowie/5e7577f953b4d4d17d0ebb
  strzyga_b:'assets/wrogowie/9c5b52e911fc663efec565c5c1a078a776b81f516e5b6b8b3ff6d1b98449d5b2.webp',
  leszy:'assets/wrogowie/cf43395909aa9aea61ae2230d9d260468d6c1097f7cd640c5e59deb4c9ed762c.webp'});
 SPRITE_GROUPS.mob_drowner_up=['r4'];for(const k of ['possessed','ghoul','knight','shieldman','wolf','bandit','xbow','strzygon','wight','bies','zmora','drowner','drowner_up'])SPRITE_RES['mob_'+k]=8;for(const k of ['boss_zrost','leszy','strzyga','strzyga_b'])SPRITE_RES[k]=6;
+// 925: pozostali wrogowie i bossowie: te same rysunki wygladzone (Real-ESRGAN), komorka 384 px zamiast 256
+for(const [k,p] of Object.entries({port_bosman:'assets/wrogowie/ffc4f4d6ffed807efbfc665643fa7c4caed6fe7840970761281dd9fb81e06b40.webp',
+ port_tragarz:'assets/wrogowie/97125a306ec8f28e681d0995f45d1fb7916999dabdfcd0e432071ceaa694914b.webp',
+ port_sieciarka:'assets/wrogowie/4f275607042529ba371133d6429d740e6de73807ce84bafb987213b7661fa5c4.webp',
+ port_kalafater:'assets/wrogowie/e9a715ae03e058083121234d4016f5609ab5c470b0c29c8447d5dd0d02225f69.webp',
+ port_krab:'assets/wrogowie/2448d03a70d3912e5b3e3ced38aeeeb8fbfd7f70eb61c03cded51d911494a067.webp',
+ port_latarnik:'assets/wrogowie/2dd9be163a41da1591f505b41902e07d9c5e11db14ef1e82fa5d63bfdeacf663.webp',
+ port_nurek:'assets/wrogowie/e122fba1932d30dd319af70812471ec4b072841b0172482e89323c23c356ce3f.webp',
+ port_cumownik:'assets/wrogowie/f9978a29c905f9968596bd6feca9e8d6d3435b1933f6990ac3e9ed278093e5de.webp',
+ port_pijawczarz:'assets/wrogowie/c793ccdc53b397b23d440a6c377066b95500550dac162bd4ba005cfe52c7d4cc.webp',
+ port_muszlowy:'assets/wrogowie/34727136c5cf2e38290721f4eee302aa641e141168e9788f7c3e801bea73f5d4.webp',
+ port_dzwonnik:'assets/wrogowie/83ea1988c929d9b7fa0040799f385f0148b46dda33fda4b102963a83f7a68b8f.webp',
+ cumlin:'assets/wrogowie/9e33f44f39d2803c41f45c4a27ea9ff2a44969ac92d57af7d39b1b24f5c00f32.webp',
+ cumlin_fx:'assets/wrogowie/122c30656682707f906504789ba376ca60ff8afcccc944b87f1e347ea3914c4f.webp',
+ collector:'assets/wrogowie/42636ceb59c122a67c5211b5dd1904b69eac2e1d261f4ab2b2da9dedbcd61dc0.webp',
+ morhad:'assets/wrogowie/7a7b4526cc3295cc4e5bab45bbf6afb304fd221ade003bc92e22262cb7983120.webp',
+ pani_lasu:'assets/wrogowie/b3e3b2c52a214f4db620e22e762bf6f746a8ccb8b1dbf6e81ebe7c58cb1451ac.webp',
+ rachm:'assets/wrogowie/69ce8c0e145262f6398e4e7d4911d85d8d4c2ceef7b53fa0ffee7e88dd3a08fe.webp',
+ wierz1:'assets/wrogowie/79432abd4d94383f334ae8b1d14ff7fb1fd5ee8b718126e39e082c89db7fa55a.webp',
+ wierz2:'assets/wrogowie/4484935e60dcd97005feb2d40eb31875947ed4dd93aad414f45bc0ca3a44a34c.webp',
+ mob_bat:'assets/wrogowie/e6143a77ccede00a9c7cf80d7f041e71aef281ad6b0688e093c2f8143bbb3822.webp',
+ mob_dwarf:'assets/wrogowie/2b89e16003601892f9ebf183fc03ca93b163127f9bf9075225e532f2aabc65ae.webp',
+ mob_warden:'assets/wrogowie/9e0fcf29f0d11bd32c1ba2d34acc2731f5a5daf24d795b0bd7cb2d267e4721ee.webp',
+ mob_madman:'assets/wrogowie/9fe1d111e575cfec2579ef7f441bca4edb9aad4777d9aec98da7e3404f6c99d1.webp',
+ mob_hound:'assets/wrogowie/560dd6ba26afa600892eb50108418ca00eccd0f48dbfa36a3f9ec8264e99722f.webp',
+ mob_rotknight:'assets/wrogowie/92e4d73457d5cc843763d9082e235f29490340a84ceb52d155a29b7b5669aa28.webp',
+ mob_militia:'assets/wrogowie/a42599487e9eb2cda92ceff9f9a25291eefa639d47f553670ad020ea518ac463.webp',
+ mob_marauder:'assets/wrogowie/143098ff793c724d6880e9614df72744ad502250d8724637b1de7754f54260ce.webp',
+ mob_gravedigger:'assets/wrogowie/618d8f232deb46baa876ba12efba02d5ba3dc41cae9cf1bf9afde4df12b43499.webp',
+ mob_goat:'assets/wrogowie/57ad5e2833e2379daae9d628bd3d94ab372c879797e315e9d3b2ef9833d985cd.webp',
+ mob_guard:'assets/wrogowie/39c5f2eee7943e52d4008b6a42bfa62954b08e2695a33cf7c229ce4a39a76197.webp',
+ mob_scribe:'assets/wrogowie/d6a1b2a0a625d548b30063828bca40b022d752478a0490d7c627a0dc2b04b03b.webp',
+ mob_executioner:'assets/wrogowie/05ae880a3e32700b3fe5918ccc6de094c4a38d0a4c63783edb87b0b08042f079.webp',
+ mob_debtor:'assets/wrogowie/7d8f4d6187ce84728e96d927e88339b6f1366a9b89e13f437838f193ca018a3b.webp',
+ mob_wraith:'assets/wrogowie/c1b4db636a45fde756dcd2fddce217879ce1833147d69bde40b9790fc4e2e63d.webp',
+ mob_courtraven:'assets/wrogowie/e97e8374b6280bc58766c043fc239a07ea3c2e9bdceebdffb2d14be84f572423.webp',
+ mob_paperrat:'assets/wrogowie/0fb7988012c3dc9304a96725338e65dc31bf6a762c856630dd545673217a4ddd.webp',
+ mob_bookgolem:'assets/wrogowie/6bfe983420a76cabfddef26eab36c257c6a8670c369a904d873c01fc91702d87.webp',
+ mob_condemned:'assets/wrogowie/cfb59c5f91e2f3bb81a873cd654b7dc86a7335e72ea5de6c6d53be381bdbc469.webp',
+ mob_judge:'assets/wrogowie/27aa0e8103881a130642accf4700824d7bdc8a45162640b5a822bfeaa1365d48.webp',
+ mob_arbiter:'assets/wrogowie/7b7b65577601c444377b22abf19144337e3d618e4aad1b12f4178c29587ffa81.webp',
+ mob_cursed:'assets/wrogowie/15330b368162943d22988a67df5d5fc7488e656ce3eebbd0b8a13333749e3e4b.webp',
+ mob_glizzard:'assets/wrogowie/a419bf8bc4905eabfc8895afdf93df547ded3cdac3b1ba1d784fcd0c2be8c5fe.webp',
+ mob_glz_fx:'assets/wrogowie/e061ba7773ec56341c807ca01912c28c749422661af5b58e3f105c7ae56c0470.webp',
+ golem_a:'assets/wrogowie/93822424bf9c7c65b2445a01636ce0079b1e77134cac3d04403f772c398a750c.webp',
+ golem_b:'assets/wrogowie/3a810727cbce63bb8cdeb7b1a41fb0fafe2af4609471faf3d8961b1c5c151a76.webp'})){SPRITE_DATA[k]=p;if(k!=='cumlin')SPRITE_RES[k]=(SPRITE_RES[k]||1)*1.5}

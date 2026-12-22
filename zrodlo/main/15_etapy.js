@@ -14,7 +14,7 @@ function startBreak(){/* 15.11.2026: kociolki odnawiaja zapas na druga polowe no
     setTimeout(()=>{if(S&&S.merchant&&S.merchant.state==='here'||S&&S.merchant&&S.merchant.state==='in')say((EN?'Marga sets up her stall. You have two minutes to trade.':'Marga rozkłada kram. Masz dwie minuty na handel.'))},2500)}
 // Rozdzial III, Solne Nabrzeze: dwa kolowroty trzymaja lancuchy promu. Noc biegnie jak w innych rozdzialach (Poborca o polnocy, kram Margi),
 // o swicie wraca Bosman. Wygrana: Bosman pokonany, oba lancuchy zwolnione i bohater odbija promem od nabrzeza.
-const PORT_WINCH=[[12.5,15.7],[53.5,15.7]],PORT_FERRY=[27,2,38,7];
+const PORT_WINCH=[[18.5,18.4],[85.5,18.4]],PORT_FERRY=[44,2.4,62,11.2];/* 925: pola mapy z 06c_port.js */
 const portWinchAt=i=>({x:MP(PORT_WINCH[i][0])*TS,y:MP(PORT_WINCH[i][1])*TS});
 const portOnFerry=p=>!!p&&!p.dead&&p.x>MP(PORT_FERRY[0])*TS&&p.x<MP(PORT_FERRY[2])*TS&&p.y>MP(PORT_FERRY[1])*TS&&p.y<MP(PORT_FERRY[3])*TS;
 function portRelease(i){const st=S.solne;if(!st||st.open[i])return;st.open[i]=true;if(W.solneChains&&W.solneChains[i])W.solneChains[i].visible=false;

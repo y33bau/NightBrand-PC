@@ -7,8 +7,7 @@ const MCOL={20:'#34303c',26:'#34303c',30:'#34303c',29:'#8a6a2a',32:'#3b3128',25:
 function buildMini(){const c=canvas(MW,MH),g=c.getContext('2d');for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const t=tileAt(x,y);let col=MCOL[t];if(t===20&&region(x,y)==='forge')col='#3a2a26';if(CH===4&&t===31)col='#0e180f';if(CH===4&&t===21)col='#262a2e';if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}
   for(const p of PROPS)if(p.fire){g.fillStyle='#ff8a2a';g.fillRect(p.x|0,p.y|0,1,1)}
   for(const s of SHRINES){g.fillStyle='#7fd0ff';g.fillRect((s.x>>4),(s.y>>4),1,1)}
-  if(CH===2){g.fillStyle='#e8e0c8';g.fillRect(FT(49),FT(6),FT(53)-FT(49),1)}if(CH===3){g.fillStyle='#e0b84a';for(const [x0,y0,r0] of DOMES){const x=MP(x0),y=MP(y0),rr=Math.round(r0*MK);for(let yy=-rr;yy<=rr;yy++)for(let xx=-rr;xx<=rr;xx++)if(xx*xx+yy*yy<=rr*rr)g.fillRect(Math.floor(x+xx),Math.floor(y+yy),1,1)}}W.mini=c}
-function resetFog(){const g=MINI.fog.getContext('2d');g.globalCompositeOperation='source-over';g.fillStyle='#050407';g.fillRect(0,0,MW,MH)}
+  if(CH===2){g.fillStyle='#e8e0c8';g.fillRect(FT(49),FT(6),FT(53)-FT(49),1)}if(W.kopula){const [x,y,r]=W.kopula;g.fillStyle='#e0b84a';g.beginPath();g.arc(x,y,r,0,7);g.fill()}W.mini=c}function resetFog(){const g=MINI.fog.getContext('2d');g.globalCompositeOperation='source-over';g.fillStyle='#050407';g.fillRect(0,0,MW,MH)}
 resetFog();
 let MINI_RIM=null;
 function drawMini(dt){

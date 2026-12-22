@@ -52,9 +52,9 @@ function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array
  // drzewa: rzadsza siatka z przesunieciem; w glebi gesciej, przy scianach domow nigdy
  const R=rng(925007),drz=[];for(let gz=8;gz<MH-1;gz+=2.35)for(let gx=9;gx<MW-6;gx+=2.6){const x=gx+(R()-.5)*1.9,z=gz+(R()-.5)*1.7,r=R(),q=R();const b=azylBrzeg(x);if(z<b+1.1)continue;
   const bok=x<25.5||x>82.5,pol=z>72.6,gora=z<41.5&&(x<27.5||x>80.5);if(!(bok||pol||gora))continue;if(pol&&Math.abs(x-51.5)<3.4+(z-72)*.12)continue;if(!pol&&x>23.4&&x<84.6&&z>42&&r<.45)continue;
-  drz.push([q<.56?'swierk':q<.72?'sosna':q<.86?'brzoza':q<.95?'swierk':'dab_suchy',x,z,.86+R()*.34,R()<.5])}
+  drz.push([q<.78?'swierk':q<.9?'jarzab':'glog',x,z,.86+R()*.34,R()<.5])}
  // drzewa wewnatrz: kilka brzoz przy domach
- for(const [k,x,z,s,f] of [['brzoza',26.8,46.6,.95,0],['brzoza',80.8,46.2,1,1],['sosna',33.9,40.4,1,0],['swierk',36.0,38.6,.9,1],['swierk',70.3,40.2,.95,0],['brzoza',71.6,38.4,.9,1],['brzoza',30.4,60.2,1,0],['brzoza',77.4,60.6,1.05,1],['sosna',26.2,62.4,1,1]]){drz.push([k,x,z,s,!!f]);kol(Math.floor(x),Math.floor(z-.1))}
+ for(const [k,x,z,s,f] of [['jarzab',26.8,46.6,.95,0],['jarzab',80.8,46.2,1,1],['swierk',33.9,40.4,1,0],['swierk',36.0,38.6,.9,1],['swierk',70.3,40.2,.95,0],['jarzab',71.6,38.4,.9,1],['jarzab',30.4,60.2,1,0],['jarzab',77.4,60.6,1.05,1],['swierk',26.2,62.4,1,1]]){drz.push([k,x,z,s,!!f]);kol(Math.floor(x),Math.floor(z-.1))}
  // ziele: kepy przy murach, na skraju bruku i pod drzewami
  const zi=[];for(let z=36;z<73;z+=1)for(let x=22;x<86;x+=1){const r=R(),r2=R(),r3=R(),f=R()<.5;if(get(x,z)!==42)continue;const n=kitFbm(x*.8,z*.8,4),brz=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>[40,41,48].includes(get(x+a,z+b))),p=(brz?.3:.1)+(n>.56?.2:0);if(r>p)continue;
   zi.push([r3<.38?'kepa':r3<.68?'wrzos':'paproc',x+.2+r2*.6,z+.3+r*2,.75+R()*.35,f])}

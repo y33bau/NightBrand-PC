@@ -27,7 +27,9 @@ const TS=16,MW=104,MH=91,WW=MW*TS,WH=MH*TS,NIGHT=960,BREAK_AT=480,KAM_M=(()=>{co
   /* 18.11.2026: kamera klasyczna albo przestrzenna (Opcje > Grafika, wczytywana przy starcie gry). [pochylenie st., polowa kata widzenia st., odleglosc, szerokosc widoku wzgledem klasycznej, ograniczenia kamery przy brzegach mapy: gora, dol].
      Przestrzenna (od 18.11 domyslna; 19.11 autor: 45 st. i troche dalej): szerokosc widoku ok. 96% klasycznej, glebia ok. 116% (widac nieco wiecej pola walki niz w klasycznej). ?kamera=p|k tylko lokalnie. */
   /* 24.11.2026 (autor): trzecia kamera 'n' - Szeroka: nizej (38 st.) i szerszy kat (polowa 18 st.), ok. 10% wiecej pola w poziomie. EN niezatwierdzone. ?kamera=n lokalnie. */
-  KAMV=KAM_M==='n'?[38,18,19,1.08,12.2,7.6]:KAM_P?[45,14,24.5,.96,10.9,7.6]:[55,12,30,1,8.5,7.5],KAMH=KAMV[1]*Math.PI/180,PITCH=KAMV[0]*Math.PI/180,DIST=KAMV[2],
+  KAMV=KAM_M==='n'?[38,18,19,1.08,12.2,7.6]:KAM_P?[45,9.5,36.5,.96,10.9,7.6]:[55,12,30,1,8.5,7.5],KAMH=KAMV[1]*Math.PI/180,PITCH=KAMV[0]*Math.PI/180,DIST=KAMV[2],
+  /* 925: dluzsza ogniskowa przy tym samym kadrze (bylo 14 st. i 24.5): sciany, latarnie i postacie przy brzegu ekranu mniej sie przechylaja; KAMO = ile razy dalej stoi kamera (mgla, rozmiar pylu) */
+  KAMO=KAM_M==='p'?36.5/24.5:1,
   // the 3D scene is drawn at this height and scaled up: higher = sharper sprites; lower quality levels use a lighter setting
   RT_H=720;
 const P={ink:'#08070a',bone:'#d8cfb8',bone2:'#9d9584',blood:'#951518',blood2:'#560a0d',ember:'#ff6a1a',ember2:'#ffb347',st0:'#0d0c10',st1:'#1b1a1f',st2:'#24232a',st3:'#34323b',st4:'#46434e',inlay:'#5a4a22',

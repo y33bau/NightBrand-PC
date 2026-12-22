@@ -2,20 +2,13 @@
 /* Kazda mapa ma 104 x 91 pol po 125 cm. Rozdzial = plan w jednym pliku (06a...): gen() uklada siatke kolizji i liste obiektow, buduj() stawia to z zestawu.
    Kafle: 40 plac, 41 droga, 42 grunt, 43 deski, 44 gruz, 45 woda, 46 cmentarz, 48 sciana, 31 kolizja rekwizytu (pod spodem under[]). */
 const MAPY={};
-// ---- 1. rekwizyty, ktorych uzywaja rozdzialy (poza azylem). Wycinki z atlasow: komorka 32 = 2 pola
-Object.assign(KIT_ATLAS,{czerep:['br_props',32,0,32,32,128],krzyz:['br_props',64,0,32,32,128],nagrobek:['br_props',96,0,32,32,128],drzewo_wisielcow:['br_props',0,32,32,32,128],dyby:['br_props',64,32,32,32,128],
- szubienica:['br_props',0,64,64,32,128],kolo:['br_props',64,96,32,32,128],beczka:['br_props',96,96,32,32,128],woz:['br_props',0,128,64,32,128],kruk:['br_props',64,128,32,32,128],zwloki:['br_props',96,128,32,32,128],
- stos:['br_props',0,160,32,32,128],choragiew:['br_props',32,160,32,32,128],siano:['br_props',64,160,32,32,128],kon:['br_props',96,160,32,32,128]});
-Object.assign(KIT,{czerep:[1.9,.2,0xd8d0c4,.12],krzyz:[1.7,.25,0xccc8be,.1],nagrobek:[1.8,.25,0xccc8be,.1],drzewo_wisielcow:[4.4,.12,0xccc8be,.1,1],dyby:[2.3,.2,0xccc8be,.1],szubienica:[5,.12,0xccc8be,.12,1],kolo:[1.8,.25,0xccc8be,.1],
- beczka:[1.5,.25,0xccc8be,.1],woz:[4.6,.25,0xd0ccc2,.12],kruk:[1.8,.2,0xccc8be,.1],zwloki:[2,.5,0xc4beb4,.08],stos:[2.3,.35,0xd8d0c4,.2],choragiew:[2.3,.2,0xd0ccc2,.12,1],siano:[2.3,.45,0xc0b8a8,.08],kon:[2.6,.6,0xb8aca0,.07],
- namiot:[4.7,.24,0xc4bcae,.12,1],chata_pale:[5.2,.12,0xb8b2a2,.14,1],leze:[3.2,.6,0xb0aca0,.07],owczarnia:[7,.5,0xb8b2a8,.08],palenisko:[2,.3,0xd0c4b4,.2],lozko:[2.1,.6,0xc8bcac,.1],polki:[2,.2,0xc8bcac,.12]});
-for(const k of ['dab_spalony','drzewo_wisielcow'])KIT_WIATR.add(k);
+// ---- 1. rekwizyty z osobnych obrazow, ktorych nie ma w azylu
+Object.assign(KIT,{namiot:[4.7,.24,0xc4bcae,.12,1],chata_pale:[5.2,.12,0xb8b2a2,.14,1],leze:[3.2,.6,0xb0aca0,.07],owczarnia:[7,.5,0xb8b2a8,.08],palenisko:[2,.3,0xd0c4b4,.2],lozko:[2.1,.6,0xc8bcac,.1],polki:[2,.2,0xc8bcac,.12]});
+KIT_WIATR.add('dab_spalony');
 Object.assign(OSADA_TX,{kb_gont_mech:['assets/tekstury/fc218bbba368f1c813ef9fdb3e015b77c92fb59e617e9a251231c6f7e293eb7a.webp',OSADA_TX.kb_gont[1]]});
 Object.assign(KIT_MT,{gont_mech:['kb_gont_mech',2,0xc8c4b8],granit:['tp_granit',3.2,0xdcd6d8],ciosy_jasne:['tp_ciosy_jasne',2.6,0xe4dccc]});
 /* kolizja: ile pol szerokosci i glebokosci zajmuje podstawa; brak wpisu = 1 pole, 0 = mozna przejsc */
-const KIT_BLOK={studnia:[2,2],wiata:[4,1],kurhan:[4,2],kamien2:[1,1],kamien3:[1,1],glazy:[2,1],glaz:[1,1],stol:[2,1],skrzynia:[1,1],woz:[4,1],szubienica:[3,1],dyby:[2,1],namiot:[3,2],chata_pale:[4,2],leze:[2,1],owczarnia:[5,3],kon:[2,1],siano:[2,1],
- lodz_wrak:[2,1],palenisko:[2,1],lozko:[2,2],polki:[2,1],kikut:[1,1],lawka_oparcie:[2,1],lawka_prosta:[2,1],drewno:[1,1],
- zwloki:0,kolo:0,zydel:0,ceber:0,donica_drewniana:0,wrzos:0,kepa:0,paproc:0,trzcina:0,drogowskaz:0};
+const KIT_BLOK={studnia:[2,2],wiata:[4,1],kurhan:[4,2],glazy:[2,1],stol:[2,1],namiot:[3,2],chata_pale:[4,2],leze:[2,1],owczarnia:[5,3],lodz_wrak:[2,1],palenisko:[2,1],lozko:[2,2],polki:[2,1],lawka_oparcie:[2,1],lawka_prosta:[2,1],zydel:0,ceber:0,donica_drewniana:0,wrzos:0,kepa:0,paproc:0,trzcina:0,drogowskaz:0,beczki:[2,1],siano:[2,1],zwloki:0,kon:[2,1],szubienica:[3,2],woz:[3,2],choragiew:[2,1],dyby:[2,1],kolo:0,dzbany:[1,1],worki_zboza:[2,1],drewutnia:[3,1],lawa_stara:[2,1],ruina_szopy:[3,2],belki_zar:[2,1],plot_zlamany:[2,1],drewno:[1,1],nedzarze:0,wozek_reczny:[2,1],woz_plotno:[3,2],posag:[2,2],kowadlo:[1,1],wozek:[2,1],kilofy:[2,1],lancuchy:[2,1],filar_zwalony:[3,1],kosci:[2,1],miechy:[2,1],piec:[3,2],sarkofag:[2,1],wegiel:[2,1],fontanna_krol:[4,3],swiety:[2,1],kareta:[3,2],klatka:[2,1],zarodnia:0,sarkofag_zl:[2,1],relikwiarz:[2,1],swieta:[1,1],szalas:[3,2],skory:[2,1],mogila:[2,1],kosci_zwierz:0,szubienica_las:[3,2],ambona:[2,2],buda:[2,1],plot_czaszki:[2,1],leb_wilka:[1,1],woz_utopiony:[2,1],pomost_stary:0,kloda_mech:[2,1],dab_swiety:[3,2],krag_ognia:[2,1],regal:[2,1],regal_zwoje:[2,1],klatka_c:[2,2],biurko:[2,1],loze:[2,1],waga:[1,1],posag_a:[1,1],posag_b:[2,1],tron:[2,2],skarbiec:[3,1],lawa_c:[2,1],kufer_zloto:[1,1],zloto_kopiec:0,stol_ksiegi:[2,1],kajdany:0,relikwiarz_c:[2,1],ksiegi:0};
 // ---- 2. siatka mapy
 function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new Uint8Array(N),PROPS=[],wew=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH,
  plan={domy:[],ruiny:[],rek:[],mur:[],plot:[],bramy:[],palisada:[],plomien:[],kociolki:[],filary:[],mosty:[],tory:[],wrota:[]},
@@ -33,15 +26,15 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
  // rekwizyt; o: s skala, f odbicie, kol (lista pol, 0 = bez kolizji), ogien (1 maly, 2 duzy plomien), swieci (latarnia), prop (pola wpisu PROPS)
  M.r=(k,x,z,o={})=>{plan.rek.push([k,x,z,o]);const b=o.kol!==undefined?o.kol:KIT_BLOK[k]===undefined?[1,1]:KIT_BLOK[k];
   if(b){if(Array.isArray(b[0]))for(const [a,c] of b)kol(Math.floor(x)+a,Math.floor(z-.05)+c);else{const w=b[0]*(o.s||1),x0=Math.round(x-w/2),n=Math.max(1,Math.round(w));for(let i=0;i<n;i++)for(let j=0;j<b[1];j++)kol(n===1?Math.floor(x):x0+i,Math.floor(z-.05)-j)}}
-  if(o.ogien)M.ogien(x,z,o.ogien,o);if(o.prop)PROPS.push(o.wpis=Object.assign({k,x,y:z},o.prop));return M};/* prop z polem osobno: 1 dostaje wlasna siatke (znika albo zmienia sie w grze) */
+  if(o.ogien)M.ogien(x,z,o.ogien,k==='stos'?{stos:o.s||1}:o);if(o.prop)PROPS.push(o.wpis=Object.assign({k,x,y:z},o.prop));return M};/* prop z polem osobno: 1 dostaje wlasna siatke (znika albo zmienia sie w grze) */
  // filar: podstawa zajmuje jedno pole; most: kafle 25 nad przepascia; tory: szyny bez kolizji; wrota: brama konca rozdzialu
  M.filar=(x,z,o={})=>{plan.filary.push([x,z,o]);kol(Math.floor(x),Math.floor(z));return M};
  M.most=(x0,z0,x1,z1,t=25)=>{M.rect(x0,z0,x1,z1,t);plan.mosty.push([x0,z0,x1,z1,t]);return M};M.tory=(...L)=>{plan.tory.push(...L);return M};
  M.wrota=(x,z)=>{plan.wrota.push([x,z]);return M};
  // plomien na rekwizycie (y) albo na ziemi; wpis PROPS.fire czyta minimapa, iskry i ostrzezenia
- M.ogien=(x,z,n,o={})=>{plan.plomien.push({x,z,n,y:o.py});PROPS.push({k:'ogien',x,y:z,fire:true,big:n>1})};
+ M.ogien=(x,z,n,o={})=>{plan.plomien.push({x,z,n,y:o.py,stos:o.stos});PROPS.push({k:'ogien',x,y:z,fire:true,big:n>1})};
  M.dom=o=>{plan.domy.push(o);for(let z=o.z;z<o.z+o.d;z++)for(let x=o.x;x<o.x+o.w;x++){const i=z*MW+x;if(!wew(x,z))continue;if(map[i]!==48)under[i]=map[i]===31?under[i]:map[i];map[i]=48}
-  if(o.typ==='chata'&&!o.bezGanku&&!o.schron)for(let x=o.x;x<o.x+o.w;x++)kol(x,o.z+o.d);if(o.typ==='kaplica')for(const z of [o.z,o.z+Math.floor(o.d/2),o.z+o.d-1]){kol(o.x-1,z);kol(o.x+o.w,z)}
+  if(o.typ==='chata'&&!o.bezGanku&&!o.schron)for(let x=o.x;x<o.x+o.w;x++)kol(x,o.z+o.d);if(o.typ==='katedra')for(let x=Math.floor(o.x+o.w/2)-3;x<o.x+o.w/2+3;x++)for(const z of [0,1])kol(x,o.z+o.d+z);if(o.typ==='kaplica')for(const z of [o.z,o.z+Math.floor(o.d/2),o.z+o.d-1]){kol(o.x-1,z);kol(o.x+o.w,z)}
   if(o.szyld)kol(Math.floor(o.x+o.w+.5),Math.floor(o.z+o.d+(o.typ==='kamienica'?.75:.35)));
   if(o.schron){const dx=Math.floor(o.x+o.w/2+(o.typ==='chata'?-o.w*.18:o.typ==='kamienica'?o.w*.22:0)),dz=o.z+o.d-1,ho=new Set();
    for(let z=o.z+1;z<dz;z++)for(let x=o.x+1;x<o.x+o.w-1;x++){set(x,z,43);under[z*MW+x]=0;ho.add(z*MW+x)}set(dx,dz,43);ho.add(dz*MW+dx);
@@ -86,11 +79,11 @@ function initMapa(ch){setGrid(ch);const w=MAPY[ch].gen();
 /* ustawienie planu w 3D; o: {podloze, woda:{kol,skala,y,deski,brzeg}, mur, palisada:'zweglona'|'sosna', spal, obrzeze kolor} */
 function mapaBuduj(I,o){const P=W.plan,pd=Object.assign({domyslny:42,brzeg:[42],zakres:[0,0,MW,MH]},o.podloze);kitPodloze(pd);if(o.obrzeze)kitObrzeze(o.obrzeze);
  if(W.waters.length&&o.woda){kitNabrzeze(43,45,o.woda.naturalne||[42]);W.woda=waterHD(I.cc0_water,W.waters,o.woda.y===undefined?-.19:o.woda.y,o.woda.skala||5.8,o.woda.kol,true)}
- if(o.sciany)kitSciany(o.sciany);if(o.otchlan)kitOtchlan(o.otchlan,I);if(o.lawa){kitNabrzeze(43,24,[]);lavaHD(I.cc0_lava,W.lavas,-.3,5)}if(P.filary.length)kitFilary(P.filary,o.filar||{});if(P.tory.length)kitTory(P.tory);for(const w of P.wrota)kitWrota(...w);
+ if(o.sciany)kitSciany(o.sciany);if(o.otchlan)kitOtchlan(o.otchlan,I);else if(P.mosty.length)kitMosty(P.mosty,kitMat('ciosy'),kitMat('mur',o.mur));if(o.lawa){kitNabrzeze(43,24,[]);lavaHD(I.cc0_lava,W.lavas,-.3,5)}if(P.filary.length)kitFilary(P.filary,o.filar||{});if(P.tory.length)kitTory(P.tory);for(const w of P.wrota)kitWrota(...w);
  for(const d of P.domy)kitDom(d);for(const r of P.ruiny)kitRuina(r);if(o.bryly)o.bryly(I);kitScal();
  for(const [k,x,z,q] of P.rek)if(!(q.prop&&q.prop.osobno))kitDodaj(k,x,z,q);kitRysuj();for(const [k,x,z,q] of P.rek)if(q.prop&&q.prop.osobno)q.wpis.obj={mesh:kitOsobno(k,x,z,q)};
  if(P.mur.length)kitMur(P.mur,o.mur);if(P.plot.length||P.bramy.length)kitPlot(P.plot,P.bramy,o.spal);if(P.palisada.length)kitPalisada(P.palisada,o.palisada||'sosna');
- for(const p of P.plomien){const n=p.n;addFlame(ROOT,p.x,p.y===undefined?.3:p.y,p.z+.05,n>1?1.6:p.y===undefined?.95:.62);if(n>1){addFlame(ROOT,p.x-.34,.26,p.z+.14,1.1);addFlame(ROOT,p.x+.36,.26,p.z+.1,1.15)}
+ for(const p of P.plomien){const n=p.n;if(p.stos){const s=p.stos;/* stos: ogien siedzi w drewnie, nie przed nim */for(const [a,y,b,w] of n>1?[[0,.78,.02,1.75],[-.5,.42,.16,1.15],[.52,.4,.14,1.2]]:[[.05,.7,.02,1.15],[-.4,.38,.14,.75]])addFlame(ROOT,p.x+a*s,y*s,p.z+b,w*s);}else{addFlame(ROOT,p.x,p.y===undefined?.3:p.y,p.z+.05,n>1?1.6:p.y===undefined?.95:.62);if(n>1){addFlame(ROOT,p.x-.34,.26,p.z+.14,1.1);addFlame(ROOT,p.x+.36,.26,p.z+.1,1.15)}}
   W.LSRC.push({col:0xff7a2a,base:n>1?2.1:1.05,dist:n>1?10:6,x:p.x,y:n>1?1.4:1.5,z:p.z+.3,kind:'fire',ph:p.x*1.3})}
  kitKociolki(P.kociolki);if(o.wiecej)o.wiecej(I)}
 // ognisko mocy: obrazek kociolka ustawia preparePowerFires (część 11)
@@ -132,6 +125,11 @@ function kitPalisada(list,skin){const S0=[],T=[],B=[],m=new THREE.Matrix4(),q=ne
 function kitOsobno(k,x,z,o){const n=ROOT.children.length;kitDodaj(k,x,z,o);kitRysuj();const g=new THREE.Group();for(const c of ROOT.children.slice(n))g.add(c);ROOT.add(g);return g}
 // material z obrazu rozdzialu (bez mapy wypuklosci), wspolrzedne swiata
 const kitMatI=(k,u,kol,o)=>kitM('mi|'+k+'|'+u+'|'+kol+'|'+(o?JSON.stringify(o):''),()=>{const m=phong(Object.assign({color:kol,shininess:6,specular:0x0a0a0c},o||{}));return worldSurf(cutaway(m),IMGS[k],u,'a')});
+// statek (obraz z boku) i lodz widziana z gory; o.y0 zapamietane, kolysanie w kitZycieTick
+function kitStatek(I,x,z,w,f){const st=I.kt_statek;if(!st)return null;const h=w*st.height/st.width,t=kitTex(st),g=new THREE.PlaneGeometry(w,h).translate(0,h/2,0),n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,.8,.6);
+ const m=new THREE.Mesh(g,phong({map:t,alphaTest:.35,color:0xd8d6d2,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.09,side:THREE.DoubleSide}));m.scale.set(f?-1:1,SQ,1);m.position.set(x,-.75,z);m.name='statek';ROOT.add(m);(W.kitFale||(W.kitFale=[])).push({m,y:-.75,k:.035,a:.012});return{m,h:h*SQ}}
+function kitLodka(I,x,z,w=3.6,ry=0){const l=I.kt_lodka;if(!l)return;const d=w*l.height/l.width/.564,t=kitTex(l),g=new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),m=new THREE.Mesh(g,phong({map:t,alphaTest:.35,color:0xa8a29c,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.07}));m.position.set(x,-.02,z);m.rotation.y=ry;m.renderOrder=3;ROOT.add(m);
+ const s=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,color:0,transparent:true,opacity:.35,depthWrite:false}));s.position.set(x+.12,-.05,z+.22);s.rotation.y=ry;s.renderOrder=2;ROOT.add(s);(W.kitFale||(W.kitFale=[])).push({m,y:-.02,k:.03,a:.03})}
 // skalna bryla: cztery ksztalty, powyginane dwudziestosciany
 const KIT_BRYLY=[];function kitBryla(i){if(KIT_BRYLY[i])return KIT_BRYLY[i];const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j),z=p.getZ(j),k=.8+kitLos(Math.round(x*20)+i*31,Math.round(y*20)*3+Math.round(z*20)*7)*.36;p.setXYZ(j,x*k,y*k,z*k)}g.computeVertexNormals();return KIT_BRYLY[i]=g}
 /* Sciany z siatki. Pole sciany przy podlodze = mur z gzymsem, dalej skala, ktora ciemnieje. Wysokosc liczy sie od polnocy: sciana, za ktora (na polnoc) jest podloga, zostaje niska, wiec z kamery nic sie za nia nie chowa.
@@ -147,7 +145,7 @@ function kitSciany(o){const M=W.map,SC=new Set(o.kafle||[21]),wys=o.wysoko||3.3,
   const s=o.styl(f[0],f[1]),h=H(x,z)*(s.c?1:.86+kitLos(x,z*1.7)*.35),g=kitKawal(x,z),pd=!sc(x,z+1);
   if(!s.c){glaz1[z*MW+x]=1;const L1=k=>kitLos(x*3+k,z*1.3),q=put(g,kitBryla((L1(1)*4)|0).clone(),s.m,x+.5+(L1(2)-.5)*.3,h*.4,z+.45+(L1(3)-.5)*.3);q.scale.set(.86+L1(4)*.3,h*.64+.12,.84+L1(5)*.3);q.rotation.y=L1(6)*6.3;if(L1(7)<.45){const e=put(g,kitBryla((L1(8)*4)|0).clone(),s.m,x+.2+L1(9)*.6,.1,z+(pd?1.05:.4)+L1(10)*.25);e.scale.setScalar(.2+L1(11)*.26);e.rotation.y=L1(12)*6}continue}
   put(g,new THREE.BoxGeometry(1,h+.6,1),s.m,x+.5,h/2-.3,z+.5);
-  put(g,new THREE.BoxGeometry(1.001,.2,1.16),s.c,x+.5,h+.1,z+.5);if(pd){put(g,new THREE.BoxGeometry(1.001,.36,.2),s.c,x+.5,.18,z+1.06);if(s.pas&&h>2.6)put(g,new THREE.BoxGeometry(1.001,.12,.1),s.pas,x+.5,h-.62,z+1.03)}
+  put(g,new THREE.BoxGeometry(1.001,.2,1.16),s.c,x+.5,h+.1,z+.5);if(pd){put(g,new THREE.BoxGeometry(1.001,.36,.2),s.c,x+.5,.18,z+1.06);if(s.pas&&h>2.6)put(g,new THREE.BoxGeometry(1.001,.12,.1),s.pas,x+.5,h-.62,z+1.03)}if(s.blanki&&(x+z)%2===0)put(g,new THREE.BoxGeometry(.98,.6,.7),s.m,x+.5,h+.48,z+.5);
    if(pd&&s.pil&&h>2.6&&x%s.pil===0){put(g,new THREE.BoxGeometry(.74,h+.42,.4),s.m,x+.5,(h+.42)/2,z+1.12);put(g,new THREE.BoxGeometry(.96,.3,.62),s.c,x+.5,h+.4,z+1.14);put(g,new THREE.BoxGeometry(.98,.5,.6),s.c,x+.5,.25,z+1.14);if(s.pas)put(g,new THREE.BoxGeometry(.8,.12,.46),s.pas,x+.5,h-.62,z+1.12)}}
  // skala
  const S1=o.skala,pos=[],col=[],idx=[],hv=(x,z)=>{let s=0;for(const [a,b] of [[0,0],[-1,0],[0,-1],[-1,-1]])s+=H(x+a,z+b);return s/4*(.92+kitSzum(x*.6,z*.6)*.5)+.02};
@@ -166,9 +164,9 @@ function kitOtchlan(o,I){const M=W.map,P=W.plan,G=o.gleboko||7,nad=(x,z)=>P.most
  const m=new THREE.Mesh(g,phong({map:kitTex(I[o.k],true),color:o.kol,vertexColors:true,side:THREE.DoubleSide,shininess:4,emissive:lawa?0x1c0803:0x05060a}));m.frustumCulled=false;m.name='urwisko';ROOT.add(m);if(lawa)lavaHD(I.cc0_lava,dno,-G,6,{keep:true,h:[0,0,0],spd:.6});
  // krawedz
  const K=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){if(pu(x,z)||[21].includes(M[z*MW+x]))continue;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(pu(x+a,z+b)&&!nad(x+a,z+b))K.push([x+.5+a*.4,z+.5+b*.4,a])}
- const c=o.c||kitMat('ciosy');if(K.length)instanced(new THREE.BoxGeometry(1.01,.3,.36),c,K,([x,z,a])=>{M4.makeRotationY(a?Math.PI/2:0);M4.setPosition(x,.06,z);return M4});
- const put=(q,geo,mt,x,y,z,rx,rz)=>{const e=new THREE.Mesh(geo,mt);e.position.set(x,y,z);e.rotation.set(rx||0,0,rz||0);e.castShadow=e.receiveShadow=true;q.add(e)},mur=o.m||kitMat('mur');
- for(const [x0,z0,x1,z1,t] of P.mosty){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
+ const c=o.c||kitMat('ciosy');kitMosty(P.mosty,c,o.m||kitMat('mur'));if(K.length)instanced(new THREE.BoxGeometry(1.01,.3,.36),c,K,([x,z,a])=>{M4.makeRotationY(a?Math.PI/2:0);M4.setPosition(x,.06,z);return M4})}
+function kitMosty(L,c,mur){const put=(q,geo,mt,x,y,z,rx,rz)=>{const e=new THREE.Mesh(geo,mt);e.position.set(x,y,z);e.rotation.set(rx||0,0,rz||0);e.castShadow=e.receiveShadow=true;q.add(e)};
+ for(const [x0,z0,x1,z1,t] of L){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
     for(const z of [z0+.2,z1-.2]){put(q,new THREE.BoxGeometry(w+.8,.36,.3),dab,cx,-.2,z);put(q,new THREE.BoxGeometry(w+.6,.12,.12),dab,cx,.86,z);for(let x=x0;x<=x1;x+=w/4)put(q,new THREE.BoxGeometry(.2,1.05,.2),dab,x,.42,z)}continue}
   put(q,new THREE.BoxGeometry(w+.4,.5,d),mur,cx,-.27,cz);// luk: lamana podpora z klincow
   for(const z of [z0+.5,cz,z1-.5])for(let i=0;i<7;i++){const a=(i+.5)/7*Math.PI,r=w/2+.2;put(q,new THREE.BoxGeometry(w*.25,.5,.9),c,cx+Math.cos(a)*r*.94,-2.4+Math.sin(a)*1.75,z,0,Math.atan2(Math.cos(a)*1.75,-Math.sin(a)*r*.94)+Math.PI)}

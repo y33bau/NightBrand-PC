@@ -800,11 +800,38 @@ Object.assign(SPRITE_DATA,{
  kt_skala:'assets/tekstury/376f0fff5717ae13df3094c8395bdce82846c43a77b70a6ce2b298ab7969bed8.webp'
 });
 for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
+// 925: malowane obiekty w jednym stylu (atlasy, opis w 05a KIT_OB)
+for(const [k,h,g] of [['ob_wsp','4ee208bfed12bd4e25382e04caf8c2e4aed68c716e8b51c9b3ca373801f7d1b2',['core']],['ob_drz','ecfaa134ffb216b6db9834f64305f46a42f4526d3dffd438f5c7ee8d484a0dac',['core']],['ob_r2','42c51c356066999df88baceadc3a212b8b1bffe652419f7156fc91017bdc7755',['r2','r9']],['ob_r3','ff0cc316624ea3d1d6e3ae8ba1f2c15863fb7ca4911e6fd3059be3a3c30eb2ce',['r3']],['ob_r4','43cd2448fa1e3258d976420e931dbcd2ee7aec91f5da750bd2d4e0b1b2089ae8',['r4']],['ob_r5','9804404ad7b1da7c22dadd7a5486cf6f4da63437d2bd39876acb902b8e2700d7',['r5','r9']]]){SPRITE_DATA[k]='assets/rekwizyty/'+h+'.webp';SPRITE_GROUPS[k]=g}
+
 const KT_CORE='droga rynek popiol cmentarz deski_spalone dab_spalony sosna_spalona brzoza_naga kikut kurhan namiot palenisko lozko polki lodz_wrak studnia latarnia stol ceber zydel kosz_polan stojak skrzynia drogowskaz kapliczka kosz_ogniowy glaz glazy pniak wrzos kepa paproc trzcina szyld_kufel szyld_moneta szyld_mlot szyld_ziolo bruk deski trawa sciezka ziemia igliwie lawka_prosta donica_beczulka wiata'.split(' '),
  KT_R4='torf grobla mech bloto drzewo_bagno1 drzewo_bagno2 drzewo_bagno3 kamien1 kamien2 kamien3 chata_pale leze owczarnia skala'.split(' ');
-for(const k of KT_CORE)SPRITE_GROUPS['kt_'+k]=['core'];for(const k of KT_R4)SPRITE_GROUPS['kt_'+k]=['r4'];SPRITE_GROUPS.kt_skala=['r2','r4','r9'];
+for(const k of KT_CORE)SPRITE_GROUPS['kt_'+k]=['core'];for(const k of KT_R4)SPRITE_GROUPS['kt_'+k]=['r4'];SPRITE_GROUPS.kt_skala=['r2','r3','r4','r5','r6','r9'];SPRITE_GROUPS.kt_bloto=['r4','r3'];SPRITE_GROUPS.kt_statek=['r7','r6'];SPRITE_GROUPS.kt_lodka=['r7','r6'];
 for(const k of ['zy_bohaterowie','zy_rybaczka','zy_tragarz','zy_latarnik','zy_nosiwoda','zy_sieciarz','zy_mewa','zy_kot','zy_pies'])SPRITE_RES[k]=8;
 for(const k of ['cz_trees','cz_props','cc0_water','npc_wolch','npcp_wolch'])if(!SPRITE_GROUPS[k].includes('core'))SPRITE_GROUPS[k]=[...SPRITE_GROUPS[k],'r7'];
+// 925: postacie fabularne wygladzone do 512 px na klatke (te same rysunki, Real-ESRGAN)
+for(const [k,p] of Object.entries({npc_ambrozy:'assets/npc/286ce45a97f7c56a165ab2a1a87ce41bcc4fa6653a0ebf202e72d6de477fcaaa.webp',
+ npc_aurel:'assets/npc/ef147c1f8c2a2164343ede526f22cdf102521917677176e1a838e909ac72268d.webp',
+ npc_bartosz:'assets/npc/33bc27bc0a2fee89967f42deaca6b47a36dd336005483ff144cd1462da36ab9d.webp',
+ npc_chojrak:'assets/npc/799bb796f94cd1107b1eebad1b59600f537d5a003e5dabb28111b4b579181185.webp',
+ npc_dobromir:'assets/npc/2afc182f0d7c9956656024e6e6a6fabcb7725816590cf07253d04a96c537ce60.webp',
+ npc_elder:'assets/npc/b39abccbdda45e396f0fc53eb4aa87e7db34166cd8d487d170db84d37ff60362.webp',
+ npc_heri:'assets/npc/738426d2e601a5b997c531f6b5b411d31f93f88f8e1ab87293acb3f0d2c5d1b6.webp',
+ npc_izolda:'assets/npc/254f3f9b083cce47cbd2e6c00fe231aa89132362c1df5a3f75b40aadd89d227f.webp',
+ npc_lucjan:'assets/npc/51a90add1783a04b1a18d563c1ec8c1997abab509d92af55112682231659836e.webp',
+ npc_marga:'assets/npc/c42ad4d26e635d92c62086a21da7d9c43dea24c1c0e0e7aaf4a3ed82b8b57a93.webp',
+ npc_mila:'assets/npc/ffce72e89f74c715963d373a22a59de07c565105d8a83ccc5105a905fa188519.webp',
+ npc_nawoj:'assets/npc/847ef430bad3a8c6b6ba8b315fcbc4bc0cb9b6922e0e5d1bdefc67e220e8254f.webp',
+ npc_ottokar:'assets/npc/ced4444a8950aae4e9a1a8004a73da4c17118a3fc668d8fe6fda38ed237a1886.webp',
+ npc_pieczetnik:'assets/npc/6c2b0e2a4350e5494226a3fa084250145e63fdaa6dc9264196329b5461934ffc.webp',
+ npc_rudna:'assets/npc/f2ae3df2ea213089447efffbcf35f3b7669f08fb729835bc9f7b47ea3bad2c55.webp',
+ npc_seweryna:'assets/npc/ecd5f4c3de026418198fb633ba0dfa20febfa346a44e5f4064cd334980f8488f.webp',
+ npc_skryba:'assets/npc/feb009b3c9a618323fe7a1daefbf801c7be3a513b7cd15f71973de1d1e043ffc.webp',
+ npc_straznik:'assets/npc/05f085e9a1fd9d713a2eebc22ac55c7a288bf57b3e3c2a562369650b4b7107db.webp',
+ npc_tharm:'assets/npc/e54b41384e60d12a61e004a62df02bfef75e27492fedb3fac85d1f93a0cde01a.webp',
+ npc_wierz:'assets/npc/f5bb5a01ddd53c12a3f8e4621b9657aa81071bd7d17d943a0682c023e386a6db.webp',
+ npc_wieslawa:'assets/npc/ab7dabc5e5ae3439cd81496f1eb83c8e6886f4cc6f77549f8e8f47341fd6cf9b.webp',
+ npc_wit:'assets/npc/8ca390ae21adee023b7b4d8f0e9989262dc805b8727f0c13ccfac93900234959.webp',
+ npc_wolch:'assets/npc/1a873891cb79994727ae5a4cef1f53e02423265d65ff528e525833172e946e55.webp'})){SPRITE_DATA[k]=p;SPRITE_RES[k]=8}
 // 925: nowe arkusze wrogow (33_moby.js): te same klucze, nowe pliki w wysokiej rozdzielczosci
 Object.assign(SPRITE_DATA,{mob_possessed:'assets/wrogowie/5e7577f953b4d4d17d0ebb18609c8289ce778a4cc8e28edc535a9c8a8b62e2e4.webp',
  mob_ghoul:'assets/wrogowie/24ce0c9898d4ac9e9d9cf0a3d5c2e01322c451493cef5ef4e9cf325436b3abb7.webp',
@@ -824,6 +851,52 @@ Object.assign(SPRITE_DATA,{mob_possessed:'assets/wrogowie/5e7577f953b4d4d17d0ebb
  strzyga_b:'assets/wrogowie/9c5b52e911fc663efec565c5c1a078a776b81f516e5b6b8b3ff6d1b98449d5b2.webp',
  leszy:'assets/wrogowie/cf43395909aa9aea61ae2230d9d260468d6c1097f7cd640c5e59deb4c9ed762c.webp'});
 SPRITE_GROUPS.mob_drowner_up=['r4'];for(const k of ['possessed','ghoul','knight','shieldman','wolf','bandit','xbow','strzygon','wight','bies','zmora','drowner','drowner_up'])SPRITE_RES['mob_'+k]=8;for(const k of ['boss_zrost','leszy','strzyga','strzyga_b'])SPRITE_RES[k]=6;
+// 925: pozostali wrogowie i bossowie: te same rysunki wygladzone (Real-ESRGAN), komorka 384 px zamiast 256
+for(const [k,p] of Object.entries({port_bosman:'assets/wrogowie/ffc4f4d6ffed807efbfc665643fa7c4caed6fe7840970761281dd9fb81e06b40.webp',
+ port_tragarz:'assets/wrogowie/97125a306ec8f28e681d0995f45d1fb7916999dabdfcd0e432071ceaa694914b.webp',
+ port_sieciarka:'assets/wrogowie/4f275607042529ba371133d6429d740e6de73807ce84bafb987213b7661fa5c4.webp',
+ port_kalafater:'assets/wrogowie/e9a715ae03e058083121234d4016f5609ab5c470b0c29c8447d5dd0d02225f69.webp',
+ port_krab:'assets/wrogowie/2448d03a70d3912e5b3e3ced38aeeeb8fbfd7f70eb61c03cded51d911494a067.webp',
+ port_latarnik:'assets/wrogowie/2dd9be163a41da1591f505b41902e07d9c5e11db14ef1e82fa5d63bfdeacf663.webp',
+ port_nurek:'assets/wrogowie/e122fba1932d30dd319af70812471ec4b072841b0172482e89323c23c356ce3f.webp',
+ port_cumownik:'assets/wrogowie/f9978a29c905f9968596bd6feca9e8d6d3435b1933f6990ac3e9ed278093e5de.webp',
+ port_pijawczarz:'assets/wrogowie/c793ccdc53b397b23d440a6c377066b95500550dac162bd4ba005cfe52c7d4cc.webp',
+ port_muszlowy:'assets/wrogowie/34727136c5cf2e38290721f4eee302aa641e141168e9788f7c3e801bea73f5d4.webp',
+ port_dzwonnik:'assets/wrogowie/83ea1988c929d9b7fa0040799f385f0148b46dda33fda4b102963a83f7a68b8f.webp',
+ cumlin:'assets/wrogowie/9e33f44f39d2803c41f45c4a27ea9ff2a44969ac92d57af7d39b1b24f5c00f32.webp',
+ cumlin_fx:'assets/wrogowie/122c30656682707f906504789ba376ca60ff8afcccc944b87f1e347ea3914c4f.webp',
+ collector:'assets/wrogowie/42636ceb59c122a67c5211b5dd1904b69eac2e1d261f4ab2b2da9dedbcd61dc0.webp',
+ morhad:'assets/wrogowie/7a7b4526cc3295cc4e5bab45bbf6afb304fd221ade003bc92e22262cb7983120.webp',
+ pani_lasu:'assets/wrogowie/b3e3b2c52a214f4db620e22e762bf6f746a8ccb8b1dbf6e81ebe7c58cb1451ac.webp',
+ rachm:'assets/wrogowie/69ce8c0e145262f6398e4e7d4911d85d8d4c2ceef7b53fa0ffee7e88dd3a08fe.webp',
+ wierz1:'assets/wrogowie/79432abd4d94383f334ae8b1d14ff7fb1fd5ee8b718126e39e082c89db7fa55a.webp',
+ wierz2:'assets/wrogowie/4484935e60dcd97005feb2d40eb31875947ed4dd93aad414f45bc0ca3a44a34c.webp',
+ mob_bat:'assets/wrogowie/e6143a77ccede00a9c7cf80d7f041e71aef281ad6b0688e093c2f8143bbb3822.webp',
+ mob_dwarf:'assets/wrogowie/2b89e16003601892f9ebf183fc03ca93b163127f9bf9075225e532f2aabc65ae.webp',
+ mob_warden:'assets/wrogowie/9e0fcf29f0d11bd32c1ba2d34acc2731f5a5daf24d795b0bd7cb2d267e4721ee.webp',
+ mob_madman:'assets/wrogowie/9fe1d111e575cfec2579ef7f441bca4edb9aad4777d9aec98da7e3404f6c99d1.webp',
+ mob_hound:'assets/wrogowie/560dd6ba26afa600892eb50108418ca00eccd0f48dbfa36a3f9ec8264e99722f.webp',
+ mob_rotknight:'assets/wrogowie/92e4d73457d5cc843763d9082e235f29490340a84ceb52d155a29b7b5669aa28.webp',
+ mob_militia:'assets/wrogowie/a42599487e9eb2cda92ceff9f9a25291eefa639d47f553670ad020ea518ac463.webp',
+ mob_marauder:'assets/wrogowie/143098ff793c724d6880e9614df72744ad502250d8724637b1de7754f54260ce.webp',
+ mob_gravedigger:'assets/wrogowie/618d8f232deb46baa876ba12efba02d5ba3dc41cae9cf1bf9afde4df12b43499.webp',
+ mob_goat:'assets/wrogowie/57ad5e2833e2379daae9d628bd3d94ab372c879797e315e9d3b2ef9833d985cd.webp',
+ mob_guard:'assets/wrogowie/39c5f2eee7943e52d4008b6a42bfa62954b08e2695a33cf7c229ce4a39a76197.webp',
+ mob_scribe:'assets/wrogowie/d6a1b2a0a625d548b30063828bca40b022d752478a0490d7c627a0dc2b04b03b.webp',
+ mob_executioner:'assets/wrogowie/05ae880a3e32700b3fe5918ccc6de094c4a38d0a4c63783edb87b0b08042f079.webp',
+ mob_debtor:'assets/wrogowie/7d8f4d6187ce84728e96d927e88339b6f1366a9b89e13f437838f193ca018a3b.webp',
+ mob_wraith:'assets/wrogowie/c1b4db636a45fde756dcd2fddce217879ce1833147d69bde40b9790fc4e2e63d.webp',
+ mob_courtraven:'assets/wrogowie/e97e8374b6280bc58766c043fc239a07ea3c2e9bdceebdffb2d14be84f572423.webp',
+ mob_paperrat:'assets/wrogowie/0fb7988012c3dc9304a96725338e65dc31bf6a762c856630dd545673217a4ddd.webp',
+ mob_bookgolem:'assets/wrogowie/6bfe983420a76cabfddef26eab36c257c6a8670c369a904d873c01fc91702d87.webp',
+ mob_condemned:'assets/wrogowie/cfb59c5f91e2f3bb81a873cd654b7dc86a7335e72ea5de6c6d53be381bdbc469.webp',
+ mob_judge:'assets/wrogowie/27aa0e8103881a130642accf4700824d7bdc8a45162640b5a822bfeaa1365d48.webp',
+ mob_arbiter:'assets/wrogowie/7b7b65577601c444377b22abf19144337e3d618e4aad1b12f4178c29587ffa81.webp',
+ mob_cursed:'assets/wrogowie/15330b368162943d22988a67df5d5fc7488e656ce3eebbd0b8a13333749e3e4b.webp',
+ mob_glizzard:'assets/wrogowie/a419bf8bc4905eabfc8895afdf93df547ded3cdac3b1ba1d784fcd0c2be8c5fe.webp',
+ mob_glz_fx:'assets/wrogowie/e061ba7773ec56341c807ca01912c28c749422661af5b58e3f105c7ae56c0470.webp',
+ golem_a:'assets/wrogowie/93822424bf9c7c65b2445a01636ce0079b1e77134cac3d04403f772c398a750c.webp',
+ golem_b:'assets/wrogowie/3a810727cbce63bb8cdeb7b1a41fb0fafe2af4609471faf3d8961b1c5c151a76.webp'})){SPRITE_DATA[k]=p;if(k!=='cumlin')SPRITE_RES[k]=(SPRITE_RES[k]||1)*1.5}
 (()=>{
 const $=id=>document.getElementById(id);
 // 17.11.2026: przełączniki w adresie (?art=0, ?pcmenu=0, ?mp=1 itd.) działają tylko u autora (127.0.0.1 / localhost / [::1] / file:); u graczy (itch.io) zawsze null = wartości domyślne
@@ -853,7 +926,9 @@ const TS=16,MW=104,MH=91,WW=MW*TS,WH=MH*TS,NIGHT=960,BREAK_AT=480,KAM_M=(()=>{co
   /* 18.11.2026: kamera klasyczna albo przestrzenna (Opcje > Grafika, wczytywana przy starcie gry). [pochylenie st., polowa kata widzenia st., odleglosc, szerokosc widoku wzgledem klasycznej, ograniczenia kamery przy brzegach mapy: gora, dol].
      Przestrzenna (od 18.11 domyslna; 19.11 autor: 45 st. i troche dalej): szerokosc widoku ok. 96% klasycznej, glebia ok. 116% (widac nieco wiecej pola walki niz w klasycznej). ?kamera=p|k tylko lokalnie. */
   /* 24.11.2026 (autor): trzecia kamera 'n' - Szeroka: nizej (38 st.) i szerszy kat (polowa 18 st.), ok. 10% wiecej pola w poziomie. EN niezatwierdzone. ?kamera=n lokalnie. */
-  KAMV=KAM_M==='n'?[38,18,19,1.08,12.2,7.6]:KAM_P?[45,14,24.5,.96,10.9,7.6]:[55,12,30,1,8.5,7.5],KAMH=KAMV[1]*Math.PI/180,PITCH=KAMV[0]*Math.PI/180,DIST=KAMV[2],
+  KAMV=KAM_M==='n'?[38,18,19,1.08,12.2,7.6]:KAM_P?[45,9.5,36.5,.96,10.9,7.6]:[55,12,30,1,8.5,7.5],KAMH=KAMV[1]*Math.PI/180,PITCH=KAMV[0]*Math.PI/180,DIST=KAMV[2],
+  /* 925: dluzsza ogniskowa przy tym samym kadrze (bylo 14 st. i 24.5): sciany, latarnie i postacie przy brzegu ekranu mniej sie przechylaja; KAMO = ile razy dalej stoi kamera (mgla, rozmiar pylu) */
+  KAMO=KAM_M==='p'?36.5/24.5:1,
   // the 3D scene is drawn at this height and scaled up: higher = sharper sprites; lower quality levels use a lighter setting
   RT_H=720;
 const P={ink:'#08070a',bone:'#d8cfb8',bone2:'#9d9584',blood:'#951518',blood2:'#560a0d',ember:'#ff6a1a',ember2:'#ffb347',st0:'#0d0c10',st1:'#1b1a1f',st2:'#24232a',st3:'#34323b',st4:'#46434e',inlay:'#5a4a22',
@@ -1447,7 +1522,7 @@ if(KLIMAT_ON){
  // Cytadela: kamien mniej sinoszary, swiece i ogniska Zakonu cieplej
  ATM[5].amb=0x6e6a74;ATM[5].warm=0xf6dcc0;
 }
-function applyAtmos(){const a=ATM[CH],dp=depthOn();amb.color.setHex(a.amb);amb.intensity=a.ai*(dp?dp[0]:1);hemi.color.setHex(a.hs);hemi.groundColor.setHex(a.hg);hemi.intensity=a.hi*(dp?dp[1]:1);scene.fog.color.setHex(a.fog);scene.fog.density=a.fd;renderer.setClearColor(a.clear);moon.intensity=(a.mi||0)*SPOJ_SKY;/* 26.11 autor: ksiezyc -10% wzgledem 912 */if(a.mc)moon.color.setHex(a.mc);RIMU.k.value=RIM_K*(.5+(a.mi||0)*3);RIMU.col.value.setHex(a.mc||0x9ebbea);if(filmUniforms){filmUniforms.cold.value.setHex(a.cold);filmUniforms.warm.value.setHex(a.warm);const g=GRADE[CH]||GRADE[9],gk=nbParam('oprawa3d')!=='0'?1.8:1,sc=v=>1+(v-1)*gk;/* 19.11.2026: filmowe kolory rozdzialow mocniej (autor) */filmUniforms.gSh.value.set(...g[0].map(sc));filmUniforms.gHi.value.set(...g[1].map(sc));filmUniforms.gSat.value=sc(g[2]);filmUniforms.gCon.value=sc(g[3])}if(typeof setAmbience==='function')setAmbience()}
+function applyAtmos(){const a=ATM[CH],dp=depthOn();amb.color.setHex(a.amb);amb.intensity=a.ai*(dp?dp[0]:1);hemi.color.setHex(a.hs);hemi.groundColor.setHex(a.hg);hemi.intensity=a.hi*(dp?dp[1]:1);scene.fog.color.setHex(a.fog);scene.fog.density=a.fd/KAMO;renderer.setClearColor(a.clear);moon.intensity=(a.mi||0)*SPOJ_SKY;/* 26.11 autor: ksiezyc -10% wzgledem 912 */if(a.mc)moon.color.setHex(a.mc);RIMU.k.value=RIM_K*(.5+(a.mi||0)*3);RIMU.col.value.setHex(a.mc||0x9ebbea);if(filmUniforms){filmUniforms.cold.value.setHex(a.cold);filmUniforms.warm.value.setHex(a.warm);const g=GRADE[CH]||GRADE[9],gk=nbParam('oprawa3d')!=='0'?1.8:1,sc=v=>1+(v-1)*gk;/* 19.11.2026: filmowe kolory rozdzialow mocniej (autor) */filmUniforms.gSh.value.set(...g[0].map(sc));filmUniforms.gHi.value.set(...g[1].map(sc));filmUniforms.gSat.value=sc(g[2]);filmUniforms.gCon.value=sc(g[3])}if(typeof setAmbience==='function')setAmbience()}
 // moon rim light on sprites: figure pixels whose screen-left neighbour is empty get a cold edge glow (flips with the sprite mirroring)
 const RIM_K=.55;
 const RIMU={col:{value:new THREE.Color(0x9ebbea)},k:{value:0}};
@@ -2364,12 +2439,18 @@ const KIT={
  drzewo_bagno1:[4.6,.1,0xb0aa9c,.06,1],drzewo_bagno2:[5.2,.12,0xb0aa9c,.06,1],drzewo_bagno3:[5.4,.12,0xb0aa9c,.06,1],
  dab_spalony:[4.45,.12,0xb4b0a8,.05,1],sosna_spalona:[1.57,.06,0xb4b0a8,.05,1],brzoza_naga:[4.47,.08,0xb4b0a8,.05,1],kikut:[2,.3,0xb4b0a8,.05],
  kosz_zar:[1,.25,0xc8c0b4,.12],kapliczka_mech:[1.05,.2,0xb8b2a2,.1],glaz_mech:[1.7,.5,0xb8b2a2,.06],palisada_mech:[2.1,.8,0xb0a898,.06],mur_mech:[2.3,.8,0xb0aca0,.06],drogowskaz_mech:[1.2,.12,0xc8bca8,.1]};
-// wycinki z dawnych atlasow malunkow: [atlas, x, y, szer, wys, szerokosc atlasu w polach siatki]; reszta jak w KIT
-const KIT_ATLAS={swierk:['cz_trees',0,0,64,64,256],swierk_suchy:['cz_trees',64,0,64,64,256],dab_suchy:['cz_trees',128,0,64,64,256],brzoza:['cz_trees',192,0,64,64,256],sosna:['cz_trees',128,64,64,128,256],
- pniak_siekiera:['cz_trees',0,320,64,64,256],ul:['cz_props',64,96,32,32,128],drewno:['cz_props',96,64,32,32,128],bozek:['cz_props',0,32,32,32,128]};
-Object.assign(KIT,{swierk:[4.8,.035,0xccc8be,.13,1],swierk_suchy:[4.4,.1,0xccc8be,.1,1],dab_suchy:[4.6,.12,0xccc8be,.1,1],brzoza:[4.8,.1,0xccc8be,.13,1],sosna:[4.6,.08,0xccc8be,.13,1],
- pniak_siekiera:[1.3,.45,0xccc8be,.1],ul:[1,.3,0xccc8be,.1],drewno:[1.4,.5,0xccc8be,.1],bozek:[1.5,.2,0xccc8be,.12]});
-const KIT_WIATR=new Set(['swierk','swierk_suchy','dab_suchy','brzoza','sosna','brzoza_naga','trzcina','drzewo_bagno1','drzewo_bagno2','drzewo_bagno3']);
+// wycinki z atlasow: [atlas, x, y, szer, wys, szerokosc atlasu w tych samych jednostkach]; reszta jak w KIT
+const KIT_ATLAS={};
+/* malowane obiekty (925): jeden styl, jedno swiatlo i kat patrzenia; wyrenderowane z modeli i zlozone w atlasy ob_* (px). [x, y, szer, wys, szerokosc w polach, osadzenie, swiecenie, wysoki] */
+const KIT_OB={
+ ob_wsp:[2048,{szubienica:[4,4,455,489,3.5,0.42,0.12,1],woz_plotno:[465,4,442,452,3.4,0.42,0.12,1],woz:[913,4,429,441,3.3,0.42,0.12,1],ruina_szopy:[1348,4,390,363,3,0.42,0.12,0],kruk:[1744,4,195,362,1.5,0.2,0.12,0],czerep:[4,499,158,317,0.95,0.3,0.12,0],drewutnia:[168,499,338,317,2.6,0.42,0.12,1],bozek:[512,499,208,317,1.6,0.25,0.12,0],choragiew:[726,499,260,306,2,0.22,0.12,1],dyby:[992,499,260,297,2,0.3,0.12,1],beczki:[1258,499,227,291,1.75,0.42,0.12,0],stos:[1491,499,286,269,2.2,0.42,0.12,0],plot_zlamany:[1783,499,234,268,1.8,0.42,0.12,0],beczka:[4,822,170,239,0.92,0.42,0.12,0],strach:[180,822,175,225,1.35,0.15,0.12,0],nagrobek:[361,822,170,224,1.05,0.3,0.12,0],wozek_reczny:[537,822,351,218,2.7,0.42,0.12,0],krzyz:[894,822,175,215,1.35,0.35,0.12,0],czaszki:[1075,822,175,213,1.35,0.42,0.12,0],siano:[1256,822,273,205,2.1,0.42,0.12,0],worki_zboza:[1535,822,234,196,1.8,0.42,0.12,0],kon:[4,1067,325,192,2.5,0.42,0.12,0],kolo:[335,1067,175,179,1.35,0.2,0.12,0],wiadro:[516,1067,170,173,1.05,0.42,0.12,0],lawa_stara:[692,1067,221,171,1.7,0.42,0.12,0],dzbany:[919,1067,182,169,1.4,0.42,0.12,0],drewno:[1107,1067,195,168,1.5,0.42,0.12,0],ul:[1308,1067,170,167,1,0.42,0.12,0],kufer:[1484,1067,182,165,1.4,0.42,0.12,0],kruk_czaszka:[1672,1067,170,155,1,0.42,0.12,0],nedzarze:[4,1265,299,152,2.3,0.42,0.12,0],pniak_siekiera:[309,1265,170,149,1.25,0.42,0.12,0],zwloki:[485,1265,260,146,2,0.42,0.12,0],belki_zar:[751,1265,247,144,1.9,0.42,0.22,0]}],
+ ob_drz:[1171,{swierk:[4,4,324,516,3.5,0.06,0.1,1],jarzab:[334,4,403,420,4.6,0.2,0.1,1],glog:[743,4,422,252,5.2,0.2,0.1,1]}],
+ ob_r2:[2048,{piec:[4,4,377,434,2.9,0.42,0.2,1],sztandar_klanu:[387,4,188,405,1.45,0.15,0.12,1],posag:[581,4,351,404,2.7,0.28,0.12,1],filar_zwalony:[938,4,390,373,3,0.42,0.12,0],lancuchy:[1334,4,273,308,2.1,0.25,0.12,1],runa:[1613,4,214,305,1.65,0.3,0.22,0],kilofy:[4,444,286,284,2.2,0.42,0.12,0],sarkofag:[296,444,351,276,2.7,0.42,0.12,0],wozek:[653,444,286,265,2.2,0.42,0.12,0],wegiel:[945,444,234,239,1.8,0.42,0.12,0],kowadlo:[1185,444,208,230,1.6,0.42,0.12,0],kosci:[1399,444,273,220,2.1,0.42,0.12,0],miechy:[1678,444,312,217,2.4,0.42,0.12,0]}],
+ ob_r3:[2048,{fontanna_krol:[4,4,620,639,4.8,0.42,0.12,0],swiety:[630,4,260,451,2,0.2,0.12,1],choragiew_krol:[896,4,195,420,1.5,0.15,0.12,1],swieta:[1097,4,208,408,1.6,0.25,0.12,1],klatka:[1311,4,286,400,2.2,0.42,0.12,1],latarnia_zl:[1603,4,170,380,1.25,0.15,0.25,1],kareta:[4,649,403,370,3.1,0.42,0.12,1],relikwiarz:[413,649,247,334,1.9,0.42,0.2,1],sarkofag_zl:[666,649,351,276,2.7,0.42,0.12,0],dzwon:[1023,649,221,240,1.7,0.42,0.12,0],misa:[1250,649,208,236,1.6,0.42,0.18,0],zarodnia:[1464,649,175,192,1.35,0.3,0.22,0]}],
+ ob_r4:[2048,{dab_swiety:[4,4,686,746,8.6,0.2,0.12,1],ambona:[696,4,351,480,2.7,0.42,0.12,1],szubienica_las:[1053,4,429,455,3.3,0.42,0.12,1],szalas:[1488,4,416,381,3.2,0.42,0.12,1],woz_utopiony:[4,756,351,347,2.7,0.42,0.12,0],buda:[361,756,312,346,2.4,0.42,0.12,0],menhir_runy:[679,756,221,320,1.7,0.42,0.2,0],kamien_runiczny:[906,756,221,311,1.7,0.42,0.12,0],plot_czaszki:[1133,756,260,294,2,0.42,0.12,1],skory:[1399,756,273,288,2.1,0.3,0.12,1],mogila:[1678,756,338,287,2.6,0.42,0.12,0],pal_czaszki:[4,1109,195,284,1.5,0.25,0.12,1],pomost_stary:[205,1109,312,281,2.4,0.42,0.12,0],kapliczka_las:[523,1109,175,245,1.35,0.25,0.12,0],leb_wilka:[704,1109,221,240,1.7,0.42,0.12,0],kloda_mech:[931,1109,260,227,2,0.42,0.12,0],kopiec_swiece:[1197,1109,182,189,1.4,0.42,0.18,0],krag_ognia:[1385,1109,234,183,1.8,0.42,0.12,0],ofiara:[1625,1109,182,160,1.4,0.42,0.12,0],kosci_zwierz:[1813,1109,208,130,1.6,0.42,0.12,0]}],
+ ob_r5:[2048,{skarbiec:[4,4,377,490,2.9,0.42,0.12,1],posag_b:[387,4,260,449,2,0.25,0.12,1],tron:[653,4,351,448,2.7,0.42,0.12,1],posag_a:[1010,4,234,378,1.8,0.25,0.12,1],regal_zwoje:[1250,4,273,377,2.1,0.42,0.12,1],regal:[1529,4,273,359,2.1,0.42,0.12,1],zbroja:[1808,4,170,352,1.05,0.18,0.12,1],klatka_c:[4,500,286,346,2.2,0.42,0.12,1],relikwiarz_c:[296,500,247,334,1.9,0.42,0.2,1],slup_klodka:[549,500,182,314,1.4,0.42,0.12,0],loze:[737,500,338,294,2.6,0.42,0.12,0],waga:[1081,500,273,293,2.1,0.25,0.12,0],kandelabr:[1360,500,170,273,1.05,0.2,0.3,0],biurko:[1536,500,286,251,2.2,0.42,0.12,0],pulpit:[1828,500,175,250,1.35,0.42,0.12,0],stol_ksiegi:[4,852,247,235,1.9,0.42,0.12,0],krzeslo:[257,852,170,230,1.25,0.42,0.12,0],beczka_smoly:[433,852,170,222,1.05,0.42,0.12,0],kufer_zloto:[609,852,195,203,1.5,0.42,0.12,0],lawa_c:[810,852,286,202,2.2,0.42,0.12,0],ksiegi:[1102,852,170,160,1.05,0.42,0.12,0],kajdany:[1278,852,234,154,1.8,0.42,0.12,0],zloto_kopiec:[1518,852,195,128,1.5,0.42,0.12,0]}]};
+for(const [g,[W0,L]] of Object.entries(KIT_OB))for(const [k,[x,y,w,h,sz,pas,em,wys]] of Object.entries(L)){KIT_ATLAS[k]=[g,x,y,w,h,W0];KIT[k]=[sz,pas,0xccc8c2,em,wys]}
+const KIT_WIATR=new Set(['swierk','jarzab','glog','brzoza_naga','trzcina','drzewo_bagno1','drzewo_bagno2','drzewo_bagno3']);
 // materialy i klatki sa wspolne w obrebie jednego swiata; zwolnienie swiata (releaseWorld) zwalnia je razem z nim
 const KIT_SW=new WeakMap();
 function kitSwiat(){const k=W||scene;let c=KIT_SW.get(k);if(!c)KIT_SW.set(k,c={mat:new Map(),kl:new Map(),kaw:new Map(),tex:new Map()});return c}
@@ -2452,6 +2533,11 @@ function kitScal(){for(const g of kitSwiat().kaw.values()){g.updateMatrixWorld(t
   const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));b.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   const m=new THREE.Mesh(b,L[0].material);m.castShadow=L[0].castShadow;m.receiveShadow=L[0].receiveShadow;m.renderOrder=L[0].renderOrder;g.add(m);for(const o of L){o.parent.remove(o);o.geometry.dispose()}}}
  kitSwiat().kaw.clear()}
+// witraz: ostrolukowe okno (n>=0) albo rozeta (n=-1), rysowane raz: barwione szybki w olowiu, swieca od srodka
+function kitWitraz(n){n=n<0&&n!==-1?1:n===-1?-1:n%3;return kitM('witraz'+n,()=>{const roz=n===-1,w=roz?256:96,h=roz?256:240,c=canvas(w,h),g=c.getContext('2d'),R=rng(71+n*13),F=[['#8a1c18','#b8862c','#23407c','#5e1a3c'],['#23407c','#2f6a5a','#b8862c','#8a1c18'],['#b8862c','#8a1c18','#d8c08a','#23407c']][roz?0:n],sz=()=>{const q=F[(R()*F.length)|0];g.fillStyle=q;g.fill();g.fillStyle='rgba(255,230,170,'+(R()*.28)+')';g.fill();g.lineWidth=roz?4:3;g.strokeStyle='#120e0c';g.stroke()};
+  if(roz){g.beginPath();g.arc(128,128,127,0,7);g.fillStyle='#120e0c';g.fill();for(const [r0,r1,k] of [[30,72,8],[72,122,16]])for(let i=0;i<k;i++){const a=i/k*6.283,b=(i+1)/k*6.283;g.beginPath();g.arc(128,128,r1,a+.03,b-.03);g.arc(128,128,r0,b-.06,a+.06,true);g.closePath();sz()}g.beginPath();g.arc(128,128,28,0,7);sz()}
+  else{const luk=()=>{g.beginPath();g.moveTo(4,h-3);g.lineTo(4,74);g.quadraticCurveTo(8,26,w/2,4);g.quadraticCurveTo(w-8,26,w-4,74);g.lineTo(w-4,h-3);g.closePath()};luk();g.fillStyle='#120e0c';g.fill();g.save();luk();g.clip();for(let y=0;y<10;y++)for(let x=0;x<3;x++){const X=6+x*28.5,Y=y*25-4;g.beginPath();if(x===1&&y%3===1)g.ellipse(X+13,Y+12,12,14,0,0,7);else g.rect(X,Y,26,23);sz()}g.restore();luk();g.lineWidth=7;g.strokeStyle='#4a423a';g.stroke()}
+  const t=kitTex(c);return cutaway(phong({map:t,color:0x9a9490,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.72,alphaTest:.5,shininess:30}))})}
 /* Dom z zestawu. o: {typ, x, z, w, d, s, szyld, swiatlo}
    typ: kamienica (kamienny parter, nadwieszone pietro z muru pruskiego, szczyt od ulicy), kantor (dach czterospadowy z wiezyczka), szopa (deski lub bale, wrota),
         chata (bale na zrab, ganek), kaplica (kamien, przypory, dzwonniczka);
@@ -2503,13 +2589,14 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   drzwi(o.szyld==='kufel'?'drzwi_luk':'drzwi',cx+bw*.22,0,front+.02,2.15);
   if(o.wykusz){const x=cx-bw*.24,z=front+.38;B(1.55,1.04,.8,tynk,x,3.8,z-.35);szczyt(x-.8,x+.8,z-.82,z+.12,4.83,.72,dach,tynk,.13);okno(x,4.32,z+.065,0,.66)}
   if(s.komin)komin(cx+bw*.26,bz+bd*.3,E+rise*.2,E+rise+.55,.62);swiatlo(cx-bw*.3,front+.8,.75);swiatlo(cx+bw*.25,front+.8,.6)}
- else if(typ==='kantor'){const F1=2.6,G=F1+.05,r1=2*s.r;E=F1+2.3*s.h;rise=r1*1.3;
+ else if(typ==='kantor'){const F1=2.6,G=F1+.05,r1=2*s.r,nk=bw>11?2*Math.floor(bw/4)+1:5,wk=Array.from({length:nk-2},(_,i)=>i+1);E=F1+2.3*s.h;rise=r1*1.3;
   B(bw,F1,bd,mur,cx,0,cz);B(bw+.08,.16,bd+.08,ciosy,cx,F1-.08,cz);B(bw-.06,E-F1,bd-.06,tynk,cx,F1,cz);
   const lo=G+.065,hi=E-.115,Hp=Math.min(.8,hi-lo-.16),yp=(lo+hi)/2-.02,us=(F1+E)/2;
-  if(!s.gladki){szkielet(bw,G,E-.05,t=>[cx+t,front+.07],0,5,[1,2,3],[yp,Hp/2]);szkielet(bd,G,E-.05,prawa(0),Math.PI/2,4,[1,2],[us,.4]);szkielet(bd,G,E-.05,lewa(0),-Math.PI/2,4,[1,2],[us,.4]);szkielet(bw,G,E-.05,t=>[cx-t,bz-.07],Math.PI,5)}
+  if(!s.gladki){szkielet(bw,G,E-.05,t=>[cx+t,front+.07],0,nk,wk,[yp,Hp/2]);szkielet(bd,G,E-.05,prawa(0),Math.PI/2,4,[1,2],[us,.4]);szkielet(bd,G,E-.05,lewa(0),-Math.PI/2,4,[1,2],[us,.4]);szkielet(bw,G,E-.05,t=>[cx-t,bz-.07],Math.PI,nk)}
+  else for(const k of [-1,1]){B(.5,E-.1,.3,ciosy,cx+k*(bw/2-.22),0,front+.02);B(.3,E-.1,.5,ciosy,cx+k*(bw/2+.02),0,front-.22)}
   wieniec(bw+.2,bd+.2,E-.02,cz);czterospad(E+.15,rise,dach,.5);
   if(!s.bezWiezy){const d0=E+rise-r1;B(1,.9,1,tynk,cx,d0+1.4,cz);add(new THREE.ConeGeometry(.82,.9,4),kitMat('lupek',0x9ab4a8,true),cx,d0+2.75,cz,0,Math.PI/4,0);B(.03,.9,.03,zelazo,cx,d0+3.2,cz)}
-  for(const k of [-1,1])okno(cx+k*bw*.3,1.4,front+.015,0,.9);for(const k of [1,2,3])okno(cx+pole(bw,5,k),yp,front-.015,0,Math.min(.74,bw/5-.25),Hp);
+  if(nk>5)for(const k of wk){if(k!==(nk-1)/2)okno(cx+pole(bw,nk,k),1.4,front+.015,0,.92)}else for(const k of [-1,1])okno(cx+k*bw*.3,1.4,front+.015,0,.9);for(const k of wk)okno(cx+pole(bw,nk,k),yp,front-.015,0,Math.min(.74,bw/nk-.25),Hp);
   for(const t of [-bd/8,bd/8]){okno(bx-.02,us,cz+t,-Math.PI/2,bd/4-.25,.8);okno(bx+bw+.02,us,cz+t,Math.PI/2,bd/4-.25,.8)}
   B(1.4,F1-.08,.2,ciosy,cx,0,front+.04);drzwi('drzwi',cx,o.schron?.03:.22,front+.156,F1-.36);if(!o.schron)for(let i=0;i<2;i++)B(1.8-i*.4,.14,.5,ciosy,cx,i*.14,front+.35+(1-i)*.4);
   if(s.komin)komin(cx-bw*.3,bz+bd*.28,E,E+.15+rise*.8+.45,.62);swiatlo(cx-bw*.32,front+.7,.7);swiatlo(cx+bw*.32,front+.7,.7)}
@@ -2545,6 +2632,25 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   const zw=front-.85,y0=E+rise-.35;B(1.3,.5,1.3,mur,cx,y0,zw);for(const a of [-1,1])for(const b of [-1,1])B(.16,1.25,.16,dabC,cx+a*.48,y0+.5,zw+b*.48);wieniec(1.32,1.32,y0+1.7,zw);
   add(new THREE.ConeGeometry(1.12,1.55,4),dach,cx,y0+2.6,zw,0,Math.PI/4,0);B(.05,.8,.05,zelazo,cx,y0+3.3,zw);B(.34,.05,.05,zelazo,cx,y0+3.75,zw);
   add(new THREE.CylinderGeometry(.16,.3,.46,12),KIT_KOL('zloto',0xb08a40,{emissive:0x2a1c06,specular:0x806020,shininess:30}),cx,y0+1.22,zw);E+=.4;rise+=1.2;swiatlo(cx,front+1,1.05,1.9)}
+ else if(typ==='katedra'){/* bazylika: nawa glowna, dwie nizsze nawy boczne, dwie wieze od frontu, kopula na skrzyzowaniu */
+  const P0=.45,nw=bw*.42,an=(bw-nw)/2,tw=4.3,EA=4.7,RN=nw*.6,md=kitMat('lupek',0x9ecab4,true),zl=KIT_KOL('zloto',0xb08a40,{emissive:0x2a1c06,specular:0x806020,shininess:30}),wit=(x,y,z,ry,w,h,n)=>{B(w+.34,.2,.3,ciosy,x,y-h/2-.2,z,ry);surowo(new THREE.PlaneGeometry(w,h),kitWitraz(n),x+Math.sin(ry)*.1,y,z+Math.cos(ry)*.1,0,ry,0).castShadow=false},krzyz=(x,y,z,h)=>{B(.1,h,.1,zl,x,y,z);B(h*.55,.1,.1,zl,x,y+h*.58,z)};
+  E=8;rise=RN+2.4;przod=1.8;B(bw+.6,P0,bd+.6,ciosy,cx,0,cz);B(nw,E-P0,bd,mur,cx,P0,cz);
+  for(const k of [-1,1]){const xa=cx+k*nw/2,xb=cx+k*bw/2,p=[];B(an,EA-P0,bd-.4,mur,(xa+xb)/2,P0,cz-.2);B(an+.2,.24,bd-.2,ciosy,(xa+xb)/2,EA-.12,cz-.2);const za=bz-.3,zb=front,q=[[xa,EA+2.3,za],[xa,EA+2.3,zb],[xb+k*.4,EA,za],[xb+k*.4,EA,zb]];kitTri(p,q[0],q[2],q[3],[k,1,0]);kitTri(p,q[0],q[3],q[1],[k,1,0]);mesh(p,md);
+   for(let i=0;i<4;i++){const z=bz+1.4+i*(bd-6)/3;for(const [h,t] of [[EA*.62,.8],[EA*.95,.45]])B(t,h,.6,ciosy,xb+k*t/2,0,z);if(i<3)wit(xb+k*.02,2.7,z+(bd-6)/6,k*Math.PI/2,.95,2.3,i+k)}
+   // wieza
+   const tx=cx+k*(bw/2-tw/2+.25),tz=front-tw/2+.55,H=11.4;B(tw+.5,.9,tw+.5,ciosy,tx,0,tz);B(tw,H,tw,mur,tx,0,tz);for(const y of [4.5,8.1,H-.15])B(tw+.34,.3,tw+.34,ciosy,tx,y,tz);
+   for(const a of [-1,1])for(const b of [-1,1]){B(.62,H,.62,ciosy,tx+a*(tw/2-.2),0,tz+b*(tw/2-.2));B(.5,1.1,.5,ciosy,tx+a*(tw/2-.12),H+.1,tz+b*(tw/2-.12));add(new THREE.ConeGeometry(.42,.9,4),md,tx+a*(tw/2-.12),H+1.6,tz+b*(tw/2-.12),0,Math.PI/4,0)}
+   add(new THREE.ConeGeometry(tw*.68,5.4,4),md,tx,H+2.85,tz,0,Math.PI/4,0);krzyz(tx,H+5.4,tz,1.3);const zf=tz+tw/2;wit(tx,6.3,zf,0,1.1,2.3,k+2);for(const a of [-.62,.62]){wit(tx+a,9.9,zf,0,.72,1.9,k+a>0?1:0)}for(const e of [-1,1])wit(tx+e*tw/2,9.9,tz,e*Math.PI/2,.8,1.9,1);
+   B(2.1,3,.3,ciosy,tx,0,zf+.12);B(2.5,.24,.44,ciosy,tx,2.96,zf+.14);drzwi('drzwi_luk',tx,.2,zf+.29,2.5);swiatlo(tx,zf+1,.8,1.9)}
+  B(nw+.24,.3,bd+.1,ciosy,cx,E-.15,cz);szczyt(cx-nw/2,cx+nw/2,bz,front,E+.1,RN,md,mur,.35);krzyz(cx,E+RN+.1,front+.2,1.4);
+  // portal schodkowy z wimperga i rozeta
+  for(const [w,h,d1] of [[5,5.1,.5],[4.2,4.6,.85],[3.5,4.1,1.15]])B(w,h,d1,ciosy,cx,0,front+d1/2);{const p=[],f=front+.95;kitTri(p,[cx-2.6,5,f],[cx+2.6,5,f],[cx,7.1,f],[0,0,1]);mesh(p,ciosy);for(const k of [-1,1]){const L=Math.hypot(2.7,2.2),q=surowo(new THREE.BoxGeometry(L,.24,1.1),ciosy,cx+k*1.32,6.12,front+.5,0,0,-k*Math.atan2(2.2,2.7));q.castShadow=true}}
+  drzwi('drzwi_luk',cx,.3,front+1.17,3.5);for(let i=0;i<3;i++)B(6.2-i*.5,.13,.62,ciosy,cx,i*.12,front+2.25-i*.45);surowo(new THREE.CircleGeometry(1.62,28),kitWitraz(-1),cx,E+.5,front+.1).castShadow=false;add(new THREE.TorusGeometry(1.7,.17,8,30),ciosy,cx,E+.5,front+.12);
+  for(const k of [-1,1])wit(cx+k*(nw/2-1.15),5.4,front+.02,0,.9,2.6,k+1);
+  // kopula: beben z pilastrami, czasza z zebrami, latarnia
+  const kz=bz+bd*.36,R0=nw*.36,y0=E+RN*.35,y1=E+RN+1.7;add(new THREE.CylinderGeometry(R0,R0,y1-y0,20),mur,cx,(y0+y1)/2,kz);add(new THREE.CylinderGeometry(R0+.3,R0+.3,.34,20),ciosy,cx,y1,kz);for(let i=0;i<10;i++){const a=i/10*6.283;B(.4,y1-y0,.4,ciosy,cx+Math.cos(a)*R0,y0,kz+Math.sin(a)*R0,-a)}
+  add(new THREE.SphereGeometry(R0+.12,24,10,0,Math.PI*2,0,Math.PI/2),md,cx,y1+.14,kz);for(let i=0;i<10;i++)add(new THREE.TorusGeometry(R0+.14,.07,5,14,Math.PI/2),zl,cx,y1+.14,kz,0,i/10*6.283,0);add(new THREE.CylinderGeometry(.6,.7,1.3,10),ciosy,cx,y1+R0+.7,kz);add(new THREE.ConeGeometry(.85,1.2,10),md,cx,y1+R0+1.9,kz);krzyz(cx,y1+R0+2.4,kz,1.3);W.kopula=[cx,kz,R0];
+  swiatlo(cx,front+2.6,1.5,2.4)}
  else if(typ==='grobowiec'){const P0=.35;E=2.7*s.h;rise=bw*.3*s.r;
   B(bw+.36,P0,bd+.36,ciosy,cx,0,cz);B(bw,E-P0,bd,mur,cx,P0,cz);for(const a of [-1,1])for(const b of [-1,1])B(.6,E-.1,.6,ciosy,cx+a*(bw/2-.2),0,cz+b*(bd/2-.2));B(bw+.44,.26,bd+.44,ciosy,cx,E-.2,cz);
   szczyt(bx-.1,bx+bw+.1,bz-.1,front+.1,E+.06,rise,dach,mur,.2);B(2.2,2.5,.3,ciosy,cx,0,front+.12);B(2.6,.26,.42,ciosy,cx,2.44,front+.14);add(new THREE.BoxGeometry(1.36,2.1,.06),KIT_KOL('otchlan',0x07080c),cx,1.05,front+.28);
@@ -2587,21 +2693,21 @@ function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,sciany=[48],domyslny,zakr
  kaf=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return -1;let t=map[y*MW+x];if(t===31||t===27)t=W.under[y*MW+x]||domyslny;if(sciany.includes(t))t=W.under[y*MW+x]||domyslny;return t},
  mokro=(x,z)=>kaf(x,z)===woda,mur=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH&&sciany.includes(map[z*MW+x]),brz=new Set(brzeg),ladN=(x,z)=>brz.has(kaf(x,z)),tone=new THREE.Color();
  // odcien w punkcie: lagodna zmiennosc, wilgoc przy wodzie, cien pod sciana
- const ton=(X,Z,kol,blisko)=>{const sh=.93+.05*Math.sin(X*.31+Z*.17)+.04*Math.cos(Z*.53-X*.12)+(kitSzum(X*.21+5,Z*.21)-.5)*.14,n=Math.sin(X*1.37+Z*.71)*.5+Math.cos(Z*1.13-X*.59)*.5;
+ const ton=(X,Z,kol,blisko,jas)=>{const sh=.93+.05*Math.sin(X*.31+Z*.17)+.04*Math.cos(Z*.53-X*.12)+(kitSzum(X*.21+5,Z*.21)-.5)*.14,n=Math.sin(X*1.37+Z*.71)*.5+Math.cos(Z*1.13-X*.59)*.5;
   const wet=blisko&1?1-kitGlad(0,2.6,kitOdl(X,Z,3,mokro)+n*.45):0,wal=blisko&2?1-kitGlad(0,1.5,kitOdl(X,Z,2,mur)+n*.25):0;
-  tone.setHex(kol).multiplyScalar(sh*(1-.34*wet)*(1-.4*wal));tone.r*=1-.06*wet;tone.b*=1+.04*wet;return tone};
+  tone.setHex(kol).multiplyScalar(sh*(1-.34*wet)*(1-.4*wal)*(jas||1));tone.r*=1-.06*wet;tone.b*=1+.04*wet;return tone};
  const flagi=new Uint8Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let f=0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){if(mokro(x+a,y+b))f|=1;if(mur(x+a,y+b))f|=2;if(ladN(x+a,y+b)&&Math.abs(a)<=2&&Math.abs(b)<=2)f|=4}flagi[y*MW+x]=f}
  // wysokosc: przy naturalnym brzegu grunt schodzi pod lustro wody, wiec linia brzegu sama wychodzi nieregularna
  const wys=(X,Z)=>{const dW=kitOdl(X,Z,2,mokro),dL=kitOdl(X,Z,2,(x,z)=>!mokro(x,z)&&kaf(x,z)!==-1),d=(dW>0?dW:-dL)+(kitSzum(X*.9,Z*.9)-.5)*.9;return -.62*(1-kitGlad(-1.1,.62,d))};
- const siatki=new Map(),dodaj=(klucz,f,x,y,n,h,alfa)=>{let s=siatki.get(klucz);if(!s)siatki.set(klucz,s={f,pos:[],uv:[],col:[],idx:[]});const b=s.pos.length/3;
-  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const X=x+i/n,Z=y+j/n,c=ton(X,Z,f.kol,flagi[y*MW+x]);s.pos.push(X,h?h(X,Z)+(f.y||0):f.y||0,Z);s.uv.push((f.obrot?Z:X)/f.u,-(f.obrot?X:Z)/f.u);s.col.push(c.r,c.g,c.b);if(alfa)s.col.push(alfa(X,Z))}
+ const siatki=new Map(),dodaj=(klucz,f,x,y,n,h,alfa,jest)=>{let s=siatki.get(klucz);if(!s)siatki.set(klucz,s={f,pos:[],uv:[],col:[],idx:[]});const b=s.pos.length/3;
+  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){let X=x+i/n,Z=y+j/n;/* nakladka zachodzi na wlasna nawierzchnie, zeby na styku nie bylo ciemnej kreski */if(jest){if(!i&&jest(x-1,y))X-=.06;if(i===n&&jest(x+1,y))X+=.06;if(!j&&jest(x,y-1))Z-=.06;if(j===n&&jest(x,y+1))Z+=.06}const c=ton(X,Z,f.kol,flagi[y*MW+x],f.jas);s.pos.push(X,h?h(X,Z)+(f.y||0):f.y||0,Z);s.uv.push((f.obrot?Z:X)/f.u,-(f.obrot?X:Z)/f.u);s.col.push(c.r,c.g,c.b);if(alfa)s.col.push(alfa(X,Z))}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i,c=a+n+1;if(alfa){const C=s.col,q=k=>C[k*4+3];if(q(a)+q(a+1)+q(c)+q(c+1)===0)continue}s.idx.push(a,c,c+1,a,c+1,a+1)}};
  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y),fl=flagi[y*MW+x],nat=(fl&1)&&(fl&4);
   if(t===woda){if(nat)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
   if(typy[t]===null)continue;const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
  nakladki.forEach((f,ni)=>{const S0=new Set(f.kafle),jest=(x,z)=>S0.has(kaf(x,z)),R=Math.ceil(f.zasieg)+2;f.y=.004+ni*.003;
   for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||t===woda||!typy[t]||typy[t].twarda)continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=brz.has(t)&&(flagi[y*MW+x]&5)===5;
-   dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))})}});
+   dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))},self?null:jest)}});
  for(const [k,s] of siatki){const g=new THREE.BufferGeometry(),nak=k[0]==='n';g.setAttribute('position',new THREE.Float32BufferAttribute(s.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(s.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(s.col,nak?4:3));g.setIndex(s.idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,phong({map:kitTex(s.f.img,true),vertexColors:true,shininess:4,specular:0x07090a,...(nak?{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1-+k.slice(1),polygonOffsetUnits:-1-+k.slice(1)}:{})}));
   m.receiveShadow=true;m.frustumCulled=false;if(nak)m.renderOrder=-10+ +k.slice(1);m.name='podloze-'+k;ROOT.add(m)}}
@@ -2617,6 +2723,7 @@ function kitNabrzeze(deski=43,woda=45,naturalne=[42]){const M=W.map,t=(x,y)=>{if
 const KIT_DYM={w:null,p:null,t:0},KIT_DYM_N=30;
 function kitZycieTick(dt){const on=W&&S&&W.kitDym&&W.kitDym.length&&GFX.fx>0;KIT_DYM.t+=dt;const t=KIT_DYM.t;
  if(W&&W.kitWrota){const k=S&&S.opening?Math.min(1,(3.4-S.opening)/2.2):0;for(const w of W.kitWrota)w.m.rotation.y=w.s*k*k*(3-2*k)*1.75}
+ if(W)for(const f of W.kitFale||[]){const p=f.m.position.x;f.m.position.y=f.y+Math.sin(t*.7+p)*f.k;f.m.rotation.z=Math.sin(t*.53+p)*f.a}
  if(W)for(const s of W.kitSzyldy||[]){const a=Math.sin(t*1.25+s.ph)*.045+Math.sin(t*.53+s.ph*2)*.02;s.m.rotation.z=a;s.m.position.x=s.x+s.S/2*Math.sin(a);s.m.position.y=s.y+s.S/2*(1-Math.cos(a))}
  if(KIT_DYM.w!==W||!on){if(KIT_DYM.p){KIT_DYM.p.parent&&KIT_DYM.p.parent.remove(KIT_DYM.p);KIT_DYM.p.geometry.dispose();KIT_DYM.p.material.dispose();KIT_DYM.p=null}KIT_DYM.w=null;if(!on)return}
  const src=W.kitDym;if(!KIT_DYM.p){const N=src.length*KIT_DYM_N,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));g.setAttribute('aLife',new THREE.BufferAttribute(new Float32Array(N),1));g.setAttribute('aSize',new THREE.BufferAttribute(new Float32Array(N),1));
@@ -2631,20 +2738,13 @@ function kitZycieTick(dt){const on=W&&S&&W.kitDym&&W.kitDym.length&&GFX.fx>0;KIT
 /* Kazda mapa ma 104 x 91 pol po 125 cm. Rozdzial = plan w jednym pliku (06a...): gen() uklada siatke kolizji i liste obiektow, buduj() stawia to z zestawu.
    Kafle: 40 plac, 41 droga, 42 grunt, 43 deski, 44 gruz, 45 woda, 46 cmentarz, 48 sciana, 31 kolizja rekwizytu (pod spodem under[]). */
 const MAPY={};
-// ---- 1. rekwizyty, ktorych uzywaja rozdzialy (poza azylem). Wycinki z atlasow: komorka 32 = 2 pola
-Object.assign(KIT_ATLAS,{czerep:['br_props',32,0,32,32,128],krzyz:['br_props',64,0,32,32,128],nagrobek:['br_props',96,0,32,32,128],drzewo_wisielcow:['br_props',0,32,32,32,128],dyby:['br_props',64,32,32,32,128],
- szubienica:['br_props',0,64,64,32,128],kolo:['br_props',64,96,32,32,128],beczka:['br_props',96,96,32,32,128],woz:['br_props',0,128,64,32,128],kruk:['br_props',64,128,32,32,128],zwloki:['br_props',96,128,32,32,128],
- stos:['br_props',0,160,32,32,128],choragiew:['br_props',32,160,32,32,128],siano:['br_props',64,160,32,32,128],kon:['br_props',96,160,32,32,128]});
-Object.assign(KIT,{czerep:[1.9,.2,0xd8d0c4,.12],krzyz:[1.7,.25,0xccc8be,.1],nagrobek:[1.8,.25,0xccc8be,.1],drzewo_wisielcow:[4.4,.12,0xccc8be,.1,1],dyby:[2.3,.2,0xccc8be,.1],szubienica:[5,.12,0xccc8be,.12,1],kolo:[1.8,.25,0xccc8be,.1],
- beczka:[1.5,.25,0xccc8be,.1],woz:[4.6,.25,0xd0ccc2,.12],kruk:[1.8,.2,0xccc8be,.1],zwloki:[2,.5,0xc4beb4,.08],stos:[2.3,.35,0xd8d0c4,.2],choragiew:[2.3,.2,0xd0ccc2,.12,1],siano:[2.3,.45,0xc0b8a8,.08],kon:[2.6,.6,0xb8aca0,.07],
- namiot:[4.7,.24,0xc4bcae,.12,1],chata_pale:[5.2,.12,0xb8b2a2,.14,1],leze:[3.2,.6,0xb0aca0,.07],owczarnia:[7,.5,0xb8b2a8,.08],palenisko:[2,.3,0xd0c4b4,.2],lozko:[2.1,.6,0xc8bcac,.1],polki:[2,.2,0xc8bcac,.12]});
-for(const k of ['dab_spalony','drzewo_wisielcow'])KIT_WIATR.add(k);
+// ---- 1. rekwizyty z osobnych obrazow, ktorych nie ma w azylu
+Object.assign(KIT,{namiot:[4.7,.24,0xc4bcae,.12,1],chata_pale:[5.2,.12,0xb8b2a2,.14,1],leze:[3.2,.6,0xb0aca0,.07],owczarnia:[7,.5,0xb8b2a8,.08],palenisko:[2,.3,0xd0c4b4,.2],lozko:[2.1,.6,0xc8bcac,.1],polki:[2,.2,0xc8bcac,.12]});
+KIT_WIATR.add('dab_spalony');
 Object.assign(OSADA_TX,{kb_gont_mech:['assets/tekstury/fc218bbba368f1c813ef9fdb3e015b77c92fb59e617e9a251231c6f7e293eb7a.webp',OSADA_TX.kb_gont[1]]});
 Object.assign(KIT_MT,{gont_mech:['kb_gont_mech',2,0xc8c4b8],granit:['tp_granit',3.2,0xdcd6d8],ciosy_jasne:['tp_ciosy_jasne',2.6,0xe4dccc]});
 /* kolizja: ile pol szerokosci i glebokosci zajmuje podstawa; brak wpisu = 1 pole, 0 = mozna przejsc */
-const KIT_BLOK={studnia:[2,2],wiata:[4,1],kurhan:[4,2],kamien2:[1,1],kamien3:[1,1],glazy:[2,1],glaz:[1,1],stol:[2,1],skrzynia:[1,1],woz:[4,1],szubienica:[3,1],dyby:[2,1],namiot:[3,2],chata_pale:[4,2],leze:[2,1],owczarnia:[5,3],kon:[2,1],siano:[2,1],
- lodz_wrak:[2,1],palenisko:[2,1],lozko:[2,2],polki:[2,1],kikut:[1,1],lawka_oparcie:[2,1],lawka_prosta:[2,1],drewno:[1,1],
- zwloki:0,kolo:0,zydel:0,ceber:0,donica_drewniana:0,wrzos:0,kepa:0,paproc:0,trzcina:0,drogowskaz:0};
+const KIT_BLOK={studnia:[2,2],wiata:[4,1],kurhan:[4,2],glazy:[2,1],stol:[2,1],namiot:[3,2],chata_pale:[4,2],leze:[2,1],owczarnia:[5,3],lodz_wrak:[2,1],palenisko:[2,1],lozko:[2,2],polki:[2,1],lawka_oparcie:[2,1],lawka_prosta:[2,1],zydel:0,ceber:0,donica_drewniana:0,wrzos:0,kepa:0,paproc:0,trzcina:0,drogowskaz:0,beczki:[2,1],siano:[2,1],zwloki:0,kon:[2,1],szubienica:[3,2],woz:[3,2],choragiew:[2,1],dyby:[2,1],kolo:0,dzbany:[1,1],worki_zboza:[2,1],drewutnia:[3,1],lawa_stara:[2,1],ruina_szopy:[3,2],belki_zar:[2,1],plot_zlamany:[2,1],drewno:[1,1],nedzarze:0,wozek_reczny:[2,1],woz_plotno:[3,2],posag:[2,2],kowadlo:[1,1],wozek:[2,1],kilofy:[2,1],lancuchy:[2,1],filar_zwalony:[3,1],kosci:[2,1],miechy:[2,1],piec:[3,2],sarkofag:[2,1],wegiel:[2,1],fontanna_krol:[4,3],swiety:[2,1],kareta:[3,2],klatka:[2,1],zarodnia:0,sarkofag_zl:[2,1],relikwiarz:[2,1],swieta:[1,1],szalas:[3,2],skory:[2,1],mogila:[2,1],kosci_zwierz:0,szubienica_las:[3,2],ambona:[2,2],buda:[2,1],plot_czaszki:[2,1],leb_wilka:[1,1],woz_utopiony:[2,1],pomost_stary:0,kloda_mech:[2,1],dab_swiety:[3,2],krag_ognia:[2,1],regal:[2,1],regal_zwoje:[2,1],klatka_c:[2,2],biurko:[2,1],loze:[2,1],waga:[1,1],posag_a:[1,1],posag_b:[2,1],tron:[2,2],skarbiec:[3,1],lawa_c:[2,1],kufer_zloto:[1,1],zloto_kopiec:0,stol_ksiegi:[2,1],kajdany:0,relikwiarz_c:[2,1],ksiegi:0};
 // ---- 2. siatka mapy
 function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new Uint8Array(N),PROPS=[],wew=(x,z)=>x>=0&&z>=0&&x<MW&&z<MH,
  plan={domy:[],ruiny:[],rek:[],mur:[],plot:[],bramy:[],palisada:[],plomien:[],kociolki:[],filary:[],mosty:[],tory:[],wrota:[]},
@@ -2662,15 +2762,15 @@ function mapaNowa(tlo){const N=MW*MH,map=new Uint8Array(N).fill(tlo),under=new U
  // rekwizyt; o: s skala, f odbicie, kol (lista pol, 0 = bez kolizji), ogien (1 maly, 2 duzy plomien), swieci (latarnia), prop (pola wpisu PROPS)
  M.r=(k,x,z,o={})=>{plan.rek.push([k,x,z,o]);const b=o.kol!==undefined?o.kol:KIT_BLOK[k]===undefined?[1,1]:KIT_BLOK[k];
   if(b){if(Array.isArray(b[0]))for(const [a,c] of b)kol(Math.floor(x)+a,Math.floor(z-.05)+c);else{const w=b[0]*(o.s||1),x0=Math.round(x-w/2),n=Math.max(1,Math.round(w));for(let i=0;i<n;i++)for(let j=0;j<b[1];j++)kol(n===1?Math.floor(x):x0+i,Math.floor(z-.05)-j)}}
-  if(o.ogien)M.ogien(x,z,o.ogien,o);if(o.prop)PROPS.push(o.wpis=Object.assign({k,x,y:z},o.prop));return M};/* prop z polem osobno: 1 dostaje wlasna siatke (znika albo zmienia sie w grze) */
+  if(o.ogien)M.ogien(x,z,o.ogien,k==='stos'?{stos:o.s||1}:o);if(o.prop)PROPS.push(o.wpis=Object.assign({k,x,y:z},o.prop));return M};/* prop z polem osobno: 1 dostaje wlasna siatke (znika albo zmienia sie w grze) */
  // filar: podstawa zajmuje jedno pole; most: kafle 25 nad przepascia; tory: szyny bez kolizji; wrota: brama konca rozdzialu
  M.filar=(x,z,o={})=>{plan.filary.push([x,z,o]);kol(Math.floor(x),Math.floor(z));return M};
  M.most=(x0,z0,x1,z1,t=25)=>{M.rect(x0,z0,x1,z1,t);plan.mosty.push([x0,z0,x1,z1,t]);return M};M.tory=(...L)=>{plan.tory.push(...L);return M};
  M.wrota=(x,z)=>{plan.wrota.push([x,z]);return M};
  // plomien na rekwizycie (y) albo na ziemi; wpis PROPS.fire czyta minimapa, iskry i ostrzezenia
- M.ogien=(x,z,n,o={})=>{plan.plomien.push({x,z,n,y:o.py});PROPS.push({k:'ogien',x,y:z,fire:true,big:n>1})};
+ M.ogien=(x,z,n,o={})=>{plan.plomien.push({x,z,n,y:o.py,stos:o.stos});PROPS.push({k:'ogien',x,y:z,fire:true,big:n>1})};
  M.dom=o=>{plan.domy.push(o);for(let z=o.z;z<o.z+o.d;z++)for(let x=o.x;x<o.x+o.w;x++){const i=z*MW+x;if(!wew(x,z))continue;if(map[i]!==48)under[i]=map[i]===31?under[i]:map[i];map[i]=48}
-  if(o.typ==='chata'&&!o.bezGanku&&!o.schron)for(let x=o.x;x<o.x+o.w;x++)kol(x,o.z+o.d);if(o.typ==='kaplica')for(const z of [o.z,o.z+Math.floor(o.d/2),o.z+o.d-1]){kol(o.x-1,z);kol(o.x+o.w,z)}
+  if(o.typ==='chata'&&!o.bezGanku&&!o.schron)for(let x=o.x;x<o.x+o.w;x++)kol(x,o.z+o.d);if(o.typ==='katedra')for(let x=Math.floor(o.x+o.w/2)-3;x<o.x+o.w/2+3;x++)for(const z of [0,1])kol(x,o.z+o.d+z);if(o.typ==='kaplica')for(const z of [o.z,o.z+Math.floor(o.d/2),o.z+o.d-1]){kol(o.x-1,z);kol(o.x+o.w,z)}
   if(o.szyld)kol(Math.floor(o.x+o.w+.5),Math.floor(o.z+o.d+(o.typ==='kamienica'?.75:.35)));
   if(o.schron){const dx=Math.floor(o.x+o.w/2+(o.typ==='chata'?-o.w*.18:o.typ==='kamienica'?o.w*.22:0)),dz=o.z+o.d-1,ho=new Set();
    for(let z=o.z+1;z<dz;z++)for(let x=o.x+1;x<o.x+o.w-1;x++){set(x,z,43);under[z*MW+x]=0;ho.add(z*MW+x)}set(dx,dz,43);ho.add(dz*MW+dx);
@@ -2715,11 +2815,11 @@ function initMapa(ch){setGrid(ch);const w=MAPY[ch].gen();
 /* ustawienie planu w 3D; o: {podloze, woda:{kol,skala,y,deski,brzeg}, mur, palisada:'zweglona'|'sosna', spal, obrzeze kolor} */
 function mapaBuduj(I,o){const P=W.plan,pd=Object.assign({domyslny:42,brzeg:[42],zakres:[0,0,MW,MH]},o.podloze);kitPodloze(pd);if(o.obrzeze)kitObrzeze(o.obrzeze);
  if(W.waters.length&&o.woda){kitNabrzeze(43,45,o.woda.naturalne||[42]);W.woda=waterHD(I.cc0_water,W.waters,o.woda.y===undefined?-.19:o.woda.y,o.woda.skala||5.8,o.woda.kol,true)}
- if(o.sciany)kitSciany(o.sciany);if(o.otchlan)kitOtchlan(o.otchlan,I);if(o.lawa){kitNabrzeze(43,24,[]);lavaHD(I.cc0_lava,W.lavas,-.3,5)}if(P.filary.length)kitFilary(P.filary,o.filar||{});if(P.tory.length)kitTory(P.tory);for(const w of P.wrota)kitWrota(...w);
+ if(o.sciany)kitSciany(o.sciany);if(o.otchlan)kitOtchlan(o.otchlan,I);else if(P.mosty.length)kitMosty(P.mosty,kitMat('ciosy'),kitMat('mur',o.mur));if(o.lawa){kitNabrzeze(43,24,[]);lavaHD(I.cc0_lava,W.lavas,-.3,5)}if(P.filary.length)kitFilary(P.filary,o.filar||{});if(P.tory.length)kitTory(P.tory);for(const w of P.wrota)kitWrota(...w);
  for(const d of P.domy)kitDom(d);for(const r of P.ruiny)kitRuina(r);if(o.bryly)o.bryly(I);kitScal();
  for(const [k,x,z,q] of P.rek)if(!(q.prop&&q.prop.osobno))kitDodaj(k,x,z,q);kitRysuj();for(const [k,x,z,q] of P.rek)if(q.prop&&q.prop.osobno)q.wpis.obj={mesh:kitOsobno(k,x,z,q)};
  if(P.mur.length)kitMur(P.mur,o.mur);if(P.plot.length||P.bramy.length)kitPlot(P.plot,P.bramy,o.spal);if(P.palisada.length)kitPalisada(P.palisada,o.palisada||'sosna');
- for(const p of P.plomien){const n=p.n;addFlame(ROOT,p.x,p.y===undefined?.3:p.y,p.z+.05,n>1?1.6:p.y===undefined?.95:.62);if(n>1){addFlame(ROOT,p.x-.34,.26,p.z+.14,1.1);addFlame(ROOT,p.x+.36,.26,p.z+.1,1.15)}
+ for(const p of P.plomien){const n=p.n;if(p.stos){const s=p.stos;/* stos: ogien siedzi w drewnie, nie przed nim */for(const [a,y,b,w] of n>1?[[0,.78,.02,1.75],[-.5,.42,.16,1.15],[.52,.4,.14,1.2]]:[[.05,.7,.02,1.15],[-.4,.38,.14,.75]])addFlame(ROOT,p.x+a*s,y*s,p.z+b,w*s);}else{addFlame(ROOT,p.x,p.y===undefined?.3:p.y,p.z+.05,n>1?1.6:p.y===undefined?.95:.62);if(n>1){addFlame(ROOT,p.x-.34,.26,p.z+.14,1.1);addFlame(ROOT,p.x+.36,.26,p.z+.1,1.15)}}
   W.LSRC.push({col:0xff7a2a,base:n>1?2.1:1.05,dist:n>1?10:6,x:p.x,y:n>1?1.4:1.5,z:p.z+.3,kind:'fire',ph:p.x*1.3})}
  kitKociolki(P.kociolki);if(o.wiecej)o.wiecej(I)}
 // ognisko mocy: obrazek kociolka ustawia preparePowerFires (część 11)
@@ -2761,6 +2861,11 @@ function kitPalisada(list,skin){const S0=[],T=[],B=[],m=new THREE.Matrix4(),q=ne
 function kitOsobno(k,x,z,o){const n=ROOT.children.length;kitDodaj(k,x,z,o);kitRysuj();const g=new THREE.Group();for(const c of ROOT.children.slice(n))g.add(c);ROOT.add(g);return g}
 // material z obrazu rozdzialu (bez mapy wypuklosci), wspolrzedne swiata
 const kitMatI=(k,u,kol,o)=>kitM('mi|'+k+'|'+u+'|'+kol+'|'+(o?JSON.stringify(o):''),()=>{const m=phong(Object.assign({color:kol,shininess:6,specular:0x0a0a0c},o||{}));return worldSurf(cutaway(m),IMGS[k],u,'a')});
+// statek (obraz z boku) i lodz widziana z gory; o.y0 zapamietane, kolysanie w kitZycieTick
+function kitStatek(I,x,z,w,f){const st=I.kt_statek;if(!st)return null;const h=w*st.height/st.width,t=kitTex(st),g=new THREE.PlaneGeometry(w,h).translate(0,h/2,0),n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,.8,.6);
+ const m=new THREE.Mesh(g,phong({map:t,alphaTest:.35,color:0xd8d6d2,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.09,side:THREE.DoubleSide}));m.scale.set(f?-1:1,SQ,1);m.position.set(x,-.75,z);m.name='statek';ROOT.add(m);(W.kitFale||(W.kitFale=[])).push({m,y:-.75,k:.035,a:.012});return{m,h:h*SQ}}
+function kitLodka(I,x,z,w=3.6,ry=0){const l=I.kt_lodka;if(!l)return;const d=w*l.height/l.width/.564,t=kitTex(l),g=new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),m=new THREE.Mesh(g,phong({map:t,alphaTest:.35,color:0xa8a29c,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.07}));m.position.set(x,-.02,z);m.rotation.y=ry;m.renderOrder=3;ROOT.add(m);
+ const s=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,color:0,transparent:true,opacity:.35,depthWrite:false}));s.position.set(x+.12,-.05,z+.22);s.rotation.y=ry;s.renderOrder=2;ROOT.add(s);(W.kitFale||(W.kitFale=[])).push({m,y:-.02,k:.03,a:.03})}
 // skalna bryla: cztery ksztalty, powyginane dwudziestosciany
 const KIT_BRYLY=[];function kitBryla(i){if(KIT_BRYLY[i])return KIT_BRYLY[i];const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j),z=p.getZ(j),k=.8+kitLos(Math.round(x*20)+i*31,Math.round(y*20)*3+Math.round(z*20)*7)*.36;p.setXYZ(j,x*k,y*k,z*k)}g.computeVertexNormals();return KIT_BRYLY[i]=g}
 /* Sciany z siatki. Pole sciany przy podlodze = mur z gzymsem, dalej skala, ktora ciemnieje. Wysokosc liczy sie od polnocy: sciana, za ktora (na polnoc) jest podloga, zostaje niska, wiec z kamery nic sie za nia nie chowa.
@@ -2776,7 +2881,7 @@ function kitSciany(o){const M=W.map,SC=new Set(o.kafle||[21]),wys=o.wysoko||3.3,
   const s=o.styl(f[0],f[1]),h=H(x,z)*(s.c?1:.86+kitLos(x,z*1.7)*.35),g=kitKawal(x,z),pd=!sc(x,z+1);
   if(!s.c){glaz1[z*MW+x]=1;const L1=k=>kitLos(x*3+k,z*1.3),q=put(g,kitBryla((L1(1)*4)|0).clone(),s.m,x+.5+(L1(2)-.5)*.3,h*.4,z+.45+(L1(3)-.5)*.3);q.scale.set(.86+L1(4)*.3,h*.64+.12,.84+L1(5)*.3);q.rotation.y=L1(6)*6.3;if(L1(7)<.45){const e=put(g,kitBryla((L1(8)*4)|0).clone(),s.m,x+.2+L1(9)*.6,.1,z+(pd?1.05:.4)+L1(10)*.25);e.scale.setScalar(.2+L1(11)*.26);e.rotation.y=L1(12)*6}continue}
   put(g,new THREE.BoxGeometry(1,h+.6,1),s.m,x+.5,h/2-.3,z+.5);
-  put(g,new THREE.BoxGeometry(1.001,.2,1.16),s.c,x+.5,h+.1,z+.5);if(pd){put(g,new THREE.BoxGeometry(1.001,.36,.2),s.c,x+.5,.18,z+1.06);if(s.pas&&h>2.6)put(g,new THREE.BoxGeometry(1.001,.12,.1),s.pas,x+.5,h-.62,z+1.03)}
+  put(g,new THREE.BoxGeometry(1.001,.2,1.16),s.c,x+.5,h+.1,z+.5);if(pd){put(g,new THREE.BoxGeometry(1.001,.36,.2),s.c,x+.5,.18,z+1.06);if(s.pas&&h>2.6)put(g,new THREE.BoxGeometry(1.001,.12,.1),s.pas,x+.5,h-.62,z+1.03)}if(s.blanki&&(x+z)%2===0)put(g,new THREE.BoxGeometry(.98,.6,.7),s.m,x+.5,h+.48,z+.5);
    if(pd&&s.pil&&h>2.6&&x%s.pil===0){put(g,new THREE.BoxGeometry(.74,h+.42,.4),s.m,x+.5,(h+.42)/2,z+1.12);put(g,new THREE.BoxGeometry(.96,.3,.62),s.c,x+.5,h+.4,z+1.14);put(g,new THREE.BoxGeometry(.98,.5,.6),s.c,x+.5,.25,z+1.14);if(s.pas)put(g,new THREE.BoxGeometry(.8,.12,.46),s.pas,x+.5,h-.62,z+1.12)}}
  // skala
  const S1=o.skala,pos=[],col=[],idx=[],hv=(x,z)=>{let s=0;for(const [a,b] of [[0,0],[-1,0],[0,-1],[-1,-1]])s+=H(x+a,z+b);return s/4*(.92+kitSzum(x*.6,z*.6)*.5)+.02};
@@ -2795,9 +2900,9 @@ function kitOtchlan(o,I){const M=W.map,P=W.plan,G=o.gleboko||7,nad=(x,z)=>P.most
  const m=new THREE.Mesh(g,phong({map:kitTex(I[o.k],true),color:o.kol,vertexColors:true,side:THREE.DoubleSide,shininess:4,emissive:lawa?0x1c0803:0x05060a}));m.frustumCulled=false;m.name='urwisko';ROOT.add(m);if(lawa)lavaHD(I.cc0_lava,dno,-G,6,{keep:true,h:[0,0,0],spd:.6});
  // krawedz
  const K=[];for(let z=0;z<MH;z++)for(let x=0;x<MW;x++){if(pu(x,z)||[21].includes(M[z*MW+x]))continue;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(pu(x+a,z+b)&&!nad(x+a,z+b))K.push([x+.5+a*.4,z+.5+b*.4,a])}
- const c=o.c||kitMat('ciosy');if(K.length)instanced(new THREE.BoxGeometry(1.01,.3,.36),c,K,([x,z,a])=>{M4.makeRotationY(a?Math.PI/2:0);M4.setPosition(x,.06,z);return M4});
- const put=(q,geo,mt,x,y,z,rx,rz)=>{const e=new THREE.Mesh(geo,mt);e.position.set(x,y,z);e.rotation.set(rx||0,0,rz||0);e.castShadow=e.receiveShadow=true;q.add(e)},mur=o.m||kitMat('mur');
- for(const [x0,z0,x1,z1,t] of P.mosty){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
+ const c=o.c||kitMat('ciosy');kitMosty(P.mosty,c,o.m||kitMat('mur'));if(K.length)instanced(new THREE.BoxGeometry(1.01,.3,.36),c,K,([x,z,a])=>{M4.makeRotationY(a?Math.PI/2:0);M4.setPosition(x,.06,z);return M4})}
+function kitMosty(L,c,mur){const put=(q,geo,mt,x,y,z,rx,rz)=>{const e=new THREE.Mesh(geo,mt);e.position.set(x,y,z);e.rotation.set(rx||0,0,rz||0);e.castShadow=e.receiveShadow=true;q.add(e)};
+ for(const [x0,z0,x1,z1,t] of L){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,q=kitKawal(cx,cz);if(t===43){const dab=kitMat('dab_ciemny',0xa89684);
     for(const z of [z0+.2,z1-.2]){put(q,new THREE.BoxGeometry(w+.8,.36,.3),dab,cx,-.2,z);put(q,new THREE.BoxGeometry(w+.6,.12,.12),dab,cx,.86,z);for(let x=x0;x<=x1;x+=w/4)put(q,new THREE.BoxGeometry(.2,1.05,.2),dab,x,.42,z)}continue}
   put(q,new THREE.BoxGeometry(w+.4,.5,d),mur,cx,-.27,cz);// luk: lamana podpora z klincow
   for(const z of [z0+.5,cz,z1-.5])for(let i=0;i<7;i++){const a=(i+.5)/7*Math.PI,r=w/2+.2;put(q,new THREE.BoxGeometry(w*.25,.5,.9),c,cx+Math.cos(a)*r*.94,-2.4+Math.sin(a)*1.75,z,0,Math.atan2(Math.cos(a)*1.75,-Math.sin(a)*r*.94)+Math.PI)}
@@ -4494,7 +4599,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  // --- cmentarz: murek, brama, rzedy grobow
  M.mur([62,11.8,87,11.8],[62,11.8,62,24],[87,11.8,87,24],[62,24,69,24],[73.2,24,87,24]);
  for(const [x,z,k] of [[64.6,15,'krzyz'],[67.4,15.2,'nagrobek'],[69.8,14.8,'krzyz'],[80.2,15,'nagrobek'],[82.8,15.2,'krzyz'],[85.2,14.8,'nagrobek'],[64.4,18.6,'nagrobek'],[67,18.4,'krzyz'],[80,18.8,'krzyz'],[82.6,18.4,'nagrobek'],[85.2,18.8,'krzyz'],[64.8,22,'krzyz'],[67.3,22.2,'nagrobek'],[80.4,22.2,'nagrobek'],[83.1,22,'krzyz']])M.r(k,x,z,{f:(x*7|0)%2});
- M.r('drzewo_wisielcow',77.4,21.6).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
+ M.r('dab_spalony',77.4,21.6).r('dab_spalony',88.4,14.4,{s:.95}).r('kapliczka',68.2,26.9,{kol:[[0,0]]}).r('kapliczka',74.4,26.9,{f:1,kol:[[0,0]]}).kosz(71.4,17.6).kosz(77.7,17.6,1);
  // --- rynek i ulice
  M.kosz(43.6,43.6).kosz(58.6,51.8,1);M.r('szubienica',61.6,51.6).r('woz',40.6,52.4,{f:1}).r('drogowskaz',54.4,53.6).r('kolo',38,51.2).r('beczka',58,43.2).r('zwloki',45.6,53,{prop:{ambush:1}});
  M.r('siano',86,49.6).r('woz',91.6,42.6,{s:.95}).r('beczka',89.4,43).r('skrzynia',77,43.6).r('kosz_polan',89.6,41.4).latarnia(76.9,45);
@@ -4516,7 +4621,7 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
  M.kociolek(32.5,30.4).kociolek(86,58.4);
  // --- granica: spalony las, ku krawedzi coraz gesciej; droga wychodzi z mapy, ale zamyka ja noc
  M.zamknij((x,z)=>OSADA_BRZEG(x,z));
- const GAT=[['sosna_spalona',5,1.15],['brzoza_naga',3],['dab_spalony',2.4,1.05],['swierk_suchy',1.6],['kikut',1.2,.8]];
+ const GAT=[['sosna_spalona',5,1.15],['brzoza_naga',3],['dab_spalony',2.4,1.05],['kikut',1.6]];
  M.las({ziarno:92511,gat:GAT,krok:[2.55,2.35],blok:0,gdzie:(x,z)=>{if(!OSADA_BRZEG(x,z)||droga(x)&&z>78||Math.abs(z-47.8)<3.2&&(x<12||x>92))return 0;return z>84?.5:.86}});
  // pojedyncze drzewa w srodku: przy plotach i za domami, nigdy na ulicy ani przed frontem
  M.las({ziarno:92512,gat:[['brzoza_naga',4,.92],['sosna_spalona',4],['kikut',3,.7],['dab_spalony',1.4,.85]],krok:[5.2,4.6],x0:10,x1:94,z0:12,z1:80,gdzie:(x,z)=>M.get(Math.floor(x),Math.floor(z))===42&&M.wolne(x,z,2)&&!OSADA_BRZEG(x,z)&&!(z>70&&x<62)?.62:0});
@@ -4536,19 +4641,14 @@ function genOsada(){const M=mapaNowa(42),droga=x=>Math.abs(x-51.5)<3;
 ATM[1]={amb:0x98a0b2,ai:1.3,hs:0xa8bacf,hg:0x5a463a,hi:.8,fog:0x26313d,fd:.008,clear:0x19212b,mi:.46,mc:0xb9c8e2,cold:0xdfe8f4,warm:0xffe2c0};
 DEPTH_CH[1]=[.95,.95,1.35,1.25,1,1.1,0x1c2026];GRADE[1]=[[.96,.99,1.05],[1.09,1.01,.9],1.05,1.1];ART_LIGHT[1]=[0xffe0bc,1.15,9.5];GRID[1]=[104,91];
 function buildOsada(I){mapaBuduj(I,{spal:true,palisada:'zweglona',mur:0xb4aca2,obrzeze:{img:I.kt_popiol,u:4.4,kol:0x6a645e},woda:{kol:0x6f8288,skala:5.8,naturalne:[42,41,46]},
- podloze:{typy:{40:{img:I.kt_rynek,u:3.6,kol:0xf2e8dc},41:{img:I.kt_droga,u:4.4,kol:0xc0b4a8},42:{img:I.kt_ziemia,u:4.6,kol:0xa8a096},43:{img:I.kt_deski,u:2.7,kol:0xa09488,twarda:1,obrot:0},44:{img:I.kt_popiol,u:3.6,kol:0x8e8680},46:{img:I.kt_cmentarz,u:4.6,kol:0xbcb6a4},dno:{img:I.kt_ziemia,u:4,kol:0x9c9486}},
+ podloze:{typy:{40:{img:I.kt_rynek,u:3.6,kol:0xf2e8dc,jas:1.45},41:{img:I.kt_droga,u:4.4,kol:0xc0b4a8},42:{img:I.kt_ziemia,u:4.6,kol:0xa8a096},43:{img:I.kt_deski,u:2.7,kol:0xa09488,twarda:1,obrot:0},44:{img:I.kt_popiol,u:3.6,kol:0x8e8680},46:{img:I.kt_cmentarz,u:4.6,kol:0xbcb6a4},dno:{img:I.kt_ziemia,u:4,kol:0x9c9486}},
   nakladki:[{kafle:[42],img:I.kt_popiol,u:4.4,kol:0xaaa49e,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.46,.66,n)*.92},{kafle:[42],img:I.kt_trawa,u:4.4,kol:0x8a8a72,zasieg:1,tylkoWewn:1,plamy:n=>1-kitGlad(.3,.42,n)},
-   {kafle:[46],img:I.kt_cmentarz,u:4.6,kol:0xbcb6a4,zasieg:.9,na:[42]},{kafle:[41],img:I.kt_droga,u:4.4,kol:0xc0b4a8,zasieg:1,na:[42,46]},{kafle:[40],img:I.kt_rynek,u:3.6,kol:0xf2e8dc,zasieg:.8,na:[42,41]},{kafle:[44],img:I.kt_popiol,u:3.6,kol:0x8e8680,zasieg:1.2,na:[42]}]}})}
+   {kafle:[46],img:I.kt_cmentarz,u:4.6,kol:0xbcb6a4,zasieg:.9,na:[42]},{kafle:[41],img:I.kt_droga,u:4.4,kol:0xc0b4a8,zasieg:1,na:[42,46]},{kafle:[40],img:I.kt_rynek,u:3.6,kol:0xf2e8dc,jas:1.45,zasieg:.8,na:[42,41]},{kafle:[44],img:I.kt_popiol,u:3.6,kol:0x8e8680,zasieg:1.2,na:[42]}]}})}
 MAPY[1]={gen:genOsada,buduj:buildOsada};
 // ===== ROZDZIAL II: DOLNE MIASTO (925): miasto pod gora ulozone od nowa z zestawu
 /* Zachod: Wielka Hala (nawa miedzy filarami, na polnoc krypty przodkow i zbrojownia), pod nia dwie ulice z kamiennymi domami w jaskini.
    Srodek: przepasc z lawa, przez nia kamienny most w osi hali i drewniana kladka na poludniu. Wschod: kuznia z wrotami na powierzchnie, pod nia kopalnia.
    Kafle: 20 plyty hali, 29 os hali, 26 posadzka kuzni, 41 bruk ulic, 42 grunt jaskini, 32 kopalnia, 43 deski, 23 przepasc, 24 lawa, 25 most, 21 skala. */
-Object.assign(KIT_ATLAS,{posag:['dm_props',0,32,32,64,128],kowadlo:['dm_props',32,32,32,32,128],wozek:['dm_props',64,32,32,32,128],kilofy:['dm_props',96,32,32,32,128],runa:['dm_props',32,64,32,32,128],lancuchy:['dm_props',96,64,32,32,128],filar_zwalony:['dm_props',0,96,64,32,128],
- kosci:['dm_props',64,96,32,32,128],miechy:['dm_props',96,96,32,32,128],piec:['dm_props',0,128,64,32,128],sarkofag:['dm_props',0,160,32,32,128],latarnia_run:['dm_props',32,160,32,32,128],proch:['dm_props',64,160,32,32,128],sztandar_klanu:['dm_props',96,160,32,32,128]});
-Object.assign(KIT,{posag:[2.3,.1,0xd0ccc8,.14,1],kowadlo:[1.5,.35,0xd0ccc8,.12],wozek:[2,.3,0xccc8c0,.12],kilofy:[2,.2,0xccc8c0,.12],runa:[2.2,.25,0xccc8c4,.16],lancuchy:[2.1,.15,0xccc8c0,.12],filar_zwalony:[3.8,.4,0xccc8c4,.12],kosci:[1.7,.4,0xc4beb4,.1],
- miechy:[1.9,.35,0xccc8c0,.12],piec:[5.4,.2,0xd8d0c8,.5,1],sarkofag:[2.4,.4,0xccc8c4,.12],latarnia_run:[1.7,.2,0xd4d0cc,.35],proch:[1.4,.3,0xccc8c0,.14],sztandar_klanu:[2,.2,0xd0ccc4,.14,1]});
-Object.assign(KIT_BLOK,{posag:[2,1],piec:[4,1],filar_zwalony:[3,1],sarkofag:[2,1],miechy:[1,1],kosci:0,kilofy:[2,1]});
 const DOL_REGION=(x,z)=>x>=65&&z>=68?'mine':x>=65?'forge':'hall';
 function genDolne925(){const M=mapaNowa(21);let i=0;
  // --- hala: nawa, a na polnoc od niej krypta przodkow i zbrojownia
@@ -4582,15 +4682,15 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
  M.r('piec',72.5,13.4).r('piec',94,13.4,{f:1}).r('miechy',76.4,13.8).r('miechy',90,13.8,{f:1}).r('sztandar_klanu',79,13.2).r('sztandar_klanu',87.4,13.2,{f:1}).r('sztandar_klanu',67,13.2).r('sztandar_klanu',99.4,13.2,{f:1});M.wrota(83,12);
  for(const [x,z] of [[73,20.6],[92,20.6],[73,51.4],[92,51.4],[76.5,34.6],[90,34.6]])M.r('kowadlo',x,z,{f:x>83});M.r('kilofy',99.2,22.6).r('kilofy',99.2,33.4).r('kilofy',67,46.4).r('wozek',98.8,28.2,{f:1}).r('wozek',98.6,40,{f:1}).r('lancuchy',67,18.8).r('lancuchy',67,61.6).r('kosci',78,39.8).r('kosci',89,60.2,{f:1}).r('drewno',67.2,24.4).r('ceber',74.8,21.4).r('stojak',67.2,34.2);
  for(const [x,z] of [[69.5,17.6],[96.6,17.6],[79.6,33.8],[86.6,33.8],[79.6,45.6],[86.6,45.6],[69,41],[97.4,46.6],[72,61.4],[94.4,61.4]])M.kosz(x,z,++i%2);
- for(const [x,z] of [[69.4,29.4],[96.6,30.6],[96.8,49],[68.6,57.8],[98.6,19.4]])M.r('proch',x,z,{prop:{osobno:1}});
- for(const w of [[95.8,74.6],[93.2,83.6]])M.r('proch',...w,{prop:{osobno:1}});for(const p of M.PROPS)if(p.k==='proch')p.k='black_powder';
+ for(const [x,z] of [[69.4,29.4],[96.6,30.6],[96.8,49],[68.6,57.8],[98.6,19.4]])M.r('beczki',x,z,{prop:{osobno:1}});
+ for(const w of [[95.8,74.6],[93.2,83.6]])M.r('beczki',...w,{prop:{osobno:1}});for(const p of M.PROPS)if(p.k==='beczki')p.k='black_powder';
  // --- kopalnia: tory, stemple, wozki, zyly
  M.tory([89.5,63.4,89.5,78.4],[67,78.8,99,78.8]);M.brama(89.5,66.2,6.2).brama(89.5,70.4,6.2);
- M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('kilofy',82,72.4).r('proch',97.6,82.2,{f:1}).r('kosci',84.6,83.4).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('drewno',86.2,75.4).r('filar_zwalony',78.4,84.4).r('zwloki',91.8,75.4);
+ M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('kilofy',82,72.4).r('beczki',97.6,82.2,{f:1}).r('kosci',84.6,83.4).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('drewno',86.2,75.4).r('filar_zwalony',78.4,84.4).r('zwloki',91.8,75.4);
  for(const [x,z] of [[78.6,75.4],[95.4,81.4],[69.2,75.8]])M.kosz(x,z);
  // cztery runiczne latarnie i ogniska mocy
  M.kamien(0,'runa',29.6,20.6).kamien(1,'runa',99,25.6).kamien(2,'runa',9.2,79.2).kamien(3,'runa',98.6,62.6);
- for(const [x,z] of [[56.2,34.4],[56.2,45],[65.8,34.4],[65.8,45]])M.r('latarnia_run',x,z,{f:x>60,sw:[0x6aa8ff,.8,4.6,1.5]});
+ for(const [x,z] of [[56.2,34.4],[56.2,45],[65.8,34.4],[65.8,45]])M.r('runa',x,z,{f:x>60,sw:[0x6aa8ff,.8,4.6,1.5]});
  M.kociolek(10.5,67.4).kociolek(70,63.4);
  M.start0(9.5,39.9);M.region=DOL_REGION;M.idle=[31,39.5,19,9];
  M.npc('tharm',EN?"Tharm's Ghost":'Duch kowala Tharma',84.4,39.6,THARM_LINES).npc('mila',EN?'Mila, the Amazon':'Mila, amazonka',34.6,36.4,MILA_LINES).npc('rudna',EN?'Rudna, Listener of the Veins':'Rudna, Słuchaczka Żył',74.6,75.6,RUDNA_LINES).npc('chojrak',CHOJRAK_NM(),17.4,37);
@@ -4614,6 +4714,128 @@ function buildDolne925(I){const L=(c,b,d,x,y,z,k)=>W.LSRC.push({col:c,base:b,dis
    nakladki:[{kafle:[42,32],img:I.kt_skala,u:4.2,kol:0x8c868c,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.48,.6,n)*.9},{kafle:[41],img:I.kt_bruk,u:3.8,kol:0xb4b0b4,zasieg:.7,na:[42]},{kafle:[42],img:I.kt_ziemia,u:4.6,kol:0x9a929a,zasieg:.8,na:[20]},{kafle:[32],img:I.kt_ziemia,u:4.6,kol:0xa08e80,zasieg:1.2,na:[26]}]}});
  for(const z of [23.5,54.5])for(const x of [71.5,76.5,89.5,95])L(0xff4a10,1.5,7,x,.7,z,'lava');for(let z=8;z<MH-2;z+=9)L(0xa02a0c,1.4,12,61,-3,z,'abyss');for(const x of [72.5,94])L(0xff6a1a,1.9,8,x,1.3,14.6,'fire')}
 MAPY[2]={gen:genDolne925,buduj:buildDolne925};
+// ===== ROZDZIAL III: SOLNE NABRZEZE (925): portowe miasto na kanalach ulozone od nowa z zestawu
+/* Rzeka na polnocy, dwa kanaly tna miasto na trzy brzegi. Zachod: sklady soli, srodek: komora celna, karczma i plac z blokada Zakonu, wschod: szopy rybackie i pochylnia.
+   Na koncach dwoch bocznych pomostow stoja kolowroty (PORT_WINCH), na srodkowym czeka prom (PORT_FERRY). Bohater wychodzi z szybu pod skarpa na poludniu.
+   Kafle: 45 woda, 40 bruk nabrzezy, 41 ulica, 42 ziemia i pochylnia, 43 deski, 21 skarpa. */
+Object.assign(KIT_ATLAS,{kolowrot:['port_atlas',64,0,64,64,192],dzwig:['port_atlas',128,0,64,64,192],worki:['port_atlas',0,64,64,64,192],pale_lina:['port_atlas',64,64,64,64,192],ladunek:['port_atlas',128,64,64,64,192],
+ lodz_stara:['port_rekwizyty',0,0,64,64,256],pale_stare:['port_rekwizyty',64,0,64,64,256],kufer_stary:['port_rekwizyty',128,0,64,64,256],siec:['port_rekwizyty',192,0,64,64,256],kotwica:['port_rekwizyty',0,64,64,64,256],beczka_ryby:['port_rekwizyty',64,64,64,64,256],
+ deski_stare:['port_rekwizyty',0,128,64,64,256],pacholek:['port_rekwizyty',64,128,64,64,256],wiecierz:['port_rekwizyty',128,128,64,64,256],wrak:['port_rekwizyty',192,128,64,64,256]});
+Object.assign(KIT,{kolowrot:[3.1,.25,0xccccc8,.12,1],dzwig:[5.2,.2,0xccccc8,.12,1],worki:[2.5,.35,0xccccc8,.12],pale_lina:[1.8,.25,0xc4c4c0,.1],ladunek:[3,.35,0xccccc8,.1],lodz_stara:[3.2,.4,0xc4c4c0,.1],pale_stare:[2,.2,0xc0c0bc,.1],kufer_stary:[2,.35,0xc4c4c0,.1],
+ siec:[2,.4,0xc4c4c0,.1],kotwica:[2.1,.35,0xc4c4c0,.1],beczka_ryby:[1.9,.4,0xc8c8c4,.12],deski_stare:[2.2,.5,0xb8b8b4,.08],pacholek:[1.5,.3,0xc4c4c0,.1],wiecierz:[1.9,.35,0xc4c4c0,.1],wrak:[2.8,.45,0xb8b8b4,.08]});
+Object.assign(KIT_BLOK,{kolowrot:[2,1],dzwig:[2,1],worki:[2,1],ladunek:[2,1],lodz_stara:[3,1],siec:0,deski_stare:0,kotwica:[1,1],wrak:[2,1]});
+const PORT_LUDZIE=[{id:'przewoznik',art:'nawoj',name:EN?"Sulisław, the Old Ferryman":"Sulisław, stary przewoźnik",lines:EN?["I would know that ferry by her knock. One plank strikes the hull. Forty years I've heard it. Now I hear it in my sleep, though the ferry hasn't moved.", "I carried them across. Never asked why their hands were bound. I took the copper from the guard, not from them. I thought that made a difference.", "There is a winch on each quay, at the end of the pier. Let both chains go. He will hear it. He hears everything that leaves this bank."]:["Poznałbym ten prom po stukocie. Jedna deska bije o burtę. Czterdzieści lat ją słyszę. Teraz słyszę ją we śnie, choć prom stoi.", "Wiozłem ich. Nie pytałem, czemu mają związane ręce. Miedziaka brałem od strażnika, nie od nich. Myślałem, że to coś zmienia.", "Na każdym nabrzeżu stoi kołowrót, na końcu pomostu. Zwolnij oba łańcuchy. On to usłyszy. Słyszy wszystko, co odbija od tego brzegu."]},
+  // 14.11.2026: celnik przed drzwiami kantoru (office 39,27,4x4) i karczmarka przed karczma (inn 21,27,3x3)
+  {id:'ambrozy',art:'ambrozy',name:EN?"Ambroży, the Customs Clerk":"Ambroży, celnik z kantoru",lines:EN?["Don't come closer. I only count. I never laid a hand on anyone.", "I wrote the board by the landing. I have a neat hand. Here a neat hand gets you work. Nothing more.", "Salt went through this office. Then people. The same ledger, the same column. “Cargo, twelve head, to the capital, beneath the basilica.” I didn't know it could be written so easily.", "The last transport never sailed. They closed the crossing the day you broke the chain in the mine. They are standing by the pier. They have numbers, from me.", "Take this page. Their names are on it. Not numbers. Names. I wrote them down yesterday. I don't know why only yesterday.", "I won't change a single letter in the ledger. In the Citadel they chain you for one mistake. I would rather be guilty than wrong."]:["Nie podchodź. Ja tylko liczę. Nigdy nikogo nie dotknąłem.", "Tablicę przy przyczółku pisałem ja. Mam równe pismo. Za równe pismo dostaje się tu pracę. Nic więcej.", "Przez ten kantor szła sól. Potem ludzie. Ta sama księga, ta sama rubryka. „Ładunek, sztuk dwanaście, do stolicy, pod bazylikę”. Nie wiedziałem, że można to napisać tak łatwo.", "Ostatni transport nie odpłynął. Zamknęli przeprawę w dniu, w którym zerwałeś łańcuch w kopalni. Stoją przy pomoście. Mają ode mnie numery.", "Weź tę kartę. Są na niej ich imiona. Nie numery. Imiona. Spisałem je wczoraj. Nie wiem, czemu dopiero wczoraj.", "Nie zmienię w księdze ani litery. W Cytadeli zakuwają za jedną pomyłkę. Wolę być winny niż pomylony."]},
+  {id:'wieslawa',art:'wieslawa',name:EN?"Wiesława, the Innkeeper":"Wiesława, karczmarka",lines:EN?["Sit. Don't eat. No one eats here anymore.", "The ones from the queue come every evening. They lay a copper on the table and stare into the bowl. I fill every one. If I stopped, I would have to admit they are dead.", "The Harbour Master's name is Radogost. The river took his leg. The Holy Order gave him another, of oak, and a purse of silver. With that silver we built this inn. He used to say: it's just work.", "You have his eyes. The ones from years ago. When he still believed a man could take another's gold and come home the same.", "When he swings the chain over his head, step out of line. The hook always flew true. He no longer does.", "When it's over, close his eyes. I tried. He wouldn't let me."]:["Siadaj. Nie jedz. Nikt tu już nie je.", "Ci z kolejki przychodzą co wieczór. Kładą miedziaka na stole i patrzą w miskę. Nalewam każdemu. Gdybym przestała, musiałabym przyznać, że nie żyją.", "Bosman ma na imię Radogost. Rzeka wzięła mu nogę. Zakon dał drugą, dębową, i sakiewkę srebra. Za to srebro postawiliśmy tę karczmę. Mówił: to tylko praca.", "Masz jego oczy. Te sprzed lat. Kiedy jeszcze wierzył, że można brać cudze złoto i wrócić do domu tym samym człowiekiem.", "Kiedy zakręci łańcuchem nad głową, zejdź z linii. Hak zawsze leciał prosto. Tylko on już nie.", "Jak będzie po wszystkim, zamknij mu oczy. Ja próbowałam. Nie dał."]}];
+function genPort925(){const M=mapaNowa(45),NPC=Object.fromEntries(PORT_LUDZIE.map(n=>[n.id,n]));
+ // --- trzy brzegi, kanaly, nabrzeze pod skarpa
+ M.rect(36,24,68,66,40);M.rect(5,26,31,66,40);M.rect(73,26,99,66,40);M.rect(5,62,99,82,40);M.rect(0,82,104,91,21);M.rect(0,60,5,82,21);M.rect(99,60,104,82,21);
+ M.kolo(95,42,7,9,42,.3);M.rect(8,40,20,48,42);
+ M.droga([[52,82],[52,66],[52.4,45],[52.4,24]],4.8,41);M.droga([[5,43.6],[30,43.6],[52,43.8],[75,43.6],[90,43.4]],4,41,[40,42]);M.droga([[7,69.6],[30,69.4],[52,69.8],[76,69.4],[97,69.6]],3.8,41,[40]);
+ M.most(31,41,36,46,41);M.most(68,41,73,46,41);
+ // --- pomosty i prom
+ M.rect(15,14,22,26,43);M.rect(82,14,89,26,43);M.rect(49,11,56,24,43);M.rect(44,3,62,11,43);
+ // --- domy
+ const st=(tc,dach,o)=>Object.assign({tynk:'tynk_stary',tc,dach},o||{});
+ M.dom({typ:'kantor',x:38,z:28,w:9,d:8,szyld:'moneta',swiatlo:1,s:st(0xc8c2b2,'dachowka_ciemna')});M.dom({typ:'kamienica',x:58,z:28,w:6,d:8,swiatlo:.5,s:st(0x9aa8ae,'lupek')});
+ M.dom({typ:'kamienica',x:38,z:49,w:7,d:8,szyld:'kufel',swiatlo:1,s:st(0xc4a88e,'dachowka_ciemna')});M.dom({typ:'kamienica',x:58,z:49,w:6,d:8,swiatlo:.4,s:st(0xb4b6a4,'dachowka_ciemna')});
+ M.dom({typ:'szopa',x:8,z:29,w:9,d:8,swiatlo:0,s:{sciana:'deski',dach:'gont_ciemny'}});M.dom({typ:'szopa',x:20,z:30,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont'}});M.dom({typ:'chata',x:8,z:51,w:8,d:6,swiatlo:.5,s:{dach:'gont_ciemny'}});M.dom({typ:'kamienica',x:21,z:49,w:6,d:8,swiatlo:.6,s:st(0xa8a094,'lupek')});
+ M.dom({typ:'szopa',x:76,z:29,w:9,d:8,swiatlo:0,s:{sciana:'deski',dach:'gont'}});M.dom({typ:'kamienica',x:76,z:49,w:6,d:8,swiatlo:.5,s:st(0xb89a8a,'dachowka_ciemna')});M.dom({typ:'szopa',x:86,z:51,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});
+ // --- przeprawa: kolowroty, zurawie, polery
+ M.r('kolowrot',18.5,18.2).r('kolowrot',85.5,18.2,{f:1}).r('dzwig',27.4,28.4).r('dzwig',74.8,28.2,{f:1}).r('wiecierz',15.8,22.6).r('siec',20.8,23.4).r('beczka_ryby',82.9,23.2).r('siec',87.8,22.4,{f:1}).r('pacholek',49.6,22.6).r('pacholek',55.4,22.6,{f:1}).r('ladunek',46.2,5.4).r('worki',59.4,5.2,{f:1});
+ for(const [x,z] of [[6,27.4],[30.4,32],[36.7,26],[67.3,26],[73.6,33],[98,30],[30.4,60],[36.7,58],[67.3,58],[73.6,60]])M.r('pale_lina',x,z,{f:x>50,kol:[[0,0]]});
+ // --- zachod: sol
+ for(const [x,z,f] of [[9.6,41.4],[12.6,41],[15.8,41.4,1],[9.8,47.4,1],[13.2,47.8],[27.8,38.6]])M.r('worki',x,z,{f:!!f});M.r('ladunek',18.6,38.8).r('beczka',6.4,38.4).r('beczka',29,46.6).r('kotwica',7,48.8).r('ladunek',17.8,56.6,{f:1}).r('kosz_polan',17.4,52.6).r('wiecierz',28.9,56.4).r('lawka_prosta',12,58.8).r('kufer_stary',29,64.6);
+ // --- srodek: blokada Zakonu na placu
+ M.r('choragiew',48.6,38.6).r('choragiew',56.6,38.6,{f:1}).r('szubienica',62.4,41.4).r('zwloki',63.4,46.6).r('woz',42.4,46.6).r('dyby',61,57.9).r('kruk',66,46.4,{f:1}).r('skrzynia',48.6,30).r('ladunek',65.4,33.6).r('ladunek',57,30.4,{f:1,kol:0}).r('beczka',46.3,56).r('lawka_prosta',41,58.2).r('beczka_ryby',48.2,51.4).r('studnia',47.4,61.6).r('worki',65.8,54.6);
+ M.plan.rek=M.plan.rek.filter(r=>!(r[0]==='ladunek'&&r[1]===57));
+ // --- wschod: rybacy
+ M.r('lodz_stara',92,38.8).r('wrak',96.6,45.2,{f:1}).r('siec',89.4,37.4).r('wiecierz',88,39.2,{f:1}).r('deski_stare',94,42.6).r('beczka_ryby',86.4,46.4).r('kufer_stary',96,33.4,{f:1}).r('ladunek',90.8,31.4).r('kotwica',84.2,58.6,{f:1}).r('kosz_polan',95.4,57.4).r('beczka',74.8,56.6).r('pale_stare',90.6,48.4).r('trzcina',98.4,38).r('trzcina',97.8,48.6,{f:1});
+ // --- nabrzeze pod skarpa: wozy, stragan, blokada
+ M.r('wiata',17,66.6).r('ladunek',12.4,66.2).r('worki',21.8,66.4,{f:1}).r('woz',33.4,76.2).r('kon',28.4,77.4,{f:1}).r('siano',12,77.6).r('beczka',8.4,74.2).r('kolo',38.4,78).r('ladunek',63.4,75.6,{f:1}).r('worki',67.8,76.4).r('wrak',88.6,77).r('zwloki',76.4,72.6).r('zwloki',41,72.8).r('choragiew',46.6,76.4).r('choragiew',57.4,76.4,{f:1}).r('kruk',84,64.8).r('czerep',47.8,66.8).r('czerep',56.6,66.8,{f:1}).r('kotwica',95,73.4,{f:1}).r('glazy',6.6,80.8).r('glaz',71.4,80.6);
+ for(const [x,z,f] of [[48.6,26.6],[56.4,26.6,1],[18.8,40.2],[59,47.2,1],[46.6,72.6],[57.6,72.6,1],[87.6,41.4,1],[25,59.4],[80,59.6,1]])M.kosz(x,z,f);
+ for(const [x,z,f] of [[29.6,41],[37.4,41,1],[66.6,41],[74.4,41,1],[16,25.4],[88,25.4,1],[23.4,67.2],[36.8,66.6],[67.4,66.6,1],[81,67.2],[93.4,67.2,1],[49.4,20],[55.6,14,1]])M.latarnia(x,z,f);
+ M.brama(52,81,5.6);
+ M.kociolek(25.4,42).kociolek(80.4,42);
+ M.start0(52,78.6);M.region=()=>'port';M.idle=[52,44,13,8];
+ for(const [id,x,z] of [['przewoznik',58.6,25.8],['ambrozy',45.6,38.4],['wieslawa',42.8,58.6]]){const n=NPC[id];M.npc(id,n.name,x,z,n.lines,{art:n.art})}M.npc('chojrak',CHOJRAK_NM(),48.6,74.4);
+ return M}
+ATM[6]={amb:0x8a9aaa,ai:1.25,hs:0xa8c0d2,hg:0x40423e,hi:.76,fog:0x24323c,fd:.0082,clear:0x141d24,mi:.46,mc:0xbfd2e0,cold:0xe2f0f6,warm:0xffe6c8};
+DEPTH_CH[6]=[.95,.95,1.35,1.25,1,1.1,0x1c2226];GRADE[6]=[[.94,1,1.06],[1.08,1.01,.91],1.03,1.08];ART_LIGHT[6]=[0xffe2c2,1.1,9.5];GRID[6]=[104,91];
+/* prom: ciemny kadlub dookola pokladu, burty z trzech stron, zejscie od poludnia; do pierscieni na burcie biegna oba lancuchy */
+function portProm925(){const g=kitKawal(53,7),dab=kitMat('dab_ciemny',0xb0a294),des=kitMat('deski',0xb8aca0),zel=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30}),put=(geo,m,x,y,z,ry)=>{const e=new THREE.Mesh(geo,m);e.position.set(x,y,z);if(ry)e.rotation.y=ry;e.castShadow=e.receiveShadow=true;g.add(e)};
+ put(new THREE.BoxGeometry(18.6,.7,.4),dab,53,-.2,3);put(new THREE.BoxGeometry(18.6,.7,.4),dab,53,-.2,11);for(const x of [44,62])put(new THREE.BoxGeometry(.4,.7,8.4),dab,x,-.2,7);
+ put(new THREE.BoxGeometry(18.2,.6,.16),des,53,.52,3.05);put(new THREE.BoxGeometry(18.6,.14,.34),dab,53,.88,3.05);for(const x of [44.05,61.95]){put(new THREE.BoxGeometry(.16,.6,7.9),des,x,.52,7);put(new THREE.BoxGeometry(.34,.14,8.3),dab,x,.88,7)}
+ for(const [a,b] of [[44,49.4],[56.6,62]]){put(new THREE.BoxGeometry(b-a,.6,.16),des,(a+b)/2,.52,10.95);put(new THREE.BoxGeometry(b-a+.2,.14,.34),dab,(a+b)/2,.88,10.95)}
+ for(const x of [44.1,49.4,56.6,61.9])for(const z of [3.1,10.9]){put(new THREE.CylinderGeometry(.24,.27,1.7,8),dab,x,.55,z);put(new THREE.CylinderGeometry(.3,.3,.12,8),zel,x,1.12,z)}
+ for(const x of [47.6,53,58.4])put(new THREE.BoxGeometry(.22,.05,8),zel,x,.03,7);
+ // lancuchy: W.solneChains[i] znika po zwolnieniu kolowrotu
+ W.solneChains=[];const og=new THREE.TorusGeometry(.13,.04,5,9);og.scale(1.5,1,1);for(const [x0,x1] of [[19.8,44],[84.2,62]]){const a=new THREE.Vector3(x0,.9,17.8),b=new THREE.Vector3(x1,.5,8.4),L=a.distanceTo(b),n=Math.round(L/.34),c=new THREE.InstancedMesh(og,zel.clone(),n),M0=new THREE.Matrix4(),q=new THREE.Quaternion(),q2=new THREE.Quaternion(),X=new THREE.Vector3(1,0,0),jed=new THREE.Vector3(1,1,1),pt=t=>a.clone().lerp(b,t).setY(a.y+(b.y-a.y)*t-1.15*4*t*(1-t));
+  for(let i=0;i<n;i++){const p=pt(i/n),d=pt((i+1)/n).sub(p).normalize();q.setFromUnitVectors(X,d);q2.setFromAxisAngle(X,i%2?Math.PI/2:0);c.setMatrixAt(i,M0.compose(p,q.multiply(q2),jed))}c.frustumCulled=false;ROOT.add(c);W.solneChains.push(c)}}
+function buildPort925(I){const sk={m:kitMatI('kt_skala',4.2,0xa8a49e)};
+ mapaBuduj(I,{mur:0xb8b6b0,woda:{kol:0x6f8a94,skala:6.4,naturalne:[42]},sciany:{skala:{k:'kt_skala',u:4.6,kol:0x8e8c88},styl:()=>sk,wysoko:4},bryly:()=>portProm925(),
+  podloze:{domyslny:40,brzeg:[42],sciany:[48,21],typy:{21:null,40:{img:I.kt_bruk,u:3.8,kol:0xb8b8b4},41:{img:I.kt_rynek,u:3.6,kol:0xd2ccc4,jas:1.3},42:{img:I.kt_ziemia,u:4.6,kol:0xb0a89c},43:{img:I.kt_deski,u:2.7,kol:0xb0a498,twarda:1},dno:{img:I.kt_ziemia,u:4,kol:0x9c9a90}},
+   nakladki:[{kafle:[42],img:I.kt_ziemia,u:4.6,kol:0xb0a89c,zasieg:1,na:[40,41]},{kafle:[41],img:I.kt_rynek,u:3.6,kol:0xd2ccc4,jas:1.3,zasieg:.5,na:[40]},{kafle:[40],img:I.kt_trawa,u:4.4,kol:0x7e8270,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.24,.34,n))*.8}]}});
+ const s=kitStatek(I,74.4,13.6,13,1);if(s)W.portLamp=[79.4,s.h*.46,13.4];for(const [x,z,w,r] of [[28,21.4,3.4,.3],[39.6,19.4,3.6,-.2],[95,22.6,3.4,-.4],[33.4,33.6,3,1.4],[70.6,53.4,3.2,1.75],[33.6,56,2.8,1.5],[9.4,20,3.2,.5]])kitLodka(I,x,z,w,r)}
+MAPY[6]={gen:genPort925,buduj:buildPort925};
+// ===== ROZDZIAL IV: UPADLY ZLOTOGROD (925): stolica ulozona od nowa z zestawu
+/* Os miasta: brama na poludniu, aleja krolewska, plac z Fontanna Krolowej, bazylika na polnocy. Zachod: domy rodow, wschod: klasztor ognia za murem,
+   poludnie po obu stronach alei: biedota, bloto i kaluze zgnilizny. Mury i domy panow z jasnego ciosu, chaty z zestawu.
+   Kafle: 50 plyty placu, 51 aleja, 41 bruk, 42 bloto, 54 zgnilizna (spowalnia), 56 popiol klasztoru, 57 martwy ogrod, 21 mur. */
+const ZL_REGION=(x,y)=>y>=47?'slums':x>=71?'monastery':'city';
+function genZlotogrod925(){const M=mapaNowa(21);
+ M.rect(4,5,100,87,41);M.rect(34,18,70,44,50);M.rect(49,20,55,87,51);M.rect(4,48,47,87,42);M.rect(57,48,100,87,42);
+ for(const [x0,z0,x1,z1] of [[6,22,20,26],[22,20,31,25]])M.rect(x0,z0,x1,z1,57);
+ M.droga([[4,59.6],[24,60],[47,59.6]],3,41,[42]);M.droga([[57,59.6],[78,59.4],[100,59.6]],3,41,[42]);M.droga([[4,74.6],[26,74.4],[47,74.8]],2.6,41,[42]);M.droga([[57,74.6],[78,74.8],[100,74.4]],2.6,41,[42]);
+ // --- klasztor: mur dookola, dwie bramy, w srodku popiol
+ M.rect(70,5,100,44,41);M.rect(72,5,100,10,21);M.rect(72,10,74,42,21);M.rect(98,10,100,42,21);M.rect(72,40,100,42,21);M.rect(74,10,98,40,56);M.rect(72,27,74,33,56);M.rect(82,40,88,42,56);
+ // --- zgnilizna
+ for(const [x,z,rx,rz] of [[40,66.6,3.2,2.1],[12,71,2.6,1.4],[24.6,82.6,3,1.6],[42.6,79.4,2.4,1.8],[64,71.4,2.6,1.7],[81.6,57.2,3,1.4],[95.6,72.6,2.6,1.9],[79,80,3.2,2],[37,41.6,1.8,1.2],[22.6,42.4,2,1.1],[67.6,20.4,1.4,1.2],[93.4,55.4,2,1.3]])M.kolo(x,z,rx,rz,54,.35,[42,41,50]);
+ // --- domy
+ const ka=(tc,dach,o)=>Object.assign({podm:'ciosy_jasne',tynk:'tynk',tc,dach,gladki:1},o||{});
+ M.dom({typ:'katedra',x:40,z:4,w:24,d:16,swiatlo:1,s:{podm:'ciosy_jasne'}});
+ M.dom({typ:'kantor',x:6,z:7,w:15,d:9,swiatlo:.5,s:ka(0xe8dcc0,'dachowka_ciemna',{h:1.15})});M.dom({typ:'kamienica',x:24,z:8,w:7,d:8,swiatlo:.6,s:ka(0xd8c49c,'lupek')});M.dom({typ:'kamienica',x:33,z:9,w:6,d:8,swiatlo:.3,s:ka(0xc8b8a0,'dachowka')});M.dom({typ:'kamienica',x:65,z:9,w:6,d:8,swiatlo:.3,s:ka(0xd0bc98,'dachowka_ciemna')});
+ M.dom({typ:'kamienica',x:6,z:28,w:7,d:8,swiatlo:.4,s:ka(0xd4c8b0,'dachowka')});M.dom({typ:'kamienica',x:15,z:28,w:7,d:8,swiatlo:.6,s:ka(0xccb08c,'lupek')});M.dom({typ:'kantor',x:24,z:28,w:8,d:8,swiatlo:.4,s:ka(0xe0d2b0,'dachowka_ciemna')});
+ M.dom({typ:'kaplica',x:82,z:11,w:8,d:9,swiatlo:1,s:{podm:'ciosy_jasne',pc:0xb8aca0,dach:'lupek'}});
+ const ch=o=>Object.assign({dach:'gont_ciemny'},o||{}),st=(tc,o)=>Object.assign({tynk:'tynk_stary',tc,dach:'gont_ciemny'},o||{});
+ M.dom({typ:'chata',x:7,z:49,w:8,d:6,swiatlo:.4,s:ch({dach:'gont_mech'})});M.dom({typ:'szopa',x:18,z:49,w:7,d:7,swiatlo:0,s:{sciana:'deski',dach:'gont_ciemny'}});M.dom({typ:'chata',x:28,z:48,w:10,d:9,schron:'heri',swiatlo:.7,s:ch({dach:'gont',komin:1})});
+ M.dom({typ:'kamienica',x:6,z:62,w:6,d:7,swiatlo:.3,s:st(0xa89c88)});M.dom({typ:'szopa',x:16,z:64,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont_mech'}});M.dom({typ:'chata',x:27,z:64,w:8,d:6,swiatlo:.5,s:ch()});M.dom({typ:'szopa',x:8,z:77,w:8,d:6,swiatlo:0,s:{sciana:'deski',dach:'gont_ciemny'}});M.dom({typ:'chata',x:30,z:77,w:8,d:6,swiatlo:.2,s:ch({dach:'lupek'})});
+ M.dom({typ:'szopa',x:72,z:48,w:8,d:7,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});M.dom({typ:'chata',x:84,z:48,w:8,d:6,swiatlo:.5,s:ch({dach:'gont'})});M.dom({typ:'kamienica',x:59,z:62,w:6,d:7,swiatlo:.3,s:st(0xa09a90,{dach:'lupek'})});M.dom({typ:'chata',x:70,z:64,w:9,d:6,swiatlo:.4,s:ch()});M.dom({typ:'szopa',x:85,z:63,w:8,d:7,swiatlo:0,s:{sciana:'deski',dach:'gont'}});M.dom({typ:'chata',x:62,z:77,w:8,d:6,swiatlo:.3,s:ch({dach:'gont_mech'})});M.dom({typ:'szopa',x:87,z:77,w:8,d:6,swiatlo:0,s:{sciana:'bale',dach:'gont_ciemny'}});
+ // --- plac
+ M.r('fontanna_krol',52,34);for(const [x,z,f] of [[42,28],[62,28,1],[42,40],[62,40,1]])M.r('swiety',x,z,{f:!!f});
+ M.r('choragiew_krol',46.4,23.8).r('choragiew_krol',57.6,23.8,{f:1}).r('nedzarze',44,24.6).r('nedzarze',60.4,24.4,{f:1}).r('nedzarze',47.4,26.6,{s:.85}).r('dzwon',36.4,24.4).r('kareta',66.6,31.2,{f:1}).r('wozek_reczny',37,34.6);
+ for(const [x,z] of [[38,21.6],[38,31],[38,45],[47.4,47],[47.4,56],[47.4,66.4],[47.4,78]]){M.r('latarnia_zl',x,z,{f:1,sw:[0xffb060,1,6,2.3]});M.r('latarnia_zl',104-x,z,{sw:[0xffb060,1,6,2.3]})}
+ for(const z of [51.6,61.4,72.4,84])for(const x of [47.6,56.4])M.kosz(x,z,x>50);for(const x of [47.6,56.4])M.kosz(x,23.4,x>50);
+ // --- dzielnica rodow
+ M.kamien(0,'misa',19.6,20.2);for(const [x,z,k] of [[8,24.4,'jarzab'],[12.4,23.6,'glog'],[17.4,24.8,'jarzab'],[24,23.6,'glog'],[29.4,24.4,'jarzab']])M.r(k,x,z,{s:.86});
+ M.plot([6,21.8,10.6,21.8],[14.4,21.8,20,21.8],[6,26.3,20,26.3]);M.r('kareta',9.6,39.4).r('kareta',26.6,18.2,{f:1}).r('klatka',33.4,38.8).r('nedzarze',21.4,40.2).r('beczka',5.4,37.4).r('choragiew_krol',5.6,18).r('donica_beczulka',11.6,17).r('donica_beczulka',15.4,17,{f:1}).r('lawka_prosta',27,37.6).r('czerep',33.6,45).r('czerep',70.6,45.4,{f:1}).r('kruk',5.4,45).r('zwloki',14.4,44);
+ for(const [x,z,f] of [[22.6,17.6],[4.9,27.6],[14,37.4],[23,37.4,1]])M.latarnia(x,z,f);
+ // --- klasztor ognia
+ M.r('stos',85.6,31,{ogien:2});M.kamien(1,'misa',78.4,25.6);for(const z of [16,22,28,34])for(const x of [76.4,95.6])M.filar(x,z,{h:z===22&&x>90||z===34&&x<80?0:3.6,zlamany:z===22&&x>90||z===34&&x<80});
+ M.r('choragiew',79.6,20.6).r('choragiew',92.4,20.6,{f:1}).r('czerep',80.6,43.2).r('czerep',89.6,43.2,{f:1}).r('czerep',71.2,25.8).r('czerep',71.2,34.6).r('nagrobek',93.4,26).r('nagrobek',93.4,36.6).r('nagrobek',78.2,37.6).r('drewno',89.6,33.4).r('drewno',81.4,34,{f:1}).r('kolo',91.6,29).r('zwloki',88.4,36.4).r('zwloki',80.2,29.4).r('stos',94,13.4).r('stos',77.8,13.4);
+ for(const [x,z,f] of [[80.8,22.4],[91.4,22.4,1],[83.4,38.6],[86.8,38.6,1]])M.kosz(x,z,f);
+ // --- biedota: zachod
+ M.kamien(2,'misa',37.4,71.2);M.r('siano',5.8,58.4).r('beczka',16.4,56.4).r('beczka',26.4,57.4).r('stos',43.4,56.4,{ogien:1}).r('nedzarze',42.4,53).r('nedzarze',14.4,73).r('klatka',25.8,73.2).r('wozek_reczny',43.6,71).r('kolo',14.2,62.4).r('kon',36.4,62.6).r('kruk',5.2,75.4).r('stos',20,75.8,{ogien:1}).r('nedzarze',27.4,85.2,{f:1}).r('beczka',18.4,79.4).r('siano',42,85.4).r('dyby',44.6,63.6).r('kosz_polan',15.6,53).r('ceber',26,71).r('pniak_siekiera',5.6,85);
+ // --- biedota: wschod
+ M.kamien(3,'misa',84.6,74);M.r('szubienica',65.4,53.6).r('zwloki',68,56.4).r('kruk',60.4,52.8).r('beczka',82,56.2).r('stos',95.4,60.4,{ogien:1}).r('nedzarze',89.6,57.2).r('nedzarze',68.4,60.4,{f:1}).r('wozek_reczny',83,67.2,{f:1}).r('klatka',58.6,72.6).r('stos',72.4,75.8,{ogien:1}).r('siano',97.4,83).r('kon',74.2,84.8,{f:1}).r('beczka',85.4,82.4).r('kolo',98,65.4).r('nedzarze',94.6,85).r('kosz_polan',93.6,53).r('ceber',80.6,69.4).r('dyby',60.6,85);
+ for(const [x,z,f] of [[17,57.8],[41.4,59],[26,76.2],[12.6,76],[70,58],[86.4,61.2],[70.6,76.4,1],[92,76]])M.latarnia(x,z,f);
+ for(const [x,z] of [[36.4,68.8],[43.8,64.6],[9,72.6],[21.6,80.8],[40.2,82],[66.8,73],[78.4,58.8],[92.6,74.6],[76,78.4],[34.8,40.6]])M.r('zarodnia',x,z,{prop:{k:'rot_bloom'}});
+ M.ziele({ziarno:71,na:[42],gat:[['kepa',5],['paproc',1.4],['glazy',.7,.8]],gestosc:.05,brzegi:.14});M.ziele({ziarno:72,na:[57],gat:[['kepa',4],['paproc',2]],gestosc:.3,brzegi:.4});
+ M.brama(52,86.4,6.4);M.kociolek(60.4,45.4).kociolek(24.6,61.2);
+ M.start0(52,82.6);M.region=ZL_REGION;M.idle=[52,45,15,10];M.gates=[[52*TS,23*TS],[13.5*TS,17*TS]];
+ M.npc('izolda',EN?'Countess Isolda of Vermar':'Hrabina Izolda z Vermarów',18,17.4,IZOLDA_LINES).npc('ottokar',EN?"Count Ottokar, King's Treasurer":'Hrabia Ottokar, skarbnik korony',29.2,17.6,OTTOKAR_LINES).npc('aurel',EN?'Young Aurel of House Halder':'Młody Aurel z rodu Halderów',20.4,37.6,AUREL_LINES).npc('heri',EN?'Heri of the Royal Guard':'Heri, wojak z gwardii królewskiej',34.4,52.4,HERI_LINES).npc('seweryna',EN?'Seweryna, the Mourning Seamstress':'Seweryna, Krawcowa Żałobna',13.6,58.2,SEWERYNA_LINES).npc('chojrak',CHOJRAK_NM(),58.2,80.6);
+ const w=M;w.altar={col:0xffcf70,pc:'#ffd27a',hint:(EN?'Bowls stand in four districts. Defeat enemies beside them. Avoid the rot flowers; they burst underfoot.':'W czterech dzielnicach stoją misy. Pokonuj przy nich wrogów. Omijaj kwiaty zgnilizny, pękają pod stopami.'),
+      one:n=>(EN?`An offering bowl fills with golden light. Full: ${n} of 4.`:`Misa ofiarna napełnia się złotym światłem. Pełne: ${n} z 4.`),all:(EN?'The golden bowls overflow. Your wounds heal, and you gather 30 coins.':'Złote misy przelewają się. Rany się goją, a ty zbierasz 30 monet.')};
+    w.wave={msg:(EN?'A procession of fire leaves the monastery. Monks lead a mob of madmen.':'Z klasztoru wychodzi procesja ognia. Mnisi prowadzą tłum szaleńców.'),list:[['monk',5],['madman',8]]}
+ return M}
+ATM[3]={amb:0x9298a4,ai:1.3,hs:0xacb0bc,hg:0x3e3834,hi:.78,fog:0x20202a,fd:.0082,clear:0x100c0e,mi:.4,mc:0xd2cad0,cold:0xe4e6f2,warm:0xffeed8};
+DEPTH_CH[3]=[.95,.95,1.35,1.25,1,1.1,0x221c1a];GRADE[3]=[[.96,.98,1.05],[1.05,1.01,.94],1.02,1.07];ART_LIGHT[3]=[0xfff0dc,1.06,9.5];GRID[3]=[104,91];
+function buildZlotogrod925(I){const cj=OSADA_TX.tp_ciosy_jasne[0],mm={m:kitMat('ciosy_jasne',0xbab6ac),c:kitMat('ciosy'),pil:7,blanki:1},kl={m:kitMat('ciosy_jasne',0x96928c),c:kitMat('ciosy',0x8e867c),pil:6},bl={img:I.kt_bloto,u:3.2,kol:0x7a2028,jas:1.5};
+ mapaBuduj(I,{mur:0xc4bcae,filar:{m:kitMat('ciosy_jasne',0xa89a88),c:kitMat('ciosy')},sciany:{skala:{k:'kt_skala',u:4.6,kol:0x7e7672},styl:(x,z)=>x>=70&&z>=9&&z<44?kl:mm,wysoko:4.2},
+  podloze:{domyslny:41,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,50:{img:cj,u:3.6,kol:0xa6a6a8},51:{img:I.kt_bruk,u:3.8,kol:0xf0e2c8,jas:1.12},41:{img:I.kt_bruk,u:3.8,kol:0xb8b0a4},42:{img:I.kt_ziemia,u:4.6,kol:0xa8988a},54:bl,56:{img:I.kt_popiol,u:4.6,kol:0xb8a498,jas:1.1},57:{img:I.kt_trawa,u:4.4,kol:0x8a8468},dno:{img:I.kt_ziemia,u:4,kol:0x9c9a90}},
+   nakladki:[{kafle:[42],img:I.kt_ziemia,u:4.6,kol:0xa8988a,zasieg:1.1,na:[41,51]},{kafle:[41],img:I.kt_bruk,u:3.8,kol:0xb8b0a4,zasieg:.6,na:[42,57]},{kafle:[56],img:I.kt_popiol,u:4.6,kol:0xb8a498,zasieg:1.2,na:[41]},Object.assign({kafle:[54],zasieg:.9,na:[42,41,50]},bl),{kafle:[41],img:I.kt_ziemia,u:4.6,kol:0x9a8c7e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.24,.36,n))*.8}]}})}
+MAPY[3]={gen:genZlotogrod925,buduj:buildZlotogrod925};
 // lights: many sources per chapter, only the 10 closest to the camera feed a fixed pool of point lights
 const LPOOL=[];for(let i=0;i<10;i++){const l=new THREE.PointLight(0xffffff,0,8,2);scene.add(l);LPOOL.push(l)}
 const plLight=new THREE.PointLight(0xffd2a0,2.1,13,2);plLight.castShadow=true;plLight.shadow.mapSize.set(1024,1024);plLight.shadow.camera.near=.2;plLight.shadow.camera.far=16;plLight.shadow.bias=-.002;plLight.shadow.radius=2;scene.add(plLight);
@@ -7571,7 +7793,7 @@ function startBreak(){/* 15.11.2026: kociolki odnawiaja zapas na druga polowe no
     setTimeout(()=>{if(S&&S.merchant&&S.merchant.state==='here'||S&&S.merchant&&S.merchant.state==='in')say((EN?'Marga sets up her stall. You have two minutes to trade.':'Marga rozkłada kram. Masz dwie minuty na handel.'))},2500)}
 // Rozdzial III, Solne Nabrzeze: dwa kolowroty trzymaja lancuchy promu. Noc biegnie jak w innych rozdzialach (Poborca o polnocy, kram Margi),
 // o swicie wraca Bosman. Wygrana: Bosman pokonany, oba lancuchy zwolnione i bohater odbija promem od nabrzeza.
-const PORT_WINCH=[[12.5,15.7],[53.5,15.7]],PORT_FERRY=[27,2,38,7];
+const PORT_WINCH=[[18.5,18.4],[85.5,18.4]],PORT_FERRY=[44,2.4,62,11.2];/* 925: pola mapy z 06c_port.js */
 const portWinchAt=i=>({x:MP(PORT_WINCH[i][0])*TS,y:MP(PORT_WINCH[i][1])*TS});
 const portOnFerry=p=>!!p&&!p.dead&&p.x>MP(PORT_FERRY[0])*TS&&p.x<MP(PORT_FERRY[2])*TS&&p.y>MP(PORT_FERRY[1])*TS&&p.y<MP(PORT_FERRY[3])*TS;
 function portRelease(i){const st=S.solne;if(!st||st.open[i])return;st.open[i]=true;if(W.solneChains&&W.solneChains[i])W.solneChains[i].visible=false;
@@ -7900,8 +8122,8 @@ function syncScene(dt){SURFACE_TIME.value=clock;SWAY.value=clock;try{stIconsTick
   const lf=((clock*5)|0)%4;if(CH===2&&!LAVA_HD&&lf!==lavaFrame&&lavaFrames.length){lavaFrame=lf;lavaG.clearRect(0,0,64,64);lavaG.drawImage(lavaFrames[lf],0,0);lavaTex.needsUpdate=true}
   if(CH===3&&W.rotTex){const rf=((clock*2.5)|0)%4;if(rf!==W.rotF){W.rotF=rf;W.rotG.clearRect(0,0,64,64);W.rotG.drawImage(W.rotFrames[rf],0,0);W.rotTex.needsUpdate=true}}
   if(CH===4&&W.water){const f4=((clock*4)|0)%4;for(const o of W.water)if(o.f!==f4){o.f=f4;o.g.clearRect(0,0,64,64);o.g.drawImage(o.frames[f4],0,0);o.tex.needsUpdate=true}
-    const dz=S&&S.t>DZIADY_AT?Math.min(1,(S.t-DZIADY_AT)/8)*(S.opening?0:1):0;scene.fog.density=ATM[4].fd+dz*.009;scene.fog.color.setHex(ATM[4].fog).lerp(TMPC.setHex(0x12261a),dz)}
-  {const kr=!!(S&&S.nev&&S.nev.k==='krew'&&S.nev.t>0&&S.phase==='play');if(kr!==document.body.classList.contains('nb-krew'))document.body.classList.toggle('nb-krew',kr);const ef=S&&S.phase==='play'&&S.evFog||0;if(CH!==4&&ATM[CH]){scene.fog.density=ATM[CH].fd+ef;scene.fog.color.setHex(ATM[CH].fog)}else if(CH===4)scene.fog.density+=ef;if(ef>0)scene.fog.color.lerp(TMPC.setHex(0x59606a),Math.min(.75,ef/.022*.75))}
+    const dz=S&&S.t>DZIADY_AT?Math.min(1,(S.t-DZIADY_AT)/8)*(S.opening?0:1):0;scene.fog.density=(ATM[4].fd+dz*.009)/KAMO;scene.fog.color.setHex(ATM[4].fog).lerp(TMPC.setHex(0x12261a),dz)}
+  {const kr=!!(S&&S.nev&&S.nev.k==='krew'&&S.nev.t>0&&S.phase==='play');if(kr!==document.body.classList.contains('nb-krew'))document.body.classList.toggle('nb-krew',kr);const ef=S&&S.phase==='play'&&S.evFog||0;if(CH!==4&&ATM[CH]){scene.fog.density=(ATM[CH].fd+ef)/KAMO;scene.fog.color.setHex(ATM[CH].fog)}else if(CH===4)scene.fog.density+=ef/KAMO;if(ef>0)scene.fog.color.lerp(TMPC.setHex(0x59606a),Math.min(.75,ef/.022*.75))}
   const wf=((clock*3)|0)%4;if(CH===1&&wf!==waterFrame&&waterFrames.length){waterFrame=wf;waterG.clearRect(0,0,64,64);waterG.drawImage(waterFrames[wf],0,0);waterTex.needsUpdate=true}
   // weather and dawn (chapter I)
   const fl=SETT.flash&&S?S.flash*(PLYN?.45:1):0,/* 26.11 autor: blyski za intensywne */dawn=CH!==2&&S&&S.opening?Math.min(1,(3.4-S.opening)/2.4):0,AT=ATM[CH];
@@ -8036,7 +8258,7 @@ function ambBuild(){ambClear();AMB.ch=S&&S.dg?9:CH;const cfg=AMB_CFG[AMB.ch];if(
  if(AMB.ch===4&&GFX.fx>0){const c=canvas(128,96),g=c.getContext('2d');g.setTransform(1,0,0,.55,0,21.6);for(let i=0;i<26;i++){const x=rnd(18,110),y=rnd(20,68),r=rnd(12,24),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(200,215,210,.22)');gr.addColorStop(1,'rgba(200,215,210,0)');g.fillStyle=gr;g.fillRect(0,-200,128,600)}g.setTransform(1,0,0,1,0,0);/* 15.11.2026: gradient nie jest juz ucinany prostokatem (ostre poziome linie mgly w IV); wygaszenie przy wszystkich czterech krawedziach */g.globalCompositeOperation='destination-out';for(const [x0,y0,x1,y1] of [[0,0,128,0],[0,0,0,96]]){const e=g.createLinearGradient(x0,y0,x1,y1);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(.22,'rgba(0,0,0,0)');e.addColorStop(.78,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=e;g.fillRect(0,0,128,96)}g.globalCompositeOperation='source-over';
   const tex=new THREE.CanvasTexture(c);for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(12,6.5),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,opacity:.34,fog:false}));m.rotation.x=-Math.PI/2;m.position.set(camTarget.x+rnd(-16,16),.35+i*.08,camTarget.z+rnd(-12,8));m.userData.v=rnd(.15,.35)*(Math.random()<.5?-1:1);m.renderOrder=4;scene.add(m);AMB.fog.push(m)}}}
 function ambTick(dt){const on=!!(S&&S.phase==='play'&&W);if(!on){if(AMB.sys.length)ambClear();AMB.ch=-1;return}const ch=S.dg?9:CH;if(ch!==AMB.ch||AMB.q!==GFX.fx){AMB.q=GFX.fx;ambBuild()}
- const cx=camTarget.x,cz=camTarget.z,t=clock,px=renderer.domElement.height*2.1;
+ const cx=camTarget.x,cz=camTarget.z,t=clock,px=renderer.domElement.height*2.1*KAMO;
  for(const s of AMB.sys){s.pts.material.uniforms.px.value=px;for(let i=0;i<s.n;i++){const p=s.P[i],K=AMB_K[p.k];p.age+=dt;
   if(K.jit){p.x=p.ax+Math.sin(t*7+p.ph)*.35+Math.sin(t*13+p.ph*2)*.15;p.z=p.az+Math.cos(t*9+p.ph)*.3;p.y+=Math.sin(t*11+p.ph)*.01}
   else{p.x+=(p.vx+(K.sw?Math.sin(t*1.3+p.ph)*.45:0)+(K.fl?Math.sin(t*2.3+p.ph)*.12:0))*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(K.pulse||K.tw){p.vx+=rnd(-.3,.3)*dt;p.vz+=rnd(-.3,.3)*dt;p.vx*=.995;p.vz*=.995}}
@@ -8061,7 +8283,7 @@ function puddleBuild(){for(const m of PUD.list){scene.remove(m.m);if(m.g)scene.r
 // 16.11.2026: kropla deszczu pod dachem portu (xz w obrysie budynku z PORT_BUILDINGS, wspolrzedne wielkiej mapy); deszcz nie pada w srodku skladu
 /* 23.11.2026: w chacie Chojraka i domu Heriego nie pada */
 function roofCovered(x,z){const L=W&&W.shelters;return !!L&&L.some(h=>x>h.x&&x<h.x+h.w&&z>h.y&&z<h.y+h.h)}
-function portCovered(x,z){return PORT_BUILDINGS.some(([bx,by,w,h])=>x>MP(bx)&&x<MP(bx+w)&&z>MP(by)&&z<MP(by+h))}
+function portCovered(x,z){return !!(W&&W.plan)&&W.plan.domy.some(d=>x>d.x&&x<d.x+d.w&&z>d.z&&z<d.z+d.d)}
 function puddleTick(dt){const wet=(CH===1||CH===PORT)&&!S.dg;if(PUD.w!==W||wet!==(PUD.list.length>0)&&!(wet&&PUD.w===W))puddleBuild();const raining=rain.visible&&!S.dg,vis=wet;
  for(const p of PUD.list){p.m.visible=vis;if(p.g){p.g.visible=vis;p.g.material.opacity=p.g.userData.k*(.38+.1*Math.sin(clock*9+p.x)+.06*Math.sin(clock*23+p.y))}}
  if(!vis||!raining||!PUD.list.length){for(const r of PUD.rings)r.m.visible=false;return}
@@ -8295,8 +8517,7 @@ const MCOL={20:'#34303c',26:'#34303c',30:'#34303c',29:'#8a6a2a',32:'#3b3128',25:
 function buildMini(){const c=canvas(MW,MH),g=c.getContext('2d');for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const t=tileAt(x,y);let col=MCOL[t];if(t===20&&region(x,y)==='forge')col='#3a2a26';if(CH===4&&t===31)col='#0e180f';if(CH===4&&t===21)col='#262a2e';if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}
   for(const p of PROPS)if(p.fire){g.fillStyle='#ff8a2a';g.fillRect(p.x|0,p.y|0,1,1)}
   for(const s of SHRINES){g.fillStyle='#7fd0ff';g.fillRect((s.x>>4),(s.y>>4),1,1)}
-  if(CH===2){g.fillStyle='#e8e0c8';g.fillRect(FT(49),FT(6),FT(53)-FT(49),1)}if(CH===3){g.fillStyle='#e0b84a';for(const [x0,y0,r0] of DOMES){const x=MP(x0),y=MP(y0),rr=Math.round(r0*MK);for(let yy=-rr;yy<=rr;yy++)for(let xx=-rr;xx<=rr;xx++)if(xx*xx+yy*yy<=rr*rr)g.fillRect(Math.floor(x+xx),Math.floor(y+yy),1,1)}}W.mini=c}
-function resetFog(){const g=MINI.fog.getContext('2d');g.globalCompositeOperation='source-over';g.fillStyle='#050407';g.fillRect(0,0,MW,MH)}
+  if(CH===2){g.fillStyle='#e8e0c8';g.fillRect(FT(49),FT(6),FT(53)-FT(49),1)}if(W.kopula){const [x,y,r]=W.kopula;g.fillStyle='#e0b84a';g.beginPath();g.arc(x,y,r,0,7);g.fill()}W.mini=c}function resetFog(){const g=MINI.fog.getContext('2d');g.globalCompositeOperation='source-over';g.fillStyle='#050407';g.fillRect(0,0,MW,MH)}
 resetFog();
 let MINI_RIM=null;
 function drawMini(dt){
@@ -14673,9 +14894,9 @@ function genAzyl(){const map=new Uint8Array(MW*MH).fill(42),under=new Uint8Array
  // drzewa: rzadsza siatka z przesunieciem; w glebi gesciej, przy scianach domow nigdy
  const R=rng(925007),drz=[];for(let gz=8;gz<MH-1;gz+=2.35)for(let gx=9;gx<MW-6;gx+=2.6){const x=gx+(R()-.5)*1.9,z=gz+(R()-.5)*1.7,r=R(),q=R();const b=azylBrzeg(x);if(z<b+1.1)continue;
   const bok=x<25.5||x>82.5,pol=z>72.6,gora=z<41.5&&(x<27.5||x>80.5);if(!(bok||pol||gora))continue;if(pol&&Math.abs(x-51.5)<3.4+(z-72)*.12)continue;if(!pol&&x>23.4&&x<84.6&&z>42&&r<.45)continue;
-  drz.push([q<.56?'swierk':q<.72?'sosna':q<.86?'brzoza':q<.95?'swierk':'dab_suchy',x,z,.86+R()*.34,R()<.5])}
+  drz.push([q<.78?'swierk':q<.9?'jarzab':'glog',x,z,.86+R()*.34,R()<.5])}
  // drzewa wewnatrz: kilka brzoz przy domach
- for(const [k,x,z,s,f] of [['brzoza',26.8,46.6,.95,0],['brzoza',80.8,46.2,1,1],['sosna',33.9,40.4,1,0],['swierk',36.0,38.6,.9,1],['swierk',70.3,40.2,.95,0],['brzoza',71.6,38.4,.9,1],['brzoza',30.4,60.2,1,0],['brzoza',77.4,60.6,1.05,1],['sosna',26.2,62.4,1,1]]){drz.push([k,x,z,s,!!f]);kol(Math.floor(x),Math.floor(z-.1))}
+ for(const [k,x,z,s,f] of [['jarzab',26.8,46.6,.95,0],['jarzab',80.8,46.2,1,1],['swierk',33.9,40.4,1,0],['swierk',36.0,38.6,.9,1],['swierk',70.3,40.2,.95,0],['jarzab',71.6,38.4,.9,1],['jarzab',30.4,60.2,1,0],['jarzab',77.4,60.6,1.05,1],['swierk',26.2,62.4,1,1]]){drz.push([k,x,z,s,!!f]);kol(Math.floor(x),Math.floor(z-.1))}
  // ziele: kepy przy murach, na skraju bruku i pod drzewami
  const zi=[];for(let z=36;z<73;z+=1)for(let x=22;x<86;x+=1){const r=R(),r2=R(),r3=R(),f=R()<.5;if(get(x,z)!==42)continue;const n=kitFbm(x*.8,z*.8,4),brz=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>[40,41,48].includes(get(x+a,z+b))),p=(brz?.3:.1)+(n>.56?.2:0);if(r>p)continue;
   zi.push([r3<.38?'kepa':r3<.68?'wrzos':'paproc',x+.2+r2*.6,z+.3+r*2,.75+R()*.35,f])}

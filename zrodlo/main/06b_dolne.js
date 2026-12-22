@@ -2,11 +2,6 @@
 /* Zachod: Wielka Hala (nawa miedzy filarami, na polnoc krypty przodkow i zbrojownia), pod nia dwie ulice z kamiennymi domami w jaskini.
    Srodek: przepasc z lawa, przez nia kamienny most w osi hali i drewniana kladka na poludniu. Wschod: kuznia z wrotami na powierzchnie, pod nia kopalnia.
    Kafle: 20 plyty hali, 29 os hali, 26 posadzka kuzni, 41 bruk ulic, 42 grunt jaskini, 32 kopalnia, 43 deski, 23 przepasc, 24 lawa, 25 most, 21 skala. */
-Object.assign(KIT_ATLAS,{posag:['dm_props',0,32,32,64,128],kowadlo:['dm_props',32,32,32,32,128],wozek:['dm_props',64,32,32,32,128],kilofy:['dm_props',96,32,32,32,128],runa:['dm_props',32,64,32,32,128],lancuchy:['dm_props',96,64,32,32,128],filar_zwalony:['dm_props',0,96,64,32,128],
- kosci:['dm_props',64,96,32,32,128],miechy:['dm_props',96,96,32,32,128],piec:['dm_props',0,128,64,32,128],sarkofag:['dm_props',0,160,32,32,128],latarnia_run:['dm_props',32,160,32,32,128],proch:['dm_props',64,160,32,32,128],sztandar_klanu:['dm_props',96,160,32,32,128]});
-Object.assign(KIT,{posag:[2.3,.1,0xd0ccc8,.14,1],kowadlo:[1.5,.35,0xd0ccc8,.12],wozek:[2,.3,0xccc8c0,.12],kilofy:[2,.2,0xccc8c0,.12],runa:[2.2,.25,0xccc8c4,.16],lancuchy:[2.1,.15,0xccc8c0,.12],filar_zwalony:[3.8,.4,0xccc8c4,.12],kosci:[1.7,.4,0xc4beb4,.1],
- miechy:[1.9,.35,0xccc8c0,.12],piec:[5.4,.2,0xd8d0c8,.5,1],sarkofag:[2.4,.4,0xccc8c4,.12],latarnia_run:[1.7,.2,0xd4d0cc,.35],proch:[1.4,.3,0xccc8c0,.14],sztandar_klanu:[2,.2,0xd0ccc4,.14,1]});
-Object.assign(KIT_BLOK,{posag:[2,1],piec:[4,1],filar_zwalony:[3,1],sarkofag:[2,1],miechy:[1,1],kosci:0,kilofy:[2,1]});
 const DOL_REGION=(x,z)=>x>=65&&z>=68?'mine':x>=65?'forge':'hall';
 function genDolne925(){const M=mapaNowa(21);let i=0;
  // --- hala: nawa, a na polnoc od niej krypta przodkow i zbrojownia
@@ -40,15 +35,15 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
  M.r('piec',72.5,13.4).r('piec',94,13.4,{f:1}).r('miechy',76.4,13.8).r('miechy',90,13.8,{f:1}).r('sztandar_klanu',79,13.2).r('sztandar_klanu',87.4,13.2,{f:1}).r('sztandar_klanu',67,13.2).r('sztandar_klanu',99.4,13.2,{f:1});M.wrota(83,12);
  for(const [x,z] of [[73,20.6],[92,20.6],[73,51.4],[92,51.4],[76.5,34.6],[90,34.6]])M.r('kowadlo',x,z,{f:x>83});M.r('kilofy',99.2,22.6).r('kilofy',99.2,33.4).r('kilofy',67,46.4).r('wozek',98.8,28.2,{f:1}).r('wozek',98.6,40,{f:1}).r('lancuchy',67,18.8).r('lancuchy',67,61.6).r('kosci',78,39.8).r('kosci',89,60.2,{f:1}).r('drewno',67.2,24.4).r('ceber',74.8,21.4).r('stojak',67.2,34.2);
  for(const [x,z] of [[69.5,17.6],[96.6,17.6],[79.6,33.8],[86.6,33.8],[79.6,45.6],[86.6,45.6],[69,41],[97.4,46.6],[72,61.4],[94.4,61.4]])M.kosz(x,z,++i%2);
- for(const [x,z] of [[69.4,29.4],[96.6,30.6],[96.8,49],[68.6,57.8],[98.6,19.4]])M.r('proch',x,z,{prop:{osobno:1}});
- for(const w of [[95.8,74.6],[93.2,83.6]])M.r('proch',...w,{prop:{osobno:1}});for(const p of M.PROPS)if(p.k==='proch')p.k='black_powder';
+ for(const [x,z] of [[69.4,29.4],[96.6,30.6],[96.8,49],[68.6,57.8],[98.6,19.4]])M.r('beczki',x,z,{prop:{osobno:1}});
+ for(const w of [[95.8,74.6],[93.2,83.6]])M.r('beczki',...w,{prop:{osobno:1}});for(const p of M.PROPS)if(p.k==='beczki')p.k='black_powder';
  // --- kopalnia: tory, stemple, wozki, zyly
  M.tory([89.5,63.4,89.5,78.4],[67,78.8,99,78.8]);M.brama(89.5,66.2,6.2).brama(89.5,70.4,6.2);
- M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('kilofy',82,72.4).r('proch',97.6,82.2,{f:1}).r('kosci',84.6,83.4).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('drewno',86.2,75.4).r('filar_zwalony',78.4,84.4).r('zwloki',91.8,75.4);
+ M.r('wozek',75.4,78.9).r('wozek',94.6,78.9,{f:1}).r('kilofy',72.6,73.2).r('kilofy',82,72.4).r('beczki',97.6,82.2,{f:1}).r('kosci',84.6,83.4).r('glazy',70.4,83.6).r('glazy',99,76).r('glaz',80,74).r('drewno',86.2,75.4).r('filar_zwalony',78.4,84.4).r('zwloki',91.8,75.4);
  for(const [x,z] of [[78.6,75.4],[95.4,81.4],[69.2,75.8]])M.kosz(x,z);
  // cztery runiczne latarnie i ogniska mocy
  M.kamien(0,'runa',29.6,20.6).kamien(1,'runa',99,25.6).kamien(2,'runa',9.2,79.2).kamien(3,'runa',98.6,62.6);
- for(const [x,z] of [[56.2,34.4],[56.2,45],[65.8,34.4],[65.8,45]])M.r('latarnia_run',x,z,{f:x>60,sw:[0x6aa8ff,.8,4.6,1.5]});
+ for(const [x,z] of [[56.2,34.4],[56.2,45],[65.8,34.4],[65.8,45]])M.r('runa',x,z,{f:x>60,sw:[0x6aa8ff,.8,4.6,1.5]});
  M.kociolek(10.5,67.4).kociolek(70,63.4);
  M.start0(9.5,39.9);M.region=DOL_REGION;M.idle=[31,39.5,19,9];
  M.npc('tharm',EN?"Tharm's Ghost":'Duch kowala Tharma',84.4,39.6,THARM_LINES).npc('mila',EN?'Mila, the Amazon':'Mila, amazonka',34.6,36.4,MILA_LINES).npc('rudna',EN?'Rudna, Listener of the Veins':'Rudna, Słuchaczka Żył',74.6,75.6,RUDNA_LINES).npc('chojrak',CHOJRAK_NM(),17.4,37);
