@@ -7,8 +7,8 @@ const mobyNowy=im=>!!im&&im.height/im.width>.7;
 function mobyStopa(im){try{const cell=im.width/4,c=canvas(im.width,cell),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,im.width,cell).data;
   for(let y=cell-1;y>=0;y--){let n=0;for(let x=0;x<im.width;x++)if(d[(y*im.width+x)*4+3]>60&&++n>3)return (y+1)/cell}}catch(er){quietErr('mobyStopa',er)}return .9375}
 function mobyRzedy(im,rows,L,kolor,moc){const cell=im.width/4;im.nbDensity=cell/L;const R=Array.from({length:rows},(_,r)=>Array.from({length:4},(_,c)=>procFrame(im,c*L,r*L,L,L,'portCrew')));for(const w of R)for(const f of w){f.n.color.setHex(kolor);f.n.emissiveIntensity=moc}return R}
-function mobyArkusz(im,k,up){const R=mobyRzedy(im,3,32,0xccc8be,.4);return{walk:R[0],attack:R[1],death:R[2],...(up?{rise:mobyRzedy(up,1,32,0xccc8be,.4)[0]}:{}),scale:MOBY_SKALA[k],stopa:mobyStopa(im),moby:1,sheet:1}}
-function mobyBossowie(imgs){const o={},B=im=>mobyRzedy(im,5,64,0xd6d2ca,.5);
+function mobyArkusz(im,k,up){const R=mobyRzedy(im,3,32,0xf2eee4,.56);return{walk:R[0],attack:R[1],death:R[2],...(up?{rise:mobyRzedy(up,1,32,0xf2eee4,.56)[0]}:{}),scale:MOBY_SKALA[k],stopa:mobyStopa(im),moby:1,sheet:1}}
+function mobyBossowie(imgs){const o={},B=im=>mobyRzedy(im,5,64,0xeeeae0,.56);
   if(mobyNowy(imgs.boss_zrost)){const R=B(imgs.boss_zrost);o.boss={walk:R[0],attack:R[1],slam:R[2],rage:R[3],death:R[4],scale:MOBY_SKALA.boss,moby:1}}
   if(mobyNowy(imgs.leszy)){const R=B(imgs.leszy);o.leszy={walk:R[0],summon:R[1],root:R[2],attack:R[2],tree:R[3],death:R[4],scale:MOBY_SKALA.leszy,moby:1}}
   if(mobyNowy(imgs.strzyga)&&mobyNowy(imgs.strzyga_b)){const P=B(imgs.strzyga),Q=B(imgs.strzyga_b);o.strzyga={walk:P[0],scream:P[1],slash:P[2],attack:P[2],dive:P[3],trans:P[4],crawl:Q[0],leap:Q[1],land:Q[2],roar:Q[3],death:Q[4],scale:MOBY_SKALA.strzyga,moby:1}}

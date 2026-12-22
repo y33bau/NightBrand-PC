@@ -12,8 +12,8 @@ for(const g of [geo32,geo64,geoC,geoT,geo64w]){const n=g.attributes.normal;for(l
 const GLOW=[[255,42,42],[127,208,255],[127,255,208]],GLOW_PROP=GLOW.concat([[255,106,26],[255,179,71]]);
 // rim colours [texture r,g,b, glow r,g,b]: a faint cold rim for fighters, a warm golden halo for NPCs
 const SELF_LIT=.16;
-// outline softening: share of neighbour colour (darkened) mixed into the edge, edge glow, edge width of 64 px frames (was 2)
-const OUTLINE_MIX=.7,OUTLINE_DARK=.42,OUTLINE_EM=.5,OUTLINE_W64=1.5,OUTLINE_OUTER=.5;
+// outline softening: share of neighbour colour (darkened) mixed into the edge, edge glow
+const OUTLINE_MIX=.7,OUTLINE_DARK=.42,OUTLINE_EM=.5,OUTLINE_OUTER=.5;
 // 15.11.2026: poswiata obwodki NPC -20% (bylo 50,39,30)
 const OUTLINE={char:[44,38,48,62,54,70],npc:[65,51,40,40,31,24],kat:[16,11,11,30,20,18]};
 // lift: move the picture up by n pixels (64 px sheets have their feet 2 px lower than the 32 px ones)
@@ -55,10 +55,11 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   }
   // outline: every empty pixel touching the figure gets a rim colour that also glows a little, so figures read against any floor
   // 'thin': ragged bosses full of loose pixels (crows, rags) get a single-pixel rim
-  const ol=(hdHero||npcHD)&&kind!=='fx'?null:kind==='npc'?OUTLINE.npc:(kind===undefined||kind===null||kind==='propc'||kind==='thin')?(/^(kat|zab|knight|dzw|mil|rec)_/.test(key||'')?OUTLINE.kat:OUTLINE.char):null;
+  const gladki=density>=3&&kind!=='fx'&&kind!=='npc'&&kind!=='prop'&&kind!=='portCrew'&&!hdHero;/* 925: wygladzone arkusze wrogow maja wlasny brzeg: bez doklejanej obwodki */
+  const ol=gladki||(hdHero||npcHD)&&kind!=='fx'?null:kind==='npc'?OUTLINE.npc:(kind===undefined||kind===null||kind==='propc'||kind==='thin')?(/^(kat|zab|knight|dzw|mil|rec)_/.test(key||'')?OUTLINE.kat:OUTLINE.char):null;
   // 64 px frames get a 2 px rim so it looks as thick on screen as the 1 px rim of the 32 px frames
   // same result as growing the rim one pixel per pass (4-neighbour), computed in two sweeps: pixels within N steps of the figure
-  if(ol){const N=Math.ceil((hdHero?.75:logicalW>=64&&kind!=='thin'&&kind!=='npc'?OUTLINE_W64:1)*density),D=new Int32Array(w*h),d0=d.slice();
+  if(ol){const N=Math.ceil((kind==='npc'?1:.45)*density)/* 925: cienki brzeg, bez obwodki jak na naklejce */,D=new Int32Array(w*h),d0=d.slice();
     for(let j=0;j<w*h;j++)D[j]=d[j*4+3]?0:1e9;
     for(let py=0;py<h;py++)for(let px=0;px<w;px++){const j=py*w+px;let v=D[j];if(!v)continue;if(px>0&&D[j-1]+1<v)v=D[j-1]+1;if(py>0&&D[j-w]+1<v)v=D[j-w]+1;D[j]=v}
     for(let py=h-1;py>=0;py--)for(let px=w-1;px>=0;px--){const j=py*w+px;let v=D[j];if(!v)continue;if(px<w-1&&D[j+1]+1<v)v=D[j+1]+1;if(py<h-1&&D[j+w]+1<v)v=D[j+w]+1;D[j]=v}
@@ -70,7 +71,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
     g.putImageData(id,0,0)}
   eg.putImageData(ed,0,0);
   const em=texFrom(ec);
-  if((hdHero||npcHD)&&kind!=='fx'&&typeof renderer!=='undefined'&&renderer&&(renderer.capabilities.isWebGL2||((w&(w-1))===0&&(h&(h-1))===0))){for(const map of [tex,em]){map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.generateMipmaps=true}} /* 16.11.2026: malowani bohaterowie probkowani gladko (bez ziarna i migotania detali) */
+  if((hdHero||npcHD||ol||gladki)&&kind!=='fx'&&typeof renderer!=='undefined'&&renderer&&(renderer.capabilities.isWebGL2||((w&(w-1))===0&&(h&(h-1))===0))){for(const map of [tex,em]){map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.generateMipmaps=true}} /* 16.11.2026: malowani bohaterowie probkowani gladko (bez ziarna i migotania detali) */
   if(kind==='portCrew'){
     // The painted cutouts already contain a fine edge. Filter each isolated cell at camera distance.
     for(const map of [tex,em]){
@@ -82,7 +83,7 @@ function procFrame(img,x,y,size,h,kind,lift=0){
   if(kind==='ghost')return{n:new THREE.MeshBasicMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,transparent:true,opacity:.85,fog:false})};
   let padB=0,vis=1;if(kind==='prop'){let r=h-1;for(;r>=0;r--){let o=false;for(let q=0;q<w;q++)if(d[(r*w+q)*4+3]>=128){o=true;break}if(o)break}padB=Math.min(.15,Math.max(0,(h-1-r)/h));if(padB<.01)padB=0;let u=0;for(;u<=r;u++){let o=false;for(let q=0;q<w;q++)if(d[(u*w+q)*4+3]>=128){o=true;break}if(o)break}vis=(r-u+1)/h}
   return{padB,vis,
-    n:(m=>{if((ol||hdHero)&&kind!=='npc')moonRim(m,hdHero?density/w*.5:density/w,hdHero?.2:1);return m})(phong({map:tex,emissiveMap:em,emissive:0xffffff,emissiveIntensity:kind==='npc'?.5:hdHero?.25:1,alphaTest:hdHero||npcHD?.4:.5,side:THREE.DoubleSide,color:hdHero?0xb0b0b0:npcHD?0xbcb8b0:/^hero_/.test(key||'')?0xb4b4b4:kind==='npc'?0xa4a4a4:0xffffff})) /* 16.11.2026: nowi bohaterowie 85% zamiast 70%; 0.79 (autor: bohater ostrzejszy i jaskrawszy niz postacie Przystani): 69%, wlasne swiatlo .25 (bylo 1), poswiata krawedzi .2 */,
+    n:(m=>{if((ol||hdHero||gladki)&&kind!=='npc')moonRim(m,density/w*.5);return m})(phong({map:tex,emissiveMap:em,emissive:0xffffff,emissiveIntensity:kind==='npc'?.5:hdHero?.25:1,alphaTest:hdHero||npcHD?.4:.5,side:THREE.DoubleSide,color:hdHero?0xb0b0b0:npcHD?0xbcb8b0:/^hero_/.test(key||'')?0xb4b4b4:kind==='npc'?0xa4a4a4:0xffffff})) /* 16.11.2026: nowi bohaterowie 85% zamiast 70%; 0.79 (autor: bohater ostrzejszy i jaskrawszy niz postacie Przystani): 69%, wlasne swiatlo .25 (bylo 1), poswiata krawedzi .2 */,
     // rarely used variants are made on first use (setFrame reads fr[mode]); 5.11.2026
     get f(){return lazyMat(this,'f',()=>flashMat(tex))},
     get i(){return lazyMat(this,'i',()=>phong({map:tex,emissiveMap:em,emissive:0xffffff,color:0x8fd0ff,alphaTest:.5,side:THREE.DoubleSide}))},
