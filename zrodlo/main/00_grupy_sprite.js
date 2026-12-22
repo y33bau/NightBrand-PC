@@ -767,7 +767,42 @@ Object.assign(SPRITE_DATA,{
  zy_kot:'assets/npc/8b51a1e4943a3548a804ed779478f809cafbaa4de659a2af5e82f04f76ecbcf0.webp',
  zy_pies:'assets/npc/44297b9b3c842e75c0627badc34826f2b255b85b5f2dd617a9f85b8d7787408e.webp'
 });
+// Rozdzialy z tego samego zestawu (05b, 06a...): podloza, drzewa i rekwizyty. Wspolne sa w paczce startowej, bo Osada stoi w tle menu
+Object.assign(SPRITE_DATA,{
+ kt_droga:'assets/tekstury/e171bd6c40732fa97fd11cdda9e38299e107bbded61cb148259ba612a2eace83.webp',
+ kt_rynek:'assets/tekstury/a3fe10facef93a8beaffea14531da7bf9f63369bc6be4602b7e333bc5b530fdc.webp',
+ kt_popiol:'assets/tekstury/a6f8401657276460bf0fe1a6429957f8b5dcef54bb1061a979fcc319727336e6.webp',
+ kt_cmentarz:'assets/tekstury/fe5a910a4199dc49120337b2e832d3aafd00b1c13fb0cd18466494919e9fd2ec.webp',
+ kt_deski_spalone:'assets/tekstury/df49e4fdf486575ec1053b7399bafc929464a7f27411efb51277c5689d774f6a.webp',
+ kt_dab_spalony:'assets/rekwizyty/1aa77d0668887c5d40fbf816fa4ff27cc9cf5e17170808cc9fb1c7d9f8fb1a0b.webp',
+ kt_sosna_spalona:'assets/rekwizyty/b2cf2464e4984377e6a9600b988329c25a8fe029f0f5bb41a9f2c808d6200b3a.webp',
+ kt_brzoza_naga:'assets/rekwizyty/088cd0efeb90f9a6fbf4efd491ce918f8200c5e96cfd070e89300894793753fd.webp',
+ kt_kikut:'assets/rekwizyty/efd4eb879998d09e79e222c5117e4019a57702dce1c38eaf8dac6ae90040df0a.webp',
+ kt_kurhan:'assets/rekwizyty/2d84e5f8fc43dd3fd1ab142cb0efbe07e6ffab8874ca0d76e18005c660f5a6b1.webp',
+ kt_namiot:'assets/rekwizyty/26f6e6b50627b6d31399b29a292a19d84a83dc537fce1b383204c2674b510c1f.webp',
+ kt_palenisko:'assets/rekwizyty/1c486bbc5674d310cf94cd1da847a725a038bab443d03f2dad51d9259509a4ae.webp',
+ kt_lozko:'assets/rekwizyty/272387c911c45b2c9a810eaa181d15bd6c827166cc688a1d13591dd5d09e0db9.webp',
+ kt_polki:'assets/rekwizyty/5db1c4da62caa09291c443e40312c5918ff453acfc900922c02e81e52741302f.webp',
+ kt_lodz_wrak:'assets/rekwizyty/9ad7d7f8b6424dede11b74598299d3fbeb49939e22f0c37391f19f96a578b51e.webp',
+ kt_torf:'assets/tekstury/95784e7dd9e73b5b22bd1a410c13b7eb3f5c508ad4a840cbb2b00701960dd6b8.webp',
+ kt_grobla:'assets/tekstury/68cd61423d0bb6a30ad135ba95dc57ae05c2816db875677efdf7c0de9713ff25.webp',
+ kt_mech:'assets/tekstury/3b4c04b78a49ec552ae0f1b4dad403f1bc5db6299291182520cb020c78e49843.webp',
+ kt_bloto:'assets/tekstury/d34476b4ea2d0a55ebaecbc3042fe91cbbace37c4971b62dcb0315cf71716a74.webp',
+ kt_drzewo_bagno1:'assets/rekwizyty/c1011128643b85d3b7f23b73d41dcecd1ab727c2ce3ecd15808b560337f53cf7.webp',
+ kt_drzewo_bagno2:'assets/rekwizyty/0f9b640bba5a7fb7b2e013f4ea32ddff01975f4f051fb8ae665660cc07bae5a7.webp',
+ kt_drzewo_bagno3:'assets/rekwizyty/e03d0a0014037f2e0b100755c4615a363f0a377fd0ee937f9aacfe0be98681bc.webp',
+ kt_kamien1:'assets/rekwizyty/98092dfb620a1368d25af06b2fd9083a81bed40eb63a7cad8b3683a4d417eab9.webp',
+ kt_kamien2:'assets/rekwizyty/c6028636dc87e129a13a4212a0a4057bd18611ff5350d5d0bed01e34be0936bd.webp',
+ kt_kamien3:'assets/rekwizyty/a60a91e2f28e7db0c4a3c498db16c58a26cfa0b6d15b244c0b1985e62b74182e.webp',
+ kt_chata_pale:'assets/rekwizyty/88f7d3ad72cd982dc84c54b41bb31bb7835a170cc41bc517cae63d1785e60437.webp',
+ kt_leze:'assets/rekwizyty/88708bb038dc2ac68266157ee8f92b70e448e0360ce4aaa593bfc3105b6bb755.webp',
+ kt_owczarnia:'assets/rekwizyty/82e17c35ec343a71db43da5f60923795caebf2adaa5b9191f850925af52db0b2.webp',
+ kt_skala:'assets/tekstury/376f0fff5717ae13df3094c8395bdce82846c43a77b70a6ce2b298ab7969bed8.webp'
+});
 for(const k in SPRITE_DATA)if(/^(kt|zy)_/.test(k))SPRITE_GROUPS[k]=['r7'];
+const KT_CORE='droga rynek popiol cmentarz deski_spalone dab_spalony sosna_spalona brzoza_naga kikut kurhan namiot palenisko lozko polki lodz_wrak studnia latarnia stol ceber zydel kosz_polan stojak skrzynia drogowskaz kapliczka kosz_ogniowy glaz glazy pniak wrzos kepa paproc trzcina szyld_kufel szyld_moneta szyld_mlot szyld_ziolo bruk deski trawa sciezka ziemia igliwie lawka_prosta donica_beczulka wiata'.split(' '),
+ KT_R4='torf grobla mech bloto drzewo_bagno1 drzewo_bagno2 drzewo_bagno3 kamien1 kamien2 kamien3 chata_pale leze owczarnia skala'.split(' ');
+for(const k of KT_CORE)SPRITE_GROUPS['kt_'+k]=['core'];for(const k of KT_R4)SPRITE_GROUPS['kt_'+k]=['r4'];SPRITE_GROUPS.kt_skala=['r2','r4','r9'];
 for(const k of ['zy_bohaterowie','zy_rybaczka','zy_tragarz','zy_latarnik','zy_nosiwoda','zy_sieciarz','zy_mewa','zy_kot','zy_pies'])SPRITE_RES[k]=8;
 for(const k of ['cz_trees','cz_props','cc0_water','npc_wolch','npcp_wolch'])if(!SPRITE_GROUPS[k].includes('core'))SPRITE_GROUPS[k]=[...SPRITE_GROUPS[k],'r7'];
 // 925: nowe arkusze wrogow (33_moby.js): te same klucze, nowe pliki w wysokiej rozdzielczosci

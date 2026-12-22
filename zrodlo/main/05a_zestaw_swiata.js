@@ -155,7 +155,7 @@ function kitScal(){for(const g of kitSwiat().kaw.values()){g.updateMatrixWorld(t
         chata (bale na zrab, ganek), kaplica (kamien, przypory, dzwonniczka);
    s (styl): tynk, tc kolor tynku, podm podmurowka, dach, sciana (szopa), h wysokosc, r stromosc, komin, spal (spalone belki);
    swiatlo: 0..1 ile okien swieci. Front zawsze ku kamerze (poludnie). Kolizje ustawia mapa (kafel 48). */
-function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk',podm:'mur',dach:'dachowka',sciana:'deski',h:1,r:1},o.s||{}),jasno=o.swiatlo===undefined?1:o.swiatlo,
+function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk',podm:'mur',dach:typ==='grobowiec'?'lupek':'dachowka',sciana:'deski',h:1,r:1},o.s||{}),jasno=o.swiatlo===undefined?1:o.swiatlo,
  cx=bx+bw/2,cz=bz+bd/2,front=bz+bd,g=kitKawal(cx,cz),
  tynk=kitMat(s.tynk,s.tc),mur=kitMat(s.podm,s.pc),ciosy=kitMat('ciosy'),dach=kitMat(s.dach,s.dc,true),dabJ=kitMat(s.spal?'belka_spalona':'dab'),dabC=kitMat(s.spal?'belka_spalona':'dab_ciemny'),zelazo=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30});
  let E=0,rise=0,przod=1;
@@ -173,7 +173,7 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
  const czterospad=(E0,ri,m,oh)=>{const a=bw/2+oh,b=bd/2+oh,k=Math.max(0,b-a),T=E0+ri,y0=E0-oh*ri/Math.min(a,b),pts=[],r0=[cx,T,cz-k],r1=[cx,T,cz+k],C=[[cx-a,y0,cz-b],[cx+a,y0,cz-b],[cx+a,y0,cz+b],[cx-a,y0,cz+b]];
   kitTri(pts,r0,C[0],C[3],[-1,1,0]);kitTri(pts,r0,C[3],r1,[-1,1,0]);kitTri(pts,r1,C[2],C[1],[1,1,0]);kitTri(pts,r1,C[1],r0,[1,1,0]);kitTri(pts,r0,C[1],C[0],[0,1,-1]);kitTri(pts,r1,C[3],C[2],[0,1,1]);mesh(pts,m)};
  // tafla malowana na scianie: srodek (x,y,z), obrot ry; zwraca nic, proporcje z KIT_SCIANA
- const tafla=(k,x,y,z,ry,w,h)=>{const a=KIT_SCIANA[k][1];w=Math.min(w,(h||w/a)*a);h=w/a;const q=surowo(new THREE.PlaneGeometry(w,h),kitObrazMat(k),x,y,z,0,ry||0,0);q.castShadow=false;return[w,h]};
+ const tafla=(k,x,y,z,ry,w,h)=>{const a=KIT_SCIANA[k][1];w=Math.min(w,(h||w/a)*a);h=w/a;const q=surowo(new THREE.PlaneGeometry(w,h),kitObrazMat(k,s.spal&&/^(drzwi|wrota|klapa)/.test(k)?0x7c7068:0),x,y,z,0,ry||0,0);q.castShadow=false;return[w,h]};
  const okno=(x,y,z,ry,w,h)=>{const lit=!s.spal&&swieci(x,y+z),maly=Math.max(w,h||w)<=.66,k=!lit?'okno_ciemne':maly?'okienko':kitLos(x,z+y)<.5?'okno_1':'okno_2',[w1,h1]=tafla(k,x,y,z,ry,w,h);
   if(lit&&NB_WIN){const n=[Math.sin(ry||0),Math.cos(ry||0)],q=surowo(new THREE.PlaneGeometry(w1*1.7,h1*1.6),winSpillMat(),x+n[0]*.012,y-h1*.2,z+n[1]*.012,0,ry||0,0);q.castShadow=q.receiveShadow=false}};
  const drzwi=(k,x,y0,z,h)=>tafla(k,x,y0+h/2,z,0,h*KIT_SCIANA[k][1],h);
@@ -209,17 +209,17 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   if(!s.bezWiezy){const d0=E+rise-r1;B(1,.9,1,tynk,cx,d0+1.4,cz);add(new THREE.ConeGeometry(.82,.9,4),kitMat('lupek',0x9ab4a8,true),cx,d0+2.75,cz,0,Math.PI/4,0);B(.03,.9,.03,zelazo,cx,d0+3.2,cz)}
   for(const k of [-1,1])okno(cx+k*bw*.3,1.4,front+.015,0,.9);for(const k of [1,2,3])okno(cx+pole(bw,5,k),yp,front-.015,0,Math.min(.74,bw/5-.25),Hp);
   for(const t of [-bd/8,bd/8]){okno(bx-.02,us,cz+t,-Math.PI/2,bd/4-.25,.8);okno(bx+bw+.02,us,cz+t,Math.PI/2,bd/4-.25,.8)}
-  B(1.4,F1-.08,.2,ciosy,cx,0,front+.04);drzwi('drzwi',cx,.22,front+.156,F1-.36);for(let i=0;i<2;i++)B(1.8-i*.4,.14,.5,ciosy,cx,i*.14,front+.35+(1-i)*.4);
+  B(1.4,F1-.08,.2,ciosy,cx,0,front+.04);drzwi('drzwi',cx,o.schron?.03:.22,front+.156,F1-.36);if(!o.schron)for(let i=0;i<2;i++)B(1.8-i*.4,.14,.5,ciosy,cx,i*.14,front+.35+(1-i)*.4);
   if(s.komin)komin(cx-bw*.3,bz+bd*.28,E,E+.15+rise*.8+.45,.62);swiatlo(cx-bw*.32,front+.7,.7);swiatlo(cx+bw*.32,front+.7,.7)}
  else if(typ==='szopa'){const sc=kitMat(s.sciana);E=2.9*s.h;rise=bw*.34*s.r;
   B(bw,.5,bd,ciosy,cx,0,cz);B(bw-.06,E-.5,bd-.06,sc,cx,.5,cz);for(const a of [-1,1])for(const b of [-1,1])B(.24,E+.05,.24,dabC,cx+a*(bw/2-.06),0,cz+b*(bd/2-.06));
   wieniec(bw+.12,bd+.12,E-.1,cz);szczyt(bx,bx+bw,bz,front,E,rise,dach,sc,.35);tafla('wrota',cx,1.2,front+.03,0,2.4);tafla('klapa',cx,E+.45,front+.03,0,.9);
   for(const z of [bz+bd*.3,bz+bd*.7]){okno(bx-.02,1.6,z,-Math.PI/2,.66);okno(bx+bw+.02,1.6,z,Math.PI/2,.66)}
   if(o.szyld==='mlot'){const x=bx+bw*.76,z=bz+bd*.38;B(.82,4.85,.78,mur,x,0,z);for(const y of [3.8,4.5])B(.88,.09,.84,zelazo,x,y,z);B(1.02,.18,.98,ciosy,x,4.85,z);if(jasno>0)(W.kitDym||(W.kitDym=[])).push([x,5.25,z,1.5])}}
- else if(typ==='chata'){const LG=.26,NC=9,P0=.55,oh=.55,dX=cx-bw*.18,wX=cx+bw*.24,FD=P0-.06,PH=2.2,sc=kitMat(s.spal?'bale_spalone':'dab');E=P0+NC*LG;rise=bw*.55*s.r;przod=2.2;
+ else if(typ==='chata'){const LG=.26,NC=9,P0=.55,oh=.55,dX=cx-bw*.18,wX=cx+bw*.24,FD=o.bezGanku?.04:P0-.06,PH=2.2,sc=kitMat(s.spal?'bale_spalone':'dab');E=P0+NC*LG;rise=bw*.55*s.r;przod=o.bezGanku?1:2.2;
   B(bw+.14,P0,bd+.14,mur,cx,0,cz);B(bw-.3,E-P0,bd-.3,ciosy,cx,P0,cz);
   for(let i=0;i<NC;i++){const y=P0+i*LG;for(const z of [bz+.13,front-.13])B(bw+.32,LG-.012,LG,dabJ,cx,y,z);for(const x of [bx+.13,bx+bw-.13])B(LG,LG-.012,bd+.32,dabJ,x,y+LG/2,cz)}
-  wieniec(bw+.36,bd+.36,E-.02,cz);szczyt(bx,bx+bw,bz,front,E+.1,rise,dach,kitMat('podloga',0xd8cab8),oh);
+  wieniec(bw+.36,bd+.36,E-.02,cz);szczyt(bx,bx+bw,bz,front,E+.1,rise,dach,s.spal?kitMat('deski',0x6a5e56):kitMat('podloga',0xd8cab8),oh);
   {const th=Math.atan2(rise,bw/2),ry=E+.1+rise,zz=front+oh+.05;for(const k of [1,-1])add(new THREE.BoxGeometry(.12,.9,.1),dabC,cx+k*Math.cos(th)*.4,ry+Math.sin(th)*.4,zz,0,0,k>0?th-Math.PI/2:Math.PI/2-th)}
   if(o.herb)tafla('herb',cx,E+.1+rise*.36-.16,front+.09,0,1.18*KIT_SCIANA.herb[1],1.18);else okno(cx,E+.8,front+.03,0,.62);
   drzwi('drzwi',dX,FD,front+.03,2.15);for(const k of [-1,1])B(.16,2.3,.2,dabC,dX+k*.67,FD,front+.07);B(1.62,.2,.22,dabC,dX,FD+2.18,front+.08);
@@ -243,6 +243,10 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   const zw=front-.85,y0=E+rise-.35;B(1.3,.5,1.3,mur,cx,y0,zw);for(const a of [-1,1])for(const b of [-1,1])B(.16,1.25,.16,dabC,cx+a*.48,y0+.5,zw+b*.48);wieniec(1.32,1.32,y0+1.7,zw);
   add(new THREE.ConeGeometry(1.12,1.55,4),dach,cx,y0+2.6,zw,0,Math.PI/4,0);B(.05,.8,.05,zelazo,cx,y0+3.3,zw);B(.34,.05,.05,zelazo,cx,y0+3.75,zw);
   add(new THREE.CylinderGeometry(.16,.3,.46,12),KIT_KOL('zloto',0xb08a40,{emissive:0x2a1c06,specular:0x806020,shininess:30}),cx,y0+1.22,zw);E+=.4;rise+=1.2;swiatlo(cx,front+1,1.05,1.9)}
+ else if(typ==='grobowiec'){const P0=.35;E=2.7*s.h;rise=bw*.3*s.r;
+  B(bw+.36,P0,bd+.36,ciosy,cx,0,cz);B(bw,E-P0,bd,mur,cx,P0,cz);for(const a of [-1,1])for(const b of [-1,1])B(.6,E-.1,.6,ciosy,cx+a*(bw/2-.2),0,cz+b*(bd/2-.2));B(bw+.44,.26,bd+.44,ciosy,cx,E-.2,cz);
+  szczyt(bx-.1,bx+bw+.1,bz-.1,front+.1,E+.06,rise,dach,mur,.2);B(2.2,2.5,.3,ciosy,cx,0,front+.12);B(2.6,.26,.42,ciosy,cx,2.44,front+.14);add(new THREE.BoxGeometry(1.36,2.1,.06),KIT_KOL('otchlan',0x07080c),cx,1.05,front+.28);
+  for(let i=0;i<3;i++)B(1.36,.1,.34,ciosy,cx,.3-i*.13,front+.36+i*.3);for(const k of [-1,1])B(.3,.9,.3,mur,cx+k*1.05,0,front+1.05);B(.1,.9,.1,zelazo,cx,E+rise,front+.1);B(.5,.1,.1,zelazo,cx,E+rise+.5,front+.1);swiatlo(cx,front+.9,.95,1.1)}
  else throw Error('zestaw: nieznany typ domu '+typ);
  if(o.szyld)kitSzyld(g,o.szyld,bx+bw+.5,front+(typ==='kamienica'?.75:.35),B,dabC);
  (W.kitDomy||(W.kitDomy=[])).push({x0:bx,z0:bz,x1:bx+bw,z1:front,e:E+.2,r:rise,przod})}
@@ -292,7 +296,7 @@ function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,sciany=[48],domyslny,zakr
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i,c=a+n+1;if(alfa){const C=s.col,q=k=>C[k*4+3];if(q(a)+q(a+1)+q(c)+q(c+1)===0)continue}s.idx.push(a,c,c+1,a,c+1,a+1)}};
  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y),fl=flagi[y*MW+x],nat=(fl&1)&&(fl&4);
   if(t===woda){if(nat)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
-  const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
+  if(typy[t]===null)continue;const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
  nakladki.forEach((f,ni)=>{const S0=new Set(f.kafle),jest=(x,z)=>S0.has(kaf(x,z)),R=Math.ceil(f.zasieg)+2;f.y=.004+ni*.003;
   for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||t===woda||!typy[t]||typy[t].twarda)continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=brz.has(t)&&(flagi[y*MW+x]&5)===5;
    dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))})}});
@@ -310,6 +314,7 @@ function kitNabrzeze(deski=43,woda=45,naturalne=[42]){const M=W.map,t=(x,y)=>{if
 // ---- 7. zycie swiata: dym z kominow, bujajace sie szyldy
 const KIT_DYM={w:null,p:null,t:0},KIT_DYM_N=30;
 function kitZycieTick(dt){const on=W&&S&&W.kitDym&&W.kitDym.length&&GFX.fx>0;KIT_DYM.t+=dt;const t=KIT_DYM.t;
+ if(W&&W.kitWrota){const k=S&&S.opening?Math.min(1,(3.4-S.opening)/2.2):0;for(const w of W.kitWrota)w.m.rotation.y=w.s*k*k*(3-2*k)*1.75}
  if(W)for(const s of W.kitSzyldy||[]){const a=Math.sin(t*1.25+s.ph)*.045+Math.sin(t*.53+s.ph*2)*.02;s.m.rotation.z=a;s.m.position.x=s.x+s.S/2*Math.sin(a);s.m.position.y=s.y+s.S/2*(1-Math.cos(a))}
  if(KIT_DYM.w!==W||!on){if(KIT_DYM.p){KIT_DYM.p.parent&&KIT_DYM.p.parent.remove(KIT_DYM.p);KIT_DYM.p.geometry.dispose();KIT_DYM.p.material.dispose();KIT_DYM.p=null}KIT_DYM.w=null;if(!on)return}
  const src=W.kitDym;if(!KIT_DYM.p){const N=src.length*KIT_DYM_N,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));g.setAttribute('aLife',new THREE.BufferAttribute(new Float32Array(N),1));g.setAttribute('aSize',new THREE.BufferAttribute(new Float32Array(N),1));

@@ -293,7 +293,7 @@ function ambTick(dt){const on=!!(S&&S.phase==='play'&&W);if(!on){if(AMB.sys.leng
  puddleTick(dt)}
 // kałuże (rozdz. I, gdy pada): ciemna, połyskliwa tafla, odbicie pobliskiego ognia, kręgi od kropli
 const PUD={w:null,list:[],rings:[],ringTex:null,tex:null};
-function puddleBuild(){for(const m of PUD.list){scene.remove(m.m);if(m.g)scene.remove(m.g)}for(const r of PUD.rings)scene.remove(r.m);PUD.list=[];PUD.rings=[];PUD.w=W;if(CH!==1&&CH!==PORT||!W||S.dg)return;
+function puddleBuild(){for(const m of PUD.list){scene.remove(m.m);if(m.g)scene.remove(m.g)}for(const r of PUD.rings)scene.remove(r.m);PUD.list=[];PUD.rings=[];PUD.w=W;if(CH!==1&&CH!==PORT||!W||S.dg||W.plan)return;
  if(!PUD.tex){const c=canvas(64,32),g=c.getContext('2d'),gr=g.createRadialGradient(32,16,2,32,16,30);gr.addColorStop(0,'rgba(8,11,18,.78)');gr.addColorStop(.7,'rgba(14,18,28,.6)');gr.addColorStop(1,'rgba(26,32,46,0)');g.setTransform(1,0,0,.5,0,8);g.fillStyle=gr;g.fillRect(0,-16,64,64);g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(170,190,215,.34)';g.beginPath();g.ellipse(26,12,12,3,-.15,0,6.28);g.fill();g.fillStyle='rgba(200,215,235,.22)';g.beginPath();g.ellipse(40,20,6,1.5,-.1,0,6.28);g.fill();PUD.tex=new THREE.CanvasTexture(c);
   const r=canvas(32,32),h=r.getContext('2d');h.strokeStyle='rgba(200,215,235,.9)';h.lineWidth=2;h.beginPath();h.arc(16,16,13,0,6.28);h.stroke();PUD.ringTex=new THREE.CanvasTexture(r)}
  const rr=rng(4711),fires=W.PROPS.filter(p=>p.fire);let n=0;
@@ -459,7 +459,7 @@ function nb3dTick2(dt){{const a=S&&pl&&!pl.dead?pl:null,b=S&&pl2&&!pl2.dead?pl2:
  // odbicia swiatel (deszcz: rozdzial I i port)
  const wet=fx&&(CH===1||CH===PORT)&&!(S&&S.dg);let n=0;
  if(wet){NB3D_REFL.material.uniforms.uT.value=T;const add=(x,y,z,col,k)=>{if(n>=48)return;const h=Math.max(.2,y),len=1.4+h*1.5,w=.42+h*.18;NB3D_M.compose(NB3D_V.set(x,.06,z+h*.45),NB3D_Q.identity(),NB3D_S.set(w,1,len));NB3D_REFL.setMatrixAt(n,NB3D_M);NB3D_C.setHex(col).multiplyScalar(Math.min(1.5,k));NB3D_REFL.setColorAt(n,NB3D_C);n++};
-  for(const L of LSRC){if(L.kind!=='fire'||!(L.k>0)||L.d>22)continue;add(L.x,L.y,L.z,L.col,L.k/(L.base||1))}
+  for(const L of LSRC){if(L.kind!=='fire'||!(L.k>0)||L.d>22)continue;add(L.x,L.y,L.z,L.col,L.k/(L.base||1)*(W.plan?.3:1))}
   for(const L of NB3D.dyn)add(L.x,L.y,L.z,L.col,L.k*.6)}
  NB3D_REFL.count=n;NB3D_REFL.instanceMatrix.needsUpdate=true;if(NB3D_REFL.instanceColor)NB3D_REFL.instanceColor.needsUpdate=true;
  // kregi deszczu na wodzie portu

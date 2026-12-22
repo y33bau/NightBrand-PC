@@ -1,13 +1,13 @@
 // ===== NOWE ARKUSZE WROGOW (925): dwanascie mobkow i trzech bossow w wysokiej rozdzielczosci
 /* Format mobka: 4 x 3 pola po 256 px (chod, atak, smierc); atak = zamach, cios, wybieg, powrot, trafienie przypada na klatke ciosu.
    Boss: 4 x 5 pol po 384 px. Zmienia sie tylko wyglad: liczby, zachowanie i czasy atakow zostaja. Skala jest wzgledem Rycerza (180 cm). */
-const MOBY_SKALA={possessed:1,ghoul:1,knight:1.05,shieldman:1,wolf:1.05,bandit:1,xbow:1,strzygon:.95,wight:1.14,bies:1.3,zmora:.95,drowner:1,boss:1.1,strzyga:1,leszy:.78};
+const MOBY_SKALA={possessed:1,ghoul:1,knight:1.05,shieldman:1,wolf:1.05,bandit:1,xbow:1,strzygon:.95,wight:1.14,bies:1.3,zmora:.95,drowner:1,boss:1.1,strzyga:1,leszy:1};
 const mobyNowy=im=>!!im&&im.height/im.width>.7;
 // stopy na ziemi: najnizszy nieprzezroczysty wiersz rzedu chodu jako ulamek pola
 function mobyStopa(im){try{const cell=im.width/4,c=canvas(im.width,cell),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,im.width,cell).data;
   for(let y=cell-1;y>=0;y--){let n=0;for(let x=0;x<im.width;x++)if(d[(y*im.width+x)*4+3]>60&&++n>3)return (y+1)/cell}}catch(er){quietErr('mobyStopa',er)}return .9375}
 function mobyRzedy(im,rows,L,kolor,moc){const cell=im.width/4;im.nbDensity=cell/L;const R=Array.from({length:rows},(_,r)=>Array.from({length:4},(_,c)=>procFrame(im,c*L,r*L,L,L,'portCrew')));for(const w of R)for(const f of w){f.n.color.setHex(kolor);f.n.emissiveIntensity=moc}return R}
-function mobyArkusz(im,k,up){const R=mobyRzedy(im,3,32,0xb4b2aa,.28);return{walk:R[0],attack:R[1],death:R[2],...(up?{rise:mobyRzedy(up,1,32,0xb4b2aa,.28)[0]}:{}),scale:MOBY_SKALA[k],stopa:mobyStopa(im),moby:1,sheet:1}}
+function mobyArkusz(im,k,up){const R=mobyRzedy(im,3,32,0xccc8be,.4);return{walk:R[0],attack:R[1],death:R[2],...(up?{rise:mobyRzedy(up,1,32,0xccc8be,.4)[0]}:{}),scale:MOBY_SKALA[k],stopa:mobyStopa(im),moby:1,sheet:1}}
 function mobyBossowie(imgs){const o={},B=im=>mobyRzedy(im,5,64,0xd6d2ca,.5);
   if(mobyNowy(imgs.boss_zrost)){const R=B(imgs.boss_zrost);o.boss={walk:R[0],attack:R[1],slam:R[2],rage:R[3],death:R[4],scale:MOBY_SKALA.boss,moby:1}}
   if(mobyNowy(imgs.leszy)){const R=B(imgs.leszy);o.leszy={walk:R[0],summon:R[1],root:R[2],attack:R[2],tree:R[3],death:R[4],scale:MOBY_SKALA.leszy,moby:1}}
