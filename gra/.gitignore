@@ -11,8 +11,6 @@
 !/manifest.webmanifest
 !/icon-*.png
 !/WERSJA.txt
-!/edytor-map/
-!/edytor-map/**
 !/assets/
 /assets/*
 !/assets/*.js

@@ -146,7 +146,7 @@ Potem: zip itch.io (`wydaj.py itch gra /mnt/user-data/outputs/NightBrand_itch_<c
 - **Nowe menu**: `#start1` ukryty (czekaj na `#start1:not([disabled])` w stanie `attached`); ekran powitalny: przycisk albo `sessionStorage.nbPow=1`; stary `#sArc` → `#startN` → `#prepGo` nie działa. Start nocy: `__t('openPrep(1);PREP.train=true;renderPrep();beginRun()')`. Awans: `__t('S.opening=0;S.notice=0;openLevelUpNow()')`. Zakładki Instrukcji: `#manTabs [data-t=...]`.
 - Test dymny: `cd narzedzia && node dymny.js ../gra 1` (z innego katalogu: ENOENT).
 - Testy UI `test-przygotowanie-ui.cjs` i podobne nie pasują do nowego menu (przestarzałe do czasu dostosowania). Audyt padu `test-audyt-pad.cjs` tylko na prośbę autora.
-- **Pliki dla autora**: zip `NightBrand_test_<cache>.zip` (gra/ bez edytor-map/) → `/mnt/user-data/outputs/` → `SendUserFile` (fileUuid) → `device_commit_files` do `~/Desktop/NIGHTBRAND/`. Autor klika `TEST_z_zipa.bat`. Sama ścieżka `stagedPath` dla dużych plików daje błąd 400. Nie przepuszczaj przez mostek pojedynczych webp prosto do folderu gry.
+- **Pliki dla autora**: zip `NightBrand_test_<cache>.zip` (gra/) → `/mnt/user-data/outputs/` → `SendUserFile` (fileUuid) → `device_commit_files` do `~/Desktop/NIGHTBRAND/`. Autor klika `TEST_z_zipa.bat`. Sama ścieżka `stagedPath` dla dużych plików daje błąd 400. Nie przepuszczaj przez mostek pojedynczych webp prosto do folderu gry.
 
 ## 7. Pułapki, na które już wpadliśmy
 - Zmiana pliku bez podmiany w manifeście = 404: tylko przez zbuduj/wydaj.

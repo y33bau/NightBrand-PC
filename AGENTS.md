@@ -26,7 +26,7 @@ Gdzie co jest: bieżący stan i lista spraw `docs/STAN.md`; logi sesji `docs/log
 13. Teksty EN pisane przez agenta oznaczaj jako niezatwierdzone. Nowy dokument zaczyna się linią „Stan na RRRR-MM-DD, cache N, rola X”.
 
 ## Testy i pliki dla autora
-- Test: zip `NightBrand_test_<cache>.zip` (zawartość gra/ bez edytor-map/) na pulpit do `NIGHTBRAND`; autor klika `TEST_z_zipa.bat` (bierze najnowszy zip). GitHub u autora jest wolny, więc nie każ mu pobierać gałęzi.
+- Test: zip `NightBrand_test_<cache>.zip` (zawartość gra/) na pulpit do `NIGHTBRAND`; autor klika `TEST_z_zipa.bat` (bierze najnowszy zip). GitHub u autora jest wolny, więc nie każ mu pobierać gałęzi.
 - Zip itch.io: `python3 narzedzia/wydaj.py itch gra ŚCIEŻKA.zip`.
 - Wysyłka pliku na pulpit: zapis do `/mnt/user-data/outputs/` → `SendUserFile` (fileUuid) → `device_commit_files` do `~/Desktop/NIGHTBRAND/...`. Pliki testowe zapisuj od razu, bez pytania.
 - Haczyk do testów w przeglądarce: `python3 narzedzia/teksty/mktest.py gra /tmp/gt` → `window.__t(kod)`. Szczegóły: podręcznik §6.

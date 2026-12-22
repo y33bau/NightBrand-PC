@@ -8,8 +8,9 @@ Aktualizuj po każdej publikacji (w tym samym commicie co log w `docs/logi/`). S
 |---|---|
 | main | cache 924, opublikowane 27.11.2026 |
 | Gałąź czekająca na „publikuj” | `remake-925`, cache 925 |
+| Zip itch.io | `NightBrand_itch_925.zip` na pulpicie autora w `NIGHTBRAND` (wgrywa autor) |
 | Zip testowy | `NightBrand_test_925.zip` na pulpicie autora w `NIGHTBRAND` (uruchamia `TEST_z_zipa.bat`) |
-| Rozmiar gra/ | 181 MB (w 924 było 294), 907 plików w repo (było 1371); zip itch.io 531 / 1000 |
+| Rozmiar gra/ | 181 MB (w 924 było 294), 905 plików w repo (było 1371); zip itch.io 531 / 1000 |
 | Numery 926–930 | użyte w listopadzie przez pierwsze próby Wypraw (osobne repo `expedition-nightbrand`), w tej grze ich nie ma |
 
 ## Czym jest gra od 925 (decyzje autora z 22.12.2026)
@@ -29,9 +30,10 @@ Aktualizuj po każdej publikacji (w tym samym commicie co log w `docs/logi/`). S
 - Czy walka i mapy podobają się w ruchu; ustawienie budynków w azylu.
 - Pad, dźwięk na słuch, gra we dwoje od początku do końca, ekrany inne niż 16:9, itch.io.
 
+- 22.12: stary edytor map (`gra/edytor-map/`) usunięty na prośbę autora; zostaje w historii gita.
+
 ## Czeka na decyzję autora
 - Publikacja 925.
 - Stare arkusze pięciu bohaterów leżą w `zrodlo/stare_bohaterowie/` (poza grą). Usunąć, gdy nowi się przyjmą.
-- `gra/edytor-map/`: stary edytor map autora. Nie pasuje do nowych map (są w kodzie, części 06a–06f), nie wchodzi do zipa. Usunąć czy zostawić?
 - Teksty EN dopisane przy azylu, kaganku i Rectulusie są agenta: niezatwierdzone.
 - Gałęzie ze starych rund: `docs/GALEZIE_DO_USUNIECIA.md`.

@@ -5,7 +5,7 @@
                                                                         # KATEGORIA: bohaterowie wrogowie npc rekwizyty tekstury efekty ikony ui tla muzyka dzwieki czcionki (js/css: bez kategorii)
   python3 wydaj.py wersja KATALOG "opis rundy"                          # nowy numer cache w sw.js + linijka w WERSJA.txt + kontrola limitu plikow itch.io + kontrola sprawdz.py
   python3 wydaj.py usun KATALOG HASH [HASH...]                         # usuwa nieuzywany zasob: plik, wpis w manifescie i w sw.js; odmawia, gdy hash (16 znakow) wystepuje w zrodle, index.html albo innych plikach js/css
-  python3 wydaj.py itch KATALOG [PLIK.zip]                              # zip dla itch.io: drobne pliki sklejone w paczke (opcja bez-paczek wylacza), bez edytor-map/ i bez wpisow katalogow, kontrola limitu; domyslnie ../NightBrand_itch_<cache>.zip
+  python3 wydaj.py itch KATALOG [PLIK.zip]                              # zip dla itch.io: drobne pliki sklejone w paczke (opcja bez-paczek wylacza), bez wpisow katalogow, kontrola limitu; domyslnie ../NightBrand_itch_<cache>.zip
 rehash: podmienia plik pod nowa nazwa (SHA-256 tresci), usuwa stary, poprawia manifest.json i sw.js."""
 import sys,os,re,json,hashlib,datetime,subprocess
 def die(m):print('BLAD:',m);sys.exit(1)
@@ -14,12 +14,11 @@ cmd,R=sys.argv[1],sys.argv[2]
 # itch.io: gra w przegladarce moze miec w zipie najwyzej 1000 plikow (liczone razem z katalogami); wyzej na stronie gry pojawia sie blad zamiast gry
 ITCH_LIMIT,ITCH_MAX=1000,990
 def pliki_itch():
-    """pliki, ktore trafia do zipa dla itch.io (bez edytor-map/: narzedzia autora nie wchodza do wersji dla graczy)"""
+    """pliki, ktore trafia do zipa dla itch.io (bez .gitignore i .gitattributes)"""
     out=[]
     for d,ds,fs in os.walk(R):
         rel=os.path.relpath(d,R)
-        if rel=='edytor-map' or rel.startswith('edytor-map'+os.sep):continue
-        out+=[os.path.join(rel,f) if rel!='.' else f for f in fs]
+        out+=[os.path.join(rel,f) if rel!='.' else f for f in fs if not f.startswith('.git')]
     return out
 def kontrola_itch():
     n=len(pliki_itch())
@@ -102,7 +101,7 @@ elif cmd=='itch':
     # opis w manifest.json -> packs; modul startowy (FENIX) rozcina paczke i podmienia adresy w CSS/JS na blob.
     # Repo i gra lokalna bez zmian: paczka powstaje tylko w kopii tymczasowej dla zipa itch.io.
     if not bez:
-        T=tempfile.mkdtemp(prefix='nb_itch_');D=os.path.join(T,'gra');shutil.copytree(R,D,ignore=shutil.ignore_patterns('edytor-map'));R=D
+        T=tempfile.mkdtemp(prefix='nb_itch_');D=os.path.join(T,'gra');shutil.copytree(R,D);R=D
         print('paczka: %d plikow sklejonych'%paczkuj(R))
     if kontrola_itch():sys.exit(1)
     if os.path.exists(out):os.remove(out)
@@ -111,7 +110,7 @@ elif cmd=='itch':
         for f in sorted(pliki_itch()):z.write(os.path.join(R,f),f.replace(os.sep,'/'),zipfile.ZIP_STORED if f.rsplit('.',1)[-1] in GOTOWE else zipfile.ZIP_DEFLATED)
     z=zipfile.ZipFile(out);n=len(z.namelist());kat=sum(1 for x in z.namelist() if x.endswith('/'))
     print('zip: %s, wpisow %d (katalogow %d), %.1f MB'%(out,n,kat,os.path.getsize(out)/1e6))
-    if n>ITCH_MAX or any(x.startswith('edytor-map') for x in z.namelist()):os.remove(out);die('zip niezgodny z regulami (limit lub edytor-map), usuniety')
+    if n>ITCH_MAX:os.remove(out);die('zip niezgodny z regulami (limit), usuniety')
     if not bez:shutil.rmtree(T,ignore_errors=True)
 elif cmd=='dodaj':
     # dodaj KATALOG PLIK [leniwy]: nowy zasob pod nazwa = SHA-256 tresci, wpis w manifest.json i w sw.js
