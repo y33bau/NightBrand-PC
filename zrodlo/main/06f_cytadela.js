@@ -20,6 +20,7 @@ function genCytadela925(){const M=mapaNowa(21);
  M.r('szubienica',29,77.6).r('dyby',34.4,82.4).r('klatka_c',19.4,75);
  M.r('woz_plotno',92,80.6).r('studnia',76,77.6);
  for(const [x,z,f] of [[30,72.4],[74,72.4,1],[44,80.6],[60,80.6,1]])M.latarnia(x,z,f);
+ /* dwie kamienne bramy na osi: do sali sadu i do sali tronowej */for(const z of [69,39])for(const x of [47,48,55,56])M.kol(x,z);
  // --- sala sadu
  const F=(x,z,o={})=>M.filar(x,z,o);for(const z of [45.5,51.5,57.5,63.5])for(const x of [42.5,61.5])F(x,z,{h:4.4,r:.46});
  M.r('waga',44.4,42,{s:1.5}).r('waga',59.6,42,{s:1.5,f:1}).r('posag_b',38.4,41.6,{s:1.1}).r('posag_b',65.6,41.6,{s:1.1,f:1});
@@ -56,5 +57,6 @@ function buildCytadela925(I){const bordo=KIT_KOL('bordo',0x5c1a22),wew={m:kitMat
  mapaBuduj(I,{mur:0xb0acb2,filar:{m:kitMat('granit',0x9a98a2),c:kitMat('ciosy',0xb0acb4),pas:bordo},sciany:{skala:{k:'cc0_c5_loch',u:5.2,kol:0x8e8c94,gladka:1},styl:(x,z)=>z>=70?zew:x<34&&z<30||x>=70&&z<30?loch:wew,wysoko:4.6},
   podloze:{domyslny:70,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,70:{img:I.cc0_c5_dziedziniec,u:4.8,kol:0xb8b8c0},71:{img:I.cc0_c5_marmur,u:5,kol:0xd8d4dc,jas:1.5},72:{img:I.cc0_c5_archiwum,u:4,kol:0xb4b0b4},73:{img:I.cc0_c5_dywan,u:4,kol:0xf0d8d4,jas:1.35,twarda:1},74:{img:I.cc0_c5_skarbiec,u:4,kol:0xf0e0cc,jas:1.45,twarda:1},75:{img:I.cc0_c5_loch,u:4.6,kol:0xa8a6ac},76:{img:I.cc0_c5_pieczec,u:4,kol:0xf0e4e8,jas:1.6,twarda:1},77:{img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4}},
    nakladki:[{kafle:[77],img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4,zasieg:.8,na:[72,75]},{kafle:[70],img:I.kt_ziemia,u:4.6,kol:0x8c867e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.26,.4,n))*.62},{kafle:[75],img:I.kt_ziemia,u:4.6,kol:0x5c5854,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.56,.72,n)*.55}]},
+  bryly:()=>{for(const z of [69.4,39.4])kitCzesc(kitKawal(52,z),'brama',52,0,z,{sx:1.15,mat:{ciosy:kitMatCz('ciosy',0xd2ced6)}})},
   wiecej:()=>{W.LSRC.push({col:0x9a6aff,base:1.4,dist:9,x:52,y:1.6,z:11.4,kind:'rune',ph:1},{col:0xffcf70,base:1.1,dist:10,x:86,y:1.8,z:50.6,kind:'fire',ph:2})}})}
 MAPY[5]={gen:genCytadela925,buduj:buildCytadela925};

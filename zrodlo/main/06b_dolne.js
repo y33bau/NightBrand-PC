@@ -54,11 +54,8 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
 ATM[2]={amb:0x8e8da4,ai:1.3,hs:0x8c92b0,hg:0x5a3220,hi:.72,fog:0x15121c,fd:.0095,clear:0x08070c,mi:.22,mc:0xb6bbd5,cold:0xdce1ff,warm:0xffe5c9};
 DEPTH_CH[2]=[.95,.95,1.3,1.2,1,1.1,0x1c1a22];GRADE[2]=[[.99,.97,1.03],[1.1,1,.88],1.07,1.08];ART_LIGHT[2]=[0xffdcb4,1.15,9.5];GRID[2]=[104,91];
 // Wielka Waga (kanon: Poborca wazy przy niej urobek): nad lawa, na polnoc od mostu
-function dolWaga(x,z){const g=kitKawal(x,z),B0=-4,zel=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30}),br=KIT_KOL('braz',0x5e4830,{specular:0x3a2c18,shininess:18}),zar=KIT_KOL('urobek',0x7a4a24,{emissive:0xff5a10,emissiveIntensity:.35,flatShading:true}),ci=kitMat('ciosy'),
- put=(geo,m,a,y,b,rz,rx)=>{const e=new THREE.Mesh(geo,m);e.position.set(x+a,y,z+b);e.rotation.set(rx||0,0,rz||0);g.add(e)},T=2.6,k=.07;
- put(new THREE.CylinderGeometry(.62,.9,T+7,8),ci,0,(T-7)/2,0);for(const y of [B0+.6,-.6,T-.2])put(new THREE.CylinderGeometry(.84,.84,.3,8),br,0,y,0);put(new THREE.ConeGeometry(.4,1.1,8),br,0,T+1.1,0);put(new THREE.BoxGeometry(6.2,.32,.4),zel,0,T+.45,0,k);
- for(const s of [-1,1]){const X=s*2.9,Y=T+.45+s*2.9*k;put(new THREE.SphereGeometry(.28,10,8),br,X,Y,0);for(let i=0;i<3;i++){const a=i*2.094+.5,cx=Math.cos(a)*.95,cz=Math.sin(a)*.95,l=2.2;put(new THREE.CylinderGeometry(.035,.035,Math.hypot(l,.95),4),zel,X+cx/2,Y-l/2,cz/2,Math.atan2(cx,l),-Math.atan2(cz,l))}
-  put(new THREE.CylinderGeometry(1.2,.8,.4,14),br,X,Y-2.4,0);put(new THREE.IcosahedronGeometry(.85,0),zar,X,Y-2.15,0);W.LSRC.push({col:0xff8a3a,base:1,dist:6,x:x+X,y:Y-1.6,z:z+.8,kind:'lava',ph:s+1})}}
+function dolWaga(x,z){const g=kitKawal(x,z);kitCzesc(g,'waga',x,0,z,{mat:{braz:KIT_KOLCZ('braz',0x7a5c36,{specular:0x5a4020,shininess:24}),zelazo:KIT_KOLCZ('zel',0x3a3632,{specular:0x333333,shininess:30}),zar:KIT_KOLCZ('zar',0xb0501c,{emissive:0xff5a10,emissiveIntensity:.32})}});
+ for(const s of [-1,1])W.LSRC.push({col:0xff8a3a,base:1,dist:6,x:x+s*2.9,y:1.3+s*.2,z:z+.8,kind:'lava',ph:s+1})}
 function buildDolne925(I){const L=(c,b,d,x,y,z,k)=>W.LSRC.push({col:c,base:b,dist:d,x,y,z,kind:k,ph:(x*1.3+z)%9});
  const hal={m:kitMatI('wl_hala',4,0xd8d2d6),c:kitMat('granit',0xb0acb0),pas:KIT_KOL('braz',0x5e4830,{specular:0x3a2c18,shininess:18}),pil:4},kuz={m:kitMatI('wl_kuznia',3.4,0xd0b8ac),c:kitMat('granit',0xa8a0a0),pas:hal.pas,pil:6},sk={m:kitMatI('kt_skala',4.2,0x9a949c)},skK={m:kitMatI('kt_skala',4.2,0xa8948a)};
  mapaBuduj(I,{mur:0xb0acb0,lawa:1,filar:{m:kitMatI('wl_kolumna',1.6,0xc8c0bc),c:hal.c,pas:hal.pas},otchlan:{k:'wl_urwisko',kol:0xc8b8b4,c:hal.c,m:hal.m},

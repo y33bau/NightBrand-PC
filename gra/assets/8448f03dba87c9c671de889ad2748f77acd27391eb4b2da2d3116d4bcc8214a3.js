@@ -2527,10 +2527,10 @@ function kitTri(arr,a,b,c,want){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-
 function kitKawal(x,z){const C=kitSwiat().kaw,k=Math.floor(x/24)+','+Math.floor(z/24);let g=C.get(k);if(!g){C.set(k,g=new THREE.Group());ROOT.add(g)}return g}
 function kitScal(){for(const g of kitSwiat().kaw.values()){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),M=new THREE.Matrix4(),by=new Map();
  g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.osobno)return;const k=o.material.uuid+'|'+(+o.castShadow)+(+o.receiveShadow)+'|'+o.renderOrder;(by.get(k)||by.set(k,[]).get(k)).push(o)});
- for(const L of by.values()){if(L.length<2)continue;const pos=[],nor=[],uv=[];
+ for(const L of by.values()){if(L.length<2)continue;const pos=[],nor=[],uv=[],kol=L[0].geometry.attributes.color?[]:null;
   for(const o of L){const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(M.multiplyMatrices(inv,o.matrixWorld));const p=q.attributes.position,n=q.attributes.normal,t=q.attributes.uv;
-   for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));nor.push(n?n.getX(i):0,n?n.getY(i):1,n?n.getZ(i):0);uv.push(t?t.getX(i):0,t?t.getY(i):0)}q.dispose()}
-  const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));b.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+   for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));nor.push(n?n.getX(i):0,n?n.getY(i):1,n?n.getZ(i):0);uv.push(t?t.getX(i):0,t?t.getY(i):0);if(kol){const c=q.attributes.color;kol.push(c.getX(i),c.getY(i),c.getZ(i))}}q.dispose()}
+  const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));b.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));if(kol)b.setAttribute('color',new THREE.Float32BufferAttribute(kol,3));
   const m=new THREE.Mesh(b,L[0].material);m.castShadow=L[0].castShadow;m.receiveShadow=L[0].receiveShadow;m.renderOrder=L[0].renderOrder;g.add(m);for(const o of L){o.parent.remove(o);o.geometry.dispose()}}}
  kitSwiat().kaw.clear()}
 // witraz: ostrolukowe okno (n>=0) albo rozeta (n=-1), rysowane raz: barwione szybki w olowiu, swieca od srodka
@@ -2543,6 +2543,23 @@ function kitWitraz(n){n=n<0&&n!==-1?1:n===-1?-1:n%3;return kitM('witraz'+n,()=>{
         chata (bale na zrab, ganek), kaplica (kamien, przypory, dzwonniczka);
    s (styl): tynk, tc kolor tynku, podm podmurowka, dach, sciana (szopa), h wysokosc, r stromosc, komin, spal (spalone belki);
    swiatlo: 0..1 ile okien swieci. Front zawsze ku kamerze (poludnie). Kolizje ustawia mapa (kafel 48). */
+/* 925: czesci budynkow z Blendera (docs/modele/czesci_budynkow.py): kamienie z fazami, cien z zakamarkow w kolorze wierzcholkow. Nazwa siatki = czesc__material */
+const KIT_CZ={},KIT_CZ_GOTOWE=fetch('assets/rekwizyty/ea03a9ab5b1b0d5f9d22940832e3a6edd70514edf4c763f424abbc8e239df6f9.glb').then(r=>r.arrayBuffer()).then(b=>{const dv=new DataView(b),n=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),o0=28+n,TY={5126:[Float32Array,4],5125:[Uint32Array,4],5123:[Uint16Array,2],5121:[Uint8Array,1]},SZ={SCALAR:1,VEC3:3,VEC4:4};
+ const czyt=i=>{const a=j.accessors[i],v=j.bufferViews[a.bufferView],[T,s]=TY[a.componentType],k=SZ[a.type],p=o0+(v.byteOffset||0)+(a.byteOffset||0);return{a:new T(b.slice(p,p+a.count*k*s)),k}};
+ for(const m of j.meshes){const p=m.primitives[0],g=new THREE.BufferGeometry(),c=czyt(p.attributes.COLOR_0),C=new Float32Array(c.a.length/c.k*3);for(let i=0;i<C.length/3;i++)C.fill(Math.min(1.7,.28+1.35*c.a[i*c.k]/(c.a instanceof Uint16Array?65535:c.a instanceof Uint8Array?255:1)),i*3,i*3+3);
+  g.setAttribute('position',new THREE.BufferAttribute(czyt(p.attributes.POSITION).a,3));g.setAttribute('normal',new THREE.BufferAttribute(czyt(p.attributes.NORMAL).a,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(new THREE.BufferAttribute(czyt(p.indices).a,1));const [cz,mt]=m.name.split('__');(KIT_CZ[cz]||(KIT_CZ[cz]={}))[mt]=g}}).catch(e=>quietErr('czesci budynkow',e));
+// material czesci: ta sama malowana faktura co sciany, razem z kolorem wierzcholkow
+function kitMatCz(k,kol){const d=KIT_MT[k],c=kol===undefined?d[2]:kol;return kitM('cz|'+k+'|'+c,()=>{const m=worldSurfN(cutaway(phong({color:c})),d[0],d[1],1.9,1.7);m.vertexColors=true;return m})}
+const KIT_KOLCZ=(k,c,o)=>kitM('kolcz|'+k,()=>cutaway(phong(Object.assign({color:c,vertexColors:true},o||{}))));
+const KIT_CZ_MAT={ciosy:()=>kitMatCz('ciosy',0xd8cec0),glina:()=>KIT_KOLCZ('glina',0x8a4a30),dab:()=>kitMatCz('dab',0x9a8878),tynk:()=>kitMatCz('tynk')};
+function kitCzesc(g,k,x,y,z,{ry=0,rz=0,sx=1,sy=1,sz=1,mat={},q}={}){const C=KIT_CZ[k];if(!C)return;for(const mt in C){const m=new THREE.Mesh(C[mt],mat[mt]||KIT_CZ_MAT[mt]());m.position.set(x,y,z);if(q)m.quaternion.copy(q);else m.rotation.set(0,ry,rz);m.scale.set(sx,sy,sz);m.castShadow=m.receiveShadow=true;m.userData.czesc=1;g.add(m)}}
+/* polac dachu: od kalenicy a-b do okapu c-d; siada na srodku (sag), przy okapie lagodnieje, ma grubosc. Zwraca punkt(u,v) */
+const KIT_WKL=ri=>Math.min(.13,.04*ri);
+function kitPolac(pts,a,b,c,d,want,{sag=0,wk=0,gr=.13}={}){const L=Math.max(Math.hypot(b[0]-a[0],b[2]-a[2]),Math.hypot(d[0]-c[0],d[2]-c[2])),nu=Math.max(2,Math.round(L/1.2)),nv=5,
+  pt=(u,v)=>{const p=[0,1,2].map(i=>(a[i]*(1-u)+b[i]*u)*(1-v)+(c[i]*(1-u)+d[i]*u)*v),br=u>.001&&u<.999;p[1]-=wk*Math.sin(Math.PI*v)+sag*4*u*(1-u)*(1-.8*v);if(br)p[1]+=(kitLos(Math.round(u*nu)+a[0],v*5+a[2])-.5)*.045;return p};
+ for(let i=0;i<nu;i++)for(let k=0;k<nv;k++){const p=pt(i/nu,k/nv),q=pt((i+1)/nu,k/nv),r=pt((i+1)/nu,(k+1)/nv),s=pt(i/nu,(k+1)/nv);kitTri(pts,p,q,r,want);kitTri(pts,p,r,s,want)}
+ const dn=p=>[p[0],p[1]-gr,p[2]];for(let i=0;i<nu;i++){const p=pt(i/nu,1),q=pt((i+1)/nu,1),w=[want[0],-.2,want[2]];kitTri(pts,p,q,dn(q),w);kitTri(pts,p,dn(q),dn(p),w)}
+ return pt}
 function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk',podm:'mur',dach:typ==='grobowiec'?'lupek':'dachowka',sciana:'deski',h:1,r:1},o.s||{}),jasno=o.swiatlo===undefined?1:o.swiatlo,
  cx=bx+bw/2,cz=bz+bd/2,front=bz+bd,g=kitKawal(cx,cz),
  tynk=kitMat(s.tynk,s.tc),mur=kitMat(s.podm,s.pc),ciosy=kitMat('ciosy'),dach=kitMat(s.dach,s.dc,true),dabJ=kitMat(s.spal?'belka_spalona':'dab'),dabC=kitMat(s.spal?'belka_spalona':'dab_ciemny'),zelazo=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30});
@@ -2554,12 +2571,24 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
  const mesh=(arr,m)=>{const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));q.computeVertexNormals();return surowo(q,m,0,0,0)};
  // rama z czterech belek (wieniec pod okapem)
  const wieniec=(W0,D0,y,z0)=>{for(const k of [-1,1]){B(W0,.18,.18,dabC,cx,y,z0+k*(D0/2-.09));B(.18,.18,D0-.36,dabC,cx+k*(W0/2-.09),y,z0)}B(W0-.4,.16,D0-.4,ciosy,cx,y,z0)};
- const szczyt=(x0,x1,z0,z1,E0,ri,m,mS,oh,bezTylu)=>{const c=(x0+x1)/2,hw=(x1-x0)/2,dy=oh*ri/hw,pts=[],gp=[];
-  for(const k of [1,-1]){const r0=[c,E0+ri,z0-oh],r1=[c,E0+ri,z1+oh],e0=[c+k*(hw+oh),E0-dy,z0-oh],e1=[c+k*(hw+oh),E0-dy,z1+oh];kitTri(pts,r0,e0,e1,[k,1,0]);kitTri(pts,r0,e1,r1,[k,1,0])}
-  for(const [z,sg] of bezTylu?[[z1,1]]:[[z0,-1],[z1,1]])kitTri(gp,[x0,E0,z],[x1,E0,z],[c,E0+ri,z],[0,0,sg]);mesh(pts,m);mesh(gp,mS);B(.18,.18,z1-z0+oh*2+.1,dabC,c,E0+ri-.04,(z0+z1)/2);
-  for(const k of [1,-1])for(const z of [z0-oh,z1+oh]){const L=Math.hypot(hw+oh,ri+dy),zz=z+(z<z0?-.03:.03),q=add(new THREE.BoxGeometry(.1,.24,L),dabC,c+k*(hw+oh)/2,E0+(ri-dy)/2,zz);q.lookAt(c,E0+ri,zz)}};
+ const dachCz={dach:kitMatCz(s.dach,s.dc)},cegly=!s.spal&&s.dach!=='gont'&&s.dach!=='gont_ciemny',V3=p=>new THREE.Vector3(...p);
+ // gasiory od p do q (lamana), okap: rzad dachowek wzdluz krawedzi pt(u,1), w dol polaci
+ const gasiory=(p,q)=>{const a=V3(p),b=V3(q),L=a.distanceTo(b),n=Math.max(1,Math.round(L)),Q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(b,a,UP));for(let i=0;i<n;i++){const t=a.clone().lerp(b,i/n);kitCzesc(g,'kalenica',t.x,t.y,t.z,{q:Q,sz:L/n,mat:dachCz})}};
+ const okap=pt=>{const a=V3(pt(0,1)),b=V3(pt(1,1)),L=a.distanceTo(b),n=Math.max(1,Math.round(L));for(let i=0;i<n;i++){const p=V3(pt(i/n,1)),q=V3(pt((i+1)/n,1)),w=V3(pt((i+.5)/n,.9)),zz=q.clone().sub(p).normalize(),d=p.clone().lerp(q,.5).sub(w),xx=d.addScaledVector(zz,-d.dot(zz)).normalize(),yy=zz.clone().cross(xx),Q=new THREE.Quaternion();
+   if(yy.y<0){p.copy(q);zz.negate();yy.negate()}Q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx,yy,zz));kitCzesc(g,'okap',p.x,p.y,p.z,{q:Q,sz:L/n,mat:dachCz})}};
+ const szczyt=(x0,x1,z0,z1,E0,ri,m,mS,oh,bezTylu)=>{const c=(x0+x1)/2,hw=(x1-x0)/2,dy=oh*ri/hw,pts=[],gp=[],D=z1-z0+oh*2,duzy=hw>1.2,wk=duzy?KIT_WKL(ri):0,sag=duzy?Math.min(.17,D*.016):0;let P0=null;
+  for(const k of [1,-1]){const pt=kitPolac(pts,[c,E0+ri,z0-oh],[c,E0+ri,z1+oh],[c+k*(hw+oh),E0-dy,z0-oh],[c+k*(hw+oh),E0-dy,z1+oh],[k,1,0],{sag,wk,gr:duzy?.13:.07});if(cegly&&duzy)okap(pt);if(k>0)P0=pt;
+   for(const u of [0,1])for(const v of [0,.5]){const p=pt(u,v),q=pt(u,v+.5),zz=p[2]+(u?.04:-.04),b=add(new THREE.BoxGeometry(.1,.25,Math.hypot(q[0]-p[0],q[1]-p[1])+.06),dabC,(p[0]+q[0])/2,(p[1]+q[1])/2-.03,zz);b.lookAt(p[0],p[1]-.03,zz)}}
+  for(const [z,sg] of bezTylu?[[z1,1]]:[[z0,-1],[z1,1]]){const w=wk*1.05,mk=k=>[c+k*hw/2,E0+ri/2-w,z];kitTri(gp,[x0,E0,z],[x1,E0,z],mk(1),[0,0,sg]);kitTri(gp,[x0,E0,z],mk(1),mk(-1),[0,0,sg]);kitTri(gp,mk(-1),mk(1),[c,E0+ri-.05,z],[0,0,sg])}mesh(pts,m);mesh(gp,mS);
+  const n=duzy?4:1;for(let i=0;i<n;i++){const p=P0(i/n,0),q=P0((i+1)/n,0);if(cegly&&duzy)gasiory([c,p[1]+.07,p[2]],[c,q[1]+.07,q[2]]);else{const b=add(new THREE.BoxGeometry(.18,.18,Math.hypot(q[2]-p[2],q[1]-p[1])+.05),dabC,c,(p[1]+q[1])/2-.02,(p[2]+q[2])/2);b.lookAt(c,q[1]-.02,q[2])}}};
  const czterospad=(E0,ri,m,oh)=>{const a=bw/2+oh,b=bd/2+oh,k=Math.max(0,b-a),T=E0+ri,y0=E0-oh*ri/Math.min(a,b),pts=[],r0=[cx,T,cz-k],r1=[cx,T,cz+k],C=[[cx-a,y0,cz-b],[cx+a,y0,cz-b],[cx+a,y0,cz+b],[cx-a,y0,cz+b]];
-  kitTri(pts,r0,C[0],C[3],[-1,1,0]);kitTri(pts,r0,C[3],r1,[-1,1,0]);kitTri(pts,r1,C[2],C[1],[1,1,0]);kitTri(pts,r1,C[1],r0,[1,1,0]);kitTri(pts,r0,C[1],C[0],[0,1,-1]);kitTri(pts,r1,C[3],C[2],[0,1,1]);mesh(pts,m)};
+  const op={wk:KIT_WKL(ri)},P=[kitPolac(pts,r0,r1,C[0],C[3],[-1,1,0],op),kitPolac(pts,r0,r1,C[1],C[2],[1,1,0],op),kitPolac(pts,r0,r0,C[0],C[1],[0,1,-1],op),kitPolac(pts,r1,r1,C[3],C[2],[0,1,1],op)];mesh(pts,m);
+  if(cegly){for(const q of P)okap(q);const w=p=>[p[0],p[1]+.06,p[2]];if(k>.3)gasiory(w(r0),w(r1));for(const [q,u] of [[P[2],0],[P[2],1],[P[3],0],[P[3],1]])for(let i=0;i<3;i++)gasiory(w(q(u,i/3)),w(q(u,(i+1)/3)))}
+  return P[3]};
+ // lukarna na polaci: front w pionie, okno z ramka
+ const lukarna=(x,y,z,sk)=>{kitCzesc(g,'lukarna',x,y,z,{sx:sk,sy:sk,sz:sk,mat:Object.assign({tynk:kitMatCz(s.tynk,s.tc)},dachCz)});okno(x,y+.62*sk,z+.03,0,.8*sk,.72*sk)};
+ const narozniki=(x0,x1,z0,z1,y)=>{kitCzesc(g,'naroznik',x1,y,z1);kitCzesc(g,'naroznik',x0,y,z1,{ry:-Math.PI/2});kitCzesc(g,'naroznik',x1,y,z0,{ry:Math.PI/2});kitCzesc(g,'naroznik',x0,y,z0,{ry:Math.PI})};
+ const portal=(x,z,h)=>kitCzesc(g,'portal',x,0,z,{sx:h/2.4,sy:h/2.4});
  // tafla malowana na scianie: srodek (x,y,z), obrot ry; zwraca nic, proporcje z KIT_SCIANA
  const tafla=(k,x,y,z,ry,w,h)=>{const a=KIT_SCIANA[k][1];w=Math.min(w,(h||w/a)*a);h=w/a;const q=surowo(new THREE.PlaneGeometry(w,h),kitObrazMat(k,s.spal&&/^(drzwi|wrota|klapa)/.test(k)?0x7c7068:0),x,y,z,0,ry||0,0);q.castShadow=false;return[w,h]};
  const okno=(x,y,z,ry,w,h)=>{const lit=!s.spal&&swieci(x,y+z),maly=Math.max(w,h||w)<=.66,k=!lit?'okno_ciemne':maly?'okienko':kitLos(x,z+y)<.5?'okno_1':'okno_2',[w1,h1]=tafla(k,x,y,z,ry,w,h);
@@ -2573,12 +2602,12 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
    if(k===0||k===n-1){const sg=k===0?1:-1,L=Math.hypot(sw,h1-h0),q=add(new THREE.BoxGeometry(t,L,t),dabC,x,(h0+h1)/2,z,0,ry||0,0);q.rotateZ(sg*Math.atan2(sw,h1-h0))}
    B(sw-t,.12,t,dabC,x,(h0+h1)/2-.06,z,ry)}};
  const pole=(len,n,k)=>-len/2+len*(k+.5)/n,prawa=dz=>t=>[bx+bw+.07,cz+dz-t],lewa=dz=>t=>[bx-.07,cz+dz+t];
- const komin=(x,z,y0,top,w)=>{B(w,top-y0,w,mur,x,y0,z);B(w+.18,.14,w+.18,ciosy,x,top,z);for(const dx of [-.13,.13])add(new THREE.CylinderGeometry(.09,.1,.32,8),zelazo,x+dx,top+.3,z);if(jasno>0)(W.kitDym||(W.kitDym=[])).push([x,top+.5,z,w>.7?1.3:1])};
+ const komin=(x,z,y0,top,w)=>{const f=w/.66;kitCzesc(g,'komin',x,top,z,{sx:f,sz:f,sy:Math.max(1,(top-y0)/3.8)});if(jasno>0)(W.kitDym||(W.kitDym=[])).push([x,top+.5,z,w>.7?1.3:1])};
  const swiatlo=(x,z,m,y)=>{if(jasno>0)W.LSRC.push({col:0xffb866,base:m*jasno,dist:4.6,x,y:y||1.5,z,kind:'fire',ph:x*1.7})};
  if(typ!=='szopa')B(bw-.2,.07,bd-.2,kitMat('podloga'),cx,0,cz);/* widac ja, gdy dom chowa sie do podmurowki */
 
  if(typ==='kamienica'){const F1=2.45,J=.45,G=F1+.06,nf=bw>=6?5:4,wf=bw>=6?[1,3]:[1,2],fr=front+J;E=F1+2.25*s.h;rise=bw*.52*s.r;przod=1.5;
-  B(bw,F1,bd,mur,cx,0,cz);B(bw-.06,E-F1,bd+J-.06,tynk,cx,F1,cz+J/2);B(bw+.1,.2,.3,dabC,cx,F1-.1,fr-.1);
+  B(bw,F1,bd,mur,cx,0,cz);narozniki(bx,bx+bw,bz,front,F1-.05);B(bw-.06,E-F1,bd+J-.06,tynk,cx,F1,cz+J/2);B(bw+.1,.2,.3,dabC,cx,F1-.1,fr-.1);for(let i=1;i<nf*2;i++)B(.16,.17,.62,dabC,bx+bw*i/(nf*2),F1-.25,front+.14);
   const lo=G+.065,hi=E-.115,Hp=Math.min(.82,hi-lo-.16),yp=(lo+hi)/2-.02;
   if(!s.gladki){szkielet(bw,G,E-.05,t=>[cx+t,fr+.07],0,nf,wf,[yp,Hp/2]);szkielet(bd+J,G,E-.05,prawa(J/2),Math.PI/2,3,[1],[(F1+E)/2,.41]);szkielet(bd+J,G,E-.05,lewa(J/2),-Math.PI/2,3,[1],[(F1+E)/2,.41])}
   wieniec(bw+.18,bd+J+.18,E-.02,cz+J/2);for(const k of [-1,1]){const q=add(new THREE.BoxGeometry(.12,.12,.7),dabC,cx+k*(bw/2-.2),F1-.35,front+.2);q.rotation.x=-.6}
@@ -2586,7 +2615,7 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   if(!s.gladki){const zg=fr+.07,yj=E+Math.max(1.2,rise*.45),f=(yj-E)/rise;if(f<.78){B(bw*(1-f)-.1,.14,.14,dabC,cx,yj-.07,zg);for(const k of [-1,1])B(.13,yj-E,.13,dabC,cx+k*.5,E,zg)}}
   okno(cx-bw*.25,1.3,front+.015,0,.95,.95);for(const k of wf)okno(cx+pole(bw,nf,k),yp,fr-.015,0,Math.min(.76,bw/nf-.25),Hp);okno(cx,E+.72,fr+.012,0,.64);
   okno(bx-.02,(F1+E)/2,cz+J/2,-Math.PI/2,.78,.82);okno(bx+bw+.02,(F1+E)/2,cz+J/2,Math.PI/2,.78,.82);okno(bx+bw+.015,1.3,cz,Math.PI/2,.8,.82);
-  drzwi(o.szyld==='kufel'?'drzwi_luk':'drzwi',cx+bw*.22,0,front+.02,2.15);
+  if(o.szyld==='kufel'){drzwi('drzwi_luk',cx+bw*.22,0,front+.1,2.05);portal(cx+bw*.22,front+.02,2.05)}else drzwi('drzwi',cx+bw*.22,0,front+.02,2.15);
   if(o.wykusz){const x=cx-bw*.24,z=front+.38;B(1.55,1.04,.8,tynk,x,3.8,z-.35);szczyt(x-.8,x+.8,z-.82,z+.12,4.83,.72,dach,tynk,.13);okno(x,4.32,z+.065,0,.66)}
   if(s.komin)komin(cx+bw*.26,bz+bd*.3,E+rise*.2,E+rise+.55,.62);swiatlo(cx-bw*.3,front+.8,.75);swiatlo(cx+bw*.25,front+.8,.6)}
  else if(typ==='kantor'){const F1=2.6,G=F1+.05,r1=2*s.r,nk=bw>11?2*Math.floor(bw/4)+1:5,wk=Array.from({length:nk-2},(_,i)=>i+1);E=F1+2.3*s.h;rise=r1*1.3;
@@ -2594,11 +2623,12 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   const lo=G+.065,hi=E-.115,Hp=Math.min(.8,hi-lo-.16),yp=(lo+hi)/2-.02,us=(F1+E)/2;
   if(!s.gladki){szkielet(bw,G,E-.05,t=>[cx+t,front+.07],0,nk,wk,[yp,Hp/2]);szkielet(bd,G,E-.05,prawa(0),Math.PI/2,4,[1,2],[us,.4]);szkielet(bd,G,E-.05,lewa(0),-Math.PI/2,4,[1,2],[us,.4]);szkielet(bw,G,E-.05,t=>[cx-t,bz-.07],Math.PI,nk)}
   else for(const k of [-1,1]){B(.5,E-.1,.3,ciosy,cx+k*(bw/2-.22),0,front+.02);B(.3,E-.1,.5,ciosy,cx+k*(bw/2+.02),0,front-.22)}
-  wieniec(bw+.2,bd+.2,E-.02,cz);czterospad(E+.15,rise,dach,.5);
+  wieniec(bw+.2,bd+.2,E-.02,cz);const PF=czterospad(E+.15,rise,dach,.5);narozniki(bx,bx+bw,bz,front,F1-.05);
+  if(bw>7.4)for(const k of bw>11?[-1,1]:[-.8,.8]){const p=PF(.5+k*.2,.62);lukarna(cx+k*bw*.2,p[1]+.1,p[2]+.1,.78)}
   if(!s.bezWiezy){const d0=E+rise-r1;B(1,.9,1,tynk,cx,d0+1.4,cz);add(new THREE.ConeGeometry(.82,.9,4),kitMat('lupek',0x9ab4a8,true),cx,d0+2.75,cz,0,Math.PI/4,0);B(.03,.9,.03,zelazo,cx,d0+3.2,cz)}
   if(nk>5)for(const k of wk){if(k!==(nk-1)/2)okno(cx+pole(bw,nk,k),1.4,front+.015,0,.92)}else for(const k of [-1,1])okno(cx+k*bw*.3,1.4,front+.015,0,.9);for(const k of wk)okno(cx+pole(bw,nk,k),yp,front-.015,0,Math.min(.74,bw/nk-.25),Hp);
   for(const t of [-bd/8,bd/8]){okno(bx-.02,us,cz+t,-Math.PI/2,bd/4-.25,.8);okno(bx+bw+.02,us,cz+t,Math.PI/2,bd/4-.25,.8)}
-  B(1.4,F1-.08,.2,ciosy,cx,0,front+.04);drzwi('drzwi',cx,o.schron?.03:.22,front+.156,F1-.36);if(!o.schron)for(let i=0;i<2;i++)B(1.8-i*.4,.14,.5,ciosy,cx,i*.14,front+.35+(1-i)*.4);
+  B(1.4,F1-.08,.2,ciosy,cx,0,front+.04);drzwi('drzwi',cx,o.schron?.03:.22,front+.156,F1-.36);if(!o.schron)kitCzesc(g,'schody',cx,-.18,front+.18,{sx:.95,sy:.8,sz:.85});
   if(s.komin)komin(cx-bw*.3,bz+bd*.28,E,E+.15+rise*.8+.45,.62);swiatlo(cx-bw*.32,front+.7,.7);swiatlo(cx+bw*.32,front+.7,.7)}
  else if(typ==='szopa'){const sc=kitMat(s.sciana);E=2.9*s.h;rise=bw*.34*s.r;
   B(bw,.5,bd,ciosy,cx,0,cz);B(bw-.06,E-.5,bd-.06,sc,cx,.5,cz);for(const a of [-1,1])for(const b of [-1,1])B(.24,E+.05,.24,dabC,cx+a*(bw/2-.06),0,cz+b*(bd/2-.06));
@@ -2625,7 +2655,7 @@ function kitDom(o){const {typ,x:bx,z:bz,w:bw,d:bd}=o,s=Object.assign({tynk:'tynk
   for(const z of [bz+.35,cz,front-.35]){przypora(bx,z,-1,0);przypora(bx+bw,z,1,0)}for(const k of [-1,1])przypora(cx+k*(bw/2-.3),front,0,1);
   B(bw+.24,.2,bd+.24,ciosy,cx,E-.1,cz);szczyt(bx,bx+bw,bz,front,E+.08,rise,dach,mur,.34);
   // portal z ciosow, drzwi lukowe, okna wysokie i okragla roseta nad portalem
-  B(2.1,2.75,.24,ciosy,cx,0,front+.06);B(2.5,.22,.34,ciosy,cx,2.72,front+.08);drzwi('drzwi_luk',cx,.16,front+.19,2.4);B(2.3,.16,.7,ciosy,cx,0,front+.42);
+  drzwi('drzwi_luk',cx,.04,front+.13,2.4);portal(cx,front+.06,2.42);kitCzesc(g,'schody',cx,-.4,front+.12,{sx:1.1,sy:.92,sz:.8});
   for(const k of [-1,1])okno(cx+k*bw*.33,2.0,front+.02,0,.72,.8);okno(cx,E+.55,front+.03,0,1.05,1.1);
   for(const z of [bz+bd*.28,bz+bd*.72]){okno(bx-.02,2.3,z,-Math.PI/2,.8,.88);okno(bx+bw+.02,2.3,z,Math.PI/2,.8,.88)}
   // dzwonniczka na kalenicy
@@ -2707,10 +2737,10 @@ function kitPodloze({typy,nakladki=[],brzeg=[],woda=45,glebia=.62,sciany=[48],do
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=b+j*(n+1)+i,c=a+n+1;if(alfa){const C=s.col,q=k=>C[k*4+3];if(q(a)+q(a+1)+q(c)+q(c+1)===0)continue}s.idx.push(a,c,c+1,a,c+1,a+1)}};
  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y),fl=flagi[y*MW+x],nat=(fl&1)&&(fl&4);
   if(toWoda(t)){if(nat||plytko)dodaj('dno',{img:typy.dno.img,u:typy.dno.u,kol:typy.dno.kol},x,y,NB4,wys);continue}
-  if(typy[t]===null)continue;const f=typy[t]||typy[domyslny];dodaj('t'+t,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
+  if(typy[t]===null)continue;/* 'pod': nawierzchnia pod plama = najblizszy inny kafel; sama plama to nakladka 'miekko' */let t0=t;if(typy[t]==='pod'){t0=domyslny;pod:for(let r=1;r<9;r++)for(const [dx,dz] of [[0,-r],[r,0],[0,r],[-r,0],[r,r],[-r,r],[r,-r],[-r,-r]]){const q=kaf(x+dx,y+dz);if(q!==-1&&q!==t&&typy[q]&&typy[q]!=='pod'){t0=q;break pod}}}const f=typy[t0]||typy[domyslny];dodaj('t'+t0,f,x,y,brz.has(t)&&nat?NB4:fl&3?2:1,brz.has(t)&&nat?wys:null)}
  nakladki.forEach((f,ni)=>{const S0=new Set(f.kafle),jest=(x,z)=>S0.has(kaf(x,z)),R=Math.ceil(f.zasieg)+2;f.y=.004+ni*.003;
-  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||toWoda(t)&&!(f.na&&f.na.includes(t)&&flagi[y*MW+x]&4)||!toWoda(t)&&(!typy[t]||typy[t].twarda))continue;const self=S0.has(t);if(self&&!f.plamy||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=(brz.has(t)||toWoda(t))&&(flagi[y*MW+x]&5)===5;
-   dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))},self?null:jest)}});
+  for(let y=Z0;y<Z1;y++)for(let x=X0;x<X1;x++){const t=kaf(x,y);if(t===-1||toWoda(t)&&!(f.na&&f.na.includes(t)&&flagi[y*MW+x]&4)||!toWoda(t)&&(!typy[t]||typy[t].twarda))continue;const self=S0.has(t);if(self&&!f.plamy&&!f.miekko||f.na&&!f.na.includes(t))continue;if(!self&&(f.tylkoWewn||kitOdl(x+.5,y+.5,R,jest)>f.zasieg*1.6+1.5))continue;const nat=(brz.has(t)||toWoda(t))&&(flagi[y*MW+x]&5)===5;
+   dodaj('n'+ni,f,x,y,NB4,nat?wys:null,(X,Z)=>{const n=kitFbm(X,Z,ni*13+3);if(f.miekko){let a=0,w=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const x0=Math.floor(X)+i,z0=Math.floor(Z)+j,q=Math.exp(-((x0+.5-X)**2+(z0+.5-Z)**2)/1.15);w+=q;if(jest(x0,z0))a+=q}return kitGlad(.3,.52,a/w+(n-.5)*.5)}if(f.plamy){const e=f.tylkoWewn?Math.min(1,kitOdl(X,Z,1,(a,b)=>!jest(a,b))/.9):1;return e*f.plamy(kitFbm(X*1.1,Z*1.1,ni*7+5))}return 1-kitGlad(0,f.zasieg*(.45+1.1*n),kitOdl(X,Z,R,jest))},self?null:jest)}});
  for(const [k,s] of siatki){const g=new THREE.BufferGeometry(),nak=k[0]==='n';g.setAttribute('position',new THREE.Float32BufferAttribute(s.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(s.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(s.col,nak?4:3));g.setIndex(s.idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,phong({map:kitTex(s.f.img,true),vertexColors:true,shininess:4,specular:0x07090a,...(nak?{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1-+k.slice(1),polygonOffsetUnits:-1-+k.slice(1)}:{})}));
   m.receiveShadow=true;m.frustumCulled=false;if(nak)m.renderOrder=-10+ +k.slice(1);m.name='podloze-'+k;ROOT.add(m)}}
@@ -4712,11 +4742,8 @@ function genDolne925(){const M=mapaNowa(21);let i=0;
 ATM[2]={amb:0x8e8da4,ai:1.3,hs:0x8c92b0,hg:0x5a3220,hi:.72,fog:0x15121c,fd:.0095,clear:0x08070c,mi:.22,mc:0xb6bbd5,cold:0xdce1ff,warm:0xffe5c9};
 DEPTH_CH[2]=[.95,.95,1.3,1.2,1,1.1,0x1c1a22];GRADE[2]=[[.99,.97,1.03],[1.1,1,.88],1.07,1.08];ART_LIGHT[2]=[0xffdcb4,1.15,9.5];GRID[2]=[104,91];
 // Wielka Waga (kanon: Poborca wazy przy niej urobek): nad lawa, na polnoc od mostu
-function dolWaga(x,z){const g=kitKawal(x,z),B0=-4,zel=KIT_KOL('zelazo',0x34302c,{specular:0x333333,shininess:30}),br=KIT_KOL('braz',0x5e4830,{specular:0x3a2c18,shininess:18}),zar=KIT_KOL('urobek',0x7a4a24,{emissive:0xff5a10,emissiveIntensity:.35,flatShading:true}),ci=kitMat('ciosy'),
- put=(geo,m,a,y,b,rz,rx)=>{const e=new THREE.Mesh(geo,m);e.position.set(x+a,y,z+b);e.rotation.set(rx||0,0,rz||0);g.add(e)},T=2.6,k=.07;
- put(new THREE.CylinderGeometry(.62,.9,T+7,8),ci,0,(T-7)/2,0);for(const y of [B0+.6,-.6,T-.2])put(new THREE.CylinderGeometry(.84,.84,.3,8),br,0,y,0);put(new THREE.ConeGeometry(.4,1.1,8),br,0,T+1.1,0);put(new THREE.BoxGeometry(6.2,.32,.4),zel,0,T+.45,0,k);
- for(const s of [-1,1]){const X=s*2.9,Y=T+.45+s*2.9*k;put(new THREE.SphereGeometry(.28,10,8),br,X,Y,0);for(let i=0;i<3;i++){const a=i*2.094+.5,cx=Math.cos(a)*.95,cz=Math.sin(a)*.95,l=2.2;put(new THREE.CylinderGeometry(.035,.035,Math.hypot(l,.95),4),zel,X+cx/2,Y-l/2,cz/2,Math.atan2(cx,l),-Math.atan2(cz,l))}
-  put(new THREE.CylinderGeometry(1.2,.8,.4,14),br,X,Y-2.4,0);put(new THREE.IcosahedronGeometry(.85,0),zar,X,Y-2.15,0);W.LSRC.push({col:0xff8a3a,base:1,dist:6,x:x+X,y:Y-1.6,z:z+.8,kind:'lava',ph:s+1})}}
+function dolWaga(x,z){const g=kitKawal(x,z);kitCzesc(g,'waga',x,0,z,{mat:{braz:KIT_KOLCZ('braz',0x7a5c36,{specular:0x5a4020,shininess:24}),zelazo:KIT_KOLCZ('zel',0x3a3632,{specular:0x333333,shininess:30}),zar:KIT_KOLCZ('zar',0xb0501c,{emissive:0xff5a10,emissiveIntensity:.32})}});
+ for(const s of [-1,1])W.LSRC.push({col:0xff8a3a,base:1,dist:6,x:x+s*2.9,y:1.3+s*.2,z:z+.8,kind:'lava',ph:s+1})}
 function buildDolne925(I){const L=(c,b,d,x,y,z,k)=>W.LSRC.push({col:c,base:b,dist:d,x,y,z,kind:k,ph:(x*1.3+z)%9});
  const hal={m:kitMatI('wl_hala',4,0xd8d2d6),c:kitMat('granit',0xb0acb0),pas:KIT_KOL('braz',0x5e4830,{specular:0x3a2c18,shininess:18}),pil:4},kuz={m:kitMatI('wl_kuznia',3.4,0xd0b8ac),c:kitMat('granit',0xa8a0a0),pas:hal.pas,pil:6},sk={m:kitMatI('kt_skala',4.2,0x9a949c)},skK={m:kitMatI('kt_skala',4.2,0xa8948a)};
  mapaBuduj(I,{mur:0xb0acb0,lawa:1,filar:{m:kitMatI('wl_kolumna',1.6,0xc8c0bc),c:hal.c,pas:hal.pas},otchlan:{k:'wl_urwisko',kol:0xc8b8b4,c:hal.c,m:hal.m},
@@ -4846,8 +4873,8 @@ ATM[3]={amb:0x9298a4,ai:1.3,hs:0xacb0bc,hg:0x3e3834,hi:.78,fog:0x20202a,fd:.0082
 DEPTH_CH[3]=[.95,.95,1.35,1.25,1,1.1,0x221c1a];GRADE[3]=[[.96,.98,1.05],[1.05,1.01,.94],1.02,1.07];ART_LIGHT[3]=[0xfff0dc,1.06,9.5];GRID[3]=[104,91];
 function buildZlotogrod925(I){const cj=OSADA_TX.tp_ciosy_jasne[0],mm={m:kitMat('ciosy_jasne',0xbab6ac),c:kitMat('ciosy'),pil:7,blanki:1},kl={m:kitMat('ciosy_jasne',0x96928c),c:kitMat('ciosy',0x8e867c),pil:6},bl={img:I.kt_bloto,u:3.2,kol:0x7a2028,jas:1.5};
  mapaBuduj(I,{mur:0xc4bcae,filar:{m:kitMat('ciosy_jasne',0xa89a88),c:kitMat('ciosy')},sciany:{skala:{k:'kt_skala',u:4.6,kol:0x7e7672,gladka:1},styl:(x,z)=>x>=70&&z>=9&&z<44?kl:mm,wysoko:4.2},
-  podloze:{domyslny:41,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,50:{img:cj,u:3.6,kol:0xa6a6a8},51:{img:I.kt_bruk,u:3.8,kol:0xf0e2c8,jas:1.12},41:{img:I.kt_bruk,u:3.8,kol:0xb8b0a4},42:{img:I.kt_ziemia,u:4.6,kol:0xa8988a},54:bl,56:{img:I.kt_popiol,u:4.6,kol:0xb8a498,jas:1.1},57:{img:I.kt_trawa,u:4.4,kol:0x8a8468},dno:{img:I.kt_ziemia,u:4,kol:0x9c9a90}},
-   nakladki:[{kafle:[42],img:I.kt_ziemia,u:4.6,kol:0xa8988a,zasieg:1.1,na:[41,51]},{kafle:[41],img:I.kt_bruk,u:3.8,kol:0xb8b0a4,zasieg:.6,na:[42,57]},{kafle:[56],img:I.kt_popiol,u:4.6,kol:0xb8a498,zasieg:1.2,na:[41]},Object.assign({kafle:[54],zasieg:.9,na:[42,41,50]},bl),{kafle:[41],img:I.kt_ziemia,u:4.6,kol:0x9a8c7e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.24,.36,n))*.8}]}})}
+  podloze:{domyslny:41,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,50:{img:cj,u:3.6,kol:0xa6a6a8},51:{img:I.kt_bruk,u:3.8,kol:0xf0e2c8,jas:1.12},41:{img:I.kt_bruk,u:3.8,kol:0xb8b0a4},42:{img:I.kt_ziemia,u:4.6,kol:0xa8988a},54:'pod',56:{img:I.kt_popiol,u:4.6,kol:0xb8a498,jas:1.1},57:{img:I.kt_trawa,u:4.4,kol:0x8a8468},dno:{img:I.kt_ziemia,u:4,kol:0x9c9a90}},
+   nakladki:[{kafle:[42],img:I.kt_ziemia,u:4.6,kol:0xa8988a,zasieg:1.1,na:[41,51]},{kafle:[41],img:I.kt_bruk,u:3.8,kol:0xb8b0a4,zasieg:.6,na:[42,57]},{kafle:[56],img:I.kt_popiol,u:4.6,kol:0xb8a498,zasieg:1.2,na:[41]},Object.assign({kafle:[54],zasieg:.9,na:[42,41,50,51,56,57,54],miekko:1},bl),{kafle:[41],img:I.kt_ziemia,u:4.6,kol:0x9a8c7e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.24,.36,n))*.8}]}})}
 MAPY[3]={gen:genZlotogrod925,buduj:buildZlotogrod925};
 // ===== ROZDZIAL V: CZARNOBOR (925): dolina ulozona od nowa z zestawu
 /* Od poludnia: oboz uciekinierow za palisada, laki i rzeka z kladka, pole kurhanow z kamiennym kregiem na wschodzie, dalej na zachodzie bagno z grobla i chata
@@ -4947,6 +4974,7 @@ function genCytadela925(){const M=mapaNowa(21);
  M.r('szubienica',29,77.6).r('dyby',34.4,82.4).r('klatka_c',19.4,75);
  M.r('woz_plotno',92,80.6).r('studnia',76,77.6);
  for(const [x,z,f] of [[30,72.4],[74,72.4,1],[44,80.6],[60,80.6,1]])M.latarnia(x,z,f);
+ /* dwie kamienne bramy na osi: do sali sadu i do sali tronowej */for(const z of [69,39])for(const x of [47,48,55,56])M.kol(x,z);
  // --- sala sadu
  const F=(x,z,o={})=>M.filar(x,z,o);for(const z of [45.5,51.5,57.5,63.5])for(const x of [42.5,61.5])F(x,z,{h:4.4,r:.46});
  M.r('waga',44.4,42,{s:1.5}).r('waga',59.6,42,{s:1.5,f:1}).r('posag_b',38.4,41.6,{s:1.1}).r('posag_b',65.6,41.6,{s:1.1,f:1});
@@ -4983,6 +5011,7 @@ function buildCytadela925(I){const bordo=KIT_KOL('bordo',0x5c1a22),wew={m:kitMat
  mapaBuduj(I,{mur:0xb0acb2,filar:{m:kitMat('granit',0x9a98a2),c:kitMat('ciosy',0xb0acb4),pas:bordo},sciany:{skala:{k:'cc0_c5_loch',u:5.2,kol:0x8e8c94,gladka:1},styl:(x,z)=>z>=70?zew:x<34&&z<30||x>=70&&z<30?loch:wew,wysoko:4.6},
   podloze:{domyslny:70,brzeg:[],woda:-9,sciany:[48,21],typy:{21:null,70:{img:I.cc0_c5_dziedziniec,u:4.8,kol:0xb8b8c0},71:{img:I.cc0_c5_marmur,u:5,kol:0xd8d4dc,jas:1.5},72:{img:I.cc0_c5_archiwum,u:4,kol:0xb4b0b4},73:{img:I.cc0_c5_dywan,u:4,kol:0xf0d8d4,jas:1.35,twarda:1},74:{img:I.cc0_c5_skarbiec,u:4,kol:0xf0e0cc,jas:1.45,twarda:1},75:{img:I.cc0_c5_loch,u:4.6,kol:0xa8a6ac},76:{img:I.cc0_c5_pieczec,u:4,kol:0xf0e4e8,jas:1.6,twarda:1},77:{img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4}},
    nakladki:[{kafle:[77],img:I.cc0_c5_atrament,u:3.6,kol:0x9c9aa4,zasieg:.8,na:[72,75]},{kafle:[70],img:I.kt_ziemia,u:4.6,kol:0x8c867e,zasieg:1,tylkoWewn:1,plamy:n=>(1-kitGlad(.26,.4,n))*.62},{kafle:[75],img:I.kt_ziemia,u:4.6,kol:0x5c5854,zasieg:1,tylkoWewn:1,plamy:n=>kitGlad(.56,.72,n)*.55}]},
+  bryly:()=>{for(const z of [69.4,39.4])kitCzesc(kitKawal(52,z),'brama',52,0,z,{sx:1.15,mat:{ciosy:kitMatCz('ciosy',0xd2ced6)}})},
   wiecej:()=>{W.LSRC.push({col:0x9a6aff,base:1.4,dist:9,x:52,y:1.6,z:11.4,kind:'rune',ph:1},{col:0xffcf70,base:1.1,dist:10,x:86,y:1.8,z:50.6,kind:'fire',ph:2})}})}
 MAPY[5]={gen:genCytadela925,buduj:buildCytadela925};
 // lights: many sources per chapter, only the 10 closest to the camera feed a fixed pool of point lights
@@ -11463,7 +11492,7 @@ function pumpImages(){while(imageWorkers<2){const g=GROUP_ORDER.find(g=>{const s
 function loadGroup(ch,watch){if(typeof ch!=='string')return Promise.all([loadGroup(groupFor(ch),watch),loadGroup('h_'+charId(),watch)]);const g=typeof ch==='string'?ch:groupFor(ch),st=GROUP_STATE[g];if(st.ready)return Promise.resolve();st.error=false;st.enabled=true;if(watch)st.watchers.add(watch);const p=new Promise((resolve,reject)=>st.waiters.push({resolve,reject}));const i=GROUP_ORDER.indexOf(g);if(g!=='core'){GROUP_ORDER.splice(i,1);GROUP_ORDER.splice(1,0,g)}refreshGroup(g);finishGroup(g);pumpImages();return p.finally(()=>{if(watch)st.watchers.delete(watch)})}
 function waitChapter(ch,action,button){if(groupReady(ch))return action();const focused=document.activeElement,b=focused?.matches('#againBtn,#nextBtn,#prepGo')?focused:button||$('prepGo');if(b.nbWait)return b.nbWait;const label=b.innerHTML;b.nbWait=loadGroup(ch,t=>{b.textContent=t}).then(()=>{b.innerHTML=label;return action()},()=>{b.textContent=(EN?'Error — click to retry':'Błąd — kliknij, aby ponowić')}).finally(()=>{b.nbWait=null});return b.nbWait}
 for(const g of GROUP_ORDER)GROUP_STATE[g]={keys:Object.keys(SPRITE_DATA).filter(k=>!/_fallback$/.test(k)&&!/^intro[1-6]$/.test(k)&&SPRITE_GROUPS[k].includes(g)&& (g==='core'||!SPRITE_GROUPS[k].includes('core'))),loading:new Set(),watchers:new Set(),waiters:[],ready:false,error:false,enabled:false};
-loadGroup('core').then(()=>{
+Promise.all([loadGroup('core'),KIT_CZ_GOTOWE]).then(()=>{
   A=buildAnims(imgs,'core');IMGS=imgs;tintAnims(A);try{trnFill()}catch(e){quietErr('trnFill',e)}initCombatEffects();initWhirlVisuals();decals(imgs);
   ensureWorld(1);
   ROOT=scene;useWorld(1);
