@@ -998,3 +998,4 @@ cache922 · 922: Dolne Miasto - bez bazaltowych brzegow i bez rozjasnienia lawy 
 cache923 · 923: sciany przepasci lawy bez smug (rowna jasnosc na glebokich scianach zamiast losowej jasnosci wierzcholkow, ktora dawala skosne pasy i migotanie); ?dolne921=0 lokalnie; nie sprawdzono: gra na zywo u autora
 cache924 · 924: przepasc lawy - usunieta sciana nakladajaca sie na skale urwiska (migotanie); nie sprawdzono w ruchu na GPU autora
 cache925 · Remake NIGHTBRAND: szesciu bohaterow w nowych modelach, wszystkie mapy od nowa w jednym stylu, azyl i kaganek powrotu, efekty z Wypraw, nowa krypta; kod i zasoby posprzatane (1640 -> 894 plikow). Nie sprawdzono: gra na zywo u autora, pad, dzwiek, itch.io, ekrany inne niz 16:9
+cache926 · Szesciu bohaterow w tekstach powitania i wyboru; usuniety stary edytor map; paczka bez plikow gita. Nie sprawdzono: pad, dzwiek, itch.io na zywo, ekrany inne niz 16:9
